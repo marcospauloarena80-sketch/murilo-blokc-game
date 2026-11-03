@@ -3,15 +3,20 @@ extends RefCounted
 ## Construção física de um ginásio a partir de data/campanha/ginasio_<tipo>.json
 ## (ADR-043). Puro e determinístico, no mesmo formato do Vilarejo: lista de
 ## {"pos": Vector3i relativo (y 0 = piso), "id": bloco}. Cada sala da planta
-## usa um gerador daqui (patio, fachada, recepcao, divisoria, jardim, corredor,
-## obstaculos, antessala, arena, fundo) com a paleta do ginásio — um ginásio
-## novo é um JSON novo, não uma cópia de código. O WorldGenerator aplica por
-## chunk; o GinasioFisico põe NPCs, placas e baús.
+## usa um gerador daqui (patio, patio_rochoso, fachada, fachada_arco,
+## recepcao, divisoria, jardim, corredor, obstaculos, antessala, caverna,
+## escalada, arena, fundo) com a paleta do ginásio — um ginásio novo é um JSON
+## novo, não uma cópia de código. O WorldGenerator aplica por chunk; o
+## GinasioFisico põe NPCs, placas e baús e abre os portões (ADR-044).
+## Coordenadas relativas têm z 0 na frente; "espelhar_z" vira o prédio para a
+## frente ficar no z maior do mundo (ginásio ao norte do vilarejo).
 
 const PASTA: String = "res://data/campanha/ginasio_%s.json"
 ## Ginásios que já têm prédio no mundo (os outros seguem pela tela G).
-const FISICOS: Array[String] = ["normal"]
+const FISICOS: Array[String] = ["normal", "rock"]
 const BAU_ID: int = 8
+const PORTAO_PADRAO: int = 30  ## cerca: não se pula nem se atravessa
+const ALTURA_PORTAO: int = 3
 
 static var _configs: Dictionary = {}
 static var _cache_blocos: Dictionary = {}  ## tipo -> Array[Dictionary]
@@ -52,14 +57,71 @@ static func dentro_de_algum(x: int, z: int) -> bool:
 	return false
 
 
+## Tipo do ginásio cujo prédio ocupa a coluna x,z do mundo ("" = nenhum).
+static func tipo_em(x: int, z: int) -> String:
+	for tipo: String in FISICOS:
+		if dentro(tipo, x, z):
+			return tipo
+	return ""
+
+
+## Blocos do prédio (do piso para cima) não se quebram nem recebem blocos na
+## Aventura: o caminho é pelas portas, na ordem dos treinadores (ADR-044).
+static func protegido(pos: Vector3i, nivel_piso: int) -> bool:
+	return pos.y >= nivel_piso and dentro_de_algum(pos.x, pos.z)
+
+
+static func espelhado(tipo: String) -> bool:
+	return bool(config(tipo).get("espelhar_z", false))
+
+
+## z relativo (contínuo, em blocos) para o z do mundo.
+static func z_mundo(tipo: String, z_rel: float) -> float:
+	var o := origem(tipo)
+	if espelhado(tipo):
+		return float(o.y) + float(tamanho(tipo).y) - z_rel
+	return float(o.y) + z_rel
+
+
+## Coluna relativa (x, z) para a coluna do mundo.
+static func coluna_no_mundo(tipo: String, x: int, z: int) -> Vector2i:
+	var o := origem(tipo)
+	var zm := o.y + z
+	if espelhado(tipo):
+		zm = o.y + tamanho(tipo).y - 1 - z
+	return Vector2i(o.x + x, zm)
+
+
+## Coluna do mundo para a relativa (inverso de coluna_no_mundo).
+static func coluna_relativa(tipo: String, x: int, z: int) -> Vector2i:
+	var o := origem(tipo)
+	var zr := z - o.y
+	if espelhado(tipo):
+		zr = tamanho(tipo).y - 1 - (z - o.y)
+	return Vector2i(x - o.x, zr)
+
+
 ## Posição no mundo dos pés de um NPC/baú da planta, dado o nível do piso.
 static func no_mundo(tipo: String, rel: Array, altura: int, nivel_piso: int) -> Vector3:
-	var o := origem(tipo)
-	return Vector3(
-		float(o.x + int(rel[0])) + 0.5,
-		float(nivel_piso + 1 + altura),
-		float(o.y + int(rel[1])) + 0.5
-	)
+	var coluna := coluna_no_mundo(tipo, int(rel[0]), int(rel[1]))
+	return Vector3(float(coluna.x) + 0.5, float(nivel_piso + 1 + altura), float(coluna.y) + 0.5)
+
+
+## Células (relativas) do portão de cada passagem: [{"abre": cond, "celulas": []}].
+static func portoes(tipo: String) -> Array[Dictionary]:
+	var c := config(tipo)
+	var lista: Array[Dictionary] = []
+	for portao: Dictionary in c.get("portoes", []):
+		var celulas: Array[Vector3i] = []
+		for x in range(int(c["porta"][0]), int(c["porta"][1]) + 1):
+			for y in range(1, ALTURA_PORTAO + 1):
+				celulas.append(Vector3i(x, y, int(portao["z"])))
+		lista.append({"abre": String(portao["abre"]), "z": int(portao["z"]), "celulas": celulas})
+	return lista
+
+
+static func id_portao(tipo: String) -> int:
+	return int((config(tipo).get("paleta", {}) as Dictionary).get("portao", PORTAO_PADRAO))
 
 
 static func blocos(tipo: String) -> Array[Dictionary]:
@@ -74,6 +136,11 @@ static func blocos(tipo: String) -> Array[Dictionary]:
 	for sala: Dictionary in c.get("salas", []):
 		_gerar_sala(c, sala, mapa)
 	_paredes_laterais(c, mapa)
+	if bool(c.get("coberto", false)):
+		_cobrir(c, mapa)
+	for portao: Dictionary in portoes(String(c.get("tipo", ""))):
+		for celula: Vector3i in portao["celulas"]:
+			mapa[celula] = int((c["paleta"] as Dictionary).get("portao", PORTAO_PADRAO))
 	for bau: Dictionary in c.get("baus", []):
 		var p: Array = bau["pos"]
 		var altura := int(bau.get("altura", 0))
@@ -93,11 +160,11 @@ static func blocos(tipo: String) -> Array[Dictionary]:
 ## Blocos já separados por chunk (coordenadas do mundo em x,z e y relativo).
 static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
 	if not _cache_por_chunk.has(tipo):
-		var o := origem(tipo)
 		var por_chunk: Dictionary = {}
 		for bloco: Dictionary in blocos(tipo):
 			var rel: Vector3i = bloco["pos"]
-			var mundo := Vector3i(o.x + rel.x, rel.y, o.y + rel.z)
+			var coluna := coluna_no_mundo(tipo, rel.x, rel.z)
+			var mundo := Vector3i(coluna.x, rel.y, coluna.y)
 			var c := Vector2i(
 				floori(mundo.x / float(ChunkData.SIZE_H)), floori(mundo.z / float(ChunkData.SIZE_H))
 			)
@@ -121,9 +188,14 @@ static func _gerar_sala(c: Dictionary, sala: Dictionary, mapa: Dictionary) -> vo
 	match String(sala["tipo"]):
 		"patio":
 			_patio(c, z0, z1, mapa)
+		"patio_rochoso":
+			_patio_rochoso(c, z0, z1, mapa)
 		"fachada":
 			_parede_cheia(c, z0, int(c["altura_parede"]) + 2, mapa)
 			_fachada(c, z0, mapa)
+		"fachada_arco":
+			_parede_cheia(c, z0, int(c["altura_parede"]) + 2, mapa)
+			_fachada_arco(c, z0, mapa)
 		"recepcao":
 			_recepcao(c, z0, z1, mapa)
 		"divisoria":
@@ -138,6 +210,12 @@ static func _gerar_sala(c: Dictionary, sala: Dictionary, mapa: Dictionary) -> vo
 			_antessala(c, z0, z1, mapa)
 		"arena":
 			_arena(c, z0, z1, mapa)
+			if String(sala.get("estilo", "")) == "rochas":
+				_rochas_da_arena(c, z0, z1, mapa)
+		"caverna":
+			_caverna(c, z0, z1, mapa)
+		"escalada":
+			_escalada(c, z0, z1, mapa)
 		"fundo":
 			_parede_cheia(c, z0, int(c["altura_parede"]) + 3, mapa, false)
 			_mural(c, z0, mapa)
@@ -345,13 +423,16 @@ static func _arena(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
 		mapa[Vector3i(l - 6, 1, z)] = _p(c, "tocha")
 
 
-## Mural da Insígnia Normal (branco, preto e prata) na parede do fundo.
+## Mural da insígnia na parede do fundo. Desenho e cores vêm do JSON
+## ("mural": linhas; "#" escuro, "o" claro, "P" prata, "." vazio); sem
+## desenho no JSON usa o losango do Normal.
 static func _mural(c: Dictionary, z: int, mapa: Dictionary) -> void:
-	var desenho: Array[String] = ["..#..", ".#o#.", "#oPo#", ".#o#.", "..#.."]
+	var desenho: Array = c.get("mural", ["..#..", ".#o#.", "#oPo#", ".#o#.", "..#.."])
 	var meio := (_largura(c) - 1) / 2
 	for linha in range(desenho.size()):
-		for coluna in range(5):
-			var ch := desenho[linha][coluna]
+		var texto := String(desenho[linha])
+		for coluna in range(texto.length()):
+			var ch := texto[coluna]
 			var id := _p(c, "mural_escuro")
 			if ch == "o":
 				id = _p(c, "mural_claro")
@@ -359,4 +440,151 @@ static func _mural(c: Dictionary, z: int, mapa: Dictionary) -> void:
 				id = _p(c, "mural_prata")
 			elif ch == ".":
 				continue
-			mapa[Vector3i(meio - 2 + coluna, int(c["altura_parede"]) + 2 - linha, z)] = id
+			var x := meio - texto.length() / 2 + coluna
+			mapa[Vector3i(x, int(c["altura_parede"]) + 2 - linha, z)] = id
+
+
+## Teto em todas as salas fechadas (da fachada ao fundo), com claraboias: sem
+## ele o jogador entraria pulando do alto de uma torre construída por fora.
+static func _cobrir(c: Dictionary, mapa: Dictionary) -> void:
+	var z_fachada := 0
+	var z_fundo := int(c["profundidade"]) - 1
+	for sala: Dictionary in c.get("salas", []):
+		if String(sala["tipo"]).begins_with("fachada"):
+			z_fachada = int(sala["z"][0])
+	var y := int(c["altura_parede"]) + 1
+	var l := _largura(c)
+	for z in range(z_fachada + 1, z_fundo):
+		for x in range(l):
+			var celula := Vector3i(x, y, z)
+			if mapa.has(celula):
+				continue
+			var claraboia := x > l / 3 and x < l - 1 - l / 3 and z % 3 != 0
+			mapa[celula] = _p(c, "janela") if claraboia else _p(c, "telhado")
+
+
+## Um valor fixo por célula (0..99), para variar pedras sem sorteio.
+static func _ruido(x: int, z: int, salto: int = 0) -> int:
+	return absi(hash(Vector3i(x, salto, z))) % 100
+
+
+static func _patio_rochoso(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	_piso(c, z0, z1, _p(c, "jardim"), mapa)
+	var l := _largura(c)
+	for z in range(z0, z1 + 1):
+		for x in range(l):
+			if _na_porta(c, x):
+				mapa[Vector3i(x, 0, z)] = _p(c, "piso")
+	## Rochedos dos dois lados do caminho, com veios de minério.
+	for x0: int in [1, l - 6]:
+		for x in range(x0, x0 + 5):
+			for z in range(z0, z1 + 1):
+				var altura := 1 + _ruido(x, z) % 3
+				for y in range(1, altura + 1):
+					var veio := _ruido(x, z, y) < 18
+					mapa[Vector3i(x, y, z)] = _p(c, "minerio") if veio else _p(c, "parede")
+	## Pilares de entrada com tocha no alto.
+	for x: int in [int(c["porta"][0]) - 2, int(c["porta"][1]) + 2]:
+		for y in range(1, 4):
+			mapa[Vector3i(x, y, z0)] = _p(c, "coluna")
+		mapa[Vector3i(x, 4, z0)] = _p(c, "tocha")
+
+
+## Entrada em arco com dentes de pedra no alto (pedreira).
+static func _fachada_arco(c: Dictionary, z: int, mapa: Dictionary) -> void:
+	var l := _largura(c)
+	var topo := int(c["altura_parede"]) + 2
+	var p0 := int(c["porta"][0])
+	var p1 := int(c["porta"][1])
+	## Arco: aduelas em degrau por cima da passagem.
+	for x in range(p0 - 1, p1 + 2):
+		mapa[Vector3i(x, 4, z)] = _p(c, "coluna")
+	mapa[Vector3i(p0 - 1, 5, z)] = _p(c, "coluna")
+	mapa[Vector3i(p1 + 1, 5, z)] = _p(c, "coluna")
+	mapa[Vector3i((p0 + p1) / 2, 5, z)] = _p(c, "cristal")
+	## Faixas de minério e janelas estreitas ao longo da parede.
+	for x in range(l):
+		if _na_porta(c, x) or absi(x - (p0 + p1) / 2) <= 2:
+			continue
+		if x % 5 == 2:
+			mapa[Vector3i(x, 3, z)] = _p(c, "janela")
+		elif x % 5 == 0:
+			mapa[Vector3i(x, 2, z)] = _p(c, "minerio")
+	## Dentes de pedra irregulares no alto.
+	for x in range(l):
+		var dente := _ruido(x, z) % 3
+		for y in range(topo + 1, topo + 1 + dente):
+			mapa[Vector3i(x, y, z)] = _p(c, "parede")
+
+
+## Gruta: chão de terra, estalactites, pilares e minério. O caminho serpenteia
+## entre os pilares (sempre sobra a faixa da porta e uma volta pelo lado).
+static func _caverna(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	_piso(c, z0, z1, _p(c, "chao_caverna"), mapa)
+	var l := _largura(c)
+	var teto := int(c["altura_parede"])
+	for x in range(1, l - 1):
+		for z in range(z0, z1 + 1):
+			if _ruido(x, z, 7) < 22:
+				mapa[Vector3i(x, teto, z)] = _p(c, "parede")  ## estalactite
+				if _ruido(x, z, 8) < 40:
+					mapa[Vector3i(x, teto - 1, z)] = _p(c, "parede")
+	## Duas fileiras de pilares: a primeira fecha o meio (passa-se pelos lados),
+	## a segunda fecha os lados (volta-se ao meio).
+	var meio := (l - 1) / 2
+	for x in range(1, l - 1):
+		if absi(x - meio) <= 6:
+			for y in range(1, teto + 1):
+				mapa[Vector3i(x, y, z0 + 2)] = _p(c, "parede")
+		if absi(x - meio) > 2:
+			for y in range(1, teto + 1):
+				mapa[Vector3i(x, y, z1 - 2)] = _p(c, "parede")
+	for z in range(z0, z1 + 1):
+		if _ruido(1, z, 3) < 35:
+			mapa[Vector3i(1, 2, z)] = _p(c, "minerio")
+		if _ruido(l - 2, z, 3) < 35:
+			mapa[Vector3i(l - 2, 2, z)] = _p(c, "cristal")
+	mapa[Vector3i(meio - 3, 1, z0)] = _p(c, "tocha")
+	mapa[Vector3i(meio + 3, 1, z1)] = _p(c, "tocha")
+	mapa[Vector3i(3, 1, z1 - 1)] = _p(c, "tocha")
+	mapa[Vector3i(l - 4, 1, z0 + 1)] = _p(c, "tocha")
+
+
+## Paredão de escalada: um platô de altura 3 de parede a parede. Sobe-se por
+## degraus de 1 bloco na esquerda (fileira da frente) e desce-se pela direita
+## (fileiras do fundo); o treinador fica lá em cima.
+static func _escalada(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	_piso(c, z0, z1, _p(c, "piso"), mapa)
+	var l := _largura(c)
+	for x in range(1, l - 1):
+		for z in range(z0 + 2, z0 + 5):
+			for y in range(1, 4):
+				mapa[Vector3i(x, y, z)] = _p(c, "parede")
+	## Subida: (2, z0+1) altura 1 e (3, z0+1) altura 2; dali para o platô.
+	for degrau in range(2):
+		for y in range(1, degrau + 2):
+			mapa[Vector3i(2 + degrau, y, z0 + 1)] = _p(c, "parede")
+	## Descida: (l-4, z0+5) altura 2 e (l-4, z0+6) altura 1.
+	for degrau in range(2):
+		for y in range(1, 3 - degrau):
+			mapa[Vector3i(l - 4, y, z0 + 5 + degrau)] = _p(c, "parede")
+	## Cerca na beira da frente do platô, menos onde a escada chega.
+	for x in range(5, l - 1):
+		mapa[Vector3i(x, 4, z0 + 2)] = _p(c, "cerca")
+	mapa[Vector3i(l - 2, 4, z0 + 4)] = _p(c, "tocha")
+	mapa[Vector3i(1, 1, z0)] = _p(c, "tocha")
+	mapa[Vector3i(l - 2, 1, z1)] = _p(c, "tocha")
+
+
+## Formações de pedra nos quatro cantos do campo e cristais na borda.
+static func _rochas_da_arena(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	var l := _largura(c)
+	for canto: Vector2i in [
+		Vector2i(7, z0 + 1), Vector2i(l - 8, z0 + 1), Vector2i(7, z1 - 2), Vector2i(l - 8, z1 - 2)
+	]:
+		for dx in range(2):
+			for dz in range(2):
+				var altura := 2 + _ruido(canto.x + dx, canto.y + dz) % 2
+				for y in range(1, altura + 1):
+					mapa[Vector3i(canto.x + dx, y, canto.y + dz)] = _p(c, "parede")
+		mapa[Vector3i(canto.x, 4, canto.y)] = _p(c, "cristal")

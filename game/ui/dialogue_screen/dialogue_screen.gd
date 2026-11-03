@@ -153,9 +153,9 @@ static func _motivo_bloqueio_campanha(arena_id: String) -> String:
 		var motivo := campanha.motivo_bloqueio(tipo)
 		return motivo if motivo != "" else "A arena ainda não está aberta."
 	var id := arena_id.trim_prefix(Campanha.PREFIXO_INTERMEDIARIO)
-	if campanha.intermediarios_vencidos.has(id) or campanha.intermediario_disponivel(id):
+	if campanha.intermediarios_vencidos.has(id):
 		return ""
-	return "Vença antes o treinador anterior deste ginásio."
+	return campanha.motivo_intermediario(id)
 
 
 func _ao_desafiar() -> void:
@@ -180,7 +180,7 @@ func _ao_trocar() -> void:
 	restante -= _consumir_ate(_npc_def.troca_pede_item, restante)
 	if restante > 0:
 		return
-	GameState.adicionar_item(_npc_def.troca_oferece_item, _npc_def.troca_oferece_quantidade)
+	LootSpawner.entregar_premio(_npc_def.troca_oferece_item, _npc_def.troca_oferece_quantidade)
 	_atualizar()
 
 

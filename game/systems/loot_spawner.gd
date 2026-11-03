@@ -24,6 +24,23 @@ func dropar_itens(pos: Vector3, itens: Dictionary) -> void:
 		add_child(drop)
 
 
+## Prêmio (missão, treinador, marco da Pokédex): o que não couber na bolsa
+## cai no chão aos pés do jogador em vez de sumir (Missão 3). Devolve o que
+## não pôde ser entregue nem no chão (sem jogador ou sem LootSpawner).
+static func entregar_premio(item_id: String, quantidade: int) -> int:
+	var sobra := GameState.adicionar_item(item_id, quantidade)
+	var arvore := Engine.get_main_loop() as SceneTree
+	if sobra <= 0 or arvore == null:
+		return sobra
+	var loot := arvore.get_first_node_in_group("loot_spawner") as LootSpawner
+	var jogador := arvore.get_first_node_in_group("player") as Node3D
+	if loot == null or jogador == null:
+		return sobra
+	loot.dropar_itens(jogador.global_position, {item_id: sobra})
+	EventBus.aviso.emit("Bolsa cheia: o prêmio caiu no chão.")
+	return 0
+
+
 func _ao_quebrar_bloco(pos: Vector3i, block_id: int) -> void:
 	var bloco := BlockRegistry.get_block(block_id)
 	if bloco == null:

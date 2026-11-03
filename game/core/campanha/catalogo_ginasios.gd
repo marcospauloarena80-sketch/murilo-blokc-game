@@ -64,6 +64,14 @@ static func intermediario(id: String) -> Dictionary:
 	return {}
 
 
+static func tipo_do_intermediario(id: String) -> String:
+	for tipo: String in dados():
+		for treinador: Dictionary in intermediarios(tipo):
+			if String(treinador.get("id", "")) == id:
+				return tipo
+	return ""
+
+
 ## Força média da equipe (soma dos atributos-base), usada para ordenar a
 ## sequência do mais fácil ao mais difícil.
 static func forca(tipo: String) -> float:

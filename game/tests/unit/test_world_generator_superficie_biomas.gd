@@ -30,11 +30,17 @@ func test_colinas_de_pedra_e_pedra_exposta_sem_arvore() -> void:
 func test_deserto_de_ambar_e_areia_ou_ambar_no_topo() -> void:
 	var gerador := WorldGenerator.new(7)
 	var chunk := gerador.gerar_chunk(4, 0)  # deserto_de_ambar (d~56.6)
+	var conferidas := 0
 	for x in range(16):
 		for z in range(16):
+			## O Ginásio Pedra (ADR-044) ocupa parte deste chunk, como o vilarejo.
+			if PlantaGinasio.dentro_de_algum(64 + x, z):
+				continue
+			conferidas += 1
 			var topo := _topo_solido(chunk, x, z)
 			var bloco := chunk.get_block(x, topo, z)
 			assert_true(bloco == 6 or bloco == 15, "esperado areia ou âmbar, achou %d" % bloco)
+	assert_gt(conferidas, 50, "ainda sobra deserto de verdade no chunk")
 
 
 func test_picos_gelados_tem_gelo_no_topo() -> void:

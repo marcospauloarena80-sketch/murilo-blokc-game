@@ -39,6 +39,7 @@ const ALTURA_LIMITE_QUEDA: float = -20.0
 ## Centro da cápsula (altura 1.9) fica 0.95 acima dos pés; o topo do bloco de
 ## superfície está em y+1. Margem pequena pra não nascer dentro do chão.
 const ALTURA_ACIMA_DO_BLOCO: float = 2.0
+const AVISO_GINASIO: String = "As paredes do ginásio são protegidas: siga pelas portas."
 const PITCH_INICIAL_CAMERA: float = -0.35
 ## Câmera abre um pouco ao correr (Ciclo 5): sensação de velocidade sem enjoar.
 const FOV_PARADO: float = 72.0
@@ -614,6 +615,11 @@ func _quebrar_bloco(bloco_mirado: Vector3i, delta: float) -> void:
 		_remover_bloco(bloco_mirado)  ## Criativo: quebra na hora, qualquer bloco
 		_progresso_quebra = 0.0
 		return
+	if _chunk_manager.bloco_protegido(bloco_mirado):
+		if not _avisou_tier:
+			EventBus.aviso.emit(AVISO_GINASIO)
+			_avisou_tier = true
+		return
 	if not Ferramentas.pode_quebrar(def, _ferramenta_atual()):
 		if not _avisou_tier:
 			EventBus.aviso.emit(Ferramentas.aviso_tier(def))
@@ -740,6 +746,9 @@ func _tentar_colocar_bloco(adjacente: Vector3i) -> void:
 	if def == null or def.bloco_id == BlockRegistry.AR_ID:
 		return
 	if not _destino_aceita_bloco(adjacente, def):
+		return
+	if _chunk_manager.bloco_protegido(adjacente):
+		EventBus.aviso.emit(AVISO_GINASIO)
 		return
 	## Fora do mundo, acima do topo ou em chunk ainda não gerado o set_block
 	## não faz nada: confere antes de gastar o item.

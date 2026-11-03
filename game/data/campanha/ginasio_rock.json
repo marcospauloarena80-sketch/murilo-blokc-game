@@ -1,0 +1,114 @@
+{
+	"_leia": "Planta do Ginásio Pedra (ADR-044), segundo ginásio físico: prova de que um ginásio novo é um JSON novo. Mesmo formato de ginasio_normal.json. Fica ao norte do vilarejo; espelhar_z vira a frente (z 0 relativo) para o lado do vilarejo. Nomes 'Mineira' e 'Alpinista' são funções, não personagens: aguardam nomes do dono.",
+	"tipo": "rock",
+	"origem": [51, 6],
+	"largura": 27,
+	"profundidade": 36,
+	"altura_parede": 6,
+	"porta": [12, 14],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"piso": 6,
+		"parede": 11,
+		"coluna": 3,
+		"telhado": 3,
+		"janela": 24,
+		"jardim": 6,
+		"sebe": 5,
+		"flor": 17,
+		"tocha": 9,
+		"agua": 16,
+		"campo": 2,
+		"cerca": 30,
+		"minerio": 10,
+		"cristal": 12,
+		"chao_caverna": 2,
+		"portao": 30,
+		"mural_claro": 15,
+		"mural_escuro": 10,
+		"mural_prata": 12
+	},
+	"mural": ["..##..", ".#oo#.", "#oPPo#", "#oPPo#", ".#oo#.", "..##.."],
+	"salas": [
+		{"tipo": "patio_rochoso", "z": [0, 2], "nome": "Pátio"},
+		{"tipo": "fachada_arco", "z": [3, 3], "nome": "Fachada"},
+		{"tipo": "recepcao", "z": [4, 8], "nome": "Recepção"},
+		{"tipo": "divisoria", "z": [9, 9]},
+		{"tipo": "caverna", "z": [10, 16], "nome": "Gruta"},
+		{"tipo": "divisoria", "z": [17, 17]},
+		{"tipo": "escalada", "z": [18, 24], "nome": "Paredão"},
+		{"tipo": "divisoria", "z": [25, 25]},
+		{"tipo": "arena", "z": [26, 34], "nome": "Arena do Rafael", "estilo": "rochas"},
+		{"tipo": "fundo", "z": [35, 35]}
+	],
+	"portoes": [
+		{"z": 9, "abre": "ginasio"},
+		{"z": 17, "abre": "intermediario_rock_mineira"},
+		{"z": 25, "abre": "intermediario_rock_alpinista"}
+	],
+	"npcs": [
+		{
+			"id": "rock_recepcao", "nome": "Recepcionista", "pos": [5, 7],
+			"cores": ["#c68642", "#2b1a10", "#c9a27a", "#5a4632"],
+			"falas": [
+				"Bem-vindo ao Ginásio Pedra! Aqui se vence com firmeza e paciência.",
+				"Para chegar à arena do Rafael, vença a Mineira na gruta e a Alpinista no alto do paredão, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Pedra! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "rock_enfermeira", "nome": "Enfermeira", "pos": [21, 7], "cura": true,
+			"cores": ["#8d5524", "#1b1b1b", "#ffffff", "#d8d8e0"],
+			"falas": ["Prontinho, seus Pokémon estão descansados. Cuidado com as pedras soltas."]
+		},
+		{
+			"id": "rock_vendedor", "nome": "Vendedor", "pos": [3, 4], "loja": true,
+			"cores": ["#e0ac69", "#6b4423", "#7a6a55", "#3a3026"],
+			"falas": ["Bolas e poções antes da gruta? É a mesma loja do Comerciante da vila."]
+		},
+		{
+			"id": "rock_mineira", "nome": "Mineira", "pos": [9, 13], "arena": "intermediario_rock_mineira",
+			"cores": ["#f1c27d", "#3b2a1a", "#d9a441", "#4a3b2a"],
+			"falas": [
+				"Eu cavo esta gruta todo dia. Meus Pokémon conhecem cada pedra daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": ["Pode seguir. A Alpinista te espera no alto do paredão."]
+		},
+		{
+			"id": "rock_alpinista", "nome": "Alpinista", "pos": [13, 21], "altura": 3, "arena": "intermediario_rock_alpinista",
+			"cores": ["#c68642", "#111111", "#4f7fd0", "#2c2c35"],
+			"falas": [
+				"Subiu bem! Aqui em cima quem escorrega perde.",
+				"Vamos ver se sua equipe aguenta a altura."
+			],
+			"falas_vencido": ["O portão da arena está aberto. O Rafael já sabe que você chegou."]
+		},
+		{
+			"id": "rock_lider", "nome": "Líder Rafael", "pos": [13, 33], "arena": "ginasio_rock",
+			"cores": ["#e0ac69", "#1b1b1b", "#8a6a4a", "#3a3026"],
+			"falas": [
+				"Eu sou o Rafael, líder do Ginásio Pedra.",
+				"Pokémon de Pedra aguentam muito. Mostre que sua equipe é mais firme."
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes a Mineira e a Alpinista. Eu espero aqui."
+			],
+			"falas_vencido": ["Você tem a Insígnia Pedra. Quando quiser treinar, aceito uma revanche."]
+		}
+	],
+	"baus": [
+		{"id": "rock_recepcao", "pos": [22, 8], "itens": {"grande_bola": 2, "pocao_cura": 2}},
+		{"id": "rock_gruta", "pos": [25, 16], "itens": {"grande_bola": 3, "moedas": 200}},
+		{"id": "rock_mirante", "pos": [2, 22], "altura": 3, "sorteio": [
+			{"pedra_fogo": 1}, {"pedra_trovao": 1}, {"ultra_bola": 2}, {"pocao_maior": 3}
+		]},
+		{"id": "rock_arena", "pos": [21, 34], "itens": {"pocao_maior": 2, "moedas": 400}}
+	]
+}

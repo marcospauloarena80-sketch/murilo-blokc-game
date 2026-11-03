@@ -10,7 +10,7 @@
 		"piso": 23,
 		"parede": 3,
 		"coluna": 4,
-		"telhado": 25,
+		"telhado": 23,
 		"janela": 24,
 		"jardim": 1,
 		"sebe": 5,
@@ -38,6 +38,13 @@
 		{"tipo": "divisoria", "z": [30, 30]},
 		{"tipo": "arena", "z": [31, 40], "nome": "Arena do André"},
 		{"tipo": "fundo", "z": [41, 41]}
+	],
+	"coberto": true,
+	"portoes": [
+		{"z": 15, "abre": "intermediario_theo"},
+		{"z": 20, "abre": "intermediario_marina"},
+		{"z": 26, "abre": "intermediario_rafael_normal"},
+		{"z": 30, "abre": "intermediario_helena"}
 	],
 	"npcs": [
 		{

@@ -74,3 +74,15 @@ func test_calculo_em_fatias_de_16_linhas() -> void:
 	_mapa.iniciar_passada()
 	_mapa._calcular_linhas(Minimapa.LINHAS_POR_QUADRO)
 	assert_eq(_mapa._linha, 16)
+
+
+func test_cor_guardada_ate_o_chunk_ser_remontado() -> void:
+	## Missão 3: a passada lê a cor guardada; remontar o chunk a descarta.
+	_mapa._cores.resize(128 * 128)
+	_mapa._cor_valida.resize(128 * 128)
+	var i := 10 * 128 + 20
+	_mapa._cores[i] = Color.RED
+	_mapa._cor_valida[i] = 1
+	assert_eq(_mapa._cor_guardada(20, 10), Color.RED)
+	_mapa._esquecer_chunk(Vector2i(1, 0))
+	assert_eq(_mapa._cor_valida[i], 0)

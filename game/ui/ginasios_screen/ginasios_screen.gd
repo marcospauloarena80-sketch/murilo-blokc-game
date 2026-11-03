@@ -129,6 +129,7 @@ func _adicionar_linha_lider(posicao: int, tipo: String) -> void:
 	desafiar.name = "Desafiar"
 	desafiar.text = "Revanche" if campanha.ginasios_vencidos.has(tipo) else "Desafiar"
 	desafiar.disabled = not pode_desafiar_lider(tipo)
+	_marcar_so_no_predio(desafiar, tipo)
 	desafiar.pressed.connect(desafiar_arena.bind(Campanha.PREFIXO_GINASIO + tipo))
 	linha.add_child(desafiar)
 	_lista.add_child(linha)
@@ -156,9 +157,24 @@ func _adicionar_linha_intermediario(tipo: String, treinador: Dictionary) -> void
 	desafiar.name = "Desafiar"
 	desafiar.text = "Revanche" if vencido else "Desafiar"
 	desafiar.disabled = not (vencido or campanha.intermediario_disponivel(id))
+	_marcar_so_no_predio(desafiar, tipo)
 	desafiar.pressed.connect(desafiar_arena.bind(Campanha.PREFIXO_INTERMEDIARIO + id))
 	linha.add_child(desafiar)
 	_lista.add_child(linha)
+
+
+## Ginásio com prédio no mundo (ADR-044): na Aventura, treinadores e líder
+## só são enfrentados lá dentro, na ordem das salas. O Criativo segue livre.
+static func so_no_predio(tipo: String) -> bool:
+	return PlantaGinasio.FISICOS.has(tipo) and not ModoCriativo.ativo()
+
+
+func _marcar_so_no_predio(botao: Button, tipo: String) -> void:
+	if not so_no_predio(tipo):
+		return
+	botao.text = "No prédio"
+	botao.disabled = true
+	botao.tooltip_text = "Vá ao Ginásio %s e desafie lá dentro." % TabelaTipos.nome(tipo)
 
 
 ## Aventura: o próximo da sequência (ou revanche). Criativo (D5, D9): os
@@ -190,6 +206,14 @@ func _mostrar_info_lider(posicao: int, tipo: String) -> void:
 
 func desafiar_arena(arena_id: String) -> void:
 	## O aviso aparece aqui na tela: o do HUD ficaria escondido atrás dela.
+	var tipo := arena_id.trim_prefix(Campanha.PREFIXO_GINASIO)
+	if arena_id.begins_with(Campanha.PREFIXO_INTERMEDIARIO):
+		tipo = CatalogoGinasios.tipo_do_intermediario(
+			arena_id.trim_prefix(Campanha.PREFIXO_INTERMEDIARIO)
+		)
+	if so_no_predio(tipo):
+		_detalhe.text = "Esse desafio é no prédio do Ginásio %s." % TabelaTipos.nome(tipo)
+		return
 	if GameState.equipe_cubelins.is_empty():
 		_detalhe.text = "Você ainda não tem Pokémon. Fale com a Professora Lina."
 		return

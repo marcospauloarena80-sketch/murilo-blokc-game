@@ -48,7 +48,10 @@ func test_cria_os_npcs_da_planta_com_posicao_fixa() -> void:
 	var ginasio := GinasioFisico.new()
 	add_child_autofree(ginasio)
 	var npcs := ginasio.npcs()
-	assert_eq(npcs.size(), (PlantaGinasio.config("normal")["npcs"] as Array).size())
+	var esperado := 0
+	for tipo: String in PlantaGinasio.FISICOS:
+		esperado += (PlantaGinasio.config(tipo)["npcs"] as Array).size()
+	assert_eq(npcs.size(), esperado)
 	var nomes: Array[String] = []
 	for npc: Npc in npcs:
 		nomes.append(npc.def.nome)

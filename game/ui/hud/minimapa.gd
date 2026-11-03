@@ -5,6 +5,9 @@ extends TextureRect
 ## de topo da coluna; água azul, fora do mundo preto, chunk não carregado cinza.
 ## Recalculada a cada 0,5 s em fatias de poucas linhas por quadro (nunca os
 ## 4096 get_block de uma vez). Tecla M alterna entre 160 e 320 px.
+## A cor de cada coluna fica guardada até o chunk dela ser remontado: sem isso
+## cada passada varria a coluna inteira de novo (4 quadros de 65 a 85 ms a cada
+## 0,5 s na Web, medido na Missão 3).
 
 const LADO_TEXTURA: int = 64
 const BLOCOS_POR_PIXEL: int = 2
@@ -33,6 +36,8 @@ var _linha: int = LADO_TEXTURA  ## LADO_TEXTURA = passada concluída
 var _centro: Vector2i = Vector2i.ZERO
 var _grande: bool = false
 var _chunk_manager: ChunkManager
+var _cores: PackedColorArray = PackedColorArray()
+var _cor_valida: PackedByteArray = PackedByteArray()
 
 
 func _init() -> void:
@@ -60,6 +65,29 @@ func _init() -> void:
 
 func _ready() -> void:
 	_chunk_manager = get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
+	_cores.resize(_lado_mundo_x() * _lado_mundo_z())
+	_cor_valida.resize(_cores.size())
+	if _chunk_manager != null:
+		_chunk_manager.chunk_remontado.connect(_esquecer_chunk)
+
+
+static func _lado_mundo_x() -> int:
+	return ChunkManager.WORLD_CHUNKS_X * ChunkData.SIZE_H
+
+
+static func _lado_mundo_z() -> int:
+	return ChunkManager.WORLD_CHUNKS_Z * ChunkData.SIZE_H
+
+
+func _esquecer_chunk(coord: Vector2i) -> void:
+	if _cor_valida.is_empty():
+		return
+	for lz in range(ChunkData.SIZE_H):
+		var z := coord.y * ChunkData.SIZE_H + lz
+		for lx in range(ChunkData.SIZE_H):
+			var x := coord.x * ChunkData.SIZE_H + lx
+			if x >= 0 and z >= 0 and x < _lado_mundo_x() and z < _lado_mundo_z():
+				_cor_valida[z * _lado_mundo_x() + x] = 0
 
 
 func alternar_tamanho() -> void:
@@ -104,7 +132,8 @@ func iniciar_passada() -> void:
 
 
 func atualizar_completo() -> void:
-	## Passada inteira de uma vez (testes e primeiro desenho).
+	## Passada inteira de uma vez (testes e primeiro desenho), sem cache.
+	_cor_valida.fill(0)
 	iniciar_passada()
 	_calcular_linhas(LADO_TEXTURA)
 
@@ -129,11 +158,24 @@ func _calcular_linhas(quantas: int) -> void:
 		for px in range(LADO_TEXTURA):
 			var x := _centro.x + (px - metade) * BLOCOS_POR_PIXEL
 			var z := _centro.y + (py - metade) * BLOCOS_POR_PIXEL
-			_imagem.set_pixel(px, py, _cor_da_coluna(x, z))
+			_imagem.set_pixel(px, py, _cor_guardada(x, z))
 	_linha = fim
 	if _linha >= LADO_TEXTURA:
 		_desenhar_marcadores()
 		_textura.update(_imagem)
+
+
+func _cor_guardada(x: int, z: int) -> Color:
+	if x < 0 or z < 0 or x >= _lado_mundo_x() or z >= _lado_mundo_z() or _cores.is_empty():
+		return _cor_da_coluna(x, z)
+	var i := z * _lado_mundo_x() + x
+	if _cor_valida[i] == 1:
+		return _cores[i]
+	var cor := _cor_da_coluna(x, z)
+	if cor != COR_NAO_CARREGADO:
+		_cores[i] = cor
+		_cor_valida[i] = 1
+	return cor
 
 
 func _cor_da_coluna(x: int, z: int) -> Color:

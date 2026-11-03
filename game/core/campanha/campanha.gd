@@ -170,18 +170,26 @@ func disponivel(tipo: String) -> bool:
 
 ## Intermediários do ginásio são enfrentados em ordem.
 func intermediario_disponivel(id: String) -> bool:
-	for tipo: String in CatalogoGinasios.tipos():
-		var ids: Array[String] = []
-		for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
-			ids.append(String(treinador["id"]))
-		var i := ids.find(id)
-		if i < 0:
-			continue
-		var pos := posicao(tipo)
-		if pos > 0 and not ginasios_vencidos.has(sequencia[pos - 1]):
-			return false
-		return i == 0 or intermediarios_vencidos.has(ids[i - 1])
-	return false
+	return motivo_intermediario(id) == ""
+
+
+## "" = pode desafiar o treinador; senão, o motivo do bloqueio.
+func motivo_intermediario(id: String) -> String:
+	var tipo := CatalogoGinasios.tipo_do_intermediario(id)
+	if tipo == "":
+		return "Treinador fora da campanha."
+	var pos := posicao(tipo)
+	if pos < 0:
+		return "Ginásio fora da campanha."
+	if pos > 0 and not ginasios_vencidos.has(sequencia[pos - 1]):
+		return "Vença antes o ginásio %s." % TabelaTipos.nome(sequencia[pos - 1])
+	var ids: Array[String] = []
+	for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
+		ids.append(String(treinador["id"]))
+	var i := ids.find(id)
+	if i > 0 and not intermediarios_vencidos.has(ids[i - 1]):
+		return "Vença antes o treinador anterior deste ginásio."
+	return ""
 
 
 static func eh_arena_de_campanha(arena_id: String) -> bool:
@@ -218,11 +226,17 @@ func _arena_do_intermediario(id: String) -> ArenaDef:
 	var arena := ArenaDef.new()
 	arena.arena_id = PREFIXO_INTERMEDIARIO + id
 	arena.guardiao_nome = String(treinador["nome"])
-	var bonus := int(BONUS_NIVEL_INTERMEDIARIO.get(dificuldade, 0))
+	## Níveis aprovados (Normal) somam o bônus da dificuldade; "nivel_relativo"
+	## (ginásios de posição sorteada) conta a partir do membro mais fraco do
+	## líder, que já segue a posição e a dificuldade (ADR-044).
+	var base := int(BONUS_NIVEL_INTERMEDIARIO.get(dificuldade, 0))
+	if bool(treinador.get("nivel_relativo", false)):
+		var tipo := CatalogoGinasios.tipo_do_intermediario(id)
+		base = niveis_equipe(maxi(0, posicao(tipo)), dificuldade).min()
 	for par: Variant in treinador["equipe"]:
 		var membro: Array = par
 		arena.equipe.append(
-			{"especie_id": String(membro[0]), "nivel": clampi(int(membro[1]) + bonus, 1, 100)}
+			{"especie_id": String(membro[0]), "nivel": clampi(int(membro[1]) + base, 1, 100)}
 		)
 	arena.da_insignia = false
 	return arena

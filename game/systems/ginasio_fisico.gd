@@ -1,20 +1,23 @@
 class_name GinasioFisico
 extends Node3D
-## Gente e baús dos prédios de ginásio (ADR-043). Os blocos vêm do gerador de
-## mundo (PlantaGinasio); aqui ficam os NPCs da planta, as placas das salas e o
-## conteúdo dos baús, entregue uma vez só por campanha.
+## Gente, baús e portões dos prédios de ginásio (ADR-043, ADR-044). Os blocos
+## vêm do gerador de mundo (PlantaGinasio); aqui ficam os NPCs da planta, as
+## placas das salas, o conteúdo dos baús (entregue uma vez só por campanha) e
+## os portões, que abrem na ordem das vitórias.
 
 const NpcScene := preload("res://entities/npcs/npc.tscn")
 const INTERVALO_FALAS_SEG: float = 0.5
 const ALTURA_PLACA_SALA: float = 3.2
 const PREFIXO_BAU: String = "bau_"
+const ABRE_GINASIO: String = "ginasio"
 
 var _nivel_piso: int = 0
 ## chave de posição do baú -> {tipo, bau}
 var _baus: Dictionary = {}
-## Npc -> config do NPC na planta
+## Npc -> {"tipo": String, "cfg": Dictionary}
 var _npcs: Dictionary = {}
 var _tempo: float = 0.0
+var _conferiu_jogador: bool = false
 
 
 func _ready() -> void:
@@ -30,18 +33,26 @@ func _process(delta: float) -> void:
 	if _tempo >= INTERVALO_FALAS_SEG:
 		_tempo = 0.0
 		_atualizar_falas()
+		_sincronizar_blocos()
 
 
 func npcs() -> Array:
 	return _npcs.keys()
 
 
+func nivel_piso() -> int:
+	return _nivel_piso
+
+
 func posicao_do_bau(tipo: String, bau: Dictionary) -> Vector3i:
-	var o := PlantaGinasio.origem(tipo)
 	var pos: Array = bau["pos"]
-	return Vector3i(
-		o.x + int(pos[0]), _nivel_piso + 1 + int(bau.get("altura", 0)), o.y + int(pos[1])
-	)
+	var coluna := PlantaGinasio.coluna_no_mundo(tipo, int(pos[0]), int(pos[1]))
+	return Vector3i(coluna.x, _nivel_piso + 1 + int(bau.get("altura", 0)), coluna.y)
+
+
+func celula_no_mundo(tipo: String, rel: Vector3i) -> Vector3i:
+	var coluna := PlantaGinasio.coluna_no_mundo(tipo, rel.x, rel.z)
+	return Vector3i(coluna.x, _nivel_piso + rel.y, coluna.y)
 
 
 func _montar(tipo: String) -> void:
@@ -55,16 +66,24 @@ func _montar(tipo: String) -> void:
 	var meio_porta := (float(porta[0]) + float(porta[1]) + 1.0) / 2.0
 	_criar_placa(
 		"Ginásio %s" % TabelaTipos.nome(tipo),
-		Vector3(o.x + meio_porta, _nivel_piso + 1 + int(c["altura_parede"]) + 1.0, o.y + 2.5),
+		Vector3(
+			o.x + meio_porta,
+			_nivel_piso + 1 + int(c["altura_parede"]) + 1.0,
+			PlantaGinasio.z_mundo(tipo, 2.5)
+		),
 		96
 	)
 	for sala: Dictionary in c["salas"]:
-		if not sala.has("nome") or sala["tipo"] == "patio":
+		if not sala.has("nome") or String(sala["tipo"]).begins_with("patio"):
 			continue
 		var z0 := int((sala["z"] as Array)[0])
 		_criar_placa(
 			String(sala["nome"]),
-			Vector3(o.x + meio_porta, _nivel_piso + 1 + ALTURA_PLACA_SALA, o.y + z0 + 0.5),
+			Vector3(
+				o.x + meio_porta,
+				_nivel_piso + 1 + ALTURA_PLACA_SALA,
+				PlantaGinasio.z_mundo(tipo, z0 + 0.5)
+			),
 			48
 		)
 
@@ -82,7 +101,7 @@ func _criar_npc(tipo: String, cfg: Dictionary) -> void:
 	def.cura_ao_interagir = bool(cfg.get("cura", false))
 	def.abre_loja = bool(cfg.get("loja", false))
 	def.papel = "guardiao" if def.abre_arena != "" else ""
-	def.linhas_dialogo = falas(cfg)
+	def.linhas_dialogo = falas(cfg, tipo)
 	var npc := NpcScene.instantiate() as Npc
 	npc.name = def.npc_id
 	npc.configurar(def)
@@ -93,7 +112,7 @@ func _criar_npc(tipo: String, cfg: Dictionary) -> void:
 	)
 	if def.abre_arena != "":
 		(npc.get_node("Corpo") as CorpoBlocos).definir_faixa(TabelaTipos.cor(tipo))
-	_npcs[npc] = cfg
+	_npcs[npc] = {"tipo": tipo, "cfg": cfg}
 
 
 func _criar_placa(texto: String, pos: Vector3, tamanho: int) -> void:
@@ -106,17 +125,27 @@ func _criar_placa(texto: String, pos: Vector3, tamanho: int) -> void:
 	add_child(placa)
 
 
-## Falas conforme o progresso: vencido, bloqueado ou as normais.
-static func falas(cfg: Dictionary) -> PackedStringArray:
+## Falas conforme o progresso: vencido, bloqueado, ginásio fechado ou as
+## normais. {posicao} e {anterior} viram a ordem do ginásio na jornada.
+static func falas(cfg: Dictionary, tipo: String = "") -> PackedStringArray:
 	var arena_id := String(cfg.get("arena", ""))
 	var chave := "falas"
 	if arena_id != "" and _arena_vencida(arena_id):
 		chave = "falas_vencido"
 	elif arena_id.begins_with(Campanha.PREFIXO_GINASIO):
-		var tipo := arena_id.trim_prefix(Campanha.PREFIXO_GINASIO)
-		if not GinasiosScreen.pode_desafiar_lider(tipo):
+		if not GinasiosScreen.pode_desafiar_lider(arena_id.trim_prefix(Campanha.PREFIXO_GINASIO)):
 			chave = "falas_bloqueado"
-	return PackedStringArray(cfg.get(chave, cfg["falas"]))
+	elif tipo != "" and cfg.has("falas_ginasio_fechado") and not ginasio_liberado(tipo):
+		chave = "falas_ginasio_fechado"
+	var linhas := PackedStringArray()
+	var campanha := GameState.campanha
+	var pos := campanha.posicao(tipo) if tipo != "" else -1
+	var anterior := TabelaTipos.nome(campanha.sequencia[pos - 1]) if pos > 0 else ""
+	for linha: Variant in cfg.get(chave, cfg["falas"]):
+		linhas.append(
+			String(linha).replace("{posicao}", str(pos + 1)).replace("{anterior}", anterior)
+		)
+	return linhas
 
 
 static func _arena_vencida(arena_id: String) -> bool:
@@ -128,9 +157,102 @@ static func _arena_vencida(arena_id: String) -> bool:
 	)
 
 
+## O ginásio já é a vez dele na sequência (ou já foi vencido).
+static func ginasio_liberado(tipo: String) -> bool:
+	if ModoCriativo.ativo():
+		return true
+	var campanha := GameState.campanha
+	var pos := campanha.posicao(tipo)
+	if pos < 0:
+		return false
+	return (
+		pos == 0
+		or campanha.ginasios_vencidos.has(tipo)
+		or campanha.ginasios_vencidos.has(campanha.sequencia[pos - 1])
+	)
+
+
+## Portão aberto: o ginásio liberado e, se pedir, o treinador da sala vencido.
+static func portao_aberto(tipo: String, condicao: String) -> bool:
+	if ModoCriativo.ativo():
+		return true
+	if not ginasio_liberado(tipo):
+		return false
+	if condicao == ABRE_GINASIO:
+		return true
+	return _arena_vencida(condicao)
+
+
 func _atualizar_falas() -> void:
 	for npc: Npc in _npcs:
-		npc.def.linhas_dialogo = falas(_npcs[npc])
+		var info: Dictionary = _npcs[npc]
+		npc.def.linhas_dialogo = falas(info["cfg"], info["tipo"])
+
+
+func _chunk_manager() -> ChunkManager:
+	if not is_inside_tree():
+		return null
+	return get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
+
+
+## Põe o mundo de acordo com o progresso: abre ou fecha portões e devolve o
+## baú que sumiu sem ter sido aberto (o prêmio nunca se perde).
+func _sincronizar_blocos() -> void:
+	var cm := _chunk_manager()
+	if cm == null:
+		return
+	for tipo: String in PlantaGinasio.FISICOS:
+		var id_portao := PlantaGinasio.id_portao(tipo)
+		for portao: Dictionary in PlantaGinasio.portoes(tipo):
+			var aberto := portao_aberto(tipo, String(portao["abre"]))
+			for rel: Vector3i in portao["celulas"]:
+				var pos := celula_no_mundo(tipo, rel)
+				if not cm.chunk_carregado(pos):
+					continue
+				var atual := cm.get_block(pos)
+				if aberto and atual == id_portao:
+					cm.trocar_estado_do_bloco(pos, BlockRegistry.AR_ID)
+				elif not aberto and atual == BlockRegistry.AR_ID:
+					cm.trocar_estado_do_bloco(pos, id_portao)
+	for chave: String in _baus:
+		var info: Dictionary = _baus[chave]
+		var pos := posicao_do_bau(info["tipo"], info["bau"])
+		var recebido := GameState.campanha.recompensas_recebidas.has(
+			PREFIXO_BAU + String(info["bau"]["id"])
+		)
+		if not recebido and cm.chunk_carregado(pos) and cm.get_block(pos) != PlantaGinasio.BAU_ID:
+			cm.trocar_estado_do_bloco(pos, PlantaGinasio.BAU_ID)
+	if not _conferiu_jogador and not cm.tem_chunks_pendentes():
+		_conferiu_jogador = true
+		_resgatar_jogador_preso()
+
+
+## Save antigo (antes dos portões) pode ter o jogador numa sala ainda fechada:
+## ele volta para a frente do ginásio em vez de ficar preso.
+func _resgatar_jogador_preso() -> void:
+	var jogador := get_tree().get_first_node_in_group("player") as Node3D
+	if jogador == null:
+		return
+	var x := floori(jogador.global_position.x)
+	var z := floori(jogador.global_position.z)
+	var tipo := PlantaGinasio.tipo_em(x, z)
+	if tipo == "" or jogador.global_position.y < _nivel_piso:
+		return
+	var z_rel := PlantaGinasio.coluna_relativa(tipo, x, z).y
+	for portao: Dictionary in PlantaGinasio.portoes(tipo):
+		if z_rel > int(portao["z"]) and not portao_aberto(tipo, String(portao["abre"])):
+			jogador.global_position = posicao_de_entrada(tipo)
+			EventBus.aviso.emit(
+				"Você voltou para a entrada do Ginásio %s." % TabelaTipos.nome(tipo)
+			)
+			return
+
+
+## Centro do pátio, em frente à porta (posição do corpo do jogador).
+func posicao_de_entrada(tipo: String) -> Vector3:
+	var porta: Array = PlantaGinasio.config(tipo)["porta"]
+	var x := (int(porta[0]) + int(porta[1])) / 2
+	return PlantaGinasio.no_mundo(tipo, [x, 1], 0, _nivel_piso) + Vector3(0, 0.95, 0)
 
 
 func _ao_abrir_bau(chave: String) -> void:

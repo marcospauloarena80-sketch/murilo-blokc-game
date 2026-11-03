@@ -1,6 +1,7 @@
 extends GutTest
 ## Tela de Ginásios (ADR-041): lista a sequência, bloqueia o que não foi
 ## liberado e só abre batalha com Pokémon de pé; o aviso aparece na própria tela.
+## Ginásio com prédio (ADR-044) só se enfrenta lá dentro na Aventura.
 
 var _arena_pedida: String = ""
 
@@ -29,16 +30,19 @@ func _tela() -> GinasiosScreen:
 	return tela
 
 
-func test_lista_os_18_ginasios_e_os_treinadores_do_normal() -> void:
+func test_lista_os_18_ginasios_e_os_treinadores() -> void:
 	var tela := _tela()
 	var linhas := tela._lista.get_child_count()
-	assert_eq(linhas, 18 + CatalogoGinasios.intermediarios("normal").size())
+	var treinadores := 0
+	for tipo: String in CatalogoGinasios.tipos():
+		treinadores += CatalogoGinasios.intermediarios(tipo).size()
+	assert_eq(linhas, 18 + treinadores)
 	assert_string_contains(tela._titulo.text, "0/18")
 
 
 func test_sem_pokemon_avisa_na_tela_e_nao_abre_batalha() -> void:
 	var tela := _tela()
-	tela.desafiar_arena("intermediario_theo")
+	tela.desafiar_arena("ginasio_water")
 	assert_eq(_arena_pedida, "")
 	assert_true(tela.esta_aberta())
 	assert_string_contains(tela._detalhe.text, "Lina")
@@ -49,7 +53,7 @@ func test_com_pokemon_desmaiado_pede_descanso() -> void:
 	membro.vida_atual = 0
 	GameState.equipe_cubelins = [membro]
 	var tela := _tela()
-	tela.desafiar_arena("intermediario_theo")
+	tela.desafiar_arena("ginasio_water")
 	assert_eq(_arena_pedida, "")
 	assert_string_contains(tela._detalhe.text, "descansar")
 
@@ -57,6 +61,28 @@ func test_com_pokemon_desmaiado_pede_descanso() -> void:
 func test_com_pokemon_de_pe_abre_a_batalha_e_fecha_a_tela() -> void:
 	GameState.equipe_cubelins = [CreatureInstance.new("charmander", 5)]
 	var tela := _tela()
-	tela.desafiar_arena("intermediario_theo")
-	assert_eq(_arena_pedida, "intermediario_theo")
+	tela.desafiar_arena("ginasio_water")
+	assert_eq(_arena_pedida, "ginasio_water")
 	assert_false(tela.esta_aberta())
+
+
+func test_ginasio_com_predio_so_se_enfrenta_la_dentro() -> void:
+	GameState.equipe_cubelins = [CreatureInstance.new("charmander", 5)]
+	var tela := _tela()
+	for arena_id: String in ["intermediario_theo", "ginasio_normal", "intermediario_rock_mineira"]:
+		tela.desafiar_arena(arena_id)
+		assert_eq(_arena_pedida, "", arena_id)
+		assert_string_contains(tela._detalhe.text, "prédio")
+	var linha := tela._lista.get_node("Treinador_theo") as HBoxContainer
+	var botao := linha.get_node("Desafiar") as Button
+	assert_true(botao.disabled)
+	assert_eq(botao.text, "No prédio")
+
+
+func test_criativo_segue_livre_pela_lista() -> void:
+	GameState.modo = GameState.MODO_CRIATIVO
+	GameState.equipe_cubelins = [CreatureInstance.new("charmander", 5)]
+	var tela := _tela()
+	tela.desafiar_arena("ginasio_normal")
+	assert_eq(_arena_pedida, "ginasio_normal")
+	GameState.modo = GameState.MODO_AVENTURA

@@ -323,7 +323,7 @@ func _premiar_campanha() -> void:
 		GameState.moedas += moedas
 		_adicionar_log("Você ganhou %d moedas." % moedas)
 	for item_id: String in premio["itens"]:
-		GameState.adicionar_item(item_id, int(premio["itens"][item_id]))
+		LootSpawner.entregar_premio(item_id, int(premio["itens"][item_id]))
 	if String(premio["trofeu"]) != "":
 		_adicionar_log("Prêmio especial: %s!" % premio["trofeu"])
 	EventBus.treinador_vencido.emit(id)
@@ -337,7 +337,7 @@ func _premiar_treinador() -> void:
 	if not liberada:
 		return
 	for item_id: String in _arena.recompensa_itens:
-		GameState.adicionar_item(item_id, int(_arena.recompensa_itens[item_id]))
+		LootSpawner.entregar_premio(item_id, int(_arena.recompensa_itens[item_id]))
 
 
 func _limpar_log() -> void:

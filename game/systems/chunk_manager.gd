@@ -12,6 +12,9 @@ extends Node3D
 
 signal area_inicial_pronta
 signal chunk_pronto(coord: Vector2i)
+## Toda vez que a malha de um chunk é refeita (blocos mudaram): o minimapa
+## recalcula só as colunas desse chunk (Missão 3).
+signal chunk_remontado(coord: Vector2i)
 signal mundo_gerado
 
 const TerrenoShader := preload("res://assets/shaders/terreno.gdshader")
@@ -56,6 +59,7 @@ var _edicoes: Dictionary = {}
 var _plantas: Dictionary = {}  ## Vector3i -> true: blocos com cresce_para (Ciclo 8)
 var _delta_pendente: Dictionary = {}
 var _mundo_gerado_emitido: bool = false
+var _nivel_ginasio: int = -1
 
 
 func _ready() -> void:
@@ -184,6 +188,19 @@ func _gerar_um_chunk(coord: Vector2i) -> void:
 			EventBus.light_block_loaded.emit(_local_para_mundo(coord, local), id)
 
 
+## Bloco de prédio de ginásio na Aventura: não se quebra nem se constrói ali.
+func bloco_protegido(world_pos: Vector3i) -> bool:
+	if _worldgen == null or ModoCriativo.ativo():
+		return false
+	if _nivel_ginasio < 0:
+		_nivel_ginasio = _worldgen.nivel_do_vilarejo()
+	return PlantaGinasio.protegido(world_pos, _nivel_ginasio)
+
+
+func chunk_carregado(world_pos: Vector3i) -> bool:
+	return _chunks.has(_coord_do_chunk(world_pos))
+
+
 func get_block(world_pos: Vector3i) -> int:
 	if world_pos.y < 0 or world_pos.y >= ChunkData.SIZE_V:
 		return BlockRegistry.AR_ID
@@ -243,10 +260,15 @@ func aplicar_delta(delta: Dictionary) -> void:
 	## (achado real, ADR-026). Chunk ainda não gerado guarda a edição até gerar.
 	## _edicoes é preenchido já aqui, então salvar antes do mundo terminar de
 	## carregar não perde nada.
+	## Prédio de ginásio na Aventura (ADR-044): edições antigas dentro dele
+	## (paredes quebradas antes da proteção) não voltam; portões e baús são
+	## repostos pelo GinasioFisico conforme o progresso.
 	for chave: String in delta:
 		var partes: PackedStringArray = chave.split(",")
 		var pos := Vector3i(int(partes[0]), int(partes[1]), int(partes[2]))
 		if pos.y < 0 or pos.y >= ChunkData.SIZE_V:
+			continue
+		if bloco_protegido(pos):
 			continue
 		var id: int = int(delta[chave])
 		_edicoes[pos] = id
@@ -416,6 +438,7 @@ func _remesh_chunk(coord: Vector2i) -> void:
 	if not _chunks_com_malha.has(coord):
 		_chunks_com_malha[coord] = true
 		chunk_pronto.emit(coord)
+	chunk_remontado.emit(coord)
 
 
 func _atualizar_no_chunk(coord: Vector2i, malha: ArrayMesh, detalhes: Dictionary = {}) -> void:

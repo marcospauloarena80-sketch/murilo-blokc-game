@@ -32,7 +32,7 @@ static func verificar() -> Array[String]:
 		GameState.moedas += int(marco["moedas"])
 		var itens: Dictionary = marco["itens"]
 		for item_id: String in itens:
-			GameState.adicionar_item(item_id, int(itens[item_id]))
+			LootSpawner.entregar_premio(item_id, int(itens[item_id]))
 		entregues.append(id)
 		EventBus.aviso.emit(
 			(

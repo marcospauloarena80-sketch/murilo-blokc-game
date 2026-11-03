@@ -425,3 +425,18 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 - *Modelo para os outros 17.* Outro ginásio = outro JSON (paleta, salas, NPCs, baús) + o tipo em `PlantaGinasio.FISICOS`; nenhum código novo por ginásio.
 
 **Pendente.** Nomes dos 8 líderes sem definição, efeito da chave simbólica da Helena, item especial do Rafael, referências visuais do prédio (o layout atual é técnico, sem aprovação visual), luz extra da arena.
+
+## ADR-044 — Portões físicos, proteção do prédio, Ginásio Pedra e desempenho (03/nov/2026)
+
+**Contexto.** Missão 3: no ADR-043 o bloqueio do Ginásio Normal era só lógico (dava para quebrar a parede e chegar ao André), um baú quebrado antes de aberto podia sumir, a tela G deixava desafiar o líder físico de longe e o vilarejo tinha engasgos periódicos na Web. A missão pedia também um segundo ginásio físico pela mesma arquitetura.
+
+**Decisão.**
+- *Portões.* `"portoes"` no JSON da planta (`{z, abre}`): fileira de blocos de cerca na largura do prédio, `ALTURA_PORTAO` 3. `abre` é o id do intermediário que libera a passagem ou `"ginasio"` (prédio inteiro fechado até vencer o ginásio anterior da sequência). `systems/ginasio_fisico.gd` sincroniza a cada 0,5 s (abre/fecha pelo progresso; Criativo abre tudo) e, uma vez após carregar, leva para a entrada um jogador que ficou atrás de portão fechado (save antigo).
+- *Proteção.* `PlantaGinasio.protegido(pos, nivel_piso)`: do piso para cima, dentro de um prédio físico, nada se quebra nem se coloca em Aventura (`ChunkManager.bloco_protegido`, aviso "As paredes do ginásio são protegidas: siga pelas portas."). `aplicar_delta` ignora células protegidas: paredes quebradas em saves antigos voltam. Baú cujo prêmio não foi recebido é recolocado.
+- *Telhado.* `"coberto": true` fecha o prédio por cima (claraboias em 2/3 das fileiras centrais), para não pular por cima das paredes. Bloco de telhado opaco (tábua no Normal, pedra no Pedra): laje não oculta faces e custava ~11% a mais de malha por chunk.
+- *Tela G.* Ginásio físico em Aventura mostra "No prédio" (desabilitado); desafio só pelo líder dentro do prédio.
+- *Ginásio Pedra (2º físico).* Escolhido por ser o tipo do líder confirmado Rafael (C3) e a equipe mais fraca da tabela. `data/campanha/ginasio_rock.json`: origem (51,6), 27×36, `espelhar_z` (frente para o vilarejo), salas novas no gerador (pátio rochoso, fachada em arco, gruta com pilares em zigue-zague, paredão de escalada de altura 3, arena com rochas), 2 intermediários e 4 baús. Intermediários "Mineira" e "Alpinista" são funções, não personagens: aguardam nomes do dono. Níveis `nivel_relativo`: abaixo do menor nível do líder, em qualquer dificuldade e posição na sequência.
+- *Prêmio com bolsa cheia.* `LootSpawner.entregar_premio`: o que não cabe cai no chão aos pés do jogador (missão, treinador, marco da Pokédex, troca) em vez de sumir.
+- *Desempenho.* Minimapa guarda a cor por coluna e só recalcula colunas de chunk remontado (`ChunkManager.chunk_remontado`): passada completa 31,7 → 5,7 ms no desktop; vilarejo na Web sem quadros acima de 50 ms. `muriloMedir` passa a informar memória, nós, objetos, VRAM, quadro médio/pior (últimos 240), chunks e ginásio atual.
+
+**Pendente.** Dois personagens chamados Rafael (intermediário do Normal e líder do Pedra), nomes da Mineira e da Alpinista, Flutzee/Fomantis, nomes dos líderes restantes, chave da Helena, item do Rafael, referências visuais dos dois prédios, balanceamento de Helena/André em Média e Difícil (decisão do dono, ver relatório da Missão 3).

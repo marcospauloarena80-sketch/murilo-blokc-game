@@ -8,6 +8,7 @@ extends Node
 ## (ADR-027). Em build de release (o publicado) ela se remove no _ready.
 
 const INCLINACAO_BRACO: float = 0.0872665  ## 5° fixos do SpringArm3D em player.tscn
+const QUADROS_GUARDADOS: int = 240
 
 var _cb_estado: JavaScriptObject
 var _cb_girar: JavaScriptObject
@@ -28,6 +29,8 @@ var _cb_audio: JavaScriptObject
 ## Frente 8A (crescimento)
 var _cb_crescimento: JavaScriptObject
 var _janela: JavaScriptObject
+## Missão 3: tempos dos últimos quadros, para média e pior quadro (travadas).
+var _quadros_ms: PackedFloat32Array = PackedFloat32Array()
 
 
 func _ready() -> void:
@@ -69,6 +72,12 @@ func _ready() -> void:
 	## Frente 8A (crescimento)
 	_cb_crescimento = JavaScriptBridge.create_callback(_acelerar_crescimento)
 	_janela.muriloAcelerarCrescimento = _cb_crescimento
+
+
+func _process(delta: float) -> void:
+	_quadros_ms.append(delta * 1000.0)
+	if _quadros_ms.size() > QUADROS_GUARDADOS:
+		_quadros_ms.remove_at(0)
 
 
 func _jogador() -> Player:
@@ -287,9 +296,29 @@ func _medir(_args: Array) -> void:
 		"objetos_desenhados": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
 		"primitivas": Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 		"chamadas_desenho": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		## Missão 3: memória, nós e quadros (média e pior dos últimos 240).
+		"memoria_mb": snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1),
+		"nos": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		"objetos": Performance.get_monitor(Performance.OBJECT_COUNT),
+		"memoria_video_mb":
+		snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
 	}
+	if not _quadros_ms.is_empty():
+		var soma := 0.0
+		var pior := 0.0
+		for ms: float in _quadros_ms:
+			soma += ms
+			pior = maxf(pior, ms)
+		dados["quadro_medio_ms"] = snappedf(soma / _quadros_ms.size(), 0.01)
+		dados["quadro_pior_ms"] = snappedf(pior, 0.01)
 	var cm := get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
 	var jogador := _jogador()
+	if cm != null:
+		dados["chunks"] = cm._chunks.size()
+		dados["chunks_com_malha"] = cm._chunks_com_malha.size()
+	if jogador != null:
+		var pj := jogador.global_position
+		dados["ginasio"] = PlantaGinasio.tipo_em(floori(pj.x), floori(pj.z))
 	if cm != null and jogador != null:
 		var coord := Vector2i(
 			floori(jogador.global_position.x) >> 4, floori(jogador.global_position.z) >> 4
