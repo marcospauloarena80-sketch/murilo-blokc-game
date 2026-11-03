@@ -36,6 +36,15 @@
 			"tamanho": 60
 		}
 	],
+	"sinalizacao": [
+		{"texto": "LOJA", "x": [26, 26], "z": [8, 10], "y": 5, "face": "+x"},
+		{"texto": "JARDIM · ARENA", "x": [26, 26], "z": [13, 15], "y": 5, "face": "+x"},
+		{"texto": "CENTRO POKÉMON", "x": [54, 54], "z": [9, 11], "y": 5, "face": "-x"},
+		{"texto": "GALERIA", "x": [21, 23], "z": [25, 25], "y": 5, "face": "-z"},
+		{"texto": "PERCURSO", "x": [54, 54], "z": [33, 36], "y": 5, "face": "-x"},
+		{"texto": "VESTIÁRIO", "x": [57, 59], "z": [21, 21], "y": 5, "face": "+z"},
+		{"texto": "ARENA", "x": [54, 54], "z": [18, 20], "y": 5, "face": "+x"}
+	],
 	"ambientes": [
 		{
 			"tipo": "praca",

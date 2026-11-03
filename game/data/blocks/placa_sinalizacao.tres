@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 49
+nome = "Placa de Sinalização"
+dureza = 0.5
+drop_id = ""
+cor = Color(0.17, 0.15, 0.14, 1)
+solido = true
+textura_lado = "placa"

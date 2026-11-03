@@ -67,6 +67,11 @@ static var _blocos: Dictionary = {
 	44: preload("res://data/blocks/flores_vermelhas.tres"),
 	45: preload("res://data/blocks/telha_vermelha.tres"),
 	46: preload("res://data/blocks/faixa_luminosa.tres"),
+	## Missão G1 (ADR-052): identidade arquitetônica do Ginásio Normal, sem item.
+	47: preload("res://data/blocks/trepadeira.tres"),
+	48: preload("res://data/blocks/corrente.tres"),
+	49: preload("res://data/blocks/placa_sinalizacao.tres"),
+	50: preload("res://data/blocks/medalhao_luminoso.tres"),
 }
 
 static var _tabela_solidos: PackedByteArray = PackedByteArray()

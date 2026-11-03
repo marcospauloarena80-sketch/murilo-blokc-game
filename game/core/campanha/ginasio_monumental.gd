@@ -43,6 +43,13 @@ const CASCATA: int = 43
 const FLORES: int = 44
 const TELHA: int = 45
 const FAIXA: int = 46
+## Identidade arquitetônica (Missão G1, ADR-052; peças em PadraoNormal).
+const TREPADEIRA: int = 47
+const CORRENTE: int = 48
+const PLACA: int = 49
+const MEDALHAO: int = 50
+## Deque do telhado sobre as salas do prédio (o teto visto de dentro).
+const Y_TETO: int = 10
 
 ## Ambientes que ficam no chão (GinasioExterior); os outros são o prédio.
 const EXTERIORES: Array[String] = ["praca", "jardim_lateral", "terraco", "embasamento"]
@@ -70,6 +77,9 @@ static func gerar(c: Dictionary, mapa: Dictionary) -> void:
 			_gerar_exterior(a, mapa, elevacao)
 		else:
 			_gerar_predio(a, predio, elevacao)
+	## Placas de sinalização no plano das paredes internas (ADR-052).
+	for sinal: Dictionary in c.get("sinalizacao", []):
+		PadraoNormal.placa(predio, sinal)
 	for pos: Vector3i in predio:
 		mapa[pos + Vector3i(0, elevacao, 0)] = predio[pos]
 	## Copas e sacadas que passariam da borda do terreno ficam de fora.
@@ -271,9 +281,9 @@ static func _vaso(m: Dictionary, x: int, z: int) -> void:
 	m[Vector3i(x, 2, z)] = FOLHAS
 
 
-## Lustre pendurado do teto (corrente de cerca e lanterna na ponta).
+## Lustre pendurado do teto (corrente e lanterna ou tocha na ponta).
 static func _lustre(m: Dictionary, x: int, z: int, y_teto: int, luz: int = LANTERNA) -> void:
-	m[Vector3i(x, y_teto - 1, z)] = CERCA
+	m[Vector3i(x, y_teto - 1, z)] = CORRENTE
 	m[Vector3i(x, y_teto - 2, z)] = luz
 
 
@@ -371,22 +381,47 @@ static func _salao(r: Rect2i, m: Dictionary) -> void:
 	for z in range(z0, z1 - 2):
 		for dx in range(-2, 3):
 			m[Vector3i(meio + dx, 0, z)] = BRANCO if absi(dx) == 2 else VERMELHO
-	## Balcão da recepção e pilares com lanterna.
+	## Identidade (ADR-052): emblema no tapete, luz embutida dos dois lados do
+	## caminho e teto de vigas em caixotões.
+	emblema_deitado(m, meio, z0 + 3, 0, 3)
+	PadraoNormal.luz_no_piso(m, Vector2i(meio - 4, z0), Vector2i(meio - 4, z1 - 3))
+	PadraoNormal.luz_no_piso(m, Vector2i(meio + 4, z0), Vector2i(meio + 4, z1 - 3))
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	## Balcão da recepção e colunas monumentais com lanterna; o medalhão aceso
+	## só nas quatro que ladeiam o tapete.
 	for x in range(meio - 3, meio + 4):
 		m[Vector3i(x, 1, z1 - 2)] = MADEIRA
 	m[Vector3i(meio - 3, 2, z1 - 2)] = LANTERNA
 	m[Vector3i(meio + 3, 2, z1 - 2)] = LANTERNA
 	for px: int in [x0 + 4, x0 + 9, x1 - 9, x1 - 4]:
 		for pz: int in [z0 + 1, z1 - 1]:
-			for y in range(1, 10):
-				m[Vector3i(px, y, pz)] = CLARA
-			m[Vector3i(px, 1, pz)] = ESCURA
-			m[Vector3i(px, 6, pz)] = LANTERNA
-	_lustre(m, meio - 6, (z0 + z1) / 2, 10, TOCHA)
-	_lustre(m, meio + 6, (z0 + z1) / 2, 10, TOCHA)
-	_lustre(m, meio, z0 + 2, 10)
-	for vaso: Vector2i in [Vector2i(x0, z1), Vector2i(x1, z1), Vector2i(x1, z0)]:
+			var junto_ao_tapete := px == x0 + 9 or px == x1 - 9
+			PadraoNormal.coluna(m, px, pz, Y_TETO - 1, junto_ao_tapete, 6)
+	_lustre(m, meio - 6, (z0 + z1) / 2, Y_TETO, TOCHA)
+	_lustre(m, meio + 6, (z0 + z1) / 2, Y_TETO, TOCHA)
+	PadraoNormal.pendente(m, meio, z0 + 2, Y_TETO, 1, true)
+	for px: int in [x0 + 2, x1 - 4]:
+		PadraoNormal.pendente(m, px, z0 + 6, Y_TETO)
+	## Sob as janelas da frente: bancos vermelhos com lanternas nas pontas e
+	## floreiras; a frente da porta fica livre.
+	PadraoNormal.banco(m, x0 + 1, z0, 2)
+	PadraoNormal.banco(m, x1 - 2, z0, 2)
+	for x in range(x0 + 5, meio - 4):
+		PadraoNormal.floreira(m, x, z0)
+	for x in range(meio + 5, x1 - 4):
+		PadraoNormal.floreira(m, x, z0)
+	for vaso: Vector2i in [Vector2i(x0, z1), Vector2i(x1, z1)]:
 		_vaso(m, vaso.x, vaso.y)
+	## Trepadeiras pendendo da moldura do teto.
+	for t: Vector2i in [
+		Vector2i(x0 + 6, z0),
+		Vector2i(x1 - 6, z0),
+		Vector2i(x0 + 2, z1),
+		Vector2i(x1 - 2, z1),
+		Vector2i(x0, z0 + 5),
+		Vector2i(x1, z0 + 6),
+	]:
+		PadraoNormal.trepadeira(m, t.x, t.y, Y_TETO, 3)
 
 
 static func _loja(r: Rect2i, m: Dictionary) -> void:
@@ -405,7 +440,17 @@ static func _loja(r: Rect2i, m: Dictionary) -> void:
 		m[Vector3i(x0 + 2, 1, z)] = MADEIRA
 	m[Vector3i(x0 + 2, 2, z0 + 1)] = LANTERNA
 	_estandarte(m, x0 + 2, 9, z0)
-	_lustre(m, x0 + 4, (z0 + z1) / 2, 10, TOCHA)
+	## Identidade (ADR-052): teto de vigas e luz de destaque sobre as prateleiras.
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	## Tampo de madeira com spots acesos alternados (luz pontual, não faixa
+	## contínua, para não ofuscar).
+	for z in range(z0, z1 + 1):
+		m[Vector3i(x0, 4, z)] = FAIXA if z % 2 == 0 else MADEIRA
+	for x in range(x0 + 1, x1 + 1):
+		if not m.has(Vector3i(x, 4, z0)):
+			m[Vector3i(x, 4, z0)] = FAIXA if x % 2 == 0 else MADEIRA
+		m[Vector3i(x, 4, z1)] = FAIXA if x % 2 == 0 else MADEIRA
+	_lustre(m, x0 + 4, (z0 + z1) / 2, Y_TETO, TOCHA)
 
 
 static func _centro_pokemon(r: Rect2i, m: Dictionary) -> void:
@@ -430,10 +475,17 @@ static func _centro_pokemon(r: Rect2i, m: Dictionary) -> void:
 	_emblema_em_pe(m, (x0 + x1) / 2, 5, z1 + 1, 3)
 	for x in range(x0, x0 + 3):
 		m[Vector3i(x, 1, z1)] = VERMELHO
+	## Identidade (ADR-052): teto de vigas, lanterna ao lado do banco de
+	## espera e trepadeiras nos cantos.
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	m[Vector3i(x0 + 3, 1, z1)] = MADEIRA
+	m[Vector3i(x0 + 3, 2, z1)] = LANTERNA
 	_vaso(m, x1, z0)
 	_vaso(m, x1, z1)
-	_lustre(m, x0 + 2, meio_z, 10, TOCHA)
-	_lustre(m, x1 - 1, meio_z, 10)
+	for t: Vector2i in [Vector2i(x0, z0), Vector2i(x1, z0 + 3), Vector2i(x1, z1 - 3)]:
+		PadraoNormal.trepadeira(m, t.x, t.y, Y_TETO, 3)
+	_lustre(m, x0 + 2, meio_z, Y_TETO, TOCHA)
+	_lustre(m, x1 - 1, meio_z, Y_TETO)
 
 
 static func _jardim_interno(r: Rect2i, m: Dictionary) -> void:
@@ -445,9 +497,16 @@ static func _jardim_interno(r: Rect2i, m: Dictionary) -> void:
 	_piso(m, r, GRAMA)
 	for z in range(z0, z1 + 1):
 		m[Vector3i(meio, 0, z)] = CLARA
-	## Canteiros de sebe, árvores pequenas e flores dos dois lados do caminho.
-	for z in range(z0 + 4, z0 + 7):
-		m[Vector3i(x0 + 1, 1, z)] = FOLHAS
+	## Identidade (ADR-052): luz embutida dos dois lados do caminho, fonte no
+	## lugar do antigo canteiro de sebe, banco com lanternas, trepadeiras.
+	PadraoNormal.luz_no_piso(m, Vector2i(meio - 1, z0 + 1), Vector2i(meio - 1, z1), 3)
+	PadraoNormal.luz_no_piso(m, Vector2i(meio + 1, z0 + 1), Vector2i(meio + 1, z1), 3)
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	PadraoNormal.fonte(m, x0 + 1, z0 + 4)
+	for t: Vector2i in [
+		Vector2i(x0, z0), Vector2i(x0, z0 + 7), Vector2i(x1, z0 + 8), Vector2i(x1, z1 - 1)
+	]:
+		PadraoNormal.trepadeira(m, t.x, t.y, Y_TETO, 3)
 	for z in range(z0 + 1, z0 + 3):
 		m[Vector3i(x1 - 1, 1, z)] = FOLHAS
 	arvore_pequena(m, x0 + 1, z0 + 1)
@@ -458,6 +517,7 @@ static func _jardim_interno(r: Rect2i, m: Dictionary) -> void:
 	]:
 		m[Vector3i(flor.x, 1, flor.y)] = MUDA
 	m[Vector3i(x1, 1, z0 + 9)] = COGUMELO
+	PadraoNormal.banco(m, x1, z0 + 4, 2, true)
 	## Baú secreto no canto do fundo: sebe alta de um lado, baixa do outro.
 	for y in range(1, 3):
 		m[Vector3i(x0, y, z1 - 1)] = FOLHAS
@@ -495,15 +555,31 @@ static func _galeria(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 				m[Vector3i(x, 0, z)] = VERMELHO
 			elif vermelhos.has(u - 1) or vermelhos.has(u + 1):
 				m[Vector3i(x, 0, z)] = PRETO
+	## Identidade (ADR-052): teto de vigas, luz embutida nas bordas pretas da
+	## passadeira, arandelas e estandartes curtos (acima da cabeça) nas paredes
+	## e trepadeiras.
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
 	if em_x:
 		var k := x0 + 4
 		while k < x1 - 1:
-			_lustre(m, k, (z0 + z1) / 2, 10)
+			_lustre(m, k, (z0 + z1) / 2, Y_TETO)
 			k += 8
+		PadraoNormal.luz_no_piso(m, Vector2i(x0 + 2, z0), Vector2i(x1, z0), 4)
+		PadraoNormal.luz_no_piso(m, Vector2i(x0 + 2, z1), Vector2i(x1, z1), 4)
+		var e := x0 + 6
+		while e < x1 - 3:
+			if absi(e + 1 - (x0 + x1) / 2) > 3:
+				_estandarte(m, e, 8, z0, false, 2)
+			m[Vector3i(e + 6, 5, z0)] = LANTERNA
+			m[Vector3i(e + 1, 5, z1)] = LANTERNA
+			PadraoNormal.trepadeira(m, e + 6, z1, Y_TETO, 2)
+			e += 12
 	else:
-		_lustre(m, (x0 + x1) / 2, (z0 + z1) / 2, 10)
+		_lustre(m, (x0 + x1) / 2, (z0 + z1) / 2, Y_TETO)
 		_vaso(m, x0, z0)
 		_vaso(m, x1, z0)
+		for t: Vector2i in [Vector2i(x0, z0 + 2), Vector2i(x1, z1 - 2)]:
+			PadraoNormal.trepadeira(m, t.x, t.y, Y_TETO, 3)
 
 
 ## Percurso de desafios: cada fileira tem a altura do JSON ("degraus": [[z,
@@ -532,8 +608,15 @@ static func _percurso(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 				continue
 			m[Vector3i(x, h + 1, z)] = ESCURA
 			m[Vector3i(x, h + 2, z)] = VIDRO
-	_lustre(m, (x0 + x1) / 2, r.position.y + r.size.y / 2, 10, TOCHA)
-	_lustre(m, (x0 + x1) / 2, r.position.y + 2, 10)
+	## Identidade (ADR-052): teto de vigas e trepadeiras no alto das paredes
+	## (longe do caminho dos degraus).
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	for t: Vector2i in [
+		Vector2i(x0, r.position.y + 1), Vector2i(x1, r.position.y + 4), Vector2i(x0, r.end.y - 3)
+	]:
+		PadraoNormal.trepadeira(m, t.x, t.y, Y_TETO, 2)
+	_lustre(m, (x0 + x1) / 2, r.position.y + r.size.y / 2, Y_TETO, TOCHA)
+	_lustre(m, (x0 + x1) / 2, r.position.y + 2, Y_TETO)
 
 
 static func _vestiario(r: Rect2i, m: Dictionary) -> void:
@@ -558,7 +641,11 @@ static func _vestiario(r: Rect2i, m: Dictionary) -> void:
 	m[Vector3i(x1, 6, z0 + 1)] = ESCURA
 	m[Vector3i(x1, 6, z0 + 2)] = ESCURA
 	m[Vector3i(x0 + 1, 1, z1)] = MADEIRA
-	_lustre(m, (x0 + x1) / 2, (z0 + z1) / 2, 10, TOCHA)
+	## Identidade (ADR-052): teto de vigas e luz funcional sobre os armários.
+	PadraoNormal.teto_de_vigas(m, r, Y_TETO)
+	for x in range(x0 + 1, x1 + 1):
+		m[Vector3i(x, 4, z0)] = FAIXA if x % 2 == 0 else CLARA
+	_lustre(m, (x0 + x1) / 2, (z0 + z1) / 2, Y_TETO, TOCHA)
 
 
 ## Arena monumental: paredes até a altura, campo com o emblema no chão,
@@ -619,6 +706,13 @@ static func _arena(r: Rect2i, altura: int, m: Dictionary) -> void:
 	for lx: int in [cx - 7, cx + 7]:
 		for lz: int in [cz - 3, cz + 3]:
 			_lustre(m, lx, lz, altura + 1, TOCHA)
+	## Identidade (ADR-052): luz embutida em volta do campo e trepadeiras
+	## pendendo das sacadas sobre a arquibancada.
+	PadraoNormal.luz_no_piso(m, Vector2i(x0 + 4, z0 + 1), Vector2i(x0 + 4, z1 - 1), 3)
+	PadraoNormal.luz_no_piso(m, Vector2i(x1 - 4, z0 + 1), Vector2i(x1 - 4, z1 - 1), 3)
+	for z in range(z0 + 3, z1 - 1, 4):
+		PadraoNormal.trepadeira(m, x0, z, 7, 2)
+		PadraoNormal.trepadeira(m, x1, z, 7, 2)
 	for canto: Vector2i in [
 		Vector2i(x0 + 4, z0 + 1),
 		Vector2i(x1 - 4, z0 + 1),

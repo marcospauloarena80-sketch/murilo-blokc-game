@@ -138,6 +138,14 @@ func _desenhar(nome: String, semente: int) -> Image:
 			_telha(img, rng)
 		"faixa_luz":
 			_faixa_luz(img, rng)
+		"trepadeira":
+			_trepadeira(img, rng)
+		"corrente":
+			_corrente(img, rng)
+		"placa":
+			_placa(img, rng)
+		"medalhao":
+			_medalhao(img, rng)
 	return img
 
 
@@ -826,3 +834,75 @@ func _faixa_luz(img: Image, _rng: RandomNumberGenerator) -> void:
 			if x % 8 == 0:
 				cor = cor.darkened(0.18)
 			img.set_pixel(x, y, cor)
+
+
+# --- Missão G1: identidade arquitetônica do Ginásio Normal (ADR-052) -----------
+
+
+func _trepadeira(img: Image, rng: RandomNumberGenerator) -> void:
+	## Ramos que pendem de cima: fios verticais de folhas que emendam em cima e
+	## embaixo (blocos empilhados viram uma cortina contínua). Fundo transparente.
+	var verdes := _paleta(["2f7a2c", "3f9a36", "5cba48", "245f22"])
+	for fio: int in range(5):
+		var x0: int = 3 + fio * 6 + rng.randi_range(-1, 1)
+		var fase: float = rng.randf() * TAU
+		for y: int in range(L):
+			var x: int = x0 + roundi(sin(y * TAU / L * 2.0 + fase) * 1.2)
+			_ponto(img, x, y, verdes[3])
+			if posmod(y + fio * 5, 4) < 2:
+				for dx: int in range(-2, 3):
+					var cor: Color = verdes[2] if dx < 0 else verdes[1]
+					if absi(dx) == 2:
+						cor = verdes[0]
+					_ponto(img, x + dx, y, cor)
+		if rng.randf() < 0.6:
+			var fy: int = rng.randi_range(4, L - 5)
+			_ponto(img, x0, fy, Color.html("e8252e"))
+
+
+func _corrente(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Elos de ferro alternados no meio do tile (pendurar luminárias). Fundo
+	## transparente; emenda em cima e embaixo.
+	for y: int in range(L):
+		var elo: int = y / 8
+		var v: int = y % 8
+		var largura: int = 3 if elo % 2 == 0 else 1
+		for x: int in range(15 - largura, 17 + largura):
+			var borda: bool = x == 15 - largura or x == 16 + largura or v == 0 or v == 7
+			if elo % 2 == 0 and not borda:
+				continue
+			img.set_pixel(x, y, Color.html("2a2724") if borda else Color.html("5a5550"))
+		img.set_pixel(15, y, Color.html("6c6660") if elo % 2 == 1 else img.get_pixel(15, y))
+
+
+func _placa(img: Image, rng: RandomNumberGenerator) -> void:
+	## Placa de sinalização: painel quase preto com moldura de madeira clara
+	## em cima e embaixo (o texto é um Label3D na frente); emenda dos lados.
+	for y: int in range(L):
+		for x: int in range(L):
+			var cor := Color.html("201d1b").lerp(Color.html("2c2826"), rng.randf())
+			if y <= 2 or y >= L - 3:
+				cor = Color.html("8e5f2c") if y == 0 or y == L - 1 else Color.html("cf9a58")
+			elif y == 3 or y == L - 4:
+				cor = Color.html("4a4038")
+			img.set_pixel(x, y, cor)
+
+
+func _medalhao(img: Image, rng: RandomNumberGenerator) -> void:
+	## Pedra clara com o anel aceso do símbolo do ginásio (aro e botão), para
+	## colunas e pontos de destaque.
+	_pedra_lisa(img, rng, _paleta(["ddd5c4", "e8e1d2", "f4efe4", "c9bfac"]))
+	var centro := Vector2(15.5, 15.5)
+	for y: int in range(L):
+		for x: int in range(L):
+			var d: float = Vector2(x, y).distance_to(centro)
+			if d > 9.0 and d <= 12.0:
+				img.set_pixel(
+					x, y, Color.html("ffd27a").lerp(Color.html("ff9a2e"), (d - 9.0) / 3.0)
+				)
+			elif d > 12.0 and d <= 13.0:
+				img.set_pixel(x, y, Color.html("7a5a30"))
+			elif d <= 4.0:
+				img.set_pixel(x, y, Color.html("fff4c8"))
+			elif d <= 5.0:
+				img.set_pixel(x, y, Color.html("ffb348"))

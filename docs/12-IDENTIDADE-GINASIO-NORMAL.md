@@ -1,0 +1,117 @@
+# 12 — Identidade arquitetônica do Ginásio Normal
+
+Padrão oficial do interior do Ginásio Normal (Missão G1, ADR-052). A referência é a imagem "Detalhes Arquitetônicos do Ginásio Normal", enviada pelo dono em 03/nov/2026. Este documento vale para as salas que já existem e para qualquer sala nova deste ginásio. A fachada e o exterior seguem o ADR-046 e não mudam por causa dele.
+
+O código fica em `game/core/campanha/padrao_normal.gd` (`PadraoNormal`). Ele é chamado por `GinasioMonumental` ao gerar cada ambiente. Nenhuma sala monta teto, coluna, pendente ou fonte à mão: usa as funções deste padrão.
+
+## 1. Paleta de materiais
+
+| Papel | Bloco | id | Uso |
+|---|---|---|---|
+| Parede e piso base | Pedra Clara | 32 | fustes de coluna, piso, bancadas e o miolo da fonte |
+| Rodapé e base | Pedra Escura | 33 | primeira fiada das colunas e dos rodapés |
+| Alvenaria | Tijolo de Pedra | 31 | paredes estruturais, torres |
+| Madeira estrutural | Tábua | 23 | vigas do teto e moldura do caixotão |
+| Madeira nobre | Madeira Escura | 38 | cruzamentos de vigas, pés de banco, floreiras, balcões |
+| Acento | Bloco Vermelho | 34 | capitéis, assentos, tapete; é a cor da marca |
+| Contraste | Bloco Branco / Preto | 35 / 36 | emblema; nunca em superfície grande |
+| Vidro | Vidro | 24 | claraboias e a cobertura da arena |
+| Telhado | Telha Vermelha | 45 | só no exterior |
+
+O interior é claro e quente: pedra clara domina, madeira marca a estrutura e o vermelho aparece em pontos (capitel, assento, tapete). Preto só no emblema.
+
+## 2. Iluminação
+
+- **Orçamento.** No máximo 11 Tochas (id 9) no prédio inteiro. Cada Tocha vira um `OmniLight3D`, e um teste trava esse limite. A luz principal das salas vem de blocos que brilham sem custo de luz dinâmica.
+- **Lanterna (37).** Luz pendurada e de apoio. À noite ela acende a grade de luz do `ChunkManager` (raio 4), como a Tocha.
+- **Faixa Luminosa (46).** Brilho 0,9, sem custo. Usada em frisos de teto, em frisos de coluna e como luz embutida no piso.
+- **Medalhão Luminoso (50).** Brilho 0,6. Só nas colunas que ladeiam o caminho principal (ver 7).
+- **Temperatura.** Tudo é quente (âmbar e laranja). Não usar luz fria nem branca pura.
+- **Dia e noite.** Toda sala tem pelo menos 3 fontes próprias (Lanterna, Tocha ou Faixa) entre o piso e o teto, e um teste confere isso. Assim nenhum ambiente fica escuro à noite.
+
+## 3. Tetos
+
+- **Caixotão de vigas** (`teto_de_vigas`). Fica uma fiada abaixo do forro (`Y_TETO - 1` = 9), com vigas a cada 4 blocos (`PASSO_VIGA`). A moldura do perímetro é de Tábua, com Faixa no meio de cada vão; as vigas internas são de Tábua e os cruzamentos são de Madeira Escura. Toda sala interna usa esse teto (há teste).
+- **Claraboias.** Ficam no telhado, na lista `claraboias` do ambiente `telhado` no JSON. Hoje existem sobre o jardim, a recepção, a galeria e o Centro, e as vigas passam por baixo delas. A arena já tinha cobertura de vidro com vigas e foi mantida.
+- **Pendentes** (`pendente`). Corrente (48) descendo do teto e uma Lanterna na ponta. O pendente grande (`grande = true`) é uma cruz de 5 Lanternas mais uma abaixo, e fica só no eixo de entrada da recepção. Toda Corrente segura outra Corrente ou uma luz logo abaixo (há teste).
+- **Lustres.** O `_lustre` das Tochas existentes passou a usar Corrente em vez de cerca.
+
+## 4. Colunas e paredes
+
+- **Coluna** (`coluna`). Pedra Escura na base (y 1), fuste de Pedra Clara, friso de Faixa na penúltima fiada e capitel Vermelho no topo, encostando na viga. A Lanterna em y 6 e o Medalhão em y 4 são opcionais.
+- **Paredes.** Pedra Clara com rodapé de Pedra Escura. Prateleiras e armários existentes ganham friso alternado (Faixa e Madeira na loja; Faixa e Pedra Clara no vestiário). O friso alterna para não virar uma tira contínua de luz.
+- Colunas nunca ficam no vão de uma porta nem na linha de circulação. Ficam alinhadas às bordas do tapete ou encostadas na parede.
+
+## 5. Elementos decorativos
+
+- **Banco** (`banco`). Assentos de Bloco Vermelho com pés de Madeira Escura e uma Lanterna em cada ponta. Pode correr no eixo x ou z.
+- **Fonte** (`fonte`), 3×3. Base de Pedra Clara. Água nas bordas, Lanternas nos cantos e, no centro, uma coluna de Pedra Clara com Cascata (43) e flores no topo.
+- **Vasos e floreiras.** Vaso só nos cantos; floreira (Madeira Escura com Flores Vermelhas em cima) corre ao longo das paredes.
+- Decoração nunca ocupa a fileira de células na frente de uma passagem, de um balcão ou de um NPC.
+
+## 6. Vegetação
+
+- **Trepadeira** (47). Bloco em cruz, não sólido e sem colisão, que desce do teto encostado na parede (`trepadeira`, 2 blocos por padrão). Não substitui bloco sólido.
+- **Flores Vermelhas** (44) nas floreiras e no topo da fonte.
+- Toda sala tem vegetação. A recepção tem pelo menos 6 trepadeiras e 6 floreiras (há teste).
+- Vegetação densa fica no jardim interno. Nas outras salas ela fica nas bordas.
+
+## 7. Estandartes e símbolos
+
+- O **emblema** (círculo branco e vermelho com aro preto) aparece em três lugares: deitado no tapete da recepção (raio 3), no piso da arena e nos estandartes que já existiam.
+- O **Medalhão Luminoso** fica só nas 4 colunas que ladeiam o tapete da recepção. Há teste que exige exatamente 4.
+- Os **estandartes** da galeria são curtos (2 blocos), a cada 12 blocos e fora do meio da sala.
+- Regra de uso: o símbolo marca o caminho principal e o destino (arena). Não é papel de parede. No máximo um destaque de emblema por sala.
+
+## 8. Sinalização
+
+- As placas ficam no JSON do ginásio, na lista `sinalizacao`: `texto`, `x`, `z` (faixa de células), `y` relativo ao piso e `face` (`+x`, `-x`, `+z`, `-z`).
+- `GinasioMonumental.gerar` coloca os blocos de Placa (49). `GinasioFisico._criar_sinal` põe um `Label3D` na face indicada (fonte 32, `pixel_size` 0,01, contorno 8, cor creme). Com o ginásio espelhado, a face z se inverte.
+- As placas ficam sobre as passagens, em y 5, acima da cabeça. A célula na frente do texto fica livre (há teste).
+- Texto curto, em maiúsculas, com o nome do destino: LOJA, CENTRO POKÉMON, JARDIM · ARENA, GALERIA, PERCURSO, VESTIÁRIO, ARENA. Sem setas: a fonte padrão não tem esses glifos e eles virariam caixinhas.
+
+## 9. Pisos
+
+- O piso base é de Pedra Clara. O tapete Vermelho marca o eixo da recepção, com o emblema deitado perto da entrada.
+- **Luz embutida** (`luz_no_piso`): Faixa no próprio nível do piso (y 0), em linha, a cada 2 a 4 blocos. Na recepção fica em meio ± 4, ladeando o tapete sem tocar o emblema. No jardim fica no eixo da fonte. Na galeria corre ao longo das paredes. Na arena fica nas colunas x0 + 4 e x1 − 4, fora do aro do emblema.
+- Piso continua sólido e caminhável: a Faixa é um cubo sólido.
+
+## 10. Regras de integração
+
+1. Toda célula alcançável do prédio tem teto acima (teste `test_planta_ginasio`).
+2. Todo ponto de circulação continua alcançável por BFS a partir da porta, com piso sólido e 2 células livres acima.
+3. NPCs ficam em espaço livre e os atendentes continuam visíveis por cima do balcão (teste de raio).
+4. Decoração não muda dimensão, função ou ligação de sala.
+5. No máximo 11 Tochas. O resto da luz vem de Lanterna, Faixa ou Medalhão.
+6. Blocos 47 a 50 não dropam item (`drop_id = ""`) e só existem na construção.
+7. Nada de decoração sólida na frente de uma placa, de uma porta ou de um balcão.
+8. Uma mudança no padrão vale para todas as salas: mudar a função em `PadraoNormal`, não copiar código para a sala.
+
+## 11. Exemplos por sala
+
+Dimensões em blocos (largura × profundidade), relativas à planta de 80 × 43.
+
+| Sala | Tamanho | Aplicação |
+|---|---|---|
+| Recepção (`salao`) | 27 × 9 | Tapete com emblema raio 3. Luz no piso em meio ± 4. Teto de vigas. Colunas com capitel vermelho, 4 delas com Medalhão. Pendente grande na entrada e 2 pequenos. Lustres de Tocha mantidos. 2 bancos. Floreiras nos dois lados da porta. Vasos nos cantos do fundo. 6 trepadeiras. |
+| Loja | 7 × 5 | Teto de vigas. Prateleiras com friso alternado Faixa/Madeira. Estandarte mantido. Placa LOJA. |
+| Centro Pokémon | 7 × 9 | Teto de vigas. Lanterna sobre Madeira no canto. 3 trepadeiras. Placa CENTRO POKÉMON. |
+| Jardim interno | 7 × 12 | Fonte 3×3 no lugar da sebe. Luz no piso no eixo. Banco ao longo de z. 4 trepadeiras. Teto de vigas. |
+| Galeria (eixo z) | 7 × 7 | Teto de vigas. Vasos. 2 trepadeiras. Placa GALERIA. |
+| Galeria (eixo x) | 43 × 4 | Lustres a cada 8. Luz no piso nas duas paredes. Estandartes curtos a cada 12. Lanternas e trepadeiras alternadas. |
+| Percurso | 7 × 11 | Teto de vigas. 3 trepadeiras. Placa PERCURSO. |
+| Vestiário | 7 × 4 | Teto de vigas. Armários com friso Faixa/Pedra Clara. Placa VESTIÁRIO. |
+| Arena | 27 × 15 | Cobertura de vidro com vigas mantida. Luz no piso nas laterais. Trepadeiras nas paredes longas a cada 4. Placa ARENA. |
+
+## 12. Regras para salas futuras
+
+Valem para a ampliação do Hall e da Recepção (aguardando aprovação do dono) e para qualquer sala nova deste ginásio.
+
+- **Dimensões.** Em sala nova, largura e profundidade devem ser, de preferência, múltiplos de 4 mais 1 (por exemplo 9, 13, 17, 21, 25 ou 29). Assim as vigas fecham nas duas paredes sem vão estreito na última. As salas atuais mantêm suas medidas, e nelas o último vão é só mais curto. O pé-direito é fixo: forro em y 10 e vigas em y 9. Sala de circulação (corredor) tem no mínimo 4 de largura útil, e sala de estar tem no mínimo 7.
+- **Hall e Recepção ampliados.** O eixo central continua com tapete, emblema perto da porta e luz no piso dos dois lados. Colunas em pares a cada 4 blocos, com Medalhão só no par que ladeia o tapete. Um pendente grande por eixo de entrada. Bancos e floreiras nas laterais, fora do eixo. Balcões e atendentes continuam visíveis da porta.
+- **Jardins.** Uma fonte por jardim, luz no piso no eixo dela, banco virado para a fonte e trepadeiras nas paredes. Teto de vigas com claraboia quando a sala tiver 9 de largura ou mais.
+- **Corredores e galerias.** Luz no piso ao longo das paredes, estandartes curtos a cada 12, lustre ou pendente a cada 8 e placa em cada saída.
+- **Percurso e desafios.** A geometria do desafio manda; a identidade fica nas bordas (teto, trepadeira, placa). Nunca pôr decoração no caminho do desafio.
+- **Arena.** Cobertura de vidro com vigas, emblema no piso, luz no piso fora do aro, trepadeiras nas paredes longas e nada no campo de batalha.
+- **Vestiários, Centro e Loja.** Teto de vigas, friso alternado sobre o mobiliário, pelo menos 3 luzes próprias, vegetação nos cantos e placa na entrada.
+- **Toda sala nova** entra em `SALAS` de `tests/unit/test_ginasio_normal_identidade.gd` e passa pelos testes de planta (alcance, teto, NPC, Tochas ≤ 11).

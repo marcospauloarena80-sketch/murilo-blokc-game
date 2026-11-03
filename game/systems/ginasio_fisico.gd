@@ -102,6 +102,8 @@ func _montar(tipo: String) -> void:
 			),
 			48
 		)
+	for sinal: Dictionary in c.get("sinalizacao", []):
+		_criar_sinal(tipo, sinal, elevacao)
 	for sala: Dictionary in c.get("salas", []):
 		if not sala.has("nome") or String(sala["tipo"]).begins_with("patio"):
 			continue
@@ -157,6 +159,35 @@ func _criar_placa(texto: String, pos: Vector3, tamanho: int) -> void:
 	placa.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	placa.position = pos
 	add_child(placa)
+
+
+## Texto de uma placa de sinalização (ADR-052): preso à parede, sem girar com
+## a câmera, logo à frente das células da placa, virado para "face".
+func _criar_sinal(tipo: String, sinal: Dictionary, elevacao: int) -> void:
+	var r := GinasioMonumental.ret(sinal)
+	var face := String(sinal.get("face", "+z"))
+	if PlantaGinasio.espelhado(tipo) and face.ends_with("z"):
+		face = "-z" if face == "+z" else "+z"
+	var normal := {
+		"+x": Vector3.RIGHT, "-x": Vector3.LEFT, "+z": Vector3.BACK, "-z": Vector3.FORWARD
+	}
+	var giro := {"+x": 90.0, "-x": -90.0, "+z": 0.0, "-z": 180.0}
+	var o := PlantaGinasio.origem(tipo)
+	var centro := Vector3(
+		o.x + r.position.x + r.size.x / 2.0,
+		_nivel_piso + elevacao + int(sinal.get("y", 5)) + 0.5,
+		PlantaGinasio.z_mundo(tipo, r.position.y + r.size.y / 2.0)
+	)
+	var texto := Label3D.new()
+	texto.text = String(sinal["texto"])
+	texto.font_size = 32
+	texto.pixel_size = 0.01
+	texto.outline_size = 8
+	texto.modulate = Color(1.0, 0.94, 0.82)
+	texto.position = centro + (normal[face] as Vector3) * 0.52
+	texto.rotation_degrees.y = giro[face]
+	texto.set_meta("sinalizacao", true)
+	add_child(texto)
 
 
 ## Falas conforme o progresso: vencido, bloqueado, ginásio fechado ou as
