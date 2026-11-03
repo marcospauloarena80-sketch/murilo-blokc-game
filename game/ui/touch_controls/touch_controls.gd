@@ -1,292 +1,604 @@
 class_name TouchControls
 extends CanvasLayer
-## Controles touch (F12, ADR-025): joystick flutuante (esquerda) pra
-## movimento + arrasto (direita) pra olhar + botões de ação + botão de pausa.
-## Joystick/arrasto só respondem a toque de verdade (tela sensível ao
-## toque) — suportam os dois dedos ao mesmo tempo (mover E olhar juntos),
-## por isso usam InputEventScreenTouch/Drag direto (mouse emulado só dá 1
-## ponteiro). Os botões (pular/quebrar/colocar/interagir/inventário/pausa)
-## são Button comuns e só ficam visíveis quando há tela de toque: no desktop
-## eles cobriam o "Jogar" do criador de personagem e poluíam a tela. A ADR-026
-## os deixava visíveis em qualquer plataforma porque clicar-e-segurar falhava
-## no trackpad (Chrome/Mac); desde então o mapa de input ganhou as teclas Q
-## (quebrar) e C (colocar), validadas jogando, que cobrem esse caso.
-## Ações lidas por polling pelo Player (pular/quebrar/colocar/interagir) usam
-## Input.action_press/release; as lidas por evento em _unhandled_input
-## (inventario/pausar) precisam de um InputEventAction via parse_input_event,
-## porque action_press não gera InputEvent.
+## Controles de toque no estilo do Bedrock (ADR-051; substitui a grade de botões
+## dos ADR-025 e 050). Só traduz gestos em ações do InputMap: o Player não sabe
+## que existe toque, e teclado e mouse continuam iguais no desktop.
+##
+## Cada dedo é seguido pelo índice, então mover, olhar e apertar botão funcionam
+## ao mesmo tempo. Ordem ao encostar um dedo: peças do HUD (slot da hotbar,
+## minimapa, objetivo), botões daqui, área do joystick, e o resto é câmera.
+## Os botões não usam o clique emulado do Godot (só o 1º dedo vira mouse): são
+## Button só para desenho (mouse_filter IGNORE) e o toque é tratado aqui.
+##
+## Fixos: joystick, Pular, Ação (muda com o alvo: Falar, Batalhar, Abrir,
+## Dormir, Arar, Comer, Quebrar...), Mochila, Menu (comandos de Pokémon) e Pausa.
+## Descer só aparece voando. Na câmera: arrastar gira, toque curto usa ou coloca,
+## segurar quebra com anel de progresso na mira (Hud). Dois empurrões rápidos
+## para a frente correm. No Criativo, dois toques em Pular voam (segurar sobe,
+## Descer desce); na Aventura o pulo nunca liga voo, que fica no Menu (Poderes).
 
-const RAIO_JOYSTICK: float = 60.0
-const SENSIBILIDADE_ARRASTO: float = 0.006
-const MARGEM: float = 16.0
-const ESPACO: float = 8.0
-const LARGURA_HOTBAR: float = 400.0  ## 8 slots de 44 + separação (hud.tscn)
-const LADO_MIN: float = 44.0  ## área de toque mínima
-const LADO_MAX: float = 64.0
-const PROPORCAO: float = 1.35  ## largura / altura dos botões de ação
+const ZONA_MORTA: float = 0.15
+const LIMIAR_EIXO: float = 0.05
+const JANELA_DUPLO_PULO_SEG: float = 0.35
+const QUADROS_PULSO: int = 2  ## ações lidas com just_pressed duram 2 quadros de física
+const FOLGA_TOQUE_PX: float = 4.0
+const TEXTO_ACAO: Dictionary = {
+	"falar": "Falar",
+	"batalhar": "Batalhar",
+	"ver": "Ver",
+	"abrir": "Abrir",
+	"porta": "Porta",
+	"dormir": "Dormir",
+	"arar": "Arar",
+	"comer": "Comer",
+	"quebrar": "Quebrar",
+	"": "Usar",
+}
+## Alvo sem uso próprio: o toque no mundo coloca o bloco da mão.
+const ACOES_DE_COLOCAR: PackedStringArray = ["", "quebrar", "comer"]
 
 ## Só pra teste: força o caminho "com tela de toque" sem depender do hardware.
 var forcar_toque: bool = false
 
 var _tem_toque: bool = false
-var _indice_toque_joystick: int = -1
+var _jogador: Player
+var _hud: Hud
+var _layout: Dictionary = {}
+var _versao_layout: int = -1
+var _indice_joystick: int = -1
 var _centro_joystick: Vector2 = Vector2.ZERO
-var _indice_toque_olhar: int = -1
-var _jogador: Node3D
-var _poderes_ui: HBoxContainer  ## setas e turbo (poderes temporários)
+var _frente: float = 0.0
+var _indice_camera: int = -1
+var _gesto := GestoMundo.new()
+var _corrida := CorridaToque.new()
+var _botao_por_dedo: Dictionary = {}  ## índice do dedo -> Button
+var _dedos_ignorados: Dictionary = {}  ## dedos que caíram no HUD ou sobraram
+var _seguradas: Dictionary = {}  ## ações apertadas por este nó
+var _pulsos: Dictionary = {}  ## ação -> quadros de física até soltar
+var _ultimo_pulo_seg: float = -100.0
+var _acao_atual: String = ""
 
-@onready var _joystick_fundo: Control = $Joystick/Fundo
-@onready var _joystick_alca: Control = $Joystick/Alca
-@onready var _botao_pular: Button = $Acoes/BotaoPular
-@onready var _botao_quebrar: Button = $Acoes/BotaoQuebrar
-@onready var _botao_colocar: Button = $Acoes/BotaoColocar
-@onready var _botao_interagir: Button = $Acoes/BotaoInteragir
-@onready var _botao_inventario: Button = $Acoes/BotaoInventario
-@onready var _botao_pausa: Button = $Pausa/BotaoPausa
+var _controles: Control
+var _joystick: VisualJoystick
+var _botao_pular: Button
+var _botao_acao: Button
+var _botao_descer: Button
+var _botao_mochila: Button
+var _botao_menu: Button
+var _botao_pausa: Button
+var _indicador: Label
+var _menu: MenuToque
+var _equipe: PainelEquipe
+var _tela_controles: ControlesToqueScreen
 
 
 func _ready() -> void:
-	$Joystick.visible = false
 	_tem_toque = _tem_tela_de_toque()
-	$Acoes.visible = _tem_toque
-	$Pausa.visible = _tem_toque
-	## Sem foco de teclado: senão, num aparelho com toque e teclado, Espaço ou
-	## Enter reativavam o último botão tocado (Bolsa/Pausa reabrindo a tela).
-	for botao: Button in [
-		_botao_pular,
-		_botao_quebrar,
-		_botao_colocar,
-		_botao_interagir,
-		_botao_inventario,
-		_botao_pausa
-	]:
-		botao.focus_mode = Control.FOCUS_NONE
-	_conectar_botao(_botao_pular, "pular")
-	_conectar_botao(_botao_quebrar, "quebrar")
-	_conectar_botao(_botao_colocar, "colocar")
-	_conectar_botao(_botao_interagir, "interagir")
-	_conectar_botao_por_evento(_botao_inventario, "inventario")
-	_conectar_botao_por_evento(_botao_pausa, "pausar")
-	_criar_botoes_de_poder()
+	_criar_interface()
+	if DisplayServer.is_touchscreen_available():
+		remover_mouse_das_acoes()
+	get_viewport().size_changed.connect(_ao_mudar_tamanho)
+	EventBus.block_broken.connect(_ao_quebrar_bloco)
 	_arrumar()
-	get_viewport().size_changed.connect(_arrumar)
+	_controles.visible = false
 
 
-## Altura dos botões de toque (x; a largura é PROPORCAO vezes isso, para
-## "Quebrar" e "Colocar" caberem) e a faixa da direita que o bloco deles tira do
-## HUD de baixo (y; 0 quando o bloco fica acima do HUD). O Hud centraliza
-## hotbar e ícones no que sobra (ADR-050).
-static func medidas(tela: Vector2) -> Vector2:
-	var lado := clampf(roundf(minf(tela.x, tela.y) * 0.14), LADO_MIN, LADO_MAX)
-	var reserva := MARGEM + 3.0 * roundf(lado * PROPORCAO) + 3.0 * ESPACO
-	var base := MARGEM
-	if tela.x - reserva < LARGURA_HOTBAR:
-		reserva = 0.0
-		base = Hud.altura_base(tela.x)
-	var abaixo_do_minimapa := Minimapa.MARGEM + Minimapa.TAMANHO_PEQUENO + ESPACO
-	var cabe := (tela.y - base - abaixo_do_minimapa - 2.0 * ESPACO) / 3.0
-	lado = maxf(LADO_MIN, minf(lado, floorf(cabe)))
-	if reserva > 0.0:
-		reserva = MARGEM + 3.0 * roundf(lado * PROPORCAO) + 3.0 * ESPACO
-	return Vector2(lado, reserva)
-
-
-## Botões num bloco 3 x 3 no canto direito, poderes em cima e ações embaixo:
-## ao lado do HUD de baixo quando cabe, senão acima dele; sempre abaixo do
-## minimapa. A pausa fica junto do minimapa sem cobri-lo.
-func _arrumar() -> void:
-	var tela := get_viewport().get_visible_rect().size
-	var medida := medidas(tela)
-	var lado := medida.x
-	var largura := roundf(lado * PROPORCAO)
-	var base := MARGEM if medida.y > 0.0 else Hud.altura_base(tela.x)
-	var botoes: Array[Node] = $Acoes.get_children() + _poderes_ui.get_children()
-	## Maior letra em que o texto mais largo ainda cabe no botão.
-	var letra := int(lado * 0.28)
-	var fonte := _botao_quebrar.get_theme_font("font")
-	var margens := _botao_quebrar.get_theme_stylebox("normal").get_minimum_size().x
-	for botao: Button in botoes:
-		while (
-			letra > 10
-			and (
-				fonte.get_string_size(botao.text, HORIZONTAL_ALIGNMENT_LEFT, -1, letra).x + margens
-				> largura
-			)
-		):
-			letra -= 1
-	for botao: Button in botoes:
-		botao.custom_minimum_size = Vector2(largura, lado)
-		botao.clip_text = true  ## o bloco nunca passa da tela, mesmo com letra mínima
-		botao.add_theme_font_size_override("font_size", letra)
-	var esquerda := tela.x - MARGEM - 3.0 * largura - 2.0 * ESPACO
-	$Acoes.size = Vector2.ZERO
-	$Acoes.position = Vector2(esquerda, tela.y - base - 2.0 * lado - ESPACO)
-	_poderes_ui.size = Vector2.ZERO
-	_poderes_ui.position = Vector2(esquerda, $Acoes.position.y - ESPACO - lado)
-	var pausa: Control = $Pausa
-	var abaixo_do_minimapa := Minimapa.MARGEM + Minimapa.TAMANHO_PEQUENO + ESPACO
-	if tela.x < tela.y:
-		pausa.position = Vector2(tela.x - MARGEM - pausa.size.x, abaixo_do_minimapa)
-	else:
-		pausa.position = Vector2(tela.x - abaixo_do_minimapa - pausa.size.x, Minimapa.MARGEM)
+## O Godot emula clique de mouse com o 1º dedo, e o botão esquerdo é "quebrar":
+## sem isto, arrastar para olhar também quebrava e tocar colocava em dobro.
+## Só em aparelho com tela de toque; teclas Q e C continuam valendo.
+static func remover_mouse_das_acoes() -> void:
+	for acao: String in ["quebrar", "colocar"]:
+		for evento: InputEvent in InputMap.action_get_events(acao):
+			if evento is InputEventMouseButton:
+				InputMap.action_erase_event(acao, evento)
 
 
 func _tem_tela_de_toque() -> bool:
 	return forcar_toque or DisplayServer.is_touchscreen_available()
 
 
+func _criar_interface() -> void:
+	_controles = Control.new()
+	_controles.name = "Controles"
+	_controles.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_controles.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_controles)
+	_joystick = VisualJoystick.new()
+	_controles.add_child(_joystick)
+	_botao_pular = _novo_botao("BotaoPular", "Pular")
+	_botao_acao = _novo_botao("BotaoAcao", "Usar")
+	_botao_descer = _novo_botao("BotaoDescer", "Descer")
+	_botao_mochila = _novo_botao("BotaoMochila", "Mochila")
+	_botao_menu = _novo_botao("BotaoMenu", "Menu")
+	_botao_pausa = _novo_botao("BotaoPausa", "||")
+	_botao_descer.visible = false
+	_indicador = Label.new()
+	_indicador.name = "Indicador"
+	_indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_indicador.add_theme_font_size_override("font_size", 14)
+	_indicador.add_theme_color_override("font_color", EstiloBloco.COR_TOPO)
+	_indicador.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_indicador.add_theme_constant_override("outline_size", 5)
+	_indicador.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_controles.add_child(_indicador)
+	_menu = MenuToque.new()
+	add_child(_menu)
+	_equipe = PainelEquipe.new()
+	add_child(_equipe)
+	_tela_controles = ControlesToqueScreen.new()
+	add_child(_tela_controles)
+
+
+func _novo_botao(nome: String, texto: String) -> Button:
+	var botao := Button.new()
+	botao.name = nome
+	botao.text = texto
+	botao.toggle_mode = true  ## button_pressed desenha o "apertado"
+	botao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	botao.clip_text = true
+	EstiloBloco.aplicar(botao)
+	_controles.add_child(botao)
+	return botao
+
+
+func botoes() -> Array[Button]:
+	return [_botao_pular, _botao_acao, _botao_descer, _botao_mochila, _botao_menu, _botao_pausa]
+
+
+func layout() -> Dictionary:
+	return _layout
+
+
+## --- Disposição ------------------------------------------------------------
+
+
+func _arrumar() -> void:
+	_versao_layout = ControlesToque.versao
+	var tela := get_viewport().get_visible_rect().size
+	_layout = LayoutToque.calcular(tela, ControlesToque.tamanho, ControlesToque.mao_esquerda)
+	_posicionar(_botao_pular, _layout["pular"])
+	_posicionar(_botao_acao, _layout["acao"])
+	_posicionar(_botao_descer, _layout["descer"])
+	_posicionar(_botao_mochila, _layout["mochila"])
+	_posicionar(_botao_menu, _layout["menu"])
+	_posicionar(_botao_pausa, _layout["pausa"])
+	var indicador: Rect2 = _layout["indicador"]
+	_indicador.position = indicador.position
+	_indicador.size = indicador.size
+	_controles.modulate.a = ControlesToque.opacidade
+	_joystick.raio = _layout["raio"]
+	_joystick.dpad = ControlesToque.modo == "dpad"
+	_ajustar_letras()
+	_soltar_joystick()
+
+
+func _posicionar(botao: Button, ret: Rect2) -> void:
+	botao.custom_minimum_size = ret.size
+	botao.position = ret.position
+	botao.size = ret.size
+
+
+func _ajustar_letras() -> void:
+	## Maior letra em que o texto mais longo de cada botão cabe nele.
+	var fonte := _botao_pular.get_theme_font("font")
+	var margens := _botao_pular.get_theme_stylebox("normal").get_minimum_size().x + 4.0
+	var textos := {_botao_acao: TEXTO_ACAO.values(), _botao_descer: ["Descer", "Pousar"]}
+	for botao: Button in botoes():
+		var possiveis: Array = textos.get(botao, [botao.text])
+		var letra := clampi(int(botao.size.y * 0.3), 12, 22)
+		for texto: String in possiveis:
+			while (
+				letra > 10
+				and (
+					fonte.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, letra).x + margens
+					> botao.size.x
+				)
+			):
+				letra -= 1
+		botao.add_theme_font_size_override("font_size", letra)
+
+
+func _ao_mudar_tamanho() -> void:
+	## Girar o aparelho muda a tela inteira: solta tudo para nada ficar preso.
+	_soltar_tudo()
+	_arrumar()
+
+
+## --- Quadro a quadro -------------------------------------------------------
+
+
+func _mundo_pronto() -> bool:
+	var chunks := get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
+	return chunks == null or chunks.area_pronta
+
+
+func _jogando() -> bool:
+	return _tem_toque and GameState.current_state == GameState.State.PLAYING and _mundo_pronto()
+
+
+func _garantir_referencias() -> void:
+	if not is_instance_valid(_jogador):
+		_jogador = get_tree().get_first_node_in_group("player") as Player
+	if not is_instance_valid(_hud):
+		_hud = get_tree().get_first_node_in_group("hud") as Hud
+
+
+func _agora() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
 func _process(_delta: float) -> void:
-	## Na criação de personagem os botões cobririam o "Jogar" (eles ficam
-	## acima do painel na árvore); o HUD se esconde do mesmo jeito.
-	var criando := GameState.current_state == GameState.State.CHARACTER_CREATION
-	$Acoes.visible = _tem_toque and not criando
-	$Pausa.visible = _tem_toque and not criando
-	_poderes_ui.visible = _tem_toque and not criando
+	var jogando := _jogando()
+	_controles.visible = jogando
+	if not jogando:
+		if _segurando_algo():
+			_soltar_tudo()  ## abriu tela, morreu, pausou: nada fica apertado
+		return
+	if ControlesToque.versao != _versao_layout:
+		_arrumar()
+	_garantir_referencias()
+	var agora := _agora()
+	if _gesto.atualizar(agora):
+		_segurar("quebrar")
+	var correndo := _corrida.atualizar(_frente, agora)
+	if correndo != _seguradas.has("correr"):
+		if correndo:
+			_segurar("correr")
+		else:
+			_soltar("correr")
+	_atualizar_botoes()
 
 
-func _conectar_botao(botao: Button, acao: String) -> void:
-	botao.button_down.connect(Input.action_press.bind(acao, 1.0))
-	botao.button_up.connect(Input.action_release.bind(acao))
+func _segurando_algo() -> bool:
+	return (
+		not _seguradas.is_empty()
+		or not _pulsos.is_empty()
+		or _indice_joystick != -1
+		or _indice_camera != -1
+		or not _botao_por_dedo.is_empty()
+	)
 
 
-func _conectar_botao_por_evento(botao: Button, acao: String) -> void:
-	botao.button_down.connect(_despachar_acao.bind(acao, true))
-	botao.button_up.connect(_despachar_acao.bind(acao, false))
+func _physics_process(_delta: float) -> void:
+	for acao: String in _pulsos.keys():
+		_pulsos[acao] -= 1
+		if _pulsos[acao] <= 0:
+			_pulsos.erase(acao)
+			if not _seguradas.has(acao):
+				Input.action_release(acao)
 
 
-func _despachar_acao(acao: String, pressionado: bool) -> void:
-	var evento := InputEventAction.new()
-	evento.action = acao
-	evento.pressed = pressionado
-	evento.strength = 1.0
-	Input.parse_input_event(evento)
+func _atualizar_botoes() -> void:
+	_acao_atual = _jogador.acao_contextual() if _jogador != null else ""
+	_botao_acao.text = TEXTO_ACAO.get(_acao_atual, "Usar")
+	_botao_acao.disabled = _acao_atual == ""
+	var voando := _jogador != null and _jogador.poderes.voando
+	_botao_descer.visible = voando
+	_botao_descer.text = "Descer" if ModoCriativo.ativo() else "Pousar"
+	var texto := ""
+	if voando:
+		texto = "Voando"
+	elif _seguradas.has("correr"):
+		texto = "Correndo"
+	elif _jogador != null and _jogador.poderes.turbo:
+		texto = "Turbo"
+	_indicador.text = texto
+	_indicador.visible = ControlesToque.ajudas and texto != ""
 
 
-func _garantir_jogador() -> void:
-	if _jogador == null:
-		_jogador = get_tree().get_first_node_in_group("player")
+## --- Dedos -----------------------------------------------------------------
 
 
 func _input(event: InputEvent) -> void:
-	if not _tem_tela_de_toque():
+	if not _tem_toque:
 		return
+	var jogando := _jogando()
 	if event is InputEventScreenTouch:
 		_ao_tocar(event)
 	elif event is InputEventScreenDrag:
 		_ao_arrastar(event)
+	else:
+		return
+	## Jogando, todo dedo é dos controles: sem isto o toque que abre o Menu
+	## seguia para a GUI e o próprio menu o via como "toque fora" e fechava.
+	if jogando:
+		get_viewport().set_input_as_handled()
 
 
 func _ao_tocar(event: InputEventScreenTouch) -> void:
-	var metade_da_tela: float = get_viewport().get_visible_rect().size.x / 2.0
 	if event.pressed:
-		if event.position.x < metade_da_tela and _indice_toque_joystick == -1:
-			_indice_toque_joystick = event.index
-			_centro_joystick = event.position
-			$Joystick.visible = true
-			$Joystick.position = _centro_joystick
-			_joystick_alca.position = -_joystick_alca.size / 2.0
-		elif event.position.x >= metade_da_tela and _indice_toque_olhar == -1:
-			_indice_toque_olhar = event.index
+		_comecar_dedo(event.index, event.position)
 	else:
-		if event.index == _indice_toque_joystick:
-			_indice_toque_joystick = -1
-			_soltar_joystick()
-		elif event.index == _indice_toque_olhar:
-			_indice_toque_olhar = -1
+		_terminar_dedo(event.index)
+
+
+func _comecar_dedo(indice: int, posicao: Vector2) -> void:
+	if not _jogando():
+		return
+	## Navegador pode repetir o "encostou" de um dedo já seguido quando outro
+	## encosta: ignorar, senão ele virava também a câmera parada (e quebrava).
+	if (
+		indice == _indice_joystick
+		or indice == _indice_camera
+		or _botao_por_dedo.has(indice)
+		or _dedos_ignorados.has(indice)
+	):
+		return
+	_garantir_referencias()
+	if _hud != null and _hud.tocar(posicao):
+		_dedos_ignorados[indice] = true
+		return
+	var botao := _botao_em(posicao)
+	if botao != null:
+		_botao_por_dedo[indice] = botao
+		_apertar(botao)
+	elif _indice_joystick == -1 and _na_area_do_joystick(posicao):
+		_comecar_joystick(indice, posicao)
+	elif _indice_camera == -1:
+		_indice_camera = indice
+		_gesto.comecar(posicao, _agora())
+	else:
+		_dedos_ignorados[indice] = true
+
+
+func _terminar_dedo(indice: int) -> void:
+	if _dedos_ignorados.erase(indice):
+		return
+	if _botao_por_dedo.has(indice):
+		var botao: Button = _botao_por_dedo[indice]
+		_botao_por_dedo.erase(indice)
+		_soltar_botao(botao)
+	elif indice == _indice_joystick:
+		_indice_joystick = -1
+		_soltar_joystick()
+	elif indice == _indice_camera:
+		_indice_camera = -1
+		var segurava := _gesto.segurando
+		if _gesto.terminar(_agora()):
+			_tocar_no_mundo()
+		if segurava:
+			_soltar("quebrar")
 
 
 func _ao_arrastar(event: InputEventScreenDrag) -> void:
-	if event.index == _indice_toque_joystick:
-		_atualizar_joystick(event.position)
-	elif event.index == _indice_toque_olhar:
-		_garantir_jogador()
+	if event.index == _indice_joystick:
+		_mover_joystick(event.position)
+	elif event.index == _indice_camera:
+		_gesto.mover(event.position)
+		_garantir_referencias()
 		if _jogador != null:
-			_jogador.girar_camera(event.relative.x, event.relative.y, SENSIBILIDADE_ARRASTO)
+			var dy := -event.relative.y if ControlesToque.inverter_y else event.relative.y
+			_jogador.girar_camera(event.relative.x, dy, ControlesToque.sensibilidade)
 
 
-func _atualizar_joystick(posicao_toque: Vector2) -> void:
-	var offset := posicao_toque - _centro_joystick
-	var direcao := VirtualJoystickMath.direcao_normalizada(offset, RAIO_JOYSTICK)
-	var limitado := direcao * RAIO_JOYSTICK
-	_joystick_alca.position = limitado - _joystick_alca.size / 2.0
+func _botao_em(posicao: Vector2) -> Button:
+	for botao: Button in botoes():
+		if botao.visible and botao.get_global_rect().grow(FOLGA_TOQUE_PX).has_point(posicao):
+			return botao if not botao.disabled else null
+	return null
+
+
+func _tocar_no_mundo() -> void:
+	var acao := _jogador.acao_contextual() if _jogador != null else ""
+	_pulso("colocar" if ACOES_DE_COLOCAR.has(acao) else "interagir")
+
+
+## --- Joystick --------------------------------------------------------------
+
+
+func _na_area_do_joystick(posicao: Vector2) -> bool:
+	if ControlesToque.modo == "flutuante":
+		return (_layout["zona_joystick"] as Rect2).has_point(posicao)
+	var base: Rect2 = _layout["joystick"]
+	return posicao.distance_to(base.get_center()) <= base.size.x * 0.8
+
+
+func _comecar_joystick(indice: int, posicao: Vector2) -> void:
+	_indice_joystick = indice
+	_centro_joystick = posicao
+	if ControlesToque.modo != "flutuante":
+		_centro_joystick = (_layout["joystick"] as Rect2).get_center()
+	_joystick.ativo = true
+	_joystick.position = _centro_joystick
+	_mover_joystick(posicao)
+
+
+func _mover_joystick(posicao: Vector2) -> void:
+	var raio: float = _layout["raio"]
+	var bruto := VirtualJoystickMath.direcao_normalizada(posicao - _centro_joystick, raio)
+	var direcao := VirtualJoystickMath.com_zona_morta(bruto, ZONA_MORTA)
+	if ControlesToque.modo == "dpad":
+		direcao = VirtualJoystickMath.para_dpad(direcao)
+	_joystick.alca = bruto * raio
+	_joystick.direcao = direcao
+	_joystick.queue_redraw()
 	_aplicar_forcas(direcao)
 
 
 func _soltar_joystick() -> void:
-	$Joystick.visible = false
+	## Parado o joystick fica fraco no lugar padrão, mostrando onde mexer.
+	_joystick.ativo = false
+	_joystick.alca = Vector2.ZERO
+	_joystick.direcao = Vector2.ZERO
+	if not _layout.is_empty():
+		_joystick.position = (_layout["joystick"] as Rect2).get_center()
+	_joystick.queue_redraw()
 	_aplicar_forcas(Vector2.ZERO)
 
 
 func _aplicar_forcas(direcao: Vector2) -> void:
+	_frente = maxf(0.0, -direcao.y)
 	var forcas := VirtualJoystickMath.forcas_dos_eixos(direcao)
 	for acao: String in forcas:
 		var forca: float = forcas[acao]
-		if forca > 0.05:
+		if forca > LIMIAR_EIXO:
 			Input.action_press(acao, forca)
+			_seguradas[acao] = true
 		else:
-			Input.action_release(acao)
+			_soltar(acao)
 
 
-func _criar_botoes_de_poder() -> void:
-	## Fileira acima das ações: Subir (1 toque pula, 2 toques voa), Descer
-	## (agacha; voando, pousa) e o turbo (acelera e volta ao normal). Os
-	## poderes são temporários e gastam uma barra de carga (ver Poderes).
-	## Texto em vez de ▲ ▼: a fonte padrão não tem esses símbolos (ADR-050).
-	_poderes_ui = HBoxContainer.new()
-	_poderes_ui.name = "Poderes"
-	_poderes_ui.add_theme_constant_override("separation", int(ESPACO))
-	_poderes_ui.visible = _tem_toque
-	add_child(_poderes_ui)
-	var cima := _novo_botao_de_poder("Subir", "BotaoCima")
-	var baixo := _novo_botao_de_poder("Descer", "BotaoBaixo")
-	var turbo := _novo_botao_de_poder("»", "BotaoTurbo")
-	_poderes_ui.add_child(cima)
-	_poderes_ui.add_child(baixo)
-	_poderes_ui.add_child(turbo)
-	cima.button_down.connect(_ao_apertar_cima)
-	cima.button_up.connect(_ao_soltar_cima)
-	baixo.button_down.connect(_ao_apertar_baixo)
-	baixo.button_up.connect(Input.action_release.bind("agachar"))
-	turbo.button_down.connect(_ao_apertar_turbo)
+## --- Botões ----------------------------------------------------------------
 
 
-func _novo_botao_de_poder(texto: String, nome: String) -> Button:
-	var botao := Button.new()
-	botao.name = nome
-	botao.text = texto
-	botao.custom_minimum_size = Vector2(70, 70)
-	botao.focus_mode = Control.FOCUS_NONE
-	botao.modulate = Color(1, 1, 1, 0.85)
-	return botao
+func _apertar(botao: Button) -> void:
+	botao.button_pressed = true
+	_vibrar(12)
+	match botao:
+		_botao_pular:
+			_apertar_pular()
+		_botao_acao:
+			_apertar_acao()
+		_botao_descer:
+			if ModoCriativo.ativo():
+				_segurar("agachar")
+			elif _jogador != null:
+				_jogador.poderes.tocar_baixo()  ## Aventura: pousa
+		_botao_mochila:
+			_evento("inventario")
+		_botao_menu:
+			abrir_menu()
+		_botao_pausa:
+			_evento("pausar")
 
 
-func _ao_apertar_cima() -> void:
-	_garantir_jogador()
-	var jogador := _jogador as Player
-	if jogador == null:
-		return
-	var agora: float = Time.get_ticks_msec() / 1000.0
-	if jogador.poderes.tocar_cima(agora) == "pulo":
-		Input.action_press("pular", 1.0)
+func _soltar_botao(botao: Button) -> void:
+	botao.button_pressed = false
+	match botao:
+		_botao_pular:
+			_soltar("pular")
+			if _jogador != null:
+				_jogador.poderes.soltar_cima()
+		_botao_acao:
+			_soltar("quebrar")
+		_botao_descer:
+			_soltar("agachar")
 
 
-func _ao_soltar_cima() -> void:
-	Input.action_release("pular")
-	_garantir_jogador()
-	var jogador := _jogador as Player
-	if jogador != null:
-		jogador.poderes.soltar_cima()
+func _apertar_pular() -> void:
+	var agora := _agora()
+	if ModoCriativo.ativo():
+		if agora - _ultimo_pulo_seg <= JANELA_DUPLO_PULO_SEG:
+			_pulso("voar")
+			_ultimo_pulo_seg = -100.0
+		else:
+			_ultimo_pulo_seg = agora
+		_segurar("pular")
+	elif _jogador != null and _jogador.poderes.voando:
+		_jogador.poderes.tocar_cima(agora)  ## voo da Aventura: segurar sobe
+	else:
+		_segurar("pular")
 
 
-func _ao_apertar_baixo() -> void:
-	_garantir_jogador()
-	var jogador := _jogador as Player
-	if jogador != null and jogador.poderes.tocar_baixo() == "agachar":
-		Input.action_press("agachar", 1.0)
+func _apertar_acao() -> void:
+	match _acao_atual:
+		"":
+			return
+		"quebrar":
+			_segurar("quebrar")
+		"comer":
+			_pulso("comer")
+		_:
+			_pulso("interagir")
 
 
-func _ao_apertar_turbo() -> void:
-	_garantir_jogador()
-	var jogador := _jogador as Player
-	if jogador != null:
-		jogador.poderes.alternar_turbo()
+func abrir_menu() -> void:
+	_soltar_tudo()
+	var itens: Array[Dictionary] = [
+		{"texto": "Equipe", "acao": _equipe.abrir},
+		{"texto": "Caderno", "acao": _evento.bind("caderno")},
+		{"texto": "Mochila", "acao": _evento.bind("inventario")},
+		{"texto": "Ginásios", "acao": _evento.bind("ginasios")},
+		{"texto": "Mapa", "acao": _alternar_mapa},
+		{"texto": "Controles", "acao": _tela_controles.abrir},
+	]
+	if not ModoCriativo.ativo():
+		itens.append({"texto": "Voar", "acao": _ativar_voo})
+		itens.append({"texto": "Turbo", "acao": _alternar_turbo})
+	_menu.abrir(itens)
+
+
+func _alternar_mapa() -> void:
+	_garantir_referencias()
+	if _hud != null:
+		_hud.alternar_mapa()
+
+
+func _ativar_voo() -> void:
+	_garantir_referencias()
+	if _jogador != null and not _jogador.poderes.ativar_voo():
+		EventBus.aviso.emit("Poder sem carga: descanse um pouco")
+
+
+func _alternar_turbo() -> void:
+	_garantir_referencias()
+	if _jogador != null:
+		_jogador.poderes.alternar_turbo()
+
+
+## --- Ações -----------------------------------------------------------------
+
+
+func _segurar(acao: String) -> void:
+	Input.action_press(acao, 1.0)
+	_seguradas[acao] = true
+
+
+func _soltar(acao: String) -> void:
+	if _seguradas.erase(acao):
+		Input.action_release(acao)
+
+
+func _pulso(acao: String) -> void:
+	Input.action_press(acao, 1.0)
+	_pulsos[acao] = QUADROS_PULSO
+
+
+## Ações lidas por evento (_unhandled_input das telas) precisam de um
+## InputEventAction: Input.action_press não gera evento.
+func _evento(acao: String) -> void:
+	for pressionado: bool in [true, false]:
+		var evento := InputEventAction.new()
+		evento.action = acao
+		evento.pressed = pressionado
+		evento.strength = 1.0
+		Input.parse_input_event(evento)
+
+
+func _soltar_tudo() -> void:
+	for acao: String in _seguradas.keys() + _pulsos.keys():
+		Input.action_release(acao)
+	_seguradas.clear()
+	_pulsos.clear()
+	_indice_joystick = -1
+	_indice_camera = -1
+	_gesto = GestoMundo.new()
+	_corrida.zerar()
+	_botao_por_dedo.clear()
+	_dedos_ignorados.clear()
+	for botao: Button in botoes():
+		botao.button_pressed = false
+	if is_instance_valid(_jogador):
+		_jogador.poderes.soltar_cima()
+	if _joystick != null:
+		_soltar_joystick()
+
+
+func _notification(what: int) -> void:
+	## Aba escondida, app em segundo plano ou outra janela na frente: nada fica
+	## preso e o jogo pausa (volta pelo Continuar).
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		var pausar := _jogando()
+		_soltar_tudo()
+		if pausar:
+			_evento("pausar")
+
+
+func _vibrar(ms: int) -> void:
+	if _tem_toque and ControlesToque.vibracao:
+		Input.vibrate_handheld(ms)
+
+
+func _ao_quebrar_bloco(_pos: Vector3i, _id: int) -> void:
+	if _jogando():
+		_vibrar(30)

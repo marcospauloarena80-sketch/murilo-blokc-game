@@ -38,6 +38,13 @@ func tocar_cima(agora_seg: float) -> String:
 	return "pulo"
 
 
+## Liga o voo direto (menu do toque na Aventura, ADR-051); devolve se está voando.
+func ativar_voo() -> bool:
+	if not voando and _pode_ativar():
+		voando = true
+	return voando
+
+
 func soltar_cima() -> void:
 	subindo = false
 

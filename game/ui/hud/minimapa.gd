@@ -4,7 +4,8 @@ extends TextureRect
 ## 1 pixel = 2 blocos, centrada no jogador, norte para cima. Cor = cor do bloco
 ## de topo da coluna; água azul, fora do mundo preto, chunk não carregado cinza.
 ## Recalculada a cada 0,5 s em fatias de poucas linhas por quadro (nunca os
-## 4096 get_block de uma vez). Tecla M alterna entre 160 e 320 px.
+## 4096 get_block de uma vez). Tecla M alterna entre 160 e 320 px; no toque o
+## Hud usa lados menores (configurar) e o toque no mapa alterna (ADR-051).
 ## A cor de cada coluna fica guardada até o chunk dela ser remontado: sem isso
 ## cada passada varria a coluna inteira de novo (4 quadros de 65 a 85 ms a cada
 ## 0,5 s na Web, medido na Missão 3).
@@ -18,7 +19,8 @@ const TAMANHO_GRANDE: float = 320.0
 const MARGEM: float = 16.0
 const COR_AGUA := Color8(51, 102, 217)
 const COR_FORA := Color.BLACK
-const COR_NAO_CARREGADO := Color8(90, 90, 90)
+## Escuro como o fundo dos painéis: o cinza parecia um buraco no mapa (ADR-051).
+const COR_NAO_CARREGADO := Color8(22, 28, 42)
 const COR_JOGADOR := Color.WHITE
 const COR_CAMA := Color8(230, 25, 25)
 const COR_VILAREJO := Color(1.0, 0.8, 0.2)
@@ -28,6 +30,9 @@ const CENTRO_VILAREJO := Vector2i(64, 64)
 ## Posição (x, z) em blocos do centro do mapa; Vector2i(-1, -1) = seguir o jogador.
 var centro_forcado: Vector2i = Vector2i(-1, -1)
 var direcao: Vector2 = Vector2(0, -1)
+var lado_pequeno: float = TAMANHO_PEQUENO
+var lado_grande: float = TAMANHO_GRANDE
+var margem: float = MARGEM
 
 var _imagem: Image
 var _textura: ImageTexture
@@ -96,16 +101,27 @@ func alternar_tamanho() -> void:
 
 
 func tamanho_atual() -> float:
-	return TAMANHO_GRANDE if _grande else TAMANHO_PEQUENO
+	return lado_grande if _grande else lado_pequeno
+
+
+func grande() -> bool:
+	return _grande
+
+
+func configurar(pequeno: float, maior: float, nova_margem: float) -> void:
+	lado_pequeno = pequeno
+	lado_grande = maior
+	margem = nova_margem
+	_aplicar_tamanho()
 
 
 func _aplicar_tamanho() -> void:
 	var lado := tamanho_atual()
 	set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	offset_left = -(lado + MARGEM)
-	offset_right = -MARGEM
-	offset_top = MARGEM
-	offset_bottom = MARGEM + lado
+	offset_left = -(lado + margem)
+	offset_right = -margem
+	offset_top = margem
+	offset_bottom = margem + lado
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -114,7 +130,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	visible = GameState.current_state == GameState.State.PLAYING
+	## Só depois da área inicial pronta: antes era um quadrado vazio sobre o mundo.
+	var pronto := _chunk_manager == null or _chunk_manager.area_pronta
+	visible = GameState.current_state == GameState.State.PLAYING and pronto
 	if not visible:
 		return
 	if _linha < LADO_TEXTURA:

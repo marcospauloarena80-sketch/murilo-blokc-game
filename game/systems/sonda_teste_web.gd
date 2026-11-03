@@ -137,7 +137,17 @@ func _estado(_args: Array) -> void:
 			"quebrar": Input.is_action_pressed("quebrar"),
 			"frente": Input.is_action_pressed("mover_frente"),
 			"pular": Input.is_action_pressed("pular"),
+			"correr": Input.is_action_pressed("correr"),
+			"agachar": Input.is_action_pressed("agachar"),
 		}
+		## Controles de toque (ADR-051): olhar, voo, botão contextual e anel de quebra.
+		dados["yaw"] = snappedf(jogador.rotation.y, 0.001)
+		dados["pitch"] = snappedf(jogador.camera_pivot.rotation.x, 0.001)
+		dados["voando"] = jogador.poderes.voando
+		dados["acao_contextual"] = jogador.acao_contextual()
+		dados["fracao_quebra"] = snappedf(jogador.fracao_quebra(), 0.01)
+		dados["hotbar_selecionado"] = GameState.hotbar_selecionado
+		dados["telas"] = GameState.telas_abertas
 		var mira := jogador._raycast_mira()
 		if mira.is_empty():
 			dados["mira"] = "nada"

@@ -4,6 +4,10 @@ extends CanvasLayer
 ## (reaproveita GameState.PAUSED) enquanto aberta. Ver docs/02-ARQUITETURA.md §4.5.
 
 const LADO_ICONE_RECEITA: int = 20
+const MARGEM_TOQUE: float = 8.0
+
+## Só testes: finge tela de toque no ambiente headless.
+var forcar_toque: bool = false
 
 var _botoes_mochila: Array[Button] = []
 var _slots_mochila: Array[SlotItem] = []
@@ -31,6 +35,8 @@ func _ready() -> void:
 
 	_botao_fechar.pressed.connect(_fechar)
 	_criar_organizacao()
+	if _toque():
+		_preparar_toque()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -45,6 +51,8 @@ func _abrir() -> void:
 	_aberto = true
 	visible = true
 	GameState.abrir_tela("inventario")
+	if _toque():
+		_caber_na_tela()
 	_atualizar()
 
 
@@ -72,6 +80,54 @@ func _criar_organizacao() -> void:
 	_grid_mochila.get_parent().move_child(_info, organizar.get_index() + 1)
 	for i in range(_botoes_mochila.size()):
 		_botoes_mochila[i].mouse_entered.connect(_mostrar_info.bind(i))
+
+
+func _toque() -> bool:
+	return forcar_toque or DisplayServer.is_touchscreen_available()
+
+
+## Celular (ADR-051): a lista de receitas passava da tela e escondia o Fechar.
+## No toque a mochila e as receitas rolam juntas dentro do painel, que se
+## ajusta à tela, e o Fechar fica sempre embaixo; o desktop não muda.
+func _preparar_toque() -> void:
+	var vbox := _botao_fechar.get_parent()
+	var rolagem := ScrollContainer.new()
+	rolagem.name = "RolagemReceitas"
+	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rolagem.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var conteudo := VBoxContainer.new()
+	conteudo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	conteudo.add_theme_constant_override("separation", 8)
+	rolagem.add_child(conteudo)
+	for filho: Node in vbox.get_children():
+		if filho != _botao_fechar:
+			filho.reparent(conteudo)
+	vbox.add_child(rolagem)
+	vbox.move_child(rolagem, 0)
+	for linha: Node in _lista_receitas.get_children():
+		var rotulo: Label = linha.get_child(1)
+		rotulo.custom_minimum_size = Vector2.ZERO
+		rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var titulo: Label = conteudo.get_node("TituloMochila")
+	titulo.text = "Mochila (toque pra levar pra hotbar)"
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	(conteudo.get_node("BotaoOrganizar") as Button).text = "Organizar mochila"
+	_info.text = "Toque num item para levar para a barra."
+	_botao_fechar.custom_minimum_size = Vector2(0, 48)
+	get_viewport().size_changed.connect(_caber_na_tela)
+
+
+func _caber_na_tela() -> void:
+	var tela := get_viewport().get_visible_rect().size
+	var painel: Control = $Control/Painel
+	var largura := minf(440.0, tela.x - 2.0 * MARGEM_TOQUE)
+	var altura := tela.y - 2.0 * MARGEM_TOQUE
+	painel.offset_left = -largura / 2.0
+	painel.offset_right = largura / 2.0
+	painel.offset_top = -altura / 2.0
+	painel.offset_bottom = altura / 2.0
+	## Bordas do painel e barra de rolagem ~72; cada coluna 56 + 4 de separação.
+	_grid_mochila.columns = clampi(int((largura - 72.0 + 4.0) / 60.0), 3, 6)
 
 
 func organizar_mochila() -> void:

@@ -39,6 +39,8 @@ const ALTURA_LIMITE_QUEDA: float = -20.0
 ## Centro da cápsula (altura 1.9) fica 0.95 acima dos pés; o topo do bloco de
 ## superfície está em y+1. Margem pequena pra não nascer dentro do chão.
 const ALTURA_ACIMA_DO_BLOCO: float = 2.0
+## Botão contextual do toque (acao_contextual) para blocos especiais.
+const ACAO_POR_TIPO_ESPECIAL: Dictionary = {"cama": "dormir", "bau": "abrir", "porta": "porta"}
 const AVISO_GINASIO: String = "As paredes do ginásio são protegidas: siga pelas portas."
 const PITCH_INICIAL_CAMERA: float = -0.35
 ## Câmera abre um pouco ao correr (Ciclo 5): sensação de velocidade sem enjoar.
@@ -72,6 +74,9 @@ var _y_inicio_queda: float = 0.0
 var _tempo_desde_ataque: float = INTERVALO_ATAQUE_SEG
 var _altura_base_camera: float = 0.0
 var _avisou_tier: bool = false  ## evita repetir o aviso de tier a cada quadro
+## Alvo da mira guardado para o botão contextual do toque (acao_contextual).
+var _bloco_alvo: Vector3i = Vector3i(0, -999, 0)
+var _criatura_alvo: Creature
 
 ## Atalhos pros materiais do CorpoBlocos (o criador de personagem lê a camisa).
 var _mat_pele: StandardMaterial3D
@@ -552,6 +557,7 @@ func _processar_mira_e_interacao(delta: float) -> void:
 		_outline.visible = false
 		_progresso_quebra = 0.0
 		var especie := (colisor as Creature).especie
+		_criatura_alvo = colisor as Creature
 		alvo_tipo = "criatura"
 		alvo_mirado = especie.nome if especie != null else ""
 		if Input.is_action_just_pressed("quebrar") and _tempo_desde_ataque >= INTERVALO_ATAQUE_SEG:
@@ -584,6 +590,7 @@ func _processar_mira_e_interacao(delta: float) -> void:
 	var def_bloco := BlockRegistry.get_block(_chunk_manager.get_block(bloco_mirado))
 	alvo_tipo = "bloco"
 	alvo_mirado = def_bloco.nome if def_bloco != null else ""
+	_bloco_alvo = bloco_mirado
 
 	_outline.visible = true
 	_outline.global_position = Vector3(bloco_mirado) + Vector3(0.5, 0.5, 0.5)
@@ -693,6 +700,13 @@ func _tentar_arar(celula: Vector3i, id_alvo: int) -> bool:
 	## Enxada na mão (ItemDef.pode_arar): grama ou terra vira terra arada, desde
 	## que nada sólido esteja em cima. É obra do jogador mas não "bloco colocado":
 	## usa a troca sem evento, então não conta pra missão de construir.
+	if not _pode_arar(celula, id_alvo):
+		return false
+	_chunk_manager.trocar_bloco_sem_evento(celula, TERRA_ARADA_ID)
+	return true
+
+
+func _pode_arar(celula: Vector3i, id_alvo: int) -> bool:
 	if id_alvo != GRAMA_ID and id_alvo != TERRA_ID:
 		return false
 	var item_id: String = GameState.inventario_hotbar.get_item_id(GameState.hotbar_selecionado)
@@ -700,10 +714,54 @@ func _tentar_arar(celula: Vector3i, id_alvo: int) -> bool:
 	if def_item == null or not def_item.pode_arar:
 		return false
 	var acima := _chunk_manager.get_block(celula + Vector3i.UP)
-	if acima != BlockRegistry.AR_ID and not BlockRegistry.e_cruz(acima):
-		return false
-	_chunk_manager.trocar_bloco_sem_evento(celula, TERRA_ARADA_ID)
-	return true
+	return acima == BlockRegistry.AR_ID or BlockRegistry.e_cruz(acima)
+
+
+## O que o botão contextual do toque faz com o alvo da mira (ADR-051): "falar",
+## "batalhar", "ver", "abrir", "porta", "dormir", "arar", "comer", "quebrar" ou
+## "" (nada). Mesmas regras de E, Q e R no teclado; só uma ação por vez.
+func acao_contextual() -> String:
+	match alvo_tipo:
+		"npc":
+			return "falar"
+		"companheiro":
+			return "ver"
+		"criatura":
+			var animal := (
+				is_instance_valid(_criatura_alvo)
+				and _criatura_alvo.especie != null
+				and _criatura_alvo.especie.eh_animal
+			)
+			return "ver" if animal else "batalhar"
+		"bloco":
+			return _acao_no_bloco()
+	return "comer" if _pode_comer() else ""
+
+
+func _acao_no_bloco() -> String:
+	var id := _chunk_manager.get_block(_bloco_alvo) if _chunk_manager != null else 0
+	var def := BlockRegistry.get_block(id)
+	if def != null and ACAO_POR_TIPO_ESPECIAL.has(def.tipo_especial):
+		return ACAO_POR_TIPO_ESPECIAL[def.tipo_especial]
+	if _pode_arar(_bloco_alvo, id):
+		return "arar"
+	return "comer" if _pode_comer() else "quebrar"
+
+
+func _pode_comer() -> bool:
+	var item_id: String = GameState.inventario_hotbar.get_item_id(GameState.hotbar_selecionado)
+	var def := ItemRegistry.get_item(item_id) if item_id != "" else null
+	return def != null and def.eh_comida and GameState.fome_atual < GameState.fome_maxima
+
+
+## Quanto do bloco mirado já foi quebrado (0 a 1), para o anel na mira.
+func fracao_quebra() -> float:
+	if _progresso_quebra <= 0.0 or _chunk_manager == null:
+		return 0.0
+	var def := BlockRegistry.get_block(_chunk_manager.get_block(_bloco_em_quebra))
+	if def == null or def.dureza <= 0.0:
+		return 0.0
+	return clampf(_progresso_quebra / def.dureza, 0.0, 1.0)
 
 
 func _celula_invade_o_corpo(celula: Vector3i) -> bool:

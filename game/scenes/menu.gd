@@ -73,6 +73,7 @@ func _ready() -> void:
 	## limpo e a câmera olha pro centro do mundo. Continuar religa a flag.
 	GameState.veio_de_continuar = false
 	Opcoes.carregar()
+	ControlesToque.carregar()
 	Opcoes.aplicar()
 	SaveManager.modo_criativo = false
 	_botao_continuar.disabled = not SaveManager.existe_save_aventura()
@@ -399,9 +400,11 @@ func _ao_criativo() -> void:
 		)
 	else:
 		opcoes.append({"texto": "Começar um mundo Criativo", "acao": novo_criativo})
+	## No toque o voo é pelo pulo duplo, não pela tecla F (ADR-051).
+	var voo := "toque 2 vezes em Pular" if DisplayServer.is_touchscreen_available() else "tecla F"
 	mostrar_escolhas(
 		(
-			"Modo Criativo: blocos sem fim, voo (tecla F), sem fome. Os ginásios "
+			"Modo Criativo: blocos sem fim, voo (%s), sem fome. Os ginásios " % voo
 			+ "liberados na Aventura podem ser desafiados como treino."
 		),
 		opcoes

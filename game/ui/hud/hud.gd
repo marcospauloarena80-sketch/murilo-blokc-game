@@ -7,6 +7,10 @@ extends CanvasLayer
 ## Ciclo 6 (6C): vida em corações, fome em maçãs, energia numa barra fina,
 ## cartão de objetivo que pulsa ao progredir e dicas de controle nos primeiros
 ## segundos; tudo criado em código, sem assets de terceiros.
+## ADR-051 (toque estilo Bedrock): com tela de toque o layout vem de LayoutToque
+## (o mesmo dos TouchControls), a hotbar, o minimapa e o objetivo respondem ao
+## toque (tocar), o anel na mira mostra a quebra e uma tela cobre o mundo
+## enquanto a área inicial é gerada.
 
 const TAMANHO_SLOT := Vector2(44, 44)
 const COR_SLOT_VAZIO := Color(0.15, 0.15, 0.15, 0.6)
@@ -86,6 +90,8 @@ const DICAS_CONTROLES: Dictionary = {
 
 ## Só pra teste: força o layout "com tela de toque" (como TouchControls).
 var forcar_toque: bool = false
+## Objetivo recolhido (só o título) por toque no cartão.
+var objetivo_recolhido: bool = false
 
 var _botoes: Array[Button] = []
 ## Ícone + quantidade de cada slot (Ciclo 6, 6B); antes o slot era um botão
@@ -125,6 +131,10 @@ var _tween_cartao: Tween
 ## Dicas de controle (6C): textos ainda não dispensados, na ordem de DICAS_CONTROLES.
 var _label_dicas: Label
 var _dicas_pendentes: Array[String] = []
+var _minimapa: Minimapa
+var _anel_quebra: AnelQuebra
+var _tela_carregando: ColorRect
+var _versao_toque: int = -1
 
 @onready var _hotbar: HBoxContainer = $Control/HotbarContainer
 @onready var _barra_vida: ProgressBar = $Control/BarraVida
@@ -169,6 +179,11 @@ func _ready() -> void:
 	_label_alvo.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_label_alvo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label_alvo.visible = false
+	_anel_quebra = AnelQuebra.new()
+	$Control.add_child(_anel_quebra)
+	_anel_quebra.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_criar_tela_carregando()
+	add_to_group("hud")
 	_arrumar_largura()
 	get_viewport().size_changed.connect(_arrumar_largura)
 	EventBus.item_collected.connect(_ao_coletar_item)
@@ -329,17 +344,19 @@ static func altura_base(largura: float) -> float:
 ## fome lado a lado (532 px) não cabem: a fome sobe para cima dos corações. O
 ## cartão de objetivo quebra linha para não ficar embaixo do minimapa.
 func _arrumar_largura() -> void:
+	_versao_toque = ControlesToque.versao
 	var tela := get_viewport().get_visible_rect().size
-	var toque := forcar_toque or DisplayServer.is_touchscreen_available()
-	var reserva := TouchControls.medidas(tela).y if toque else 0.0
-	var estreita := tela.x - reserva < LARGURA_ESTREITA
-	var dx := -reserva / 2.0
+	if _toque():
+		_arrumar_toque(tela)
+		return
+	var estreita := tela.x < LARGURA_ESTREITA
+	var dx := 0.0
 	var coracoes: Control = _coracoes[0].get_parent()
 	var fome: Control = _macas[0].get_parent()
 	var subida := 28.0 if estreita else 0.0
 	## Slots encolhem só quando os 8 de 44 px não cabem (celular de 375 px).
 	## 8 slots + 7 separações de 6 px, com 8 px de folga de cada lado.
-	var slot := minf(TAMANHO_SLOT.x, floorf((tela.x - reserva - 16.0 - 42.0) / 8.0))
+	var slot := minf(TAMANHO_SLOT.x, floorf((tela.x - 16.0 - 42.0) / 8.0))
 	for botao: Button in _botoes:
 		botao.custom_minimum_size = Vector2(slot, slot)
 	var meia := 200.0 if slot >= TAMANHO_SLOT.x else 4.0 * slot + 21.0
@@ -361,8 +378,6 @@ func _arrumar_largura() -> void:
 	_barra_poder.offset_bottom = -107.0 - subida
 	if estreita:
 		_posicionar_moedas(dx, Rect2(0.0, -166.0, 129.0, 26.0), HORIZONTAL_ALIGNMENT_RIGHT)
-	elif toque:
-		_posicionar_moedas(dx, Rect2(110.0, -128.0, 156.0, 26.0), HORIZONTAL_ALIGNMENT_RIGHT)
 	else:
 		_posicionar_moedas(dx, Rect2(276.0, -94.0, 144.0, 26.0), HORIZONTAL_ALIGNMENT_LEFT)
 	var texto := 0.0
@@ -373,6 +388,55 @@ func _arrumar_largura() -> void:
 	)
 	_label_descricao_cartao.custom_minimum_size.x = texto
 	_barra_cartao.custom_minimum_size.x = texto if texto > 0.0 else 220.0
+
+
+## Layout do toque (ADR-051): as mesmas contas dos TouchControls, então nada se
+## cobre. Ícones menores numa faixa fina, minimapa compacto e objetivo estreito.
+func _arrumar_toque(tela: Vector2) -> void:
+	var r := LayoutToque.calcular(tela, ControlesToque.tamanho, ControlesToque.mao_esquerda)
+	var slot: float = r["slot"]
+	var icone: float = r["icone"]
+	for botao: Button in _botoes:
+		botao.custom_minimum_size = Vector2(slot, slot)
+	_hotbar.add_theme_constant_override("separation", int(LayoutToque.SEPARACAO_SLOT))
+	_colocar(_hotbar, r["hotbar"])
+	var faixa: Rect2 = r["faixa"]
+	var largura_fileira := (faixa.size.x - 12.0) / 2.0
+	var fileiras: Array[Control] = [_coracoes[0].get_parent(), _macas[0].get_parent()]
+	for i in range(2):
+		fileiras[i].add_theme_constant_override("separation", int(LayoutToque.SEPARACAO_ICONE))
+		for icone_no: Control in fileiras[i].get_children():
+			icone_no.custom_minimum_size = Vector2(icone, icone)
+		var x := faixa.position.x + i * (largura_fileira + 12.0)
+		_colocar(fileiras[i], Rect2(x, faixa.position.y, largura_fileira, icone))
+	var barras: Rect2 = r["barras"]
+	_colocar(_barra_poder, Rect2(barras.position, Vector2(barras.size.x, 4.0)))
+	_colocar(_barra_energia, Rect2(barras.position + Vector2(0, 8), Vector2(barras.size.x, 6.0)))
+	_label_moedas.add_theme_font_size_override("font_size", 14)
+	_label_moedas.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_colocar(_label_moedas, r["moedas"])
+	var mapa: Rect2 = r["minimapa"]
+	_minimapa.configurar(mapa.size.x, r["minimapa_grande"], r["margem"])
+	var objetivo: Rect2 = r["objetivo"]
+	_cartao_objetivo.position = objetivo.position
+	_label_titulo_cartao.add_theme_font_size_override("font_size", 16)
+	_label_descricao_cartao.add_theme_font_size_override("font_size", 13)
+	_label_descricao_cartao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label_descricao_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
+	_label_titulo_cartao.clip_text = true
+	_label_titulo_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
+	_barra_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
+	_cartao_objetivo.reset_size()
+
+
+func _colocar(no: Control, ret: Rect2) -> void:
+	no.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	no.grow_horizontal = Control.GROW_DIRECTION_END
+	no.grow_vertical = Control.GROW_DIRECTION_END
+	no.offset_left = ret.position.x
+	no.offset_top = ret.position.y
+	no.offset_right = ret.end.x
+	no.offset_bottom = ret.end.y
 
 
 ## Retângulo em offsets a partir do centro de baixo da tela.
@@ -435,11 +499,15 @@ func _atualizar_cartao_objetivo() -> void:
 	## Reaproveita texto_objetivo(): "Objetivo: descrição (n/m)" ou a dica da
 	## Lina sem missão; vazio quando não há nada a mostrar.
 	var quest := GameState.quest_atual()
-	var texto := texto_objetivo().trim_prefix("Objetivo: ")
+	var texto := texto_objetivo(_toque()).trim_prefix("Objetivo: ")
 	_cartao_objetivo.visible = texto != ""
 	_label_titulo_cartao.text = quest.nome if quest != null else "Objetivo"
 	_label_descricao_cartao.text = texto
-	_barra_cartao.visible = quest != null
+	_barra_cartao.visible = quest != null and not objetivo_recolhido
+	_label_descricao_cartao.visible = not objetivo_recolhido
+	if objetivo_recolhido and quest != null:
+		var feito_titulo: int = mini(GameState.progresso_quest_atual, quest.quantidade_alvo)
+		_label_titulo_cartao.text = "%s (%d/%d)" % [quest.nome, feito_titulo, quest.quantidade_alvo]
 	var feito := -1
 	if quest != null:
 		feito = mini(GameState.progresso_quest_atual, quest.quantidade_alvo)
@@ -480,7 +548,56 @@ func _criar_toast() -> void:
 
 
 func _criar_minimapa() -> void:
-	$Control.add_child(Minimapa.new())
+	_minimapa = Minimapa.new()
+	$Control.add_child(_minimapa)
+
+
+## Cobre o mundo enquanto a área inicial é gerada (ADR-051): antes só um texto
+## "Gerando mundo..." ficava por cima do terreno pela metade.
+func _criar_tela_carregando() -> void:
+	_tela_carregando = ColorRect.new()
+	_tela_carregando.name = "TelaCarregando"
+	_tela_carregando.color = Color(0.05, 0.07, 0.12)
+	_tela_carregando.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$Control.add_child(_tela_carregando)
+	_tela_carregando.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_tela_carregando.visible = false
+	$Control.move_child(_label_carregando, -1)
+	_label_carregando.set_anchors_preset(Control.PRESET_CENTER)
+	_label_carregando.offset_left = -150
+	_label_carregando.offset_right = 150
+	_label_carregando.offset_top = -15
+	_label_carregando.offset_bottom = 15
+	_label_carregando.add_theme_color_override("font_color", COR_BORDA_PAINEL)
+
+
+func _toque() -> bool:
+	return forcar_toque or DisplayServer.is_touchscreen_available()
+
+
+## Toque de tela sobre peças do HUD (ADR-051), chamado pelos TouchControls: slot
+## da hotbar seleciona, minimapa alterna o tamanho e o objetivo recolhe/abre.
+## Devolve se o toque era de uma delas (aí não vira joystick nem câmera).
+func tocar(posicao: Vector2) -> bool:
+	if not visible:
+		return false
+	for i in range(_botoes.size()):
+		if _botoes[i].is_visible_in_tree() and _botoes[i].get_global_rect().has_point(posicao):
+			GameState.hotbar_selecionado = i
+			return true
+	if _minimapa.visible and _minimapa.get_global_rect().has_point(posicao):
+		alternar_mapa()
+		return true
+	if _cartao_objetivo.visible and _cartao_objetivo.get_global_rect().has_point(posicao):
+		objetivo_recolhido = not objetivo_recolhido
+		_atualizar_cartao_objetivo()  ## esconde antes, senão o cartão não encolhe
+		_cartao_objetivo.reset_size()
+		return true
+	return false
+
+
+func alternar_mapa() -> void:
+	_minimapa.alternar_tamanho()
 
 
 func _criar_dicas() -> void:
@@ -513,12 +630,14 @@ func _atualizar_dicas() -> void:
 		_label_dicas.text = "\n".join(PackedStringArray(_dicas_pendentes))
 
 
-static func texto_objetivo() -> String:
+static func texto_objetivo(toque: bool = false) -> String:
 	var quest := GameState.quest_atual()
 	if quest != null:
 		var feito: int = mini(GameState.progresso_quest_atual, quest.quantidade_alvo)
 		return "Objetivo: %s (%d/%d)" % [quest.descricao, feito, quest.quantidade_alvo]
 	if GameState.quests_concluidas.is_empty():
+		if toque:
+			return "Objetivo: fale com a Professora Lina (mire nela e toque em Falar)"
 		return "Objetivo: fale com a Professora Lina (mire nela e aperte E)"
 	return ""
 
@@ -559,10 +678,15 @@ func _process(delta: float) -> void:
 	visible = GameState.current_state != GameState.State.CHARACTER_CREATION
 	if not visible:
 		return
+	if ControlesToque.versao != _versao_toque:
+		_arrumar_largura()
 	_atualizar_label_carregando()
 	## A mira só faz sentido jogando; pausado ela ficava por cima dos menus.
 	_mira.visible = GameState.current_state == GameState.State.PLAYING
 	_atualizar_label_alvo()
+	_anel_quebra.visible = _mira.visible
+	if _mira.visible and is_instance_valid(_jogador):
+		_anel_quebra.definir(_jogador.fracao_quebra())
 	_atualizar_barra_de_poder()
 	_atualizar_cartao_objetivo()
 	_atualizar_dicas()
@@ -585,8 +709,14 @@ func _atualizar_label_alvo() -> void:
 	if not is_instance_valid(_jogador):
 		_jogador = get_tree().get_first_node_in_group("player") as Player
 	var texto := ""
+	## No toque o botão de ação já diz o que fazer: sem dica de tecla, e as
+	## ajudas podem ser desligadas nos Controles de toque (ADR-051).
+	var toque := _toque()
 	if _mira.visible and _jogador != null and _jogador.alvo_mirado != "":
-		var dica: String = DICA_POR_TIPO.get(_jogador.alvo_tipo, "")
+		if toque and not ControlesToque.ajudas:
+			_label_alvo.visible = false
+			return
+		var dica: String = "" if toque else DICA_POR_TIPO.get(_jogador.alvo_tipo, "")
 		texto = _jogador.alvo_mirado if dica == "" else "%s  %s" % [_jogador.alvo_mirado, dica]
 	_label_alvo.text = texto
 	_label_alvo.visible = texto != ""
@@ -599,6 +729,7 @@ func _atualizar_label_carregando() -> void:
 	if _chunk_manager == null:
 		_chunk_manager = get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
 	_label_carregando.visible = _chunk_manager != null and not _chunk_manager.area_pronta
+	_tela_carregando.visible = _label_carregando.visible
 
 
 func _atualizar_slot(indice: int) -> void:
