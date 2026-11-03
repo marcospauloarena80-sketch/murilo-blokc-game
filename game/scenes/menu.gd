@@ -17,7 +17,7 @@ const DESCRICOES_DIFICULDADE: Dictionary = {
 
 var _angulo_orbita: float = 0.0
 ## Painel de escolhas do menu (confirmação, dificuldade, Criativo).
-var _painel: PanelContainer
+var _painel: CenterContainer
 var _botao_criativo: Button
 
 @onready var _botao_novo_jogo: Button = $VBox/BotaoNovoJogo
@@ -168,13 +168,16 @@ func continuar_criativo() -> void:
 
 func mostrar_escolhas(pergunta: String, opcoes: Array) -> void:
 	_esconder_escolhas()
-	_painel = PanelContainer.new()
+	## Tela inteira, centralizada e modal: os botões do menu atrás não recebem clique.
+	_painel = CenterContainer.new()
 	_painel.name = "PainelEscolhas"
-	_painel.set_anchors_preset(Control.PRESET_CENTER)
-	_painel.custom_minimum_size = Vector2(560, 0)
-	_painel.position = get_viewport_rect().size / 2.0 - Vector2(280, 140)
+	_painel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_painel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var caixa := PanelContainer.new()
+	caixa.custom_minimum_size = Vector2(560, 0)
+	_painel.add_child(caixa)
 	var vbox := VBoxContainer.new()
-	_painel.add_child(vbox)
+	caixa.add_child(vbox)
 	var rotulo := Label.new()
 	rotulo.text = pergunta
 	rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

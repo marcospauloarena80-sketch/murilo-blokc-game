@@ -189,8 +189,12 @@ func _mostrar_info_lider(posicao: int, tipo: String) -> void:
 
 
 func desafiar_arena(arena_id: String) -> void:
+	## O aviso aparece aqui na tela: o do HUD ficaria escondido atrás dela.
+	if GameState.equipe_cubelins.is_empty():
+		_detalhe.text = "Você ainda não tem Pokémon. Fale com a Professora Lina."
+		return
 	if not GameState.tem_cubelin_disponivel():
-		EventBus.aviso.emit("Seus Pokémon precisam descansar no Refúgio antes de batalhar.")
+		_detalhe.text = "Seus Pokémon precisam descansar no Refúgio antes de batalhar."
 		return
 	fechar_tela()
 	EventBus.arena_challenge_started.emit(arena_id)

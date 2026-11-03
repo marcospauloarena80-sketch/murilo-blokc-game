@@ -395,3 +395,18 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 **Níveis (D3, D12).** Ás do 1º líder 16/25/38 (Fácil/Média/Difícil) e do último 70/85/100, interpolado pela posição. O André usa exatamente a tabela aprovada; os demais têm passo de ~4% do ás entre membros. Intermediários: níveis aprovados no Fácil, +4 na Média e +9 na Difícil (adaptação). A IA usa o perfil da dificuldade.
 
 **Desbloqueio e recompensas (D6).** Cada ginásio exige o anterior da sequência; o líder do Normal exige os 4 intermediários, enfrentados em ordem. A recompensa completa sai uma vez por campanha (`recompensas_recebidas`); revanche paga 10% das moedas, no máximo uma vez por dia de jogo, sem itens. Moedas do líder: 500/1000/2000 no 1º, +25% por posição. Troféu único do André por dificuldade (Amuleto do Treinador, Medalhão da Maestria, Cristal do Mestre). Pendências: itens especiais dos demais líderes, "chave simbólica" da Helena e "item especial" do Rafael (usada Poção Maior).
+
+## ADR-042 — Modo Criativo, Novo Jogo com dificuldade, Pokédex rolável (02/nov/2026)
+
+**Contexto.** D5, D9, D13, D17, D28 e D29 pedem Criativo com save próprio, escolha de dificuldade protegida contra sobrescrita e uma Pokédex que comporte o catálogo inteiro.
+
+**Decisão.**
+- *Saves.* Aventura em `user://saves/slot1.json` (+ `.bak`), Criativo em `user://saves/criativo.json` (+ `.bak`). `SaveManager.modo_criativo` escolhe o par. Novo Jogo com Aventura existente pede confirmação e arquiva a anterior em `user://saves/legado/aventura_anterior.json` antes de começar.
+- *Criativo.* Regras em `core/modos/modo_criativo.gd` (`ModoCriativo.ativo()`/`iniciar()`); estado em `GameState.modo`. Sem fome e sem dano de queda/contato, voo pela tecla F sem gastar carga (pular sobe, agachar desce), quebra instantânea, colocar não gasta item, um estoque de cada bloco colocável no início. A campanha do Criativo é uma cópia só de leitura da Aventura: libera os ginásios já liberados lá (o Normal sempre), batalhas são treino sem prêmio nem insígnia.
+- *Dificuldade.* Novo Jogo abre Fácil/Média/Difícil com descrição; o painel do menu é um `CenterContainer` modal (o `PanelContainer` ancorado ao centro saía da tela no navegador).
+- *Ginásios.* Tecla G abre a lista da sequência com treinadores do Normal, botão Info (líder, quantidade de Pokémon e nível do mais forte, sem revelar espécies) e Desafiar/Revanche; os avisos (sem Pokémon, todos desmaiados) aparecem na própria tela.
+- *Pokédex.* Grade rolável em ordem de número, contadores, filtros Todas/Vistas/Capturadas/tipo; filtro por tipo só mostra espécies vistas.
+- *Mundo.* Geodude e Shinx voltam ao papel de Pedrolim/Faiscolt: agressivos noturnos leves perto do vilarejo (missão 5). Evolução por amizade usa o período do dia (Eevee → Espeon/Umbreon).
+- *Itens.* Ultra Bola e Bola Mestra existem como itens (sem loja ainda).
+
+**Pendente.** Lojas, pedras evolutivas como itens, troca simulada na interface, prédio físico dos ginásios, NPC de recepção, caixas com favoritos/ordenação, missões desligadas no Criativo.

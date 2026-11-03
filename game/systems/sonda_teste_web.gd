@@ -85,6 +85,14 @@ func _estado(_args: Array) -> void:
 		"concluidas": GameState.quests_concluidas,
 		"equipe": GameState.equipe_cubelins.size(),
 		"vida": GameState.vida_atual,
+		"modo": GameState.modo,
+		"moedas": GameState.moedas,
+		"campanha": GameState.campanha.serializar(),
+		"especies_equipe":
+		GameState.equipe_cubelins.map(
+			func(m: CreatureInstance) -> String: return "%s nv%d" % [m.especie_id, m.nivel]
+		),
+		"vistas": GameState.especies_vistas.size(),
 	}
 	var sob_mouse := get_viewport().gui_get_hovered_control()
 	dados["sob_mouse"] = str(sob_mouse.get_path()) if sob_mouse != null else "nada"
