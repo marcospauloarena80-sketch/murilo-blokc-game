@@ -7,6 +7,8 @@ enum State { BOOT, MENU, CHARACTER_CREATION, PLAYING, PAUSED, BATTLE }
 const DURACAO_CICLO_SEG: float = 900.0  ## dia 10min + noite 5min (GDD F6)
 const FRACAO_DIA: float = 600.0 / 900.0
 const MAX_EQUIPE: int = 6  ## equipe de até 6 Pokémon (D4, ADR-040)
+const MODO_AVENTURA: String = "aventura"
+const MODO_CRIATIVO: String = "criativo"
 const PONTO_REFUGIO: Vector3 = Vector3(70, 45, 64)  ## Vilarejo Raiz, perto do spawn (F9)
 
 var current_state: State = State.BOOT
@@ -36,6 +38,14 @@ var especies_vistas: Array[String] = []
 var especies_capturadas: Array[String] = []
 ## Treinadores de mundo (Ciclo 9, 9E): arena_id -> dia de jogo da última vitória.
 var treinadores_vencidos: Dictionary = {}
+## Aventura: campanha dos 18 ginásios e moedas (ADR-041).
+var campanha: Campanha = Campanha.new()
+var moedas: int = 0:
+	set(valor):
+		moedas = maxi(0, valor)
+## "aventura" | "criativo" (D5, D9). No Criativo a campanha é uma cópia só de
+## leitura da Aventura: diz quais ginásios estão desbloqueados, nada mais.
+var modo: String = MODO_AVENTURA
 
 ## Preenchidos pelo menu antes de trocar pra scenes/main.tscn (F5).
 var veio_de_continuar: bool = false
@@ -73,8 +83,12 @@ func fechar_tela(id: String) -> void:
 		mudar_estado(State.PLAYING)
 
 
-func reiniciar_para_novo_jogo() -> void:
+func reiniciar_para_novo_jogo(dificuldade: String = Campanha.FACIL) -> void:
 	seed_atual = randi()
+	campanha = Campanha.new()
+	campanha.iniciar(dificuldade, seed_atual)
+	moedas = 0
+	modo = MODO_AVENTURA
 	tempo_de_jogo_seg = 0.0
 	aparencia_atual = CharacterAppearance.new()
 	inventario_hotbar = InventoryModel.new(8)

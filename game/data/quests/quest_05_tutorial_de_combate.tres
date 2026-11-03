@@ -6,7 +6,7 @@
 script = ExtResource("1")
 quest_id = "quest_05_tutorial_de_combate"
 nome = "Cuidado com a Noite"
-descricao = "Derrote um Pedrolim selvagem."
+descricao = "Derrote um Geodude selvagem."
 tipo = "derrotar"
 alvo_id = "geodude"
 quantidade_alvo = 1

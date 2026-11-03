@@ -6,7 +6,7 @@
 script = ExtResource("1")
 quest_id = "quest_06_primeira_captura"
 nome = "Tutorial de Captura"
-descricao = "Capture um Brotinho selvagem."
+descricao = "Capture um Budew selvagem."
 tipo = "capturar"
 alvo_id = "budew"
 quantidade_alvo = 1

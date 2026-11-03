@@ -56,6 +56,9 @@ const NOMES: Array[String] = [
 	"escada",
 	"porta",
 	"cerca",
+	## Pokémon (ADR-040)
+	"ultra_bola",
+	"bola_mestra",
 ]
 
 static var _folha: Texture2D

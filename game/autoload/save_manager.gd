@@ -19,6 +19,9 @@ enum EstadoArquivo {
 const SCHEMA_VERSION: int = 2  ## 2 = Pokémon e Poké Bolas (ADR-040)
 const SAVE_PATH: String = "user://saves/slot1.json"
 const BACKUP_PATH: String = "user://saves/slot1.bak.json"
+## Modo Criativo grava em arquivos próprios: nunca toca na Aventura (D9, D13).
+const CRIATIVO_PATH: String = "user://saves/criativo.json"
+const CRIATIVO_BACKUP_PATH: String = "user://saves/criativo.bak.json"
 ## Cópia do save de cada versão antiga, feita antes da 1ª migração e nunca
 ## sobrescrita: o progresso de antes da atualização fica guardado.
 const PASTA_LEGADO: String = "user://saves/legado"
@@ -28,17 +31,49 @@ const PASTA_LEGADO: String = "user://saves/legado"
 ## `copiar_para_teste(origem, destino) -> Error` substitui `copy_absolute`.
 var renomear_para_teste: Callable = Callable()
 var copiar_para_teste: Callable = Callable()
+## true enquanto se joga o Criativo: salvar/carregar/existe usam os arquivos dele.
+var modo_criativo: bool = false
+
+
+func _principal() -> String:
+	return CRIATIVO_PATH if modo_criativo else SAVE_PATH
+
+
+func _backup() -> String:
+	return CRIATIVO_BACKUP_PATH if modo_criativo else BACKUP_PATH
 
 
 func existe_save() -> bool:
+	return FileAccess.file_exists(_principal())
+
+
+func existe_save_aventura() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
+
+
+## Cópia da Aventura anterior antes de um Novo Jogo (D13): o último progresso
+## substituído fica em legado/aventura_anterior.json.
+func arquivar_aventura() -> void:
+	if not FileAccess.file_exists(SAVE_PATH) or not _garantir_pasta(PASTA_LEGADO):
+		return
+	_copiar(SAVE_PATH, PASTA_LEGADO + "/aventura_anterior.json")
+
+
+func existe_save_criativo() -> bool:
+	return FileAccess.file_exists(CRIATIVO_PATH)
+
+
+## Lê o save da Aventura sem trocar de modo (o Criativo consulta os ginásios
+## desbloqueados lá). Só leitura.
+func carregar_aventura() -> Dictionary:
+	return _carregar_de(SAVE_PATH, BACKUP_PATH)
 
 
 ## Devolve true só com evidência de que o arquivo novo está em disco, inteiro e
 ## legível; quem precisa garantir persistência (ex.: conclusão do jogo) confere o
 ## retorno. Veja `_gravar` para a ordem das etapas e o que cada falha preserva.
 func salvar(dados: Dictionary) -> bool:
-	return _gravar(dados, SAVE_PATH, BACKUP_PATH)
+	return _gravar(dados, _principal(), _backup())
 
 
 ## Etapas, cada uma com falha explícita (devolve false e deixa o save anterior
@@ -190,7 +225,7 @@ func salvar_pela_cena(cena: Node) -> bool:
 
 
 func carregar() -> Dictionary:
-	return _carregar_de(SAVE_PATH, BACKUP_PATH)
+	return _carregar_de(_principal(), _backup())
 
 
 ## Lê o principal se ele passar na validação; senão tenta o backup; senão "sem

@@ -103,7 +103,10 @@ static func _separar_fraquezas_comuns(faixa: Array[String]) -> void:
 
 static func _fraqueza_comum(tipo_a: String, tipo_b: String) -> bool:
 	for atacante: String in TabelaTipos.TIPOS:
-		if TabelaTipos.contra(atacante, tipo_a) > 1.0 and TabelaTipos.contra(atacante, tipo_b) > 1.0:
+		if (
+			TabelaTipos.contra(atacante, tipo_a) > 1.0
+			and TabelaTipos.contra(atacante, tipo_b) > 1.0
+		):
 			return true
 	return false
 
@@ -257,7 +260,10 @@ func _premio_completo(arena_id: String) -> Dictionary:
 	elif arena_id.begins_with(PREFIXO_INTERMEDIARIO):
 		var treinador := CatalogoGinasios.intermediario(arena_id.trim_prefix(PREFIXO_INTERMEDIARIO))
 		premio["moedas"] = int(treinador.get("moedas", 0))
-		premio["itens"] = (treinador.get("itens", {}) as Dictionary).duplicate()
+		## JSON lê números como float; quantidade de item é inteira.
+		var itens: Dictionary = treinador.get("itens", {})
+		for item_id: String in itens:
+			premio["itens"][item_id] = int(itens[item_id])
 	return premio
 
 

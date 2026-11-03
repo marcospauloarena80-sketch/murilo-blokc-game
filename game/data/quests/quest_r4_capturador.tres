@@ -6,7 +6,7 @@
 script = ExtResource("1")
 quest_id = "quest_r4_capturador"
 nome = "Colecionador"
-descricao = "Capture um Ventim selvagem."
+descricao = "Capture um Rookidee selvagem."
 tipo = "capturar"
 alvo_id = "rookidee"
 quantidade_alvo = 1

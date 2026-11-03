@@ -2509,13 +2509,13 @@
   "habitat": [
    "campos_dourados"
   ],
-  "periodo": "dia",
+  "periodo": "noite",
   "selvagem": true,
   "forma": "",
   "tamanho": 0.6,
   "cor": "#4a90c8",
   "formato": "cubo",
-  "agressivo": false
+  "agressivo": true
  },
  "luxio": {
   "num": 404,
@@ -5628,13 +5628,13 @@
    "colinas_de_pedra",
    "caverna"
   ],
-  "periodo": "dia",
+  "periodo": "noite",
   "selvagem": true,
   "forma": "",
   "tamanho": 0.6,
   "cor": "#908870",
   "formato": "achatado",
-  "agressivo": false
+  "agressivo": true
  },
  "graveler": {
   "num": 75,

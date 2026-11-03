@@ -43,8 +43,17 @@ func test_especie_inexistente_retorna_null() -> void:
 
 
 func test_especies_passivas_nao_sao_agressivas() -> void:
-	for id: String in ["budew", "rookidee", "geodude", "shinx"]:
+	for id: String in ["budew", "rookidee"]:
 		assert_false(CreatureRegistry.get_creature(id).eh_agressivo, "%s é passivo" % id)
+
+
+func test_ameacas_noturnas_do_vilarejo_seguem_o_desenho_original() -> void:
+	## Pedrolim e Faiscolt eram os agressivos noturnos perto do vilarejo
+	## (missão 5, "Cuidado com a Noite"); Geodude e Shinx herdam esse papel.
+	for id: String in CreatureSpawner.AGRESSIVOS_PERTO_DO_VILAREJO:
+		var def := CreatureRegistry.get_creature(id)
+		assert_true(def.eh_agressivo, "%s é agressivo" % id)
+		assert_eq(def.periodo_spawn, "noite", id)
 
 
 func test_especies_agressivas_causam_dano_de_contato() -> void:

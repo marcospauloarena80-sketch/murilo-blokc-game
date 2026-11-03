@@ -9,7 +9,16 @@ const RAIO_ORBITA: float = 22.0
 const ALTURA_ORBITA: float = 42.0
 const VELOCIDADE_ORBITA_RAD_S: float = 0.08
 
+const DESCRICOES_DIFICULDADE: Dictionary = {
+	"facil": "líderes em níveis mais baixos e adversários menos espertos",
+	"media": "desafio equilibrado",
+	"dificil": "líderes fortes, adversários espertos e prêmios maiores",
+}
+
 var _angulo_orbita: float = 0.0
+## Painel de escolhas do menu (confirmação, dificuldade, Criativo).
+var _painel: PanelContainer
+var _botao_criativo: Button
 
 @onready var _botao_novo_jogo: Button = $VBox/BotaoNovoJogo
 @onready var _botao_continuar: Button = $VBox/BotaoContinuar
@@ -26,7 +35,14 @@ func _ready() -> void:
 	GameState.veio_de_continuar = false
 	Opcoes.carregar()
 	Opcoes.aplicar()
-	_botao_continuar.disabled = not SaveManager.existe_save()
+	SaveManager.modo_criativo = false
+	_botao_continuar.disabled = not SaveManager.existe_save_aventura()
+	_botao_criativo = Button.new()
+	_botao_criativo.name = "BotaoCriativo"
+	_botao_criativo.text = "Modo Criativo"
+	_botao_criativo.pressed.connect(_ao_criativo)
+	$VBox.add_child(_botao_criativo)
+	$VBox.move_child(_botao_criativo, _botao_opcoes.get_index())
 	_botao_novo_jogo.pressed.connect(_ao_novo_jogo)
 	_botao_continuar.pressed.connect(_ao_continuar)
 	_botao_opcoes.pressed.connect(_opcoes.abrir)
@@ -47,15 +63,152 @@ func _posicionar_camera() -> void:
 	_camera_cenario.look_at(CENTRO_CENARIO)
 
 
+## Novo Jogo nunca apaga uma Aventura sem perguntar (D13); a anterior fica
+## arquivada em user://saves/legado/ antes do primeiro salvamento da nova.
 func _ao_novo_jogo() -> void:
-	GameState.reiniciar_para_novo_jogo()
+	if SaveManager.existe_save_aventura():
+		mostrar_escolhas(
+			"Já existe uma Aventura salva. Começar outra substitui esse progresso. Tem certeza?",
+			[{"texto": "Sim, começar uma nova Aventura", "acao": _escolher_dificuldade}]
+		)
+		return
+	_escolher_dificuldade()
+
+
+func _escolher_dificuldade() -> void:
+	var opcoes: Array[Dictionary] = []
+	for dificuldade: String in Campanha.DIFICULDADES:
+		(
+			opcoes
+			. append(
+				{
+					"texto":
+					(
+						"%s — %s"
+						% [
+							Campanha.NOMES_DIFICULDADE[dificuldade],
+							DESCRICOES_DIFICULDADE[dificuldade]
+						]
+					),
+					"acao": iniciar_aventura.bind(dificuldade),
+				}
+			)
+		)
+	mostrar_escolhas("Escolha a dificuldade da Aventura", opcoes)
+
+
+func iniciar_aventura(dificuldade: String) -> void:
+	_esconder_escolhas()
+	SaveManager.modo_criativo = false
+	SaveManager.arquivar_aventura()
+	GameState.reiniciar_para_novo_jogo(dificuldade)
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
+func _ao_criativo() -> void:
+	var opcoes: Array[Dictionary] = []
+	if SaveManager.existe_save_criativo():
+		opcoes.append({"texto": "Continuar o mundo Criativo", "acao": continuar_criativo})
+		(
+			opcoes
+			. append(
+				{
+					"texto": "Novo mundo Criativo (substitui o atual)",
+					"acao":
+					(
+						mostrar_escolhas
+						. bind(
+							"O mundo Criativo atual será substituído. A Aventura não é afetada. Tem certeza?",
+							[{"texto": "Sim, novo mundo Criativo", "acao": novo_criativo}]
+						)
+					),
+				}
+			)
+		)
+	else:
+		opcoes.append({"texto": "Começar um mundo Criativo", "acao": novo_criativo})
+	mostrar_escolhas(
+		(
+			"Modo Criativo: blocos sem fim, voo (tecla F), sem fome. Os ginásios "
+			+ "liberados na Aventura podem ser desafiados como treino."
+		),
+		opcoes
+	)
+
+
+## Ginásios liberados no Criativo vêm da Aventura (só leitura).
+func _campanha_da_aventura() -> Campanha:
+	var dados := SaveManager.carregar_aventura()
+	if dados.get("campanha") is Dictionary:
+		return Campanha.carregar_serializado(dados["campanha"])
+	var campanha := Campanha.new()
+	campanha.iniciar(Campanha.FACIL, int(dados.get("seed", 0)))
+	return campanha
+
+
+func novo_criativo() -> void:
+	_esconder_escolhas()
+	var campanha := _campanha_da_aventura()
+	SaveManager.modo_criativo = true
+	ModoCriativo.iniciar(campanha)
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+func continuar_criativo() -> void:
+	_esconder_escolhas()
+	var campanha := _campanha_da_aventura()
+	SaveManager.modo_criativo = true
+	if not _carregar_save():
+		SaveManager.modo_criativo = false
+		return
+	GameState.modo = GameState.MODO_CRIATIVO
+	GameState.campanha = campanha
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+func mostrar_escolhas(pergunta: String, opcoes: Array) -> void:
+	_esconder_escolhas()
+	_painel = PanelContainer.new()
+	_painel.name = "PainelEscolhas"
+	_painel.set_anchors_preset(Control.PRESET_CENTER)
+	_painel.custom_minimum_size = Vector2(560, 0)
+	_painel.position = get_viewport_rect().size / 2.0 - Vector2(280, 140)
+	var vbox := VBoxContainer.new()
+	_painel.add_child(vbox)
+	var rotulo := Label.new()
+	rotulo.text = pergunta
+	rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(rotulo)
+	for opcao: Dictionary in opcoes:
+		var botao := Button.new()
+		botao.text = String(opcao["texto"])
+		botao.pressed.connect(opcao["acao"] as Callable)
+		vbox.add_child(botao)
+	var voltar := Button.new()
+	voltar.name = "BotaoVoltar"
+	voltar.text = "Voltar"
+	voltar.pressed.connect(_esconder_escolhas)
+	vbox.add_child(voltar)
+	add_child(_painel)
+
+
+func _esconder_escolhas() -> void:
+	if _painel != null and is_instance_valid(_painel):
+		_painel.queue_free()
+	_painel = null
+
+
 func _ao_continuar() -> void:
+	SaveManager.modo_criativo = false
+	if _carregar_save():
+		get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+## Lê o save do modo atual do SaveManager para o GameState. false = sem save.
+func _carregar_save() -> bool:
 	var dados := SaveManager.carregar()
 	if dados.is_empty():
-		return
+		return false
 
 	GameState.seed_atual = int(dados.get("seed", 0))
 	GameState.tempo_de_jogo_seg = float(dados.get("tempo_de_jogo_seg", 0.0))
@@ -88,9 +241,16 @@ func _ao_continuar() -> void:
 	GameState.especies_vistas = _array_para_strings(dados.get("especies_vistas", []))
 	GameState.especies_capturadas = _array_para_strings(dados.get("especies_capturadas", []))
 	GameState.treinadores_vencidos = _dicionario_de_dias(dados.get("treinadores_vencidos", {}))
+	GameState.moedas = maxi(0, int(dados.get("moedas", 0)))
+	## Save de antes da campanha: começa a campanha no Fácil com a semente do mundo.
+	if dados.get("campanha") is Dictionary:
+		GameState.campanha = Campanha.carregar_serializado(dados["campanha"])
+	else:
+		GameState.campanha = Campanha.new()
+		GameState.campanha.iniciar(Campanha.FACIL, GameState.seed_atual)
+	GameState.modo = String(dados.get("modo", GameState.MODO_AVENTURA))
 	GameState.veio_de_continuar = true
-
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	return true
 
 
 static func _dicionario_de_dias(dados: Variant) -> Dictionary:

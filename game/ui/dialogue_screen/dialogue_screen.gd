@@ -117,7 +117,7 @@ func _arena_disponivel() -> bool:
 
 func _texto_bloqueio() -> String:
 	if not GameState.tem_cubelin_disponivel():
-		return "Seus Cubelins precisam descansar antes de um desafio."
+		return "Seus Pokémon precisam descansar antes de um desafio."
 	var arena := ArenaRegistry.get_arena(_npc_def.abre_arena)
 	if arena != null and arena.requer_todas_insignias:
 		return "Volte quando tiver conquistado todas as insígnias."

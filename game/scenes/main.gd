@@ -42,6 +42,9 @@ func _ready() -> void:
 		_chunk_manager.aplicar_delta(GameState.delta_blocos_carregado)
 	_chunk_manager.chunk_pronto.connect(_posicionar_npcs_no_chunk)
 	EventBus.player_slept.connect(_ao_dormir)
+	var ginasios := GinasiosScreen.new()
+	ginasios.name = "GinasiosScreen"
+	add_child(ginasios)
 
 
 func _posicionar_npcs_no_chunk(coord: Vector2i) -> void:
@@ -107,6 +110,10 @@ func _process(delta: float) -> void:
 
 
 func _atualizar_fome(delta: float) -> void:
+	if ModoCriativo.ativo():
+		GameState.fome_atual = GameState.fome_maxima  ## Criativo: sem fome (D9)
+		GameState.vida_atual = GameState.vida_maxima
+		return
 	_tempo_desde_fome += delta
 	if _tempo_desde_fome >= INTERVALO_FOME_SEG:
 		_tempo_desde_fome = 0.0
@@ -265,6 +272,9 @@ func salvar_jogo() -> bool:
 		"especies_vistas": GameState.especies_vistas,
 		"especies_capturadas": GameState.especies_capturadas,
 		"treinadores_vencidos": GameState.treinadores_vencidos,
+		"campanha": GameState.campanha.serializar(),
+		"moedas": GameState.moedas,
+		"modo": GameState.modo,
 	}
 	var gravou: bool = SaveManager.salvar(dados)
 	if gravou:

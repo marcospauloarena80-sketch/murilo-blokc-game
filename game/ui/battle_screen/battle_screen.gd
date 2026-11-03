@@ -97,7 +97,9 @@ func _abrir(criatura: Creature) -> void:
 func _abrir_arena(arena_id: String) -> void:
 	_criatura_mundo = null
 	_arena = ArenaRegistry.get_arena(arena_id)
-	_batalha = BattleService.new(GameState.equipe_cubelins, _arena.construir_equipe(), _novo_gerador())
+	_batalha = BattleService.new(
+		GameState.equipe_cubelins, _arena.construir_equipe(), _novo_gerador()
+	)
 	_batalha.de_treinador = true
 	_batalha.escolher_substituto_oponente = func(b: BattleService) -> int:
 		return IaBatalha.escolher_substituto(b, _perfil_ia())
@@ -114,7 +116,9 @@ func _iniciar() -> void:
 	_limpar_log()
 	if _arena != null:
 		_adicionar_log("%s quer batalhar!" % _arena.guardiao_nome)
-		_adicionar_log("%s enviou %s!" % [_arena.guardiao_nome, _batalha.oponente_ativo().nome_exibido()])
+		_adicionar_log(
+			"%s enviou %s!" % [_arena.guardiao_nome, _batalha.oponente_ativo().nome_exibido()]
+		)
 	else:
 		_adicionar_log("Um %s selvagem apareceu!" % _batalha.oponente_ativo().nome_exibido())
 	_aberto = true
@@ -135,6 +139,8 @@ func _novo_gerador() -> RandomNumberGenerator:
 func _perfil_ia() -> String:
 	if _arena == null:
 		return IaBatalha.FACIL
+	if Campanha.eh_arena_de_campanha(_arena.arena_id):
+		return GameState.campanha.perfil_ia()
 	return IaBatalha.MEDIA
 
 
@@ -286,12 +292,39 @@ func _tratar_vitoria_de_arena() -> void:
 	if _batalha.resultado != BattleService.Resultado.VITORIA:
 		return
 	_vitoria_tratada = true
+	if Campanha.eh_arena_de_campanha(_arena.arena_id):
+		_premiar_campanha()
+		return
 	if not _arena.da_insignia:
 		_vitoria_inedita = not GameState.treinadores_vencidos.has(_arena.arena_id)
 		_premiar_treinador()
 	elif not GameState.tem_insignia(_arena.arena_id):
 		GameState.conquistar_insignia(_arena.arena_id)
 		_adicionar_log("Você conquistou a insígnia de %s!" % _arena.guardiao_nome)
+
+
+## Ginásio ou treinador da campanha: insígnia e prêmio completo só na 1ª
+## vitória; revanche paga uma fração, no máximo uma vez por dia de jogo.
+func _premiar_campanha() -> void:
+	if ModoCriativo.ativo():
+		_adicionar_log("Treino no Criativo: sem prêmios nem insígnias.")
+		return
+	var id := _arena.arena_id
+	var revanche_paga := Treinadores.revanche_liberada(id)
+	Treinadores.registrar_vitoria(id)
+	var premio := GameState.campanha.registrar_vitoria(id, revanche_paga)
+	if _arena.da_insignia and not GameState.tem_insignia(id):
+		GameState.conquistar_insignia(id)
+		_adicionar_log("Você conquistou a insígnia do %s!" % _arena.guardiao_nome)
+	var moedas := int(premio["moedas"])
+	if moedas > 0:
+		GameState.moedas += moedas
+		_adicionar_log("Você ganhou %d moedas." % moedas)
+	for item_id: String in premio["itens"]:
+		GameState.adicionar_item(item_id, int(premio["itens"][item_id]))
+	if String(premio["trofeu"]) != "":
+		_adicionar_log("Prêmio especial: %s!" % premio["trofeu"])
+	EventBus.treinador_vencido.emit(id)
 
 
 func _premiar_treinador() -> void:
@@ -335,20 +368,23 @@ func _mostrar_troca(forcada: bool) -> void:
 	var opcoes: Array[Dictionary] = []
 	for i: int in _indices_para_troca():
 		var membro := _batalha.equipe[i]
-		opcoes.append(
-			{
-				"texto":
-				(
-					"%s Nv.%d — HP %d/%d"
-					% [
-						membro.nome_exibido(),
-						membro.nivel,
-						membro.vida_atual,
-						membro.vida_maxima_efetiva()
-					]
-				),
-				"acao": _escolher_troca.bind(i),
-			}
+		(
+			opcoes
+			. append(
+				{
+					"texto":
+					(
+						"%s Nv.%d — HP %d/%d"
+						% [
+							membro.nome_exibido(),
+							membro.nivel,
+							membro.vida_atual,
+							membro.vida_maxima_efetiva()
+						]
+					),
+					"acao": _escolher_troca.bind(i),
+				}
+			)
 		)
 	_mostrar_escolhas(opcoes, not forcada)
 
@@ -430,11 +466,14 @@ func _ao_usar_bola() -> void:
 	var opcoes: Array[Dictionary] = []
 	for bola: String in _bolas_disponiveis():
 		var def := ItemRegistry.get_item(bola)
-		opcoes.append(
-			{
-				"texto": "%s (%d)" % [def.nome if def != null else bola, _contar_item(bola)],
-				"acao": _lancar_bola.bind(bola),
-			}
+		(
+			opcoes
+			. append(
+				{
+					"texto": "%s (%d)" % [def.nome if def != null else bola, _contar_item(bola)],
+					"acao": _lancar_bola.bind(bola),
+				}
+			)
 		)
 	_mostrar_escolhas(opcoes, true)
 

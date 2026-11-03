@@ -41,10 +41,19 @@ theme_override_constants/separation = 8
 
 [node name="Titulo" type="Label" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
-text = "Caderno de Cubelins (J fecha)"
+text = "Pokédex (J fecha)"
 
-[node name="Grade" type="GridContainer" parent="Control/Painel/Margem/VBox"]
+[node name="Filtro" type="OptionButton" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
+
+[node name="Rolagem" type="ScrollContainer" parent="Control/Painel/Margem/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grade" type="GridContainer" parent="Control/Painel/Margem/VBox/Rolagem"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Detalhe" type="Label" parent="Control/Painel/Margem/VBox"]
 custom_minimum_size = Vector2(0, 110)

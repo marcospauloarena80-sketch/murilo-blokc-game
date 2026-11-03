@@ -90,6 +90,10 @@ func _desenhar(item_id: String, atlas: Image) -> Image:
 			_cubo(img, AZUL)
 		"grande_bola":
 			_cubo(img, CRISTAL)
+		"ultra_bola":
+			_cubo(img, AMBAR)
+		"bola_mestra":
+			_cubo(img, CARVAO)
 		"carne_crua":
 			_carne(img, CARNE_CRUA)
 		"carne_assada":

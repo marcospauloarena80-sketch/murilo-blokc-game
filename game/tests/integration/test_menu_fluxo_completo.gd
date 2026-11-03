@@ -60,6 +60,7 @@ func test_ciclo_completo_novo_jogo_salvar_sair_continuar() -> void:
 		menu.get_node("VBox/BotaoContinuar").disabled, "sem save, Continuar começa desabilitado"
 	)
 	menu._ao_novo_jogo()
+	menu.iniciar_aventura(Campanha.FACIL)
 	remove_child(menu)
 	menu.free()
 
@@ -118,6 +119,7 @@ func test_bau_com_itens_sobrevive_a_salvar_sair_continuar() -> void:
 	var menu := MenuScene.instantiate()
 	add_child_autofree(menu)
 	menu._ao_novo_jogo()
+	menu.iniciar_aventura(Campanha.FACIL)
 	remove_child(menu)
 	menu.free()
 
@@ -150,6 +152,7 @@ func test_tocha_colocada_reacende_ao_continuar() -> void:
 	var menu := MenuScene.instantiate()
 	add_child_autofree(menu)
 	menu._ao_novo_jogo()
+	menu.iniciar_aventura(Campanha.FACIL)
 	remove_child(menu)
 	menu.free()
 
@@ -186,6 +189,7 @@ func test_equipe_e_deposito_de_cubelins_sobrevivem_a_salvar_sair_continuar() -> 
 	var menu := MenuScene.instantiate()
 	add_child_autofree(menu)
 	menu._ao_novo_jogo()
+	menu.iniciar_aventura(Campanha.FACIL)
 	remove_child(menu)
 	menu.free()
 
@@ -220,3 +224,25 @@ func test_equipe_e_deposito_de_cubelins_sobrevivem_a_salvar_sair_continuar() -> 
 	assert_eq(restaurado.nivel, 7)
 	assert_eq(restaurado.xp, 42)
 	assert_eq(restaurado.vida_atual, 3)
+
+
+func test_novo_jogo_pede_dificuldade_e_confirma_antes_de_substituir() -> void:
+	var menu := MenuScene.instantiate()
+	add_child_autofree(menu)
+	menu._ao_novo_jogo()
+	var painel: Node = menu.get_node("PainelEscolhas")
+	assert_not_null(painel, "sem save, Novo Jogo abre a escolha de dificuldade")
+	menu.iniciar_aventura(Campanha.DIFICIL)
+	assert_eq(GameState.campanha.dificuldade, Campanha.DIFICIL)
+	assert_eq(GameState.campanha.sequencia[0], "normal")
+	remove_child(menu)
+	menu.free()
+	await get_tree().process_frame
+	SaveManager.salvar({"seed": GameState.seed_atual, "schema_version": SaveManager.SCHEMA_VERSION})
+	var semente_salva := GameState.seed_atual
+	var menu2 := MenuScene.instantiate()
+	add_child_autofree(menu2)
+	menu2._ao_novo_jogo()
+	assert_eq(GameState.seed_atual, semente_salva, "só pergunta; nada é substituído ainda")
+	var pergunta: Label = menu2.get_node("PainelEscolhas").get_child(0).get_child(0)
+	assert_string_contains(pergunta.text, "Tem certeza")

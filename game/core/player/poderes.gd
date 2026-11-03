@@ -19,6 +19,8 @@ var voando: bool = false
 var turbo: bool = false
 var subindo: bool = false  ## seta pra cima segurada
 var bloqueado: bool = false  ## carga zerou: espera recarregar até o mínimo
+var infinito: bool = false  ## modo Criativo: voar e acelerar não gastam carga
+var descendo: bool = false  ## Criativo no teclado: agachar desce voando
 
 var _ultimo_toque_cima_seg: float = -100.0
 
@@ -56,6 +58,10 @@ func alternar_turbo() -> void:
 
 
 func atualizar(delta: float) -> void:
+	if infinito:
+		carga = CARGA_MAXIMA
+		bloqueado = false
+		return
 	var gasto: float = 0.0
 	if voando:
 		gasto += CONSUMO_VOO_POR_SEG

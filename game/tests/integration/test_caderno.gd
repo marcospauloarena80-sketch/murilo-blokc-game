@@ -82,10 +82,12 @@ func test_grade_mostra_silhueta_vista_e_capturada() -> void:
 	var tela := CadernoScreenScene.instantiate() as CadernoScreen
 	add_child_autofree(tela)
 	tela._abrir()
-	var grade: GridContainer = tela.get_node("Control/Painel/Margem/VBox/Grade")
+	var grade: GridContainer = tela.get_node("Control/Painel/Margem/VBox/Rolagem/Grade")
 	assert_eq(grade.get_child_count(), CreatureRegistry.todos_os_ids().size())
 	assert_eq((grade.get_node("geodude") as Button).text, "???")
-	assert_eq((grade.get_node("rookidee") as Button).text, "Rookidee")
+	var rookidee := (grade.get_node("rookidee") as Button).text
+	assert_string_contains(rookidee, "Rookidee")
+	assert_string_contains(rookidee, "#%03d" % CreatureRegistry.get_creature("rookidee").numero_dex)
 	assert_string_contains((grade.get_node("budew") as Button).text, "Capturado")
 
 
@@ -115,3 +117,36 @@ func test_migracao_save_sem_campos_novos_usa_padrao() -> void:
 	assert_eq(instancia.apelido, "")
 	assert_eq(instancia.nome_exibido(), "Budew")
 	assert_false(instancia.serializar().has("apelido"))
+
+
+func test_pokedex_em_ordem_de_numero_e_rolavel() -> void:
+	var ids := CadernoScreen.ids_em_ordem()
+	assert_eq(ids.size(), CreatureRegistry.todos_os_ids().size())
+	for i in range(1, ids.size()):
+		assert_true(
+			(
+				CreatureRegistry.get_creature(ids[i - 1]).numero_dex
+				<= CreatureRegistry.get_creature(ids[i]).numero_dex
+			)
+		)  ## <=: formas regionais repetem o número (Wooper de Paldea)
+	var tela := CadernoScreenScene.instantiate() as CadernoScreen
+	add_child_autofree(tela)
+	assert_true(tela.get_node("Control/Painel/Margem/VBox/Rolagem") is ScrollContainer)
+
+
+func test_filtros_nao_revelam_quem_nao_foi_visto() -> void:
+	CadernoRegistro.registrar_vista("rookidee")
+	CadernoRegistro.registrar_capturada("budew")
+	assert_true(CadernoScreen.passa_no_filtro("geodude", "todas"))
+	assert_false(CadernoScreen.passa_no_filtro("geodude", "vistas"))
+	assert_false(CadernoScreen.passa_no_filtro("geodude", "rock"), "tipo de não visto fica oculto")
+	assert_true(CadernoScreen.passa_no_filtro("rookidee", "flying"))
+	assert_false(CadernoScreen.passa_no_filtro("rookidee", "capturadas"))
+	assert_true(CadernoScreen.passa_no_filtro("budew", "capturadas"))
+	var tela := CadernoScreenScene.instantiate() as CadernoScreen
+	add_child_autofree(tela)
+	tela._abrir()
+	tela.filtrar("capturadas")
+	var grade: GridContainer = tela.get_node("Control/Painel/Margem/VBox/Rolagem/Grade")
+	assert_true((grade.get_node("budew") as Button).visible)
+	assert_false((grade.get_node("rookidee") as Button).visible)

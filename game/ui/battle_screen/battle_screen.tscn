@@ -99,7 +99,7 @@ text = "Poção"
 
 [node name="BotaoCubo" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
 layout_mode = 2
-text = "Cubo de Captura"
+text = "Poké Bola"
 
 [node name="BotaoFugir" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
 layout_mode = 2

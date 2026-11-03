@@ -145,7 +145,7 @@ func _dropar_comida() -> void:
 func _ao_tocar_jogador(corpo: Node3D) -> void:
 	if not corpo.is_in_group("player"):
 		return
-	if companheiro or especie == null or not especie.eh_agressivo:
+	if companheiro or especie == null or not especie.eh_agressivo or ModoCriativo.ativo():
 		return
 	if _tempo_desde_dano_contato < INTERVALO_DANO_CONTATO_SEG:
 		return

@@ -109,7 +109,7 @@ func test_campos_dourados_de_dia_usa_o_habitat_da_especie() -> void:
 	var ids := _ids(candidatas)
 	assert_true(ids.has("rookidee"))
 	assert_true(ids.has("starly"))
-	assert_true(ids.has("shinx"))
+	assert_false(ids.has("shinx"), "Shinx só aparece à noite")
 	assert_false(ids.has("budew"), "Budew é da Floresta Cúbica, não dos Campos Dourados")
 	assert_false(ids.has("buizel"), "Buizel é da Floresta Cúbica, não dos Campos Dourados")
 	assert_false(ids.has("graveler"), "forma evoluída nunca nasce selvagem")
@@ -135,13 +135,13 @@ func test_cavernas_ficam_disponiveis_a_noite_em_qualquer_bioma() -> void:
 
 
 func test_caverna_de_dia_exige_o_bioma_certo() -> void:
-	## Geodude (caverna + Colinas de Pedra, de dia) não aparece de dia nos Picos.
+	## Gible (caverna + Deserto de Âmbar, de dia) não aparece de dia nos Picos.
 	var spawner := CreatureSpawner.new()
 	add_child_autofree(spawner)
 	var nos_picos := _ids(spawner._especies_do_periodo_e_bioma("dia", "picos_gelados"))
-	var nas_colinas := _ids(spawner._especies_do_periodo_e_bioma("dia", "colinas_de_pedra"))
-	assert_false(nos_picos.has("geodude"))
-	assert_true(nas_colinas.has("geodude"))
+	var no_deserto := _ids(spawner._especies_do_periodo_e_bioma("dia", "deserto_de_ambar"))
+	assert_false(nos_picos.has("gible"))
+	assert_true(no_deserto.has("gible"))
 
 
 func test_deserto_de_ambar_de_noite_nao_inclui_tipo_agua() -> void:
@@ -199,3 +199,13 @@ func test_nao_despawna_criatura_perto() -> void:
 	spawner._despawnar_distantes()
 
 	assert_false(criatura_perto.is_queued_for_deletion())
+
+
+func test_perto_do_vilarejo_a_noite_so_as_ameacas_leves() -> void:
+	var spawner := CreatureSpawner.new()
+	add_child_autofree(spawner)
+	var colinas := _ids(spawner._especies_do_periodo_e_bioma("noite", "colinas_de_pedra", true))
+	assert_true(colinas.has("geodude"), "Geodude é a ameaça noturna leve (missão 5)")
+	assert_false(colinas.has("pawniard"), "agressivo forte não nasce perto do vilarejo")
+	var longe := _ids(spawner._especies_do_periodo_e_bioma("noite", "colinas_de_pedra"))
+	assert_true(longe.has("pawniard"))

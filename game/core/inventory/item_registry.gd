@@ -49,6 +49,8 @@ static var _itens: Dictionary = {
 	"escada": preload("res://data/items/escada.tres"),
 	"porta": preload("res://data/items/porta.tres"),
 	"cerca": preload("res://data/items/cerca.tres"),
+	"ultra_bola": preload("res://data/items/ultra_bola.tres"),
+	"bola_mestra": preload("res://data/items/bola_mestra.tres"),
 }
 
 

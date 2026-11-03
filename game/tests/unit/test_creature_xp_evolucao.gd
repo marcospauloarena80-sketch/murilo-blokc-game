@@ -118,3 +118,14 @@ func test_batalha_vencida_da_xp_pro_ativo() -> void:
 	var ganho := BattleService.calcular_recompensa_xp(selvagem)
 	assert_eq(graveler.xp, xp_antes + ganho)
 	assert_eq(batalha.xp_ganho, ganho)
+
+
+func test_amizade_de_dia_e_de_noite_decide_a_evolucao_do_eevee() -> void:
+	var antes := GameState.ciclo_dia_noite_seg
+	for caso: Array in [[0.1, "espeon"], [0.9, "umbreon"]]:
+		GameState.ciclo_dia_noite_seg = GameState.DURACAO_CICLO_SEG * float(caso[0])
+		var eevee := CreatureInstance.new("eevee", 20)
+		eevee.amizade = CreatureInstance.AMIZADE_EVOLUCAO
+		eevee.ganhar_xp(eevee.xp_para_proximo_nivel())
+		assert_eq(eevee.especie_id, caso[1])
+	GameState.ciclo_dia_noite_seg = antes

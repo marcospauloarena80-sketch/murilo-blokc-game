@@ -15,6 +15,10 @@ static var _arenas: Dictionary = {
 
 
 static func get_arena(arena_id: String) -> ArenaDef:
+	## Ginásios e treinadores da campanha são montados na hora, pela posição
+	## na sequência e pela dificuldade (ADR-041).
+	if Campanha.eh_arena_de_campanha(arena_id):
+		return GameState.campanha.construir_arena(arena_id)
 	return _arenas.get(arena_id, null)
 
 

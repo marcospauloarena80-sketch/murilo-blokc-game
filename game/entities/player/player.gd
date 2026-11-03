@@ -249,6 +249,7 @@ func _physics_process(delta: float) -> void:
 	_liberar_mouse_se_necessario(jogando)
 	var esta_correndo := false
 	if jogando:
+		_controlar_voo_criativo()
 		poderes.atualizar(delta)
 	else:
 		poderes.voando = false
@@ -257,6 +258,8 @@ func _physics_process(delta: float) -> void:
 	if poderes.voando:
 		## Voo: sem gravidade nem dano de queda; a seta pra cima sobe, solta paira.
 		velocity.y = Poderes.VELOCIDADE_SUBIDA if poderes.subindo else 0.0
+		if poderes.descendo and not poderes.subindo:
+			velocity.y = -Poderes.VELOCIDADE_SUBIDA
 		_estava_no_ar = false
 		_y_inicio_queda = global_position.y
 
@@ -370,7 +373,24 @@ func _processar_selecao_de_bloco() -> void:
 			GameState.hotbar_selecionado = i - 1
 
 
+## Criativo (D9): F liga e desliga o voo sem gastar carga; pular sobe e
+## agachar desce.
+func _controlar_voo_criativo() -> void:
+	poderes.infinito = ModoCriativo.ativo()
+	if not poderes.infinito:
+		return
+	if Input.is_action_just_pressed("voar"):
+		poderes.voando = not poderes.voando
+	if Input.is_action_pressed("pular"):
+		poderes.subindo = true
+	elif Input.is_action_just_released("pular"):
+		poderes.subindo = false
+	poderes.descendo = poderes.voando and Input.is_action_pressed("agachar")
+
+
 func _aplicar_dano_de_queda(altura_queda: float) -> void:
+	if ModoCriativo.ativo():
+		return
 	var excesso: float = altura_queda - ALTURA_QUEDA_SEGURA
 	if excesso <= 0.0:
 		return
@@ -590,6 +610,10 @@ func _quebrar_bloco(bloco_mirado: Vector3i, delta: float) -> void:
 	var def := BlockRegistry.get_block(_chunk_manager.get_block(bloco_mirado))
 	if def == null:
 		return
+	if ModoCriativo.ativo():
+		_remover_bloco(bloco_mirado)  ## Criativo: quebra na hora, qualquer bloco
+		_progresso_quebra = 0.0
+		return
 	if not Ferramentas.pode_quebrar(def, _ferramenta_atual()):
 		if not _avisou_tier:
 			EventBus.aviso.emit(Ferramentas.aviso_tier(def))
@@ -724,7 +748,8 @@ func _tentar_colocar_bloco(adjacente: Vector3i) -> void:
 		return
 	if def.bloco_id == BlockRegistry.PORTA_FECHADA_ID and not _completar_porta(adjacente):
 		return
-	GameState.inventario_hotbar.remover(item_id, 1)
+	if not ModoCriativo.ativo():
+		GameState.inventario_hotbar.remover(item_id, 1)
 
 
 func _cabe_porta_em_cima(base: Vector3i) -> bool:

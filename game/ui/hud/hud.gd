@@ -105,6 +105,7 @@ var _tex_maca_vazia: ImageTexture
 var _coracoes: Array[TextureRect] = []
 var _macas: Array[TextureRect] = []
 var _barra_energia: ProgressBar
+var _label_moedas: Label
 var _barra_poder: ProgressBar  ## carga dos poderes de voar e acelerar (toque)
 ## Cartão de objetivo (6C): substitui o label solto do ADR-027.
 var _cartao_objetivo: PanelContainer
@@ -285,6 +286,7 @@ func _criar_vida_fome_energia() -> void:
 	_barra_energia.add_theme_stylebox_override("fill", preenchimento)
 	$Control.add_child(_barra_energia)
 	_criar_barra_de_poder()
+	_criar_label_moedas()
 	_barra_energia.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_barra_energia.offset_left = -100
 	_barra_energia.offset_right = 100
@@ -295,7 +297,26 @@ func _criar_vida_fome_energia() -> void:
 	_barra_energia.visible = false
 
 
+## Moedas da Aventura (ADR-041), na mesma linha dos corações e da fome.
+func _criar_label_moedas() -> void:
+	_label_moedas = _criar_label(18)
+	_label_moedas.name = "Moedas"
+	_label_moedas.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_label_moedas.offset_left = 276
+	_label_moedas.offset_right = 420
+	_label_moedas.offset_top = -94
+	_label_moedas.offset_bottom = -68
+	_label_moedas.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+
+static func texto_moedas() -> String:
+	if ModoCriativo.ativo():
+		return "Criativo"
+	return "%d moedas" % GameState.moedas
+
+
 func _atualizar_vida_fome_energia() -> void:
+	_label_moedas.text = texto_moedas()
 	## Cada ícone vale 2 pontos: vida 13 = 6 cheios, 1 meio e 3 vazios.
 	var cheios: int = GameState.vida_atual / 2
 	var tem_meio: bool = GameState.vida_atual % 2 == 1
@@ -444,7 +465,7 @@ func _ao_concluir_missao(quest_id: String) -> void:
 	if quest.recompensa_cubelin != "":
 		var especie := CreatureRegistry.get_creature(quest.recompensa_cubelin)
 		var nome_especie: String = especie.nome if especie != null else quest.recompensa_cubelin
-		partes.append("Novo Cubelin na equipe: %s!" % nome_especie)
+		partes.append("Novo Pokémon na equipe: %s!" % nome_especie)
 	_mostrar_aviso("\n".join(PackedStringArray(partes)), true)
 
 

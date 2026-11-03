@@ -127,7 +127,7 @@ func _subir_de_nivel() -> void:
 		vida_atual = maxi(1, vida_maxima_efetiva() - vida_perdida)
 	amizade = mini(AMIZADE_MAXIMA, amizade + 2)
 	_aprender_golpes_do_nivel(nivel)
-	var destino := evolucao_por_nivel()
+	var destino := evolucao_por_nivel("noite" if GameState.eh_noite() else "dia")
 	if destino != "":
 		evoluir_para(destino)
 

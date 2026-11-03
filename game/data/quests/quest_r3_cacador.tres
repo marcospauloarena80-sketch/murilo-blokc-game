@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1")
 quest_id = "quest_r3_cacador"
-nome = "Caçador de Faiscolts"
-descricao = "Derrote um Faiscolt selvagem."
+nome = "Caçador de Shinx"
+descricao = "Derrote um Shinx selvagem."
 tipo = "derrotar"
 alvo_id = "shinx"
 quantidade_alvo = 1
