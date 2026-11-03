@@ -20,6 +20,11 @@ const DICA_POR_TIPO: Dictionary = {"npc": "E falar", "criatura": "E desafiar", "
 const LADO_ICONE: int = 16
 const TAMANHO_ICONE := Vector2(24, 24)
 const QUANTIDADE_ICONES: int = 10  ## 20 de vida/fome = 10 ícones (2 pontos cada)
+const LARGURA_ESTREITA: float = 560.0  ## abaixo disso a fome vai para cima dos corações
+## Altura ocupada pelo HUD de baixo (hotbar, ícones, barras, moedas): os botões de
+## toque ficam acima dela quando não cabem ao lado da hotbar.
+const ALTURA_BASE: float = 136.0
+const ALTURA_BASE_ESTREITA: float = 172.0
 ## Máscaras pixel art: '#' contorno, 'o' preenchimento, 'b' brilho,
 ## 'c' cabinho, 'f' folha, '.' transparente. Coluna >= 8 é a metade direita.
 const MASCARA_CORACAO: PackedStringArray = [
@@ -78,6 +83,9 @@ const DICAS_CONTROLES: Dictionary = {
 	"I mochila": ["inventario"],
 	"Esc pausa": ["pausar"],
 }
+
+## Só pra teste: força o layout "com tela de toque" (como TouchControls).
+var forcar_toque: bool = false
 
 var _botoes: Array[Button] = []
 ## Ícone + quantidade de cada slot (Ciclo 6, 6B); antes o slot era um botão
@@ -161,6 +169,8 @@ func _ready() -> void:
 	_label_alvo.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_label_alvo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label_alvo.visible = false
+	_arrumar_largura()
+	get_viewport().size_changed.connect(_arrumar_largura)
 	EventBus.item_collected.connect(_ao_coletar_item)
 	EventBus.quest_completed.connect(_ao_concluir_missao)
 	EventBus.aviso.connect(_mostrar_aviso.bind(false))
@@ -309,6 +319,71 @@ func _criar_label_moedas() -> void:
 	_label_moedas.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 
+static func altura_base(largura: float) -> float:
+	return ALTURA_BASE_ESTREITA if largura < LARGURA_ESTREITA else ALTURA_BASE
+
+
+## Celular e tablet (ADR-050). Com toque, o HUD de baixo se centraliza no que
+## sobra ao lado dos botões (TouchControls.medidas) e as moedas sobem para o
+## lado da barra de energia, saindo da direita. Em faixa estreita corações e
+## fome lado a lado (532 px) não cabem: a fome sobe para cima dos corações. O
+## cartão de objetivo quebra linha para não ficar embaixo do minimapa.
+func _arrumar_largura() -> void:
+	var tela := get_viewport().get_visible_rect().size
+	var toque := forcar_toque or DisplayServer.is_touchscreen_available()
+	var reserva := TouchControls.medidas(tela).y if toque else 0.0
+	var estreita := tela.x - reserva < LARGURA_ESTREITA
+	var dx := -reserva / 2.0
+	var coracoes: Control = _coracoes[0].get_parent()
+	var fome: Control = _macas[0].get_parent()
+	var subida := 28.0 if estreita else 0.0
+	## Slots encolhem só quando os 8 de 44 px não cabem (celular de 375 px).
+	## 8 slots + 7 separações de 6 px, com 8 px de folga de cada lado.
+	var slot := minf(TAMANHO_SLOT.x, floorf((tela.x - reserva - 16.0 - 42.0) / 8.0))
+	for botao: Button in _botoes:
+		botao.custom_minimum_size = Vector2(slot, slot)
+	var meia := 200.0 if slot >= TAMANHO_SLOT.x else 4.0 * slot + 21.0
+	_hotbar.offset_left = dx - meia
+	_hotbar.offset_right = dx + meia
+	coracoes.offset_left = dx + (-129.0 if estreita else -266.0)
+	coracoes.offset_right = dx + (129.0 if estreita else -8.0)
+	fome.offset_left = dx + (-129.0 if estreita else 8.0)
+	fome.offset_right = dx + (129.0 if estreita else 266.0)
+	fome.offset_top = -92.0 - subida
+	fome.offset_bottom = -68.0 - subida
+	_barra_energia.offset_left = dx - 100.0
+	_barra_energia.offset_right = dx + 100.0
+	_barra_energia.offset_top = -102.0 - subida
+	_barra_energia.offset_bottom = -96.0 - subida
+	_barra_poder.offset_left = dx - 60.0
+	_barra_poder.offset_right = dx + 60.0
+	_barra_poder.offset_top = -111.0 - subida
+	_barra_poder.offset_bottom = -107.0 - subida
+	if estreita:
+		_posicionar_moedas(dx, Rect2(0.0, -166.0, 129.0, 26.0), HORIZONTAL_ALIGNMENT_RIGHT)
+	elif toque:
+		_posicionar_moedas(dx, Rect2(110.0, -128.0, 156.0, 26.0), HORIZONTAL_ALIGNMENT_RIGHT)
+	else:
+		_posicionar_moedas(dx, Rect2(276.0, -94.0, 144.0, 26.0), HORIZONTAL_ALIGNMENT_LEFT)
+	var texto := 0.0
+	if tela.x < LARGURA_ESTREITA:
+		texto = tela.x - 2.0 * Minimapa.MARGEM - Minimapa.TAMANHO_PEQUENO - 8.0 - 28.0
+	_label_descricao_cartao.autowrap_mode = (
+		TextServer.AUTOWRAP_WORD_SMART if texto > 0.0 else TextServer.AUTOWRAP_OFF
+	)
+	_label_descricao_cartao.custom_minimum_size.x = texto
+	_barra_cartao.custom_minimum_size.x = texto if texto > 0.0 else 220.0
+
+
+## Retângulo em offsets a partir do centro de baixo da tela.
+func _posicionar_moedas(dx: float, r: Rect2, alinhamento: HorizontalAlignment) -> void:
+	_label_moedas.offset_left = dx + r.position.x
+	_label_moedas.offset_right = dx + r.end.x
+	_label_moedas.offset_top = r.position.y
+	_label_moedas.offset_bottom = r.end.y
+	_label_moedas.horizontal_alignment = alinhamento
+
+
 static func texto_moedas() -> String:
 	if ModoCriativo.ativo():
 		return "Criativo"
@@ -430,6 +505,8 @@ func _atualizar_dicas() -> void:
 		GameState.current_state == GameState.State.PLAYING
 		and GameState.tempo_de_jogo_seg < DURACAO_DICAS_SEG
 		and not _dicas_pendentes.is_empty()
+		## Dicas são de teclado; no toque os botões já dizem o que fazem.
+		and not (forcar_toque or DisplayServer.is_touchscreen_available())
 	)
 	_label_dicas.visible = mostrar
 	if mostrar:

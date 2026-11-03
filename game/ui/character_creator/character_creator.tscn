@@ -51,8 +51,9 @@ layout_mode = 2
 custom_minimum_size = Vector2(90, 0)
 text = "Pele:"
 
-[node name="Swatches" type="HBoxContainer" parent="Control/Painel/Margem/VBox/LinhaPele"]
+[node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaPele"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="LinhaCabelo" type="HBoxContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
@@ -62,8 +63,9 @@ layout_mode = 2
 custom_minimum_size = Vector2(90, 0)
 text = "Cabelo:"
 
-[node name="Swatches" type="HBoxContainer" parent="Control/Painel/Margem/VBox/LinhaCabelo"]
+[node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCabelo"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="LinhaCamisa" type="HBoxContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
@@ -73,8 +75,9 @@ layout_mode = 2
 custom_minimum_size = Vector2(90, 0)
 text = "Camisa:"
 
-[node name="Swatches" type="HBoxContainer" parent="Control/Painel/Margem/VBox/LinhaCamisa"]
+[node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCamisa"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="LinhaCalca" type="HBoxContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
@@ -84,8 +87,9 @@ layout_mode = 2
 custom_minimum_size = Vector2(90, 0)
 text = "Calça:"
 
-[node name="Swatches" type="HBoxContainer" parent="Control/Painel/Margem/VBox/LinhaCalca"]
+[node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCalca"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="BotaoJogar" type="Button" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2

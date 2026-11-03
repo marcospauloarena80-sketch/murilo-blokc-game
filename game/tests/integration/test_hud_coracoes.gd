@@ -171,3 +171,30 @@ func test_toast_tem_fundo_e_esmaece_antes_de_sumir() -> void:
 	hud._process(Hud.FADE_AVISO_SEG)
 	assert_false(hud._painel_aviso.visible)
 	assert_false(hud._label_aviso.visible)
+
+
+## ADR-050: celular em pé (412 px) — fome sobe para cima dos corações e o
+## cartão de objetivo quebra linha sem passar por baixo do minimapa.
+func test_em_tela_estreita_icones_e_cartao_cabem_sem_sobrepor() -> void:
+	var janela := SubViewport.new()
+	janela.size = Vector2i(412, 839)
+	add_child_autofree(janela)
+	var hud: Hud = CENA_HUD.instantiate()
+	janela.add_child(hud)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var tela := Rect2(0, 0, 412, 839)
+	var coracoes: Control = hud.find_child("Coracoes", true, false)
+	var fome: Control = hud.find_child("Fome", true, false)
+	var moedas: Control = hud.find_child("Moedas", true, false)
+	for no: Control in [coracoes, fome, moedas]:
+		assert_true(tela.encloses(no.get_global_rect()), "%s na tela" % no.name)
+	assert_false(coracoes.get_global_rect().intersects(fome.get_global_rect()))
+	assert_false(moedas.get_global_rect().intersects(fome.get_global_rect()))
+	var cartao: Control = hud.find_child("CartaoObjetivo", true, false)
+	var minimapa := Rect2(412 - 176, 16, 160, 160)
+	assert_false(cartao.get_global_rect().intersects(minimapa), "cartão fora do minimapa")
+	assert_lte(
+		hud.get_viewport().get_visible_rect().size.y - Hud.ALTURA_BASE_ESTREITA,
+		moedas.get_global_rect().position.y
+	)

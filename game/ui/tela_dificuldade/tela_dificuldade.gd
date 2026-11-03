@@ -42,12 +42,28 @@ const DICAS: Dictionary = {
 	"ajuda": "Ajuda",
 }
 const SEGUNDOS_AVISO: float = 3.0
+const REGIAO_AVISO := Rect2(560, 855, 840, 70)
+## Janela em pé (ADR-050): recortes da mesma arte, um abaixo do outro, numa
+## coluna que rola. Fundo = a arte desfocada.
+const FUNDO_RETRATO: Texture2D = preload("res://assets/ui/menu_dificuldade_fundo.jpg")
+## Logo recortado pelo contorno (fundo transparente); placa = retângulo da madeira.
+const LOGO_RETRATO: Texture2D = preload("res://assets/ui/menu_dificuldade_logo.png")
+const PLACA := Rect2(598, 204, 724, 132)
+const CARTOES: Array[String] = [Campanha.FACIL, Campanha.MEDIA, Campanha.DIFICIL]
+## Abaixo disso os três cartões lado a lado ficam pequenos demais para ler.
+const LARGURA_MIN_TRES_COLUNAS: float = 200.0
+const LARGURA_CARTAO_COLUNA: float = 300.0
+## Dedo que arrastou mais que isso estava rolando, não escolhendo.
+const ARRASTO_MAX: int = 12
 
 var concluidas: Array[String] = []
 var _moldura: Control
 var _aviso: PanelContainer
 var _texto_aviso: Label
 var _tempo_aviso: float = 0.0
+var _retrato: Control
+var _rolagem: ScrollContainer
+var _rolagem_no_toque: int = 0
 
 
 func _init(dificuldades_concluidas: Array[String] = []) -> void:
@@ -80,6 +96,9 @@ func _ready() -> void:
 	for chave: String in AREAS:
 		_moldura.add_child(criar_area(chave, _clicar.bind(chave)))
 	_criar_aviso()
+	_montar_retrato()
+	resized.connect(_alinhar, CONNECT_DEFERRED)
+	_alinhar.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -123,7 +142,7 @@ func _criar_aviso() -> void:
 	_aviso.name = "Aviso"
 	_aviso.visible = false
 	_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	posicionar(_aviso, Rect2(560, 855, 840, 70))
+	posicionar(_aviso, REGIAO_AVISO)
 	_texto_aviso = Label.new()
 	_texto_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto_aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -135,8 +154,179 @@ func _criar_aviso() -> void:
 
 ## A letra do aviso acompanha o tamanho da arte na tela (14 a 28 px).
 func _ajustar_fonte_aviso() -> void:
+	if _retrato != null and _retrato.visible:
+		return
 	var tamanho := clampi(roundi(_moldura.size.y * 0.028), 14, 28)
 	_texto_aviso.add_theme_font_size_override("font_size", tamanho)
+
+
+## Recorte da arte do tamanho que o layout der (proporção mantida por quem
+## define o tamanho mínimo).
+func _recorte(nome: String, regiao: Rect2) -> TextureRect:
+	var recorte := AtlasTexture.new()
+	recorte.atlas = ARTE
+	recorte.region = regiao
+	var no := TextureRect.new()
+	no.name = nome
+	no.texture = recorte
+	no.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	no.stretch_mode = TextureRect.STRETCH_SCALE
+	no.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	no.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	return no
+
+
+func _area_retrato(chave: String, acao: Callable) -> Button:
+	var area := criar_area(chave, acao, Rect2(0, 0, 1, 1), Vector2.ONE)
+	area.name = "AreaRetrato_" + chave
+	return area
+
+
+func _montar_retrato() -> void:
+	_retrato = Control.new()
+	_retrato.name = "LayoutRetratoDificuldade"
+	_retrato.visible = false
+	_retrato.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_retrato)
+	var fundo := TextureRect.new()
+	fundo.name = "FundoRetrato"
+	fundo.texture = FUNDO_RETRATO
+	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_retrato.add_child(fundo)
+	_rolagem = ScrollContainer.new()
+	_rolagem.name = "Rolagem"
+	_rolagem.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_retrato.add_child(_rolagem)
+	var coluna := VBoxContainer.new()
+	coluna.name = "Coluna"
+	_rolagem.add_child(coluna)
+	var topo := Control.new()
+	topo.name = "Topo"
+	topo.mouse_filter = Control.MOUSE_FILTER_PASS
+	coluna.add_child(topo)
+	var logo := _recorte("LogoRetrato", Rect2())
+	logo.texture = LOGO_RETRATO
+	coluna.add_child(logo)
+	coluna.add_child(_recorte("PlacaRetrato", PLACA))
+	var grade := GridContainer.new()
+	grade.name = "Cartoes"
+	grade.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	coluna.add_child(grade)
+	for chave: String in CARTOES:
+		var cartao := _recorte("Cartao_" + chave, AREAS[chave])
+		if CAIXA_CADEADO.has(chave) and liberada(chave):
+			var selo := _recorte("SeloRetrato" + String(DICAS[chave]), SELO_DISPONIVEL)
+			var caixa: Rect2 = CAIXA_CADEADO[chave]
+			var cartao_arte: Rect2 = AREAS[chave]
+			posicionar(
+				selo, Rect2(caixa.position - cartao_arte.position, caixa.size), cartao_arte.size
+			)
+			cartao.add_child(selo)
+		var area := _area_retrato(chave, _clicar_retrato.bind(chave))
+		## Passa o arrasto adiante para a coluna rolar com o dedo.
+		area.mouse_filter = Control.MOUSE_FILTER_PASS
+		area.button_down.connect(func() -> void: _rolagem_no_toque = _rolagem.scroll_vertical)
+		cartao.add_child(area)
+		grade.add_child(cartao)
+	var base := Control.new()
+	base.name = "Base"
+	base.mouse_filter = Control.MOUSE_FILTER_PASS
+	coluna.add_child(base)
+	## Faixa escura no pé: os cartões passam por baixo dela e do Voltar.
+	var faixa := ColorRect.new()
+	faixa.name = "FaixaVoltar"
+	faixa.color = Color(0.04, 0.05, 0.07, 0.85)
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_retrato.add_child(faixa)
+	## Engrenagem e "?" ficam na linha do topo e rolam com o conteúdo, para não
+	## cobrir o texto dos cartões; o Voltar fica preso no pé.
+	for chave: String in ["opcoes", "ajuda", "voltar"]:
+		var fixo := _recorte("FixoRetrato_" + chave, AREAS[chave])
+		fixo.add_child(_area_retrato(chave, _clicar.bind(chave)))
+		(_retrato if chave == "voltar" else topo).add_child(fixo)
+
+
+func _clicar_retrato(chave: String) -> void:
+	if absi(_rolagem.scroll_vertical - _rolagem_no_toque) > ARRASTO_MAX:
+		return
+	_clicar(chave)
+
+
+## Janela mais alta que larga troca a arte deitada pela coluna de recortes.
+func _alinhar() -> void:
+	var em_pe := size.x < size.y
+	_moldura.get_parent().visible = not em_pe
+	_retrato.visible = em_pe
+	var pai_aviso: Control = _retrato if em_pe else _moldura
+	if _aviso.get_parent() != pai_aviso:
+		_aviso.reparent(pai_aviso, false)
+	if em_pe:
+		_layout_retrato()
+	else:
+		_aviso.grow_vertical = Control.GROW_DIRECTION_END
+		posicionar(_aviso, REGIAO_AVISO)
+		_ajustar_fonte_aviso()
+
+
+func _layout_retrato() -> void:
+	var largura := size.x
+	var altura := size.y
+	var margem := roundf(largura * 0.04)
+	var util := largura - 2.0 * margem
+	var espaco := roundf(maxf(margem * 0.75, 8.0))
+	var lado_icone := clampf(largura * 0.11, 44.0, 64.0)
+	var topo: Control = _rolagem.get_node("Coluna/Topo")
+	for i in 2:
+		var icone: Control = topo.get_node("FixoRetrato_" + ["opcoes", "ajuda"][i])
+		icone.size = Vector2(lado_icone, lado_icone)
+		icone.position = Vector2(largura - margem - (2 - i) * (lado_icone + 8.0) + 8.0, margem)
+	var voltar: Control = _retrato.get_node("FixoRetrato_voltar")
+	var altura_voltar := roundf(clampf(altura * 0.06, 44.0, 64.0))
+	var arte_voltar: Rect2 = AREAS["voltar"]
+	voltar.size = Vector2(altura_voltar * arte_voltar.size.x / arte_voltar.size.y, altura_voltar)
+	voltar.position = Vector2(margem, altura - margem - altura_voltar)
+	var faixa: Control = _retrato.get_node("FaixaVoltar")
+	faixa.position = Vector2(0, altura - 2.0 * margem - altura_voltar)
+	faixa.size = Vector2(largura, 2.0 * margem + altura_voltar)
+	var coluna: VBoxContainer = _rolagem.get_node("Coluna")
+	coluna.custom_minimum_size.x = largura
+	coluna.add_theme_constant_override("separation", roundi(espaco))
+	topo.custom_minimum_size.y = 2.0 * margem + lado_icone - espaco
+	coluna.get_node("Base").custom_minimum_size.y = altura_voltar + margem * 2.0
+	var tres := (util - 2.0 * espaco) / 3.0 >= LARGURA_MIN_TRES_COLUNAS
+	for par: Array in [
+		["LogoRetrato", LOGO_RETRATO.get_size(), 560.0], ["PlacaRetrato", PLACA.size, 620.0]
+	]:
+		var medida: Vector2 = par[1]
+		var w := minf(util, par[2])
+		(coluna.get_node(par[0]) as Control).custom_minimum_size = Vector2(
+			w, roundf(w * medida.y / medida.x)
+		)
+	var grade: GridContainer = coluna.get_node("Cartoes")
+	grade.columns = 3 if tres else 1
+	grade.add_theme_constant_override("h_separation", roundi(espaco))
+	grade.add_theme_constant_override("v_separation", roundi(espaco))
+	var largura_cartao := (
+		floorf((util - 2.0 * espaco) / 3.0) if tres else minf(util, LARGURA_CARTAO_COLUNA)
+	)
+	for chave: String in CARTOES:
+		var regiao: Rect2 = AREAS[chave]
+		(grade.get_node("Cartao_" + chave) as Control).custom_minimum_size = Vector2(
+			largura_cartao, roundf(largura_cartao * regiao.size.y / regiao.size.x)
+		)
+	_texto_aviso.add_theme_font_size_override("font_size", clampi(roundi(largura * 0.038), 14, 22))
+	## Preso acima do Voltar; cresce para cima conforme o texto.
+	_aviso.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_aviso.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_aviso.offset_left = margem
+	_aviso.offset_right = -margem
+	_aviso.offset_bottom = -(margem + altura_voltar + espaco)
+	_aviso.offset_top = _aviso.offset_bottom
 
 
 ## A arte inteira dentro de um contêiner de proporção fixa. Devolve o Control

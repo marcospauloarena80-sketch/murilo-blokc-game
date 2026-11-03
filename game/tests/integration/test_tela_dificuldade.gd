@@ -108,6 +108,80 @@ func test_voltar_avisa_quem_abriu() -> void:
 	assert_true(_voltou)
 
 
+func _retrato(tela: TelaDificuldade) -> Control:
+	return tela.find_child("LayoutRetratoDificuldade", true, false)
+
+
+func test_em_pe_os_cartoes_ficam_grandes_sem_distorcer() -> void:
+	for tamanho: Vector2 in [Vector2(375, 812), Vector2(390, 844), Vector2(430, 932)]:
+		var tela := _tela([], tamanho)
+		await _arrumar()
+		var retrato := _retrato(tela)
+		assert_true(retrato.visible, "coluna em %s" % tamanho)
+		assert_false(tela.find_child("ArteMenu", true, false).visible, "arte deitada some")
+		var tela_rect := Rect2(Vector2.ZERO, tamanho)
+		for chave: String in TelaDificuldade.CARTOES:
+			var cartao: Control = retrato.find_child("Cartao_" + chave, true, false)
+			var r: Rect2 = TelaDificuldade.AREAS[chave]
+			assert_gte(cartao.size.x, 280.0, "cartão legível " + chave)
+			assert_almost_eq(cartao.size.y / cartao.size.x, r.size.y / r.size.x, 0.01, "proporção")
+			var g := cartao.get_global_rect()
+			assert_true(g.position.x >= 0 and g.end.x <= tamanho.x, "sem corte lateral " + chave)
+		var facil: Control = retrato.find_child("Cartao_" + Campanha.FACIL, true, false)
+		assert_true(tela_rect.encloses(facil.get_global_rect()), "Fácil inteiro sem rolar")
+		var medio: Control = retrato.find_child("Cartao_" + Campanha.MEDIA, true, false)
+		assert_lt(medio.global_position.y, tamanho.y, "Médio aparece no pé da tela")
+		for chave: String in ["opcoes", "ajuda", "voltar"]:
+			var fixo: Control = retrato.find_child("FixoRetrato_" + chave, true, false)
+			assert_gte(fixo.size.y, 44.0, "toque em " + chave)
+			assert_true(tela_rect.encloses(fixo.get_global_rect()), chave + " na tela")
+
+
+func test_tablet_em_pe_mostra_os_tres_cartoes_lado_a_lado() -> void:
+	var tela := _tela([], Vector2(768, 1024))
+	await _arrumar()
+	var retrato := _retrato(tela)
+	assert_true(retrato.visible)
+	var tela_rect := Rect2(0, 0, 768, 1024)
+	for chave: String in TelaDificuldade.CARTOES:
+		var cartao: Control = retrato.find_child("Cartao_" + chave, true, false)
+		assert_true(tela_rect.encloses(cartao.get_global_rect()), "inteiro sem rolar " + chave)
+		assert_gte(cartao.size.x, 200.0)
+
+
+func test_em_pe_mantem_bloqueio_e_desbloqueio() -> void:
+	var tela := _tela([], Vector2(375, 812))
+	await _arrumar()
+	var area := func(chave: String) -> Button:
+		return tela.find_child("AreaRetrato_" + chave, true, false) as Button
+	(area.call(Campanha.MEDIA) as Button).pressed.emit()
+	assert_eq(_escolhida, "", "Médio bloqueado não inicia")
+	assert_string_contains(tela.aviso_visivel(), "modo Fácil")
+	await _arrumar()
+	var aviso: Control = tela.find_child("Aviso", true, false)
+	assert_true(Rect2(0, 0, 375, 812).encloses(aviso.get_global_rect()), "aviso cabe na tela")
+	(area.call(Campanha.FACIL) as Button).pressed.emit()
+	assert_eq(_escolhida, Campanha.FACIL)
+	(area.call("voltar") as Button).pressed.emit()
+	assert_true(_voltou)
+	var concluidas: Array[String] = [Campanha.FACIL]
+	var liberada := _tela(concluidas, Vector2(375, 812))
+	await _arrumar()
+	assert_not_null(liberada.find_child("SeloRetratoMédio", true, false))
+	assert_null(liberada.find_child("SeloRetratoDifícil", true, false))
+
+
+func test_em_pe_arrastar_para_rolar_nao_escolhe() -> void:
+	var tela := _tela([], Vector2(375, 812))
+	await _arrumar()
+	var area := tela.find_child("AreaRetrato_" + Campanha.FACIL, true, false) as Button
+	var rolagem := tela.find_child("Rolagem", true, false) as ScrollContainer
+	area.button_down.emit()
+	rolagem.scroll_vertical = 200
+	area.pressed.emit()
+	assert_eq(_escolhida, "", "soltar depois de rolar não inicia")
+
+
 func test_areas_nao_desenham_nada_por_cima_da_arte() -> void:
 	var tela := _tela([], Vector2(1672, 941))
 	await _arrumar()

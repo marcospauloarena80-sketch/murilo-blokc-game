@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq8swl4eo1f47"
-path="res://.godot/imported/menu_inicial_cena.png-c5d12054e34d130f3ea2f8a976e66920.ctex"
+uid="uid://cky0wnktidfrk"
+path="res://.godot/imported/menu_inicial_retrato.jpg-405fe23c37db2701c643cc7181bbd431.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/menu_inicial_cena.png"
-dest_files=["res://.godot/imported/menu_inicial_cena.png-c5d12054e34d130f3ea2f8a976e66920.ctex"]
+source_file="res://assets/ui/menu_inicial_retrato.jpg"
+dest_files=["res://.godot/imported/menu_inicial_retrato.jpg-405fe23c37db2701c643cc7181bbd431.ctex"]
 
 [params]
 

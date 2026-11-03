@@ -31,8 +31,12 @@ const LETRA_BOTAO: float = 26.0
 ## recortes da mesma arte (logo em cima, treinador e Eevee no meio, painel de
 ## madeira e pedra embaixo) sobre um fundo desfocado dela.
 const FUNDO_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_fundo.jpg")
-const LOGO_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_logo.png")
-const CENA_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_cena.png")
+## Arte vertical do dono para janela em pé (ADR-050), 768×1376. Áreas em
+## pixels dela: o painel de botões não pode cobrir o logo nem o treinador.
+const ARTE_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_retrato.jpg")
+const TAMANHO_RETRATO := Vector2(768, 1376)
+const LOGO_NA_ARTE_RETRATO := Rect2(95, 25, 585, 185)
+const TREINADOR_NA_ARTE_RETRATO := Rect2(0, 760, 285, 616)
 ## Moldura do painel na arte, em pixels dela, e o tamanho dos cantos de pedra.
 const MOLDURA_PAINEL := Rect2(587, 177, 714, 491)
 const CANTO_PAINEL: int = 75
@@ -165,13 +169,12 @@ func _montar_retrato() -> void:
 	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_retrato.add_child(fundo)
-	for par: Array in [["LogoRetrato", LOGO_RETRATO], ["CenaRetrato", CENA_RETRATO]]:
-		var imagem := TextureRect.new()
-		imagem.name = par[0]
-		imagem.texture = par[1]
-		imagem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		imagem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_retrato.add_child(imagem)
+	var arte := TextureRect.new()
+	arte.name = "ArteRetrato"
+	arte.texture = ARTE_RETRATO
+	arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	arte.stretch_mode = TextureRect.STRETCH_SCALE
+	_retrato.add_child(arte)
 	var moldura := NinePatchRect.new()
 	moldura.name = "MolduraRetrato"
 	moldura.texture = ARTE_INICIAL
@@ -206,32 +209,44 @@ func _layout_retrato() -> Vector3:
 	var largura := size.x
 	var altura := size.y
 	var margem := roundf(largura * 0.04)
+	## A arte vertical ocupa a altura toda; em celular sobra nas laterais (corta
+	## o céu e a mata das bordas), em tablet faltam laterais (fundo desfocado).
+	var escala := altura / TAMANHO_RETRATO.y
+	var origem := Vector2((largura - TAMANHO_RETRATO.x * escala) / 2.0, 0.0)
+	var arte: Control = _retrato.get_node("ArteRetrato")
+	arte.position = origem
+	arte.size = TAMANHO_RETRATO * escala
+	## Borda direita útil: a da tela ou, em tablet, a da própria arte.
+	var direita := minf(largura, origem.x + TAMANHO_RETRATO.x * escala) - margem
 	var lado_icone := clampf(largura * 0.11, 44.0, 64.0)
+	## Engrenagem e "?" no canto de baixo à direita, sobre o caminho.
 	for i in ICONES.size():
 		var chave: String = ICONES.keys()[i]
 		var pos := Vector2(
-			largura - margem - (ICONES.size() - i) * (lado_icone + 8.0) + 8.0, margem
+			direita - (ICONES.size() - i) * (lado_icone + 8.0) + 8.0, altura - margem - lado_icone
 		)
 		for nome: String in ["Icone_", "AreaRetrato_"]:
 			var no: Control = _retrato.get_node(nome + chave)
 			no.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 			no.position = pos
 			no.size = Vector2.ONE * lado_icone
-	var logo: Control = _retrato.get_node("LogoRetrato")
-	var largura_logo := minf(minf(largura - 2.0 * margem, 620.0), altura * 0.42)
-	logo.position = Vector2((largura - largura_logo) / 2.0, margem + lado_icone + 4.0)
-	logo.size = Vector2(
-		largura_logo, largura_logo * LOGO_RETRATO.get_height() / LOGO_RETRATO.get_width()
-	)
-	var altura_botao := roundf(clampf(altura * 0.062, 48.0, 72.0))
-	var espaco := roundf(altura_botao * 0.28)
+	## Painel centralizado entre o logo e a cabeça do treinador: não cobre
+	## nenhum dos dois. Os botões encolhem para caber nessa faixa.
 	var k := clampf(largura / 1000.0, 0.35, 0.6)
 	var canto := roundf(CANTO_PAINEL * k + 6.0)
+	var folga := 6.0
+	var topo_faixa := LOGO_NA_ARTE_RETRATO.end.y * escala + folga
+	var base_faixa := TREINADOR_NA_ARTE_RETRATO.position.y * escala - folga
+	var cabe := (base_faixa - topo_faixa - 2.0 * canto) / (4.0 + 3.0 * 0.2)
+	var altura_botao := roundf(clampf(minf(altura * 0.062, cabe), 48.0, 72.0))
+	var espaco := roundf(altura_botao * 0.2)
+	var largura_visivel := direita - maxf(origem.x, 0.0) - margem
 	var tamanho_painel := Vector2(
-		minf(largura - 2.0 * margem, 640.0), 4.0 * altura_botao + 3.0 * espaco + 2.0 * canto
+		minf(largura_visivel, 460.0), 4.0 * altura_botao + 3.0 * espaco + 2.0 * canto
 	)
 	var pos_painel := Vector2(
-		(largura - tamanho_painel.x) / 2.0, altura - margem - tamanho_painel.y
+		roundf((largura - tamanho_painel.x) / 2.0),
+		roundf(maxf(topo_faixa, (topo_faixa + base_faixa - tamanho_painel.y) / 2.0))
 	)
 	var moldura: NinePatchRect = _retrato.get_node("MolduraRetrato")
 	moldura.position = pos_painel
@@ -242,10 +257,6 @@ func _layout_retrato() -> Vector3:
 	miolo.size = tamanho_painel - Vector2.ONE * canto
 	_painel_retrato.position = pos_painel + Vector2.ONE * canto
 	_painel_retrato.size = tamanho_painel - Vector2.ONE * 2.0 * canto
-	var cena: Control = _retrato.get_node("CenaRetrato")
-	var topo := logo.position.y + logo.size.y + 4.0
-	cena.position = Vector2(margem, topo)
-	cena.size = Vector2(largura - 2.0 * margem, maxf(pos_painel.y - 4.0 - topo, 0.0))
 	return Vector3(altura_botao, espaco, clampf(altura_botao * 0.4, 16.0, 30.0))
 
 

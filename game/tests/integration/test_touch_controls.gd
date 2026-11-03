@@ -8,6 +8,7 @@ const TouchControlsScene := preload("res://ui/touch_controls/touch_controls.tscn
 const PlayerScene := preload("res://entities/player/player.tscn")
 const InventoryScreenScene := preload("res://ui/inventory_screen/inventory_screen.tscn")
 const PauseScreenScene := preload("res://ui/pause_screen/pause_screen.tscn")
+const HudScene := preload("res://ui/hud/hud.tscn")
 const ACOES_MOVIMENTO := ["mover_frente", "mover_tras", "mover_esquerda", "mover_direita"]
 const ACOES_POR_EVENTO := ["inventario", "pausar"]
 
@@ -262,3 +263,60 @@ func test_botao_turbo_alterna_a_velocidade() -> void:
 	assert_true(jogador.poderes.turbo)
 	controles._ao_apertar_turbo()
 	assert_false(jogador.poderes.turbo)
+
+
+## ADR-050: no celular (em pé e deitado) e no tablet os botões cabem na tela,
+## têm área de toque de 44 px ou mais e não cobrem hotbar, ícones, moedas nem
+## minimapa.
+func test_no_celular_os_botoes_cabem_sem_cobrir_hud_nem_minimapa() -> void:
+	for tamanho: Vector2i in [
+		Vector2i(375, 812),
+		Vector2i(412, 839),
+		Vector2i(667, 375),
+		Vector2i(844, 390),
+		Vector2i(863, 360),
+		Vector2i(768, 1024),
+		Vector2i(1024, 768)
+	]:
+		var janela := SubViewport.new()
+		janela.size = tamanho
+		add_child_autofree(janela)
+		var hud: Hud = HudScene.instantiate()
+		hud.forcar_toque = true
+		janela.add_child(hud)
+		var controles := TouchControlsScene.instantiate() as TouchControls
+		controles.forcar_toque = true
+		janela.add_child(controles)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var tela := Rect2(Vector2.ZERO, tamanho)
+		var ocupados: Dictionary = {"Minimapa": Rect2(tamanho.x - 176, 16, 160, 160)}
+		for nome: String in ["HotbarContainer", "Coracoes", "Fome", "Moedas", "Energia", "Poder"]:
+			var no: Control = hud.find_child(nome, true, false)
+			ocupados[nome] = no.get_global_rect()
+			assert_true(tela.encloses(no.get_global_rect()), "%s na tela em %s" % [nome, tamanho])
+		var blocos: Array[Rect2] = []
+		for caminho: String in ["Acoes", "Poderes", "Pausa"]:
+			var r := (controles.get_node(caminho) as Control).get_global_rect()
+			blocos.append(r)
+			assert_true(tela.encloses(r), "%s na tela em %s" % [caminho, tamanho])
+			for nome: String in ocupados:
+				assert_false(
+					r.intersects(ocupados[nome]), "%s cobre %s em %s" % [caminho, nome, tamanho]
+				)
+		assert_false(blocos[2].intersects(blocos[0]) or blocos[2].intersects(blocos[1]))
+		var botoes: Array[Node] = (
+			controles.get_node("Acoes").get_children()
+			+ controles.get_node("Poderes").get_children()
+		)
+		for botao: Button in botoes:
+			assert_gte(botao.size.x, 44.0, "toque em %s %s" % [botao.name, tamanho])
+			assert_gte(botao.size.y, 44.0, "toque em %s %s" % [botao.name, tamanho])
+			var texto := botao.get_theme_font("font").get_string_size(
+				botao.text, HORIZONTAL_ALIGNMENT_LEFT, -1, botao.get_theme_font_size("font_size")
+			)
+			var margens := botao.get_theme_stylebox("normal").get_minimum_size().x
+			assert_lte(
+				texto.x + margens, botao.size.x, "texto inteiro em %s %s" % [botao.name, tamanho]
+			)
+		janela.free()

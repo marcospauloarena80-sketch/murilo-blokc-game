@@ -4,10 +4,10 @@ extends CanvasLayer
 
 var _player: Player = null
 
-@onready var _linha_pele: HBoxContainer = $Control/Painel/Margem/VBox/LinhaPele/Swatches
-@onready var _linha_cabelo: HBoxContainer = $Control/Painel/Margem/VBox/LinhaCabelo/Swatches
-@onready var _linha_camisa: HBoxContainer = $Control/Painel/Margem/VBox/LinhaCamisa/Swatches
-@onready var _linha_calca: HBoxContainer = $Control/Painel/Margem/VBox/LinhaCalca/Swatches
+@onready var _linha_pele: HFlowContainer = $Control/Painel/Margem/VBox/LinhaPele/Swatches
+@onready var _linha_cabelo: HFlowContainer = $Control/Painel/Margem/VBox/LinhaCabelo/Swatches
+@onready var _linha_camisa: HFlowContainer = $Control/Painel/Margem/VBox/LinhaCamisa/Swatches
+@onready var _linha_calca: HFlowContainer = $Control/Painel/Margem/VBox/LinhaCalca/Swatches
 @onready var _botao_jogar: Button = $Control/Painel/Margem/VBox/BotaoJogar
 
 
@@ -28,7 +28,8 @@ func _ready() -> void:
 	_botao_jogar.pressed.connect(_ao_confirmar)
 
 
-func _popular_linha(linha: HBoxContainer, paleta: Array[Color], callback: Callable) -> void:
+## Linhas que quebram: em celular em pé as cores descem para a linha de baixo.
+func _popular_linha(linha: HFlowContainer, paleta: Array[Color], callback: Callable) -> void:
 	for cor: Color in paleta:
 		var botao := Button.new()
 		botao.custom_minimum_size = Vector2(36, 36)

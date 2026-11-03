@@ -65,6 +65,11 @@ var _craft_service: CraftService = CraftService.new()
 func _ready() -> void:
 	EventBus.battle_started.connect(_ao_iniciar_batalha)
 	EventBus.creature_captured.connect(CadernoRegistro.registrar_capturada)
+	## Na Web a janela tem pixels físicos (devicePixelRatio × pixels CSS): num
+	## celular 3x a interface ficaria com um terço do tamanho. A escala faz a
+	## interface medir em pixels CSS (ADR-050).
+	if OS.has_feature("web"):
+		get_tree().root.content_scale_factor = DisplayServer.screen_get_scale()
 
 
 func mudar_estado(novo_estado: State) -> void:

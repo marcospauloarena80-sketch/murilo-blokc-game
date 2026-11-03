@@ -139,21 +139,40 @@ func test_janela_deitada_usa_o_painel_da_arte() -> void:
 		)
 
 
+## Retângulo da arte vertical (em pixels dela) na tela.
+func _na_tela(arte: Control, regiao: Rect2) -> Rect2:
+	var escala: float = arte.size.y / 1376.0
+	return Rect2(arte.global_position + regiao.position * escala, regiao.size * escala)
+
+
 func test_janela_em_pe_tem_composicao_vertical_com_botoes_de_tocar() -> void:
-	for tamanho: Vector2 in [Vector2(375, 812), Vector2(768, 1024)]:
+	for tamanho: Vector2 in [
+		Vector2(375, 812), Vector2(390, 844), Vector2(430, 932), Vector2(768, 1024)
+	]:
 		var menu: Control = await _menu_em(tamanho)
 		var retrato: Control = menu.find_child("LayoutRetrato", true, false)
 		assert_true(retrato.visible, "vertical em %s" % tamanho)
 		assert_false(menu.find_child("ArteMenu", true, false).visible)
 		var tela := Rect2(Vector2.ZERO, tamanho)
-		var logo: Rect2 = retrato.get_node("LogoRetrato").get_global_rect()
-		var cena: Rect2 = retrato.get_node("CenaRetrato").get_global_rect()
-		var painel: Rect2 = retrato.get_node("PainelRetrato").get_global_rect()
-		for r: Rect2 in [logo, cena, painel]:
-			assert_true(tela.encloses(r), "nada cortado em %s" % tamanho)
-		assert_false(logo.intersects(cena) or cena.intersects(painel), "sem sobreposição")
-		assert_gt(cena.size.y, tamanho.y * 0.25, "treinador e Eevee com espaço")
-		assert_true(painel.encloses(menu.get_node("VBox").get_global_rect()))
+		var arte: Control = retrato.get_node("ArteRetrato")
+		assert_eq(arte.texture, menu.ARTE_RETRATO, "arte vertical do dono")
+		assert_almost_eq(arte.size.y, tamanho.y, 1.0, "arte com a altura toda")
+		assert_almost_eq(arte.size.x / arte.size.y, 768.0 / 1376.0, 0.01, "sem distorção")
+		var logo := _na_tela(arte, menu.LOGO_NA_ARTE_RETRATO)
+		var treinador := _na_tela(arte, menu.TREINADOR_NA_ARTE_RETRATO)
+		var painel: Rect2 = retrato.get_node("MolduraRetrato").get_global_rect()
+		assert_true(tela.encloses(logo), "logo inteiro em %s" % tamanho)
+		assert_true(tela.encloses(painel), "painel inteiro em %s" % tamanho)
+		assert_false(painel.intersects(logo), "painel não cobre o logo")
+		assert_false(painel.intersects(treinador), "painel não cobre treinador e Eevee")
+		assert_lte(painel.end.x, arte.get_global_rect().end.x, "painel sobre a arte, não na faixa")
+		assert_almost_eq(painel.get_center().x, tamanho.x / 2.0, 1.0, "painel centralizado")
+		assert_lt(painel.end.y, tamanho.y * 0.62, "painel no alto, acima do treinador")
+		assert_true(
+			retrato.get_node("PainelRetrato").get_global_rect().encloses(
+				menu.get_node("VBox").get_global_rect()
+			)
+		)
 		var botao: Button = menu.get_node("VBox/BotaoNovoJogo")
 		assert_gte(botao.size.y, 48.0, "área de toque")
 		assert_gte(botao.get_theme_font_size("font_size"), 16, "letra legível")
@@ -161,6 +180,7 @@ func test_janela_em_pe_tem_composicao_vertical_com_botoes_de_tocar() -> void:
 			var area: Control = retrato.get_node("AreaRetrato_" + chave)
 			assert_gte(area.size.x, 44.0, "toque no ícone " + chave)
 			assert_true(tela.encloses(area.get_global_rect()))
+			assert_false(area.get_global_rect().intersects(logo), chave + " fora do logo")
 		menu.mostrar_ajuda()
 		for _i in 2:
 			await get_tree().process_frame

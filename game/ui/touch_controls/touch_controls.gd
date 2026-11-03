@@ -18,6 +18,12 @@ extends CanvasLayer
 
 const RAIO_JOYSTICK: float = 60.0
 const SENSIBILIDADE_ARRASTO: float = 0.006
+const MARGEM: float = 16.0
+const ESPACO: float = 8.0
+const LARGURA_HOTBAR: float = 400.0  ## 8 slots de 44 + separação (hud.tscn)
+const LADO_MIN: float = 44.0  ## área de toque mínima
+const LADO_MAX: float = 64.0
+const PROPORCAO: float = 1.35  ## largura / altura dos botões de ação
 
 ## Só pra teste: força o caminho "com tela de toque" sem depender do hardware.
 var forcar_toque: bool = false
@@ -62,6 +68,67 @@ func _ready() -> void:
 	_conectar_botao_por_evento(_botao_inventario, "inventario")
 	_conectar_botao_por_evento(_botao_pausa, "pausar")
 	_criar_botoes_de_poder()
+	_arrumar()
+	get_viewport().size_changed.connect(_arrumar)
+
+
+## Altura dos botões de toque (x; a largura é PROPORCAO vezes isso, para
+## "Quebrar" e "Colocar" caberem) e a faixa da direita que o bloco deles tira do
+## HUD de baixo (y; 0 quando o bloco fica acima do HUD). O Hud centraliza
+## hotbar e ícones no que sobra (ADR-050).
+static func medidas(tela: Vector2) -> Vector2:
+	var lado := clampf(roundf(minf(tela.x, tela.y) * 0.14), LADO_MIN, LADO_MAX)
+	var reserva := MARGEM + 3.0 * roundf(lado * PROPORCAO) + 3.0 * ESPACO
+	var base := MARGEM
+	if tela.x - reserva < LARGURA_HOTBAR:
+		reserva = 0.0
+		base = Hud.altura_base(tela.x)
+	var abaixo_do_minimapa := Minimapa.MARGEM + Minimapa.TAMANHO_PEQUENO + ESPACO
+	var cabe := (tela.y - base - abaixo_do_minimapa - 2.0 * ESPACO) / 3.0
+	lado = maxf(LADO_MIN, minf(lado, floorf(cabe)))
+	if reserva > 0.0:
+		reserva = MARGEM + 3.0 * roundf(lado * PROPORCAO) + 3.0 * ESPACO
+	return Vector2(lado, reserva)
+
+
+## Botões num bloco 3 x 3 no canto direito, poderes em cima e ações embaixo:
+## ao lado do HUD de baixo quando cabe, senão acima dele; sempre abaixo do
+## minimapa. A pausa fica junto do minimapa sem cobri-lo.
+func _arrumar() -> void:
+	var tela := get_viewport().get_visible_rect().size
+	var medida := medidas(tela)
+	var lado := medida.x
+	var largura := roundf(lado * PROPORCAO)
+	var base := MARGEM if medida.y > 0.0 else Hud.altura_base(tela.x)
+	var botoes: Array[Node] = $Acoes.get_children() + _poderes_ui.get_children()
+	## Maior letra em que o texto mais largo ainda cabe no botão.
+	var letra := int(lado * 0.28)
+	var fonte := _botao_quebrar.get_theme_font("font")
+	var margens := _botao_quebrar.get_theme_stylebox("normal").get_minimum_size().x
+	for botao: Button in botoes:
+		while (
+			letra > 10
+			and (
+				fonte.get_string_size(botao.text, HORIZONTAL_ALIGNMENT_LEFT, -1, letra).x + margens
+				> largura
+			)
+		):
+			letra -= 1
+	for botao: Button in botoes:
+		botao.custom_minimum_size = Vector2(largura, lado)
+		botao.clip_text = true  ## o bloco nunca passa da tela, mesmo com letra mínima
+		botao.add_theme_font_size_override("font_size", letra)
+	var esquerda := tela.x - MARGEM - 3.0 * largura - 2.0 * ESPACO
+	$Acoes.size = Vector2.ZERO
+	$Acoes.position = Vector2(esquerda, tela.y - base - 2.0 * lado - ESPACO)
+	_poderes_ui.size = Vector2.ZERO
+	_poderes_ui.position = Vector2(esquerda, $Acoes.position.y - ESPACO - lado)
+	var pausa: Control = $Pausa
+	var abaixo_do_minimapa := Minimapa.MARGEM + Minimapa.TAMANHO_PEQUENO + ESPACO
+	if tela.x < tela.y:
+		pausa.position = Vector2(tela.x - MARGEM - pausa.size.x, abaixo_do_minimapa)
+	else:
+		pausa.position = Vector2(tela.x - abaixo_do_minimapa - pausa.size.x, Minimapa.MARGEM)
 
 
 func _tem_tela_de_toque() -> bool:
@@ -161,28 +228,20 @@ func _aplicar_forcas(direcao: Vector2) -> void:
 
 
 func _criar_botoes_de_poder() -> void:
-	## Lado direito, no meio: seta pra cima (1 toque pula, 2 toques voa), seta pra
-	## baixo (agacha; voando, pousa) e, ao lado, o turbo (acelera e volta ao normal).
-	## Os poderes são temporários e gastam uma barra de carga (ver Poderes).
+	## Fileira acima das ações: Subir (1 toque pula, 2 toques voa), Descer
+	## (agacha; voando, pousa) e o turbo (acelera e volta ao normal). Os
+	## poderes são temporários e gastam uma barra de carga (ver Poderes).
+	## Texto em vez de ▲ ▼: a fonte padrão não tem esses símbolos (ADR-050).
 	_poderes_ui = HBoxContainer.new()
 	_poderes_ui.name = "Poderes"
-	_poderes_ui.add_theme_constant_override("separation", 10)
-	_poderes_ui.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	_poderes_ui.offset_left = -170.0
-	_poderes_ui.offset_right = -16.0
-	_poderes_ui.offset_top = -80.0
-	_poderes_ui.offset_bottom = 80.0
-	_poderes_ui.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_poderes_ui.add_theme_constant_override("separation", int(ESPACO))
 	_poderes_ui.visible = _tem_toque
 	add_child(_poderes_ui)
-	var setas := VBoxContainer.new()
-	setas.add_theme_constant_override("separation", 10)
-	_poderes_ui.add_child(setas)
-	var cima := _novo_botao_de_poder("▲", "BotaoCima")
-	var baixo := _novo_botao_de_poder("▼", "BotaoBaixo")
+	var cima := _novo_botao_de_poder("Subir", "BotaoCima")
+	var baixo := _novo_botao_de_poder("Descer", "BotaoBaixo")
 	var turbo := _novo_botao_de_poder("»", "BotaoTurbo")
-	setas.add_child(cima)
-	setas.add_child(baixo)
+	_poderes_ui.add_child(cima)
+	_poderes_ui.add_child(baixo)
 	_poderes_ui.add_child(turbo)
 	cima.button_down.connect(_ao_apertar_cima)
 	cima.button_up.connect(_ao_soltar_cima)
