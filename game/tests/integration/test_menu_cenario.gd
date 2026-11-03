@@ -132,3 +132,20 @@ func test_botoes_cabem_no_painel_da_arte_ate_no_celular_em_pe() -> void:
 			"botões no painel em %s" % tamanho
 		)
 		assert_not_null(menu.get_node_or_null("Faixas"), "letterbox escuro")
+
+
+func test_tela_inicial_tem_arte_propria_sem_os_cartoes_de_dificuldade() -> void:
+	var menu: Control = MenuScene.instantiate()
+	add_child_autofree(menu)
+	await get_tree().process_frame
+	var arte: TextureRect = menu.find_child("Arte", true, false)
+	assert_eq(arte.texture, menu.ARTE_INICIAL, "fundo é a arte da tela inicial")
+	assert_ne(arte.texture, TelaDificuldade.ARTE, "a arte da dificuldade não é fundo do menu")
+	assert_null(
+		menu.find_child("TelaDificuldade", true, false), "dificuldade só depois de Novo Jogo"
+	)
+	for chave: String in [Campanha.FACIL, Campanha.MEDIA, Campanha.DIFICIL, "voltar"]:
+		assert_null(menu.find_child("Area_" + chave, true, false), "sem área " + chave)
+	for chave: String in ["opcoes", "ajuda"]:
+		assert_not_null(menu.find_child("Icone_" + chave, true, false), "ícone " + chave)
+		assert_not_null(menu.find_child("Area_" + chave, true, false), "clique " + chave)

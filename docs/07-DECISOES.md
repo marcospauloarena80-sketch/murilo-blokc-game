@@ -490,3 +490,15 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 **Riscos.** A arte tem Pikachu, Charizard, Mewtwo, Eevee, Pokébola e a palavra "COBBLEMON": marcas de terceiros. Publicar (o CI publica a `main` no Pages) tem risco jurídico; ver A5 no plano.
 
 **Pendente.** Ver relatório da Missão 5.
+
+## ADR-048 — Tela inicial com arte própria, separada da escolha de dificuldade (03/nov/2026)
+
+**Contexto.** O ADR-047 usou a arte da escolha de dificuldade também como fundo da tela inicial, com um painel translúcido sobre a placa e os cartões. O dono reprovou: os cartões Fácil, Médio e Difícil continuavam visíveis atrás dos botões. Pediu uma tela inicial com composição própria, mantendo logo, treinador, Eevee, cenário, ⚙ e ?, e sem nenhum elemento da escolha de dificuldade.
+
+**Decisão.**
+- *Arte nova.* `assets/ui/menu_inicial.jpg` (1375×768), gerada pelo dono a partir da arte aprovada (sem placa "Modo Aventura", sem cartões, sem VOLTAR, com um painel de madeira e pedra vazio à direita). Arquivo usado como veio, sem compressão no import. Proporção 1,79: faixas escuras finas em 16:9.
+- *Ícones.* A arte nova não tem ⚙ e ?; os dois são recortados da arte aprovada (`TelaDificuldade.AREAS`, `AtlasTexture`) e postos no canto superior direito, com as mesmas áreas de clique (Opções e ajuda).
+- *Botões.* Os 4 botões existentes (`$VBox`: Novo Jogo, Continuar, Modo Criativo, Opções) ocupam o miolo do painel desenhado (`AREA_BOTOES`, em pixels da arte) e crescem com a arte. Estilo de bloco: Novo Jogo verde, os outros cinza pedra, borda escura e sombra. Continuar sem save fica escuro e desabilitado, com dica.
+- *Separação.* `TelaDificuldade.criar_moldura/posicionar/criar_area` aceitam outra textura e outro tamanho; a tela inicial usa só a arte dela. A arte de dificuldade só aparece depois de Novo Jogo. Navegação, saves, campanha e Criativo não mudaram.
+
+**Pendente.** Arte inicial em 1375×768 (é ampliada em telas maiores); marcas de terceiros na arte (ver ADR-047).

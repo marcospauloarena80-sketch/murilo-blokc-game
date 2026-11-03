@@ -141,12 +141,13 @@ func _ajustar_fonte_aviso() -> void:
 
 ## A arte inteira dentro de um contêiner de proporção fixa. Devolve o Control
 ## que tem exatamente o tamanho da arte na tela: filhos posicionados com
-## `posicionar` ficam presos aos pixels da imagem.
-static func criar_moldura(pai: Control) -> Control:
+## `posicionar` ficam presos aos pixels da imagem. A tela inicial passa a
+## própria arte (ADR-048).
+static func criar_moldura(pai: Control, textura: Texture2D = ARTE) -> Control:
 	var proporcao := AspectRatioContainer.new()
 	proporcao.name = "ArteMenu"
 	proporcao.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	proporcao.ratio = TAMANHO_ARTE.x / TAMANHO_ARTE.y
+	proporcao.ratio = float(textura.get_width()) / textura.get_height()
 	proporcao.stretch_mode = AspectRatioContainer.STRETCH_FIT
 	proporcao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var moldura := Control.new()
@@ -155,7 +156,7 @@ static func criar_moldura(pai: Control) -> Control:
 	proporcao.add_child(moldura)
 	var arte := TextureRect.new()
 	arte.name = "Arte"
-	arte.texture = ARTE
+	arte.texture = textura
 	arte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	arte.stretch_mode = TextureRect.STRETCH_SCALE
@@ -165,11 +166,12 @@ static func criar_moldura(pai: Control) -> Control:
 	return moldura
 
 
-static func posicionar(no: Control, regiao: Rect2) -> void:
-	no.anchor_left = regiao.position.x / TAMANHO_ARTE.x
-	no.anchor_top = regiao.position.y / TAMANHO_ARTE.y
-	no.anchor_right = regiao.end.x / TAMANHO_ARTE.x
-	no.anchor_bottom = regiao.end.y / TAMANHO_ARTE.y
+## `tamanho` é o da arte da moldura (por padrão, a da escolha de dificuldade).
+static func posicionar(no: Control, regiao: Rect2, tamanho: Vector2 = TAMANHO_ARTE) -> void:
+	no.anchor_left = regiao.position.x / tamanho.x
+	no.anchor_top = regiao.position.y / tamanho.y
+	no.anchor_right = regiao.end.x / tamanho.x
+	no.anchor_bottom = regiao.end.y / tamanho.y
 	no.offset_left = 0
 	no.offset_top = 0
 	no.offset_right = 0
@@ -177,7 +179,10 @@ static func posicionar(no: Control, regiao: Rect2) -> void:
 
 
 ## Botão sem desenho (só a arte aparece), com a mãozinha do mouse e dica.
-static func criar_area(chave: String, acao: Callable) -> Button:
+## Sem `regiao`, usa a área da chave nesta arte.
+static func criar_area(
+	chave: String, acao: Callable, regiao := Rect2(), tamanho: Vector2 = TAMANHO_ARTE
+) -> Button:
 	var area := Button.new()
 	area.name = "Area_" + chave
 	area.flat = true
@@ -186,6 +191,6 @@ static func criar_area(chave: String, acao: Callable) -> Button:
 	area.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for estilo: String in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
 		area.add_theme_stylebox_override(estilo, StyleBoxEmpty.new())
-	posicionar(area, AREAS[chave])
+	posicionar(area, regiao if regiao.has_area() else AREAS[chave], tamanho)
 	area.pressed.connect(acao)
 	return area

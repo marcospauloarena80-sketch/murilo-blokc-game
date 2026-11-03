@@ -1,10 +1,11 @@
 extends Control
 ## Menu principal: Novo Jogo / Continuar / Opções. Ver docs/02-ARQUITETURA.md §4.1 (F5).
-## Ao fundo, a arte do Modo Aventura enviada pelo dono (ADR-047), inteira e na
-## proporção dela; o painel de botões cobre a placa e os cartões, que só valem
-## na escolha de dificuldade. Fora de 16:9, faixas escuras. Por baixo continua o
-## mundo de verdade (Frente 6D): um ChunkManager pequeno dentro de um SubViewport
-## gera só os 3x3 chunks do centro e a câmera orbita devagar.
+## Ao fundo, a arte própria da tela inicial (ADR-048): logo, treinador, Eevee,
+## cenário e um painel de madeira e pedra vazio, onde ficam os botões. Os cartões
+## de dificuldade só existem na TelaDificuldade. Fora da proporção da arte,
+## faixas escuras. Por baixo continua o mundo de verdade (Frente 6D): um
+## ChunkManager pequeno dentro de um SubViewport gera só os 3x3 chunks do centro
+## e a câmera orbita devagar.
 
 ## Órbita da câmera do cenário: ponto olhado, raio, altura e velocidade angular.
 const CENTRO_CENARIO := Vector3(64, 34, 64)
@@ -12,8 +13,22 @@ const RAIO_ORBITA: float = 22.0
 const ALTURA_ORBITA: float = 42.0
 const VELOCIDADE_ORBITA_RAD_S: float = 0.08
 
-## Placa e cartões da arte, em pixels dela: o painel de botões fica por cima.
-const AREA_PAINEL_INICIAL := Rect2(370, 195, 1225, 665)
+const ARTE_INICIAL: Texture2D = preload("res://assets/ui/menu_inicial.jpg")
+const TAMANHO_INICIAL := Vector2(1375, 768)
+## Miolo do painel desenhado na arte, em pixels dela: os botões ficam aqui.
+const AREA_BOTOES := Rect2(700, 252, 490, 350)
+## A arte inicial não tem engrenagem nem "?": os ícones vêm da arte aprovada da
+## escolha de dificuldade e ficam no canto superior direito.
+const ICONES: Dictionary = {
+	"opcoes": Rect2(1240, 10, 55, 56),
+	"ajuda": Rect2(1304, 10, 55, 56),
+}
+## Botões na escala da arte (multiplicados pela altura dela na tela ÷ 768).
+const ALTURA_BOTAO: float = 64.0
+const ESPACO_BOTOES: float = 24.0
+const LETRA_BOTAO: float = 26.0
+const COR_BOTAO_PRINCIPAL := Color(0.24, 0.55, 0.18)
+const COR_BOTAO := Color(0.40, 0.41, 0.44)
 const AJUDA: String = (
 	"Modo Aventura: percorra os 18 ginásios. O Médio libera quando você conclui "
 	+ "toda a jornada no Fácil; o Difícil, quando conclui no Médio.\n"
@@ -26,7 +41,7 @@ var _angulo_orbita: float = 0.0
 var _painel: CenterContainer
 var _botao_criativo: Button
 var _tela_dificuldade: TelaDificuldade
-var _painel_inicial: PanelContainer
+var _painel_inicial: Control
 
 @onready var _botao_novo_jogo: Button = $VBox/BotaoNovoJogo
 @onready var _botao_continuar: Button = $VBox/BotaoContinuar
@@ -59,10 +74,10 @@ func _ready() -> void:
 	_montar_arte_inicial()
 
 
-## Tela inicial com a mesma arte da escolha de dificuldade: o título já está
-## na arte, então os rótulos somem; engrenagem e "?" funcionam aqui também.
+## Tela inicial com arte própria: o título já está nela, então os rótulos somem;
+## os 4 botões ficam no painel desenhado; engrenagem e "?" no canto.
 func _montar_arte_inicial() -> void:
-	## Faixas escuras fora de 16:9 (letterbox), como na escolha de dificuldade.
+	## Faixas escuras fora da proporção da arte (letterbox).
 	var faixas := ColorRect.new()
 	faixas.name = "Faixas"
 	faixas.color = Color(0.03, 0.04, 0.06, 1)
@@ -70,32 +85,83 @@ func _montar_arte_inicial() -> void:
 	faixas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(faixas)
 	move_child(faixas, $VBox.get_index())
-	var moldura := TelaDificuldade.criar_moldura(self)
+	var moldura := TelaDificuldade.criar_moldura(self, ARTE_INICIAL)
 	move_child(moldura.get_parent(), $VBox.get_index())
-	_painel_inicial = PanelContainer.new()
+	_painel_inicial = Control.new()
 	_painel_inicial.name = "PainelInicial"
 	_painel_inicial.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	TelaDificuldade.posicionar(_painel_inicial, AREA_PAINEL_INICIAL)
+	TelaDificuldade.posicionar(_painel_inicial, AREA_BOTOES, TAMANHO_INICIAL)
 	moldura.add_child(_painel_inicial)
-	moldura.add_child(TelaDificuldade.criar_area("opcoes", _opcoes.abrir))
-	moldura.add_child(TelaDificuldade.criar_area("ajuda", mostrar_ajuda))
+	for chave: String in ICONES:
+		var icone := TextureRect.new()
+		icone.name = "Icone_" + chave
+		var recorte := AtlasTexture.new()
+		recorte.atlas = TelaDificuldade.ARTE
+		recorte.region = TelaDificuldade.AREAS[chave]
+		icone.texture = recorte
+		icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icone.stretch_mode = TextureRect.STRETCH_SCALE
+		icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		TelaDificuldade.posicionar(icone, ICONES[chave], TAMANHO_INICIAL)
+		moldura.add_child(icone)
+	var acoes := {"opcoes": _opcoes.abrir, "ajuda": mostrar_ajuda}
+	for chave: String in ICONES:
+		moldura.add_child(
+			TelaDificuldade.criar_area(chave, acoes[chave], ICONES[chave], TAMANHO_INICIAL)
+		)
 	$VBox/Titulo.visible = false
 	$VBox/Subtitulo.visible = false
+	for botao: Button in [_botao_novo_jogo, _botao_continuar, _botao_criativo, _botao_opcoes]:
+		_estilizar(botao, COR_BOTAO_PRINCIPAL if botao == _botao_novo_jogo else COR_BOTAO)
+	if _botao_continuar.disabled:
+		_botao_continuar.tooltip_text = "Nenhuma Aventura salva ainda. Comece em Novo Jogo."
 	_painel_inicial.resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
 	resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
 	_alinhar_botoes.call_deferred()
 
 
-## Os botões ficam no centro do painel, que acompanha a arte em qualquer janela;
-## em janela estreita (celular em pé) encolhem até caber nele.
+## Botão de bloco: cor sólida, borda escura, sombra; mais claro no foco do mouse.
+func _estilizar(botao: Button, cor: Color) -> void:
+	var estilos := {
+		"normal": cor,
+		"hover": cor.lightened(0.15),
+		"pressed": cor.darkened(0.2),
+		"focus": cor.lightened(0.15),
+		"disabled": Color(0.22, 0.22, 0.24, 0.9),
+	}
+	for estado: String in estilos:
+		var caixa := StyleBoxFlat.new()
+		caixa.bg_color = estilos[estado]
+		caixa.set_border_width_all(3)
+		caixa.border_color = Color(0.08, 0.07, 0.06)
+		caixa.set_corner_radius_all(2)
+		## Margem curta em cima e embaixo: em janela pequena a altura vem da arte.
+		caixa.content_margin_top = 2
+		caixa.content_margin_bottom = 2
+		caixa.shadow_color = Color(0, 0, 0, 0.45)
+		caixa.shadow_size = 2
+		caixa.shadow_offset = Vector2(0, 4)
+		botao.add_theme_stylebox_override(estado, caixa)
+	botao.add_theme_color_override("font_color", Color.WHITE)
+	botao.add_theme_color_override("font_hover_color", Color.WHITE)
+	botao.add_theme_color_override("font_pressed_color", Color(0.9, 0.9, 0.9))
+	botao.add_theme_color_override("font_disabled_color", Color(0.6, 0.6, 0.62))
+	botao.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.05))
+	botao.add_theme_constant_override("outline_size", 4)
+	botao.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+
+## Os botões ocupam o miolo do painel da arte e crescem ou encolhem com ela.
 func _alinhar_botoes() -> void:
 	var caixa: VBoxContainer = $VBox
-	var livre := _painel_inicial.size * 0.9
-	var fator := minf(1.0, minf(livre.x / caixa.size.x, livre.y / caixa.size.y))
-	caixa.scale = Vector2.ONE * fator
-	var centro := _painel_inicial.position + _painel_inicial.size / 2.0
-	var origem := _painel_inicial.get_parent_control().global_position - global_position
-	caixa.position = origem + centro - caixa.size * fator / 2.0
+	var escala := _painel_inicial.size.y / AREA_BOTOES.size.y
+	caixa.add_theme_constant_override("separation", roundi(ESPACO_BOTOES * escala))
+	for botao: Button in [_botao_novo_jogo, _botao_continuar, _botao_criativo, _botao_opcoes]:
+		botao.custom_minimum_size = Vector2(0, roundf(ALTURA_BOTAO * escala))
+		botao.add_theme_font_size_override("font_size", maxi(roundi(LETRA_BOTAO * escala), 8))
+	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
+	caixa.size = _painel_inicial.size
+	caixa.global_position = _painel_inicial.global_position
 
 
 func mostrar_ajuda() -> void:
