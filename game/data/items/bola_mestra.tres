@@ -9,3 +9,6 @@ nome = "Bola Mestra"
 stack_maximo = 1
 cor = Color(0.55, 0.2, 0.75, 1)
 bloco_id = 0
+descricao = "Nunca falha. Só existe uma, entregue como prêmio único."
+raridade = "lendario"
+eh_bola = true

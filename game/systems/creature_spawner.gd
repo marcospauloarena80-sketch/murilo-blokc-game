@@ -78,8 +78,9 @@ func _tentar_spawnar() -> void:
 	if y < 0:
 		ultimo_motivo_sem_spawn = "sem superfície em %d,%d" % [x, z]
 		return
-	if _chunk_manager.get_block(Vector3i(x, y + 1, z)) == BlockRegistry.AGUA_ID:
-		ultimo_motivo_sem_spawn = "lago em %d,%d" % [x, z]
+	var proibido := _lugar_proibido(x, y, z)
+	if proibido != "":
+		ultimo_motivo_sem_spawn = proibido
 		return
 
 	var periodo: String = "noite" if GameState.eh_noite() else "dia"
@@ -88,6 +89,15 @@ func _tentar_spawnar() -> void:
 		if _spawnar_animal(x, y, z, bioma_id):
 			return
 	_spawnar_cubelin(x, y, z, periodo, bioma_id, cheio_de_cubelins)
+
+
+## Lago ou prédio de ginásio (ADR-043): "" quando pode nascer.
+func _lugar_proibido(x: int, y: int, z: int) -> String:
+	if _chunk_manager.get_block(Vector3i(x, y + 1, z)) == BlockRegistry.AGUA_ID:
+		return "lago em %d,%d" % [x, z]
+	if PlantaGinasio.dentro_de_algum(x, z):
+		return "dentro do ginásio em %d,%d" % [x, z]
+	return ""
 
 
 func _spawnar_cubelin(

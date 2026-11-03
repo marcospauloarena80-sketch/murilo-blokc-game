@@ -242,6 +242,7 @@ func gerar_chunk(cx: int, cz: int) -> ChunkData:
 					)
 
 	_aplicar_vilarejo(chunk, cx, cz)
+	_aplicar_ginasios(chunk, cx, cz)
 
 	return chunk
 
@@ -282,6 +283,30 @@ func _aplicar_vilarejo(chunk: ChunkData, cx: int, cz: int) -> void:
 			chunk.set_block(lx, nivel + rel.y, lz, bloco["id"])
 			if bloco["id"] == Vilarejo.TOCHA_ID:
 				_luzes_locais_ultima_chunk.append(Vector3i(lx, nivel + rel.y, lz))
+
+
+func _aplicar_ginasios(chunk: ChunkData, cx: int, cz: int) -> void:
+	## Prédios de ginásio (ADR-043): mesmo esquema do vilarejo — aplaina o
+	## retângulo da planta no nível do vilarejo e põe os blocos deste chunk.
+	var nivel := nivel_do_vilarejo()
+	var origem_chunk := Vector2i(cx * ChunkData.SIZE_H, cz * ChunkData.SIZE_H)
+	for tipo: String in PlantaGinasio.FISICOS:
+		var o := PlantaGinasio.origem(tipo)
+		var t := PlantaGinasio.tamanho(tipo)
+		for lx in range(ChunkData.SIZE_H):
+			for lz in range(ChunkData.SIZE_H):
+				var x := origem_chunk.x + lx
+				var z := origem_chunk.y + lz
+				if x >= o.x and z >= o.y and x < o.x + t.x and z < o.y + t.y:
+					_aplainar_coluna(chunk, lx, lz, _altura_em(x, z), nivel)
+		for bloco: Dictionary in PlantaGinasio.blocos_do_chunk(tipo, Vector2i(cx, cz)):
+			var mundo: Vector3i = bloco["pos"]
+			var local := Vector3i(
+				mundo.x - origem_chunk.x, nivel + mundo.y, mundo.z - origem_chunk.y
+			)
+			chunk.set_block(local.x, local.y, local.z, bloco["id"])
+			if bloco["id"] == Vilarejo.TOCHA_ID:
+				_luzes_locais_ultima_chunk.append(local)
 
 
 func _aplainar_coluna(chunk: ChunkData, lx: int, lz: int, altura: int, nivel: int) -> void:

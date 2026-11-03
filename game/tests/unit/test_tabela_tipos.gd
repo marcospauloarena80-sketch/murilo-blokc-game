@@ -16,7 +16,9 @@ func test_so_valores_oficiais_na_tabela() -> void:
 		var linha: Dictionary = TabelaTipos.EFETIVIDADE[atacante]
 		for defensor: String in linha:
 			assert_true(TabelaTipos.eh_tipo(defensor), "%s → %s" % [atacante, defensor])
-			assert_true([0.0, 0.5, 2.0].has(float(linha[defensor])), "%s → %s" % [atacante, defensor])
+			assert_true(
+				[0.0, 0.5, 2.0].has(float(linha[defensor])), "%s → %s" % [atacante, defensor]
+			)
 
 
 func test_contagem_oficial_de_entradas() -> void:
@@ -62,7 +64,9 @@ func test_cadeia_de_vantagens_aprovada_para_ginasios() -> void:
 		"psychic",
 	]
 	for i in range(cadeia.size() - 1):
-		assert_eq(TabelaTipos.contra(cadeia[i], cadeia[i + 1]), 2.0, cadeia[i] + " → " + cadeia[i + 1])
+		assert_eq(
+			TabelaTipos.contra(cadeia[i], cadeia[i + 1]), 2.0, cadeia[i] + " → " + cadeia[i + 1]
+		)
 
 
 func test_tipo_duplo_multiplica() -> void:

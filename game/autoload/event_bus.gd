@@ -36,6 +36,8 @@ signal treinador_vencido(arena_id: String)
 signal dialogue_started(npc: Npc)
 signal laboratorio_requested
 signal caderno_requested
+## Comerciante abriu a loja (diálogo -> LojaScreen, ADR-043).
+signal loja_requested
 signal arena_challenge_started(arena_id: String)
 signal game_completed
 signal game_saved

@@ -11,6 +11,8 @@ const MAX_GOLPES: int = 4
 const AMIZADE_INICIAL: int = 70
 const AMIZADE_EVOLUCAO: int = 160
 const AMIZADE_MAXIMA: int = 255
+const MAX_HISTORICO: int = 20
+const MAX_CAIXAS: int = 8
 const STATUS_VALIDOS: Array[String] = [
 	"", "queimado", "envenenado", "envenenado_grave", "paralisado", "dormindo", "congelado"
 ]
@@ -27,6 +29,12 @@ var amizade: int = AMIZADE_INICIAL
 ## Apelido dado no Laboratório (Ciclo 9, 9D); "" = usa o nome da espécie.
 var apelido: String = ""
 var favorito: bool = false
+## Caixa do armazenamento (0..MAX_CAIXAS-1) quando está no depósito (ADR-043).
+var caixa: int = 0
+## Evolução por nível cancelada pelo jogador (como segurar uma Pedra Eterna).
+var bloquear_evolucao: bool = false
+## Registro curto da vida do Pokémon: captura, evoluções, trocas (ADR-043).
+var historico: Array[String] = []
 ## Golpes aprendidos ou trocados na última subida de nível (para o log da batalha).
 var golpes_novos: Array[String] = []
 
@@ -128,7 +136,7 @@ func _subir_de_nivel() -> void:
 	amizade = mini(AMIZADE_MAXIMA, amizade + 2)
 	_aprender_golpes_do_nivel(nivel)
 	var destino := evolucao_por_nivel("noite" if GameState.eh_noite() else "dia")
-	if destino != "":
+	if destino != "" and not bloquear_evolucao:
 		evoluir_para(destino)
 
 
@@ -179,12 +187,24 @@ func evolucao_por_troca(item_segurado: String = "") -> String:
 func evoluir_para(destino: String) -> void:
 	if CreatureRegistry.get_creature(destino) == null:
 		return
+	registrar(
+		(
+			"Evoluiu de %s para %s no Nv.%d"
+			% [especie_def().nome, CreatureRegistry.get_creature(destino).nome, nivel]
+		)
+	)
 	var vida_perdida := vida_maxima_efetiva() - vida_atual
 	especie_id = destino
 	if not esta_desmaiado():
 		vida_atual = maxi(1, vida_maxima_efetiva() - vida_perdida)
 	_aprender_golpes_do_nivel(nivel)
-	CadernoRegistro.registrar_capturada(destino)
+	CadernoRegistro.registrar_evoluida(destino)
+
+
+func registrar(evento: String) -> void:
+	historico.append(evento)
+	if historico.size() > MAX_HISTORICO:
+		historico = historico.slice(historico.size() - MAX_HISTORICO)
 
 
 func _aprender_golpes_ate_o_nivel() -> void:
@@ -252,6 +272,12 @@ func serializar() -> Dictionary:
 		dados["apelido"] = apelido
 	if favorito:
 		dados["favorito"] = true
+	if caixa != 0:
+		dados["caixa"] = caixa
+	if bloquear_evolucao:
+		dados["bloquear_evolucao"] = true
+	if not historico.is_empty():
+		dados["historico"] = historico.duplicate()
 	return dados
 
 
@@ -292,5 +318,11 @@ static func carregar_serializado(dados: Dictionary) -> CreatureInstance:
 	instancia.amizade = clampi(int(dados.get("amizade", AMIZADE_INICIAL)), 0, AMIZADE_MAXIMA)
 	instancia.apelido = String(dados.get("apelido", ""))
 	instancia.favorito = bool(dados.get("favorito", false))
+	instancia.bloquear_evolucao = bool(dados.get("bloquear_evolucao", false))
+	instancia.caixa = clampi(int(dados.get("caixa", 0)), 0, MAX_CAIXAS - 1)
+	var historico_salvo: Variant = dados.get("historico", [])
+	if historico_salvo is Array:
+		for evento: Variant in historico_salvo:
+			instancia.registrar(String(evento))
 	instancia.golpes_novos.clear()
 	return instancia

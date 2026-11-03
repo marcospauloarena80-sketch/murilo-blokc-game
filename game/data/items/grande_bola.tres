@@ -9,3 +9,6 @@ nome = "Grande Bola"
 stack_maximo = 16
 cor = Color(0.75, 0.45, 0.9, 1)
 bloco_id = 0
+descricao = "Captura melhor que a Poké Bola (1,5×)."
+raridade = "incomum"
+eh_bola = true

@@ -51,7 +51,9 @@ func test_slot_da_mochila_mostra_icone_quantidade_e_nome_no_tooltip() -> void:
 	assert_same(icone.texture, IconesItens.textura("tronco"))
 	assert_eq(rotulo.text, "3")
 	assert_eq(botao.text, "", "sem o id escrito no botão")
-	assert_eq(botao.tooltip_text, "Tronco")
+	assert_true(
+		botao.tooltip_text.begins_with("Tronco ×3"), "dica com nome, quantidade e categoria"
+	)
 	var vazio: Button = tela._botoes_mochila[1]
 	assert_null((_filho_do_tipo(vazio, "TextureRect") as TextureRect).texture)
 	assert_eq((_filho_do_tipo(vazio, "Label") as Label).text, "")

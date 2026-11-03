@@ -29,6 +29,12 @@ const TROFEU_ANDRE: Dictionary = {
 	MEDIA: "Medalhão da Maestria",
 	DIFICIL: "Cristal do Mestre",
 }
+## Bônus de experiência de cada troféu (Fase 1 §18: "pequeno bônus"); vale o maior.
+const BONUS_XP_TROFEU: Dictionary = {
+	"Amuleto do Treinador": 1.1,
+	"Medalhão da Maestria": 1.15,
+	"Cristal do Mestre": 1.2,
+}
 const FRACAO_REVANCHE: float = 0.1
 const PREFIXO_GINASIO: String = "ginasio_"
 const PREFIXO_INTERMEDIARIO: String = "intermediario_"
@@ -44,6 +50,8 @@ var intermediarios_vencidos: Array[String] = []
 ## Ids das recompensas únicas já entregues (nunca entregues duas vezes).
 var recompensas_recebidas: Array[String] = []
 var trofeus: Array[String] = []
+## Quantidade comprada de cada produto com limite na loja (ADR-043).
+var compras: Dictionary = {}
 
 
 func iniciar(nova_dificuldade: String, nova_semente: int) -> void:
@@ -54,6 +62,7 @@ func iniciar(nova_dificuldade: String, nova_semente: int) -> void:
 	intermediarios_vencidos.clear()
 	recompensas_recebidas.clear()
 	trofeus.clear()
+	compras.clear()
 
 
 func ativa() -> bool:
@@ -219,6 +228,13 @@ func _arena_do_intermediario(id: String) -> ArenaDef:
 	return arena
 
 
+func bonus_xp() -> float:
+	var bonus := 1.0
+	for trofeu: String in trofeus:
+		bonus = maxf(bonus, float(BONUS_XP_TROFEU.get(trofeu, 1.0)))
+	return bonus
+
+
 func perfil_ia() -> String:
 	return String(PERFIL_IA.get(dificuldade, IaBatalha.MEDIA))
 
@@ -280,6 +296,7 @@ func serializar() -> Dictionary:
 		"intermediarios_vencidos": intermediarios_vencidos.duplicate(),
 		"recompensas_recebidas": recompensas_recebidas.duplicate(),
 		"trofeus": trofeus.duplicate(),
+		"compras": compras.duplicate(),
 	}
 
 
@@ -297,6 +314,10 @@ static func carregar_serializado(dados: Dictionary) -> Campanha:
 	campanha.intermediarios_vencidos = _strings(dados.get("intermediarios_vencidos", []))
 	campanha.recompensas_recebidas = _strings(dados.get("recompensas_recebidas", []))
 	campanha.trofeus = _strings(dados.get("trofeus", []))
+	var compras_salvas: Variant = dados.get("compras", {})
+	if compras_salvas is Dictionary:
+		for item_id: Variant in compras_salvas:
+			campanha.compras[String(item_id)] = maxi(0, int(compras_salvas[item_id]))
 	return campanha
 
 

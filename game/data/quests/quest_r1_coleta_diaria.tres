@@ -15,3 +15,4 @@ recompensa_itens = {
 }
 repetivel = true
 npc_id = "lina"
+recompensa_moedas = 30

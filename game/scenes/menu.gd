@@ -243,6 +243,7 @@ func _carregar_save() -> bool:
 	GameState.insignias_conquistadas = _array_para_strings(dados.get("insignias_conquistadas", []))
 	GameState.especies_vistas = _array_para_strings(dados.get("especies_vistas", []))
 	GameState.especies_capturadas = _array_para_strings(dados.get("especies_capturadas", []))
+	GameState.especies_evoluidas = _array_para_strings(dados.get("especies_evoluidas", []))
 	GameState.treinadores_vencidos = _dicionario_de_dias(dados.get("treinadores_vencidos", {}))
 	GameState.moedas = maxi(0, int(dados.get("moedas", 0)))
 	## Save de antes da campanha: começa a campanha no Fácil com a semente do mundo.

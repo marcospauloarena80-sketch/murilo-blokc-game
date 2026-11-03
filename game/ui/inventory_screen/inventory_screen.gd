@@ -8,6 +8,7 @@ const LADO_ICONE_RECEITA: int = 20
 var _botoes_mochila: Array[Button] = []
 var _slots_mochila: Array[SlotItem] = []
 var _aberto: bool = false
+var _info: Label
 
 @onready var _grid_mochila: GridContainer = $Control/Painel/Margem/VBox/GridMochila
 @onready var _lista_receitas: VBoxContainer = $Control/Painel/Margem/VBox/ListaReceitas
@@ -29,6 +30,7 @@ func _ready() -> void:
 		_criar_linha_receita(receita)
 
 	_botao_fechar.pressed.connect(_fechar)
+	_criar_organizacao()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -50,6 +52,47 @@ func _fechar() -> void:
 	_aberto = false
 	visible = false
 	GameState.fechar_tela("inventario")
+
+
+## Botão Organizar e a linha de informação do item sob o mouse (ADR-043).
+func _criar_organizacao() -> void:
+	var organizar := Button.new()
+	organizar.name = "BotaoOrganizar"
+	organizar.text = "Organizar mochila (por categoria)"
+	organizar.pressed.connect(organizar_mochila)
+	_grid_mochila.get_parent().add_child(organizar)
+	_grid_mochila.get_parent().move_child(organizar, _grid_mochila.get_index() + 1)
+	_info = Label.new()
+	_info.name = "InfoItem"
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info.custom_minimum_size = Vector2(0, 36)
+	_info.add_theme_font_size_override("font_size", 13)
+	_info.text = "Passe o mouse num item para ver para que serve. Clique leva para a barra."
+	_grid_mochila.get_parent().add_child(_info)
+	_grid_mochila.get_parent().move_child(_info, organizar.get_index() + 1)
+	for i in range(_botoes_mochila.size()):
+		_botoes_mochila[i].mouse_entered.connect(_mostrar_info.bind(i))
+
+
+func organizar_mochila() -> void:
+	Bolsa.organizar(GameState.inventario_mochila)
+	_atualizar()
+
+
+static func texto_info(item_id: String, quantidade: int) -> String:
+	var def := ItemRegistry.get_item(item_id)
+	if def == null:
+		return ""
+	return (
+		"%s ×%d · %s · %s — %s"
+		% [def.nome, quantidade, def.categoria(), def.raridade, def.descricao_completa()]
+	)
+
+
+func _mostrar_info(indice: int) -> void:
+	var item_id := GameState.inventario_mochila.get_item_id(indice)
+	if item_id != "":
+		_info.text = texto_info(item_id, GameState.inventario_mochila.get_quantidade(indice))
 
 
 func _ao_clicar_slot_mochila(indice: int) -> void:
@@ -95,10 +138,10 @@ func _process(_delta: float) -> void:
 
 func _atualizar() -> void:
 	for i in range(24):
-		_slots_mochila[i].mostrar(
-			GameState.inventario_mochila.get_item_id(i),
-			GameState.inventario_mochila.get_quantidade(i)
-		)
+		var item_id := GameState.inventario_mochila.get_item_id(i)
+		var quantidade := GameState.inventario_mochila.get_quantidade(i)
+		_slots_mochila[i].mostrar(item_id, quantidade)
+		_botoes_mochila[i].tooltip_text = texto_info(item_id, quantidade)
 
 	var receitas: Array[RecipeDef] = RecipeRegistry.todas()
 	for i in range(_lista_receitas.get_child_count()):

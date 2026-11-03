@@ -9,6 +9,7 @@ var _indice_linha: int = 0
 var _aberto: bool = false
 ## Aceitar a missão nova descartaria progresso da atual: pede o segundo toque.
 var _confirmando_substituicao: bool = false
+var _botao_loja: Button
 
 @onready var _label_nome: Label = $Control/Painel/Margem/VBox/LabelNome
 @onready var _label_texto: Label = $Control/Painel/Margem/VBox/LabelTexto
@@ -32,6 +33,13 @@ func _ready() -> void:
 	_botao_trocar.pressed.connect(_ao_trocar)
 	_botao_desafiar.pressed.connect(_ao_desafiar)
 	_botao_fechar.pressed.connect(_fechar)
+	_botao_loja = Button.new()
+	_botao_loja.name = "BotaoLoja"
+	_botao_loja.text = "Loja"
+	_botao_loja.visible = false
+	_botao_loja.pressed.connect(_ao_abrir_loja)
+	_botao_fechar.get_parent().add_child(_botao_loja)
+	_botao_fechar.get_parent().move_child(_botao_loja, _botao_fechar.get_index())
 	EventBus.dialogue_started.connect(_abrir)
 
 
@@ -97,6 +105,11 @@ func _ao_abrir_laboratorio() -> void:
 	_fechar()
 
 
+func _ao_abrir_loja() -> void:
+	EventBus.loja_requested.emit()
+	_fechar()
+
+
 func _ao_abrir_caderno() -> void:
 	EventBus.caderno_requested.emit()
 	_fechar()
@@ -107,6 +120,8 @@ func _arena_disponivel() -> bool:
 		return false
 	if not GameState.tem_cubelin_disponivel():
 		return false  ## E0-4: ninguém em condições de lutar
+	if Campanha.eh_arena_de_campanha(_npc_def.abre_arena):
+		return _motivo_bloqueio_campanha(_npc_def.abre_arena) == ""
 	var arena := ArenaRegistry.get_arena(_npc_def.abre_arena)
 	if arena.requer_todas_insignias:
 		return GameState.insignias_conquistadas.size() >= ArenaRegistry.ids_com_insignia().size()
@@ -118,12 +133,29 @@ func _arena_disponivel() -> bool:
 func _texto_bloqueio() -> String:
 	if not GameState.tem_cubelin_disponivel():
 		return "Seus Pokémon precisam descansar antes de um desafio."
+	if Campanha.eh_arena_de_campanha(_npc_def.abre_arena):
+		return _motivo_bloqueio_campanha(_npc_def.abre_arena)
 	var arena := ArenaRegistry.get_arena(_npc_def.abre_arena)
 	if arena != null and arena.requer_todas_insignias:
 		return "Volte quando tiver conquistado todas as insígnias."
 	if arena != null and not arena.da_insignia:
 		return "Volte amanhã."
 	return "Volte quando tiver conquistado todas as insígnias."
+
+
+## Ginásio físico (ADR-043): mesmas regras da tela de Ginásios. "" = liberado.
+static func _motivo_bloqueio_campanha(arena_id: String) -> String:
+	var campanha := GameState.campanha
+	if arena_id.begins_with(Campanha.PREFIXO_GINASIO):
+		var tipo := arena_id.trim_prefix(Campanha.PREFIXO_GINASIO)
+		if GinasiosScreen.pode_desafiar_lider(tipo):
+			return ""
+		var motivo := campanha.motivo_bloqueio(tipo)
+		return motivo if motivo != "" else "A arena ainda não está aberta."
+	var id := arena_id.trim_prefix(Campanha.PREFIXO_INTERMEDIARIO)
+	if campanha.intermediarios_vencidos.has(id) or campanha.intermediario_disponivel(id):
+		return ""
+	return "Vença antes o treinador anterior deste ginásio."
 
 
 func _ao_desafiar() -> void:
@@ -221,6 +253,7 @@ func _atualizar() -> void:
 	_botao_recusar.text = "Cancelar" if _confirmando_substituicao else "Recusar"
 	_botao_laboratorio.visible = mostra_laboratorio
 	_botao_caderno.visible = mostra_laboratorio
+	_botao_loja.visible = fim_das_linhas and not mostra_oferta and _npc_def.abre_loja
 	_botao_trocar.visible = mostra_troca
 	_botao_trocar.disabled = not _pode_trocar()
 	_botao_desafiar.visible = mostra_desafio

@@ -51,6 +51,22 @@ static var _itens: Dictionary = {
 	"cerca": preload("res://data/items/cerca.tres"),
 	"ultra_bola": preload("res://data/items/ultra_bola.tres"),
 	"bola_mestra": preload("res://data/items/bola_mestra.tres"),
+	## Itens evolutivos (Missão 2, ADR-043)
+	"pedra_brilho": preload("res://data/items/pedra_brilho.tres"),
+	"pedra_gelo": preload("res://data/items/pedra_gelo.tres"),
+	"pedra_trovao": preload("res://data/items/pedra_trovao.tres"),
+	"pedra_fogo": preload("res://data/items/pedra_fogo.tres"),
+	"pedra_alvorecer": preload("res://data/items/pedra_alvorecer.tres"),
+	"pedra_crepusculo": preload("res://data/items/pedra_crepusculo.tres"),
+	"pedra_lunar": preload("res://data/items/pedra_lunar.tres"),
+	"armadura_maldita": preload("res://data/items/armadura_maldita.tres"),
+	"garra_afiada": preload("res://data/items/garra_afiada.tres"),
+	"melhoria": preload("res://data/items/melhoria.tres"),
+	"escama_prisma": preload("res://data/items/escama_prisma.tres"),
+	"eletrizador": preload("res://data/items/eletrizador.tres"),
+	"casaco_metal": preload("res://data/items/casaco_metal.tres"),
+	"protetor": preload("res://data/items/protetor.tres"),
+	"escama_dragao": preload("res://data/items/escama_dragao.tres"),
 }
 
 

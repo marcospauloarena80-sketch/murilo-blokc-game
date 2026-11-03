@@ -22,6 +22,7 @@ extends Resource
 @export var troca_oferece_item: String = ""
 @export var troca_oferece_quantidade: int = 0
 @export var abre_arena: String = ""  ## Guardião de Arena (F10) — "" = não é Guardião
+@export var abre_loja: bool = false  ## Comerciante com loja de moedas (ADR-043)
 
 
 func aparencia() -> CharacterAppearance:

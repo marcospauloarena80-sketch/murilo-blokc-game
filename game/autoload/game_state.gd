@@ -36,6 +36,8 @@ var insignias_conquistadas: Array[String] = []  ## ids das Arenas vencidas (F10)
 ## Caderno de Cubelins (Ciclo 9, 9D): espécies já vistas em batalha / capturadas.
 var especies_vistas: Array[String] = []
 var especies_capturadas: Array[String] = []
+## Espécies obtidas por evolução (estado "evoluído" da Pokédex, ADR-043).
+var especies_evoluidas: Array[String] = []
 ## Treinadores de mundo (Ciclo 9, 9E): arena_id -> dia de jogo da última vitória.
 var treinadores_vencidos: Dictionary = {}
 ## Aventura: campanha dos 18 ginásios e moedas (ADR-041).
@@ -109,6 +111,7 @@ func reiniciar_para_novo_jogo(dificuldade: String = Campanha.FACIL) -> void:
 	insignias_conquistadas = []
 	especies_vistas = []
 	especies_capturadas = []
+	especies_evoluidas = []
 	treinadores_vencidos = {}
 	veio_de_continuar = false
 	delta_blocos_carregado = {}

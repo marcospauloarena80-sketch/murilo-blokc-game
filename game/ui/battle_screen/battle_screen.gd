@@ -112,6 +112,8 @@ func _abrir_arena(arena_id: String) -> void:
 
 func _iniciar() -> void:
 	_vitoria_tratada = false
+	if not ModoCriativo.ativo():
+		_batalha.bonus_xp = GameState.campanha.bonus_xp()
 	_esconder_escolhas()
 	_limpar_log()
 	if _arena != null:
@@ -491,16 +493,22 @@ func _usar_bola_com_sorteio(bola: String, sorteio: float) -> void:
 	var alvo := _batalha.oponente_ativo()
 	var sucesso := CaptureService.tentar_capturar(alvo, CaptureService.bonus_da_bola(bola), sorteio)
 	_arena_3d.animar_captura(sucesso)
+	var nome_bola := ItemRegistry.get_item(bola).nome
 	if sucesso:
 		_batalha.capturar()
 		_adicionar_log("Peguei! %s foi capturado!" % alvo.especie_def().nome)
+		alvo.registrar("Capturado com %s no Nv.%d" % [nome_bola, alvo.nivel])
+		var vai_para_equipe := GameState.equipe_cubelins.size() < GameState.MAX_EQUIPE
 		GameState.adicionar_cubelin(alvo)
+		_adicionar_log(
+			"Foi para a equipe." if vai_para_equipe else "Equipe cheia: foi para o depósito."
+		)
 		EventBus.creature_captured.emit(alvo.especie_id)
 		if _criatura_mundo != null:
 			_criatura_mundo.queue_free()
 		_atualizar()
 		return
-	_adicionar_log("Ah, não! %s escapou da Poké Bola!" % alvo.especie_def().nome)
+	_adicionar_log("Ah, não! %s escapou da %s!" % [alvo.especie_def().nome, nome_bola])
 	_jogar_turno({"tipo": "nada"})
 
 

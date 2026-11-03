@@ -15,3 +15,4 @@ recompensa_itens = {
 }
 proxima_quest_id = "quest_r2_pedreiro"
 npc_id = "construtor"
+recompensa_moedas = 60

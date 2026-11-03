@@ -82,8 +82,7 @@ const EFETIVIDADE: Dictionary = {
 		"dragon": 0.5,
 		"steel": 2.0,
 	},
-	"water":
-	{"fire": 2.0, "water": 0.5, "grass": 0.5, "ground": 2.0, "rock": 2.0, "dragon": 0.5},
+	"water": {"fire": 2.0, "water": 0.5, "grass": 0.5, "ground": 2.0, "rock": 2.0, "dragon": 0.5},
 	"electric":
 	{
 		"water": 2.0,

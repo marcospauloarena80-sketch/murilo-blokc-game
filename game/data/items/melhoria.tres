@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "melhoria"
+nome = "Melhoria"
+stack_maximo = 16
+cor = Color(0.35, 0.55, 0.9, 1)
+bloco_id = 0
+descricao = "Item de troca: Porygon evolui em Porygon2."
+raridade = "raro"
+eh_evolutivo = true

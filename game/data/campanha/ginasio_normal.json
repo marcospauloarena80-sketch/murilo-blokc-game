@@ -1,0 +1,121 @@
+{
+	"_leia": "Planta do Ginásio Normal (ADR-043), primeiro ginásio físico e modelo dos outros 17. Coordenadas relativas: x 0..largura-1, z 0..profundidade-1, z 0 = frente (voltada ao vilarejo), y 0 = piso. Blocos por id do BlockRegistry. As salas usam os geradores de PlantaGinasio; outro ginásio troca paleta, salas, NPCs e baús sem código novo.",
+	"tipo": "normal",
+	"origem": [52, 85],
+	"largura": 25,
+	"profundidade": 42,
+	"altura_parede": 5,
+	"porta": [11, 13],
+	"paleta": {
+		"piso": 23,
+		"parede": 3,
+		"coluna": 4,
+		"telhado": 25,
+		"janela": 24,
+		"jardim": 1,
+		"sebe": 5,
+		"flor": 17,
+		"tocha": 9,
+		"agua": 16,
+		"campo": 6,
+		"cerca": 30,
+		"mural_claro": 24,
+		"mural_escuro": 10,
+		"mural_prata": 3
+	},
+	"salas": [
+		{"tipo": "patio", "z": [0, 2], "nome": "Pátio"},
+		{"tipo": "fachada", "z": [3, 3], "nome": "Fachada"},
+		{"tipo": "recepcao", "z": [4, 8], "nome": "Recepção"},
+		{"tipo": "divisoria", "z": [9, 9]},
+		{"tipo": "jardim", "z": [10, 14], "nome": "Jardim de Entrada"},
+		{"tipo": "divisoria", "z": [15, 15]},
+		{"tipo": "corredor", "z": [16, 19], "nome": "Corredor Principal"},
+		{"tipo": "divisoria", "z": [20, 20]},
+		{"tipo": "obstaculos", "z": [21, 25], "nome": "Plataforma de Obstáculos"},
+		{"tipo": "divisoria", "z": [26, 26]},
+		{"tipo": "antessala", "z": [27, 29], "nome": "Última Sala"},
+		{"tipo": "divisoria", "z": [30, 30]},
+		{"tipo": "arena", "z": [31, 40], "nome": "Arena do André"},
+		{"tipo": "fundo", "z": [41, 41]}
+	],
+	"npcs": [
+		{
+			"id": "normal_recepcao", "nome": "Recepcionista Lia", "pos": [5, 7],
+			"cores": ["#f1c27d", "#3b2a1a", "#e8e8ee", "#4a4a55"],
+			"falas": [
+				"Bem-vindo ao Ginásio Normal! Aqui a força vem do equilíbrio, não do tipo.",
+				"Para enfrentar o líder André, vença os quatro treinadores do caminho, nesta ordem: Theo no jardim, Marina no corredor, Rafael na plataforma e Helena na última sala.",
+				"Cada treinador só aceita o desafio depois que você vence o anterior. Não adianta pular: o André confere.",
+				"Dizem que o jardim esconde um baú atrás das sebes. E a enfermeira ali do lado cura seus Pokémon de graça."
+			]
+		},
+		{
+			"id": "normal_enfermeira", "nome": "Enfermeira Dora", "pos": [19, 7], "cura": true,
+			"cores": ["#e0ac69", "#7a3b1a", "#ffffff", "#d8d8e0"],
+			"falas": ["Pronto! Seus Pokémon estão descansados. Boa sorte lá dentro."]
+		},
+		{
+			"id": "normal_vendedor", "nome": "Vendedor Bento", "pos": [3, 4], "loja": true,
+			"cores": ["#c68642", "#1b1b1b", "#9a9aa8", "#2c2c35"],
+			"falas": ["Poké Bolas e poções antes do desafio? Aqui é a mesma loja do Comerciante da vila."]
+		},
+		{
+			"id": "normal_theo", "nome": "Theo", "pos": [7, 13], "arena": "intermediario_theo",
+			"cores": ["#f1c27d", "#d9a441", "#7ec850", "#3a5a8c"],
+			"falas": [
+				"Oi! Eu sou o Theo, cuido do jardim e treino aqui há pouco tempo.",
+				"Meus Pokémon são bem tranquilos, mas não vou pegar leve. Bora?"
+			],
+			"falas_vencido": ["Você foi muito bem! A Marina está no corredor. Ela pensa em tudo antes de agir."]
+		},
+		{
+			"id": "normal_marina", "nome": "Marina", "pos": [15, 17], "arena": "intermediario_marina",
+			"cores": ["#8d5524", "#2b1a10", "#4f7fd0", "#2c2c35"],
+			"falas": [
+				"Sou a Marina. Eu estudo cada adversário antes de escolher um golpe.",
+				"Já vi como você venceu o Theo. Vamos ver se funciona comigo."
+			],
+			"falas_vencido": ["Estratégia boa. O Rafael te espera em cima da plataforma. Ele não para de atacar."]
+		},
+		{
+			"id": "normal_rafael", "nome": "Rafael", "pos": [18, 24], "altura": 2, "arena": "intermediario_rafael_normal",
+			"cores": ["#e0ac69", "#111111", "#d04f4f", "#1f1f28"],
+			"falas": [
+				"Chegou até aqui em cima? Eu sou o Rafael, e eu gosto de ganhar.",
+				"Nada de defesa: é ataque do começo ao fim!"
+			],
+			"falas_vencido": ["Ufa, que batalha! A Helena está na última sala. Ela é a mais experiente de nós."]
+		},
+		{
+			"id": "normal_helena", "nome": "Helena", "pos": [7, 28], "arena": "intermediario_helena",
+			"cores": ["#c68642", "#d8d8d8", "#6a4c93", "#2c2c35"],
+			"falas": [
+				"Eu sou a Helena. Treino neste ginásio desde antes do André virar líder.",
+				"Equilíbrio é tudo: saber a hora de atacar e a hora de aguentar. Mostre o que aprendeu."
+			],
+			"falas_vencido": ["A arena está aberta para você. O André já sabe que você chegou."]
+		},
+		{
+			"id": "normal_andre", "nome": "Líder André", "pos": [12, 39], "arena": "ginasio_normal",
+			"cores": ["#f1c27d", "#1b1b1b", "#f2f2f2", "#5a5a66"],
+			"falas": [
+				"Então você é quem passou pelos quatro. Eu sou o André, líder do Ginásio Normal.",
+				"Pokémon Normal não têm truques: têm resistência, versatilidade e coração. Seis deles vão te mostrar isso."
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença Theo, Marina, Rafael e Helena primeiro. Eu espero aqui."
+			],
+			"falas_vencido": ["Você tem a Insígnia Normal. Quando quiser treinar, aceito uma revanche."]
+		}
+	],
+	"baus": [
+		{"id": "normal_recepcao", "pos": [22, 8], "itens": {"poke_bola": 5, "pocao_cura": 2}},
+		{"id": "normal_jardim_secreto", "pos": [1, 14], "itens": {"grande_bola": 3, "moedas": 150}},
+		{"id": "normal_plataforma", "pos": [2, 24], "altura": 2, "sorteio": [
+			{"pedra_brilho": 1}, {"pedra_lunar": 1}, {"ultra_bola": 2}, {"pocao_maior": 3}
+		]},
+		{"id": "normal_arena", "pos": [23, 40], "itens": {"pocao_maior": 2, "moedas": 300}}
+	]
+}

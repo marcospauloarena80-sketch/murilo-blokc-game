@@ -9,3 +9,6 @@ nome = "Ultra Bola"
 stack_maximo = 16
 cor = Color(0.95, 0.8, 0.2, 1)
 bloco_id = 0
+descricao = "Captura muito melhor que a Poké Bola (2×)."
+raridade = "raro"
+eh_bola = true

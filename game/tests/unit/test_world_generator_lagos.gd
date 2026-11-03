@@ -39,6 +39,8 @@ func test_bioma_com_agua_enche_o_vale_com_agua_e_fundo_de_areia_sem_arvore() -> 
 					var altura: int = gerador._altura_em(coord.x * 16 + lx, coord.y * 16 + lz)
 					if altura > WorldGenerator.NIVEL_AGUA + 1:
 						continue
+					if PlantaGinasio.dentro_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
+						continue  ## prédio de ginásio (ADR-043): aplainado, com colunas de tronco
 					var tem_tronco := false
 					for y in range(64):
 						if chunk.get_block(lx, y, lz) in TRONCOS:

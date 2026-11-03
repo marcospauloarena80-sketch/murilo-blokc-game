@@ -66,6 +66,12 @@ var ultimo_multiplicador: float = 1.0
 var escolher_substituto_oponente: Callable = Callable()
 ## XP total ganho pelo ativo do jogador nesta batalha.
 var xp_ganho: int = 0
+## Multiplicador de experiência do troféu do 1º líder (ADR-043); 1.0 = sem bônus.
+var bonus_xp: float = 1.0
+## Atalho de compatibilidade: o Pokémon ativo do oponente.
+var selvagem: CreatureInstance:
+	get:
+		return equipe_oponente[indice_oponente]
 
 var _estagios: Array[Dictionary] = [{}, {}]  ## 0 = jogador, 1 = oponente
 var _confusao: Array[int] = [0, 0]
@@ -76,11 +82,6 @@ var _recuou: Array[bool] = [false, false]
 var _agiu: Array[bool] = [false, false]
 ## Oponentes que já renderam XP (não premia duas vezes o mesmo desmaio).
 var _derrotados: Array[CreatureInstance] = []
-
-## Atalho de compatibilidade: o Pokémon ativo do oponente.
-var selvagem: CreatureInstance:
-	get:
-		return equipe_oponente[indice_oponente]
 
 
 func _init(
@@ -341,7 +342,9 @@ func _executar_cura(lado: int, cura: int) -> void:
 		return
 	var antes := membro.vida_atual
 	usar_pocao(membro, cura)
-	mensagens.append("%s recuperou %d de vida." % [membro.nome_exibido(), membro.vida_atual - antes])
+	mensagens.append(
+		"%s recuperou %d de vida." % [membro.nome_exibido(), membro.vida_atual - antes]
+	)
 
 
 func _executar_golpe(lado: int, golpe_id: String) -> void:
@@ -374,7 +377,11 @@ func _executar_golpe(lado: int, golpe_id: String) -> void:
 		return
 	## Golpe de status que causa condição respeita imunidade de tipo
 	## (Thunder Wave não afeta Terrestre).
-	if not golpe.eh_dano() and alvo_afetado and multiplicador_tipo(golpe, _ativo(defensor_lado)) == 0.0:
+	if (
+		not golpe.eh_dano()
+		and alvo_afetado
+		and multiplicador_tipo(golpe, _ativo(defensor_lado)) == 0.0
+	):
 		for efeito: String in golpe.efeitos():
 			if STATUS_DO_EFEITO.has(efeito):
 				mensagens.append("Não afetou %s..." % _nome(defensor_lado))
@@ -497,7 +504,9 @@ func _aplicar_dano_do_golpe(lado: int, golpe: AttackDef) -> void:
 	for _i in range(_numero_de_golpes(golpe)):
 		if alvo.esta_desmaiado():
 			break
-		var chance_critico := CHANCE_CRITICO_ALTO if golpe.efeito.contains("critico_alto") else CHANCE_CRITICO
+		var chance_critico := (
+			CHANCE_CRITICO_ALTO if golpe.efeito.contains("critico_alto") else CHANCE_CRITICO
+		)
 		var critico := rng.randf() < chance_critico
 		var dano := calcular_dano(
 			atacante,
@@ -533,7 +542,9 @@ func _aplicar_efeitos(lado: int, golpe: AttackDef, dano_causado: int, sorteou: b
 			"drenar":
 				_curar(atacante, int(ceilf(dano_causado / 2.0)), lado)
 			"dano_proprio":
-				var recuo := maxi(1, int(dano_causado / (4 if golpe.ataque_id == GOLPE_LUTA else 3)))
+				var recuo := maxi(
+					1, int(dano_causado / (4 if golpe.ataque_id == GOLPE_LUTA else 3))
+				)
 				atacante.vida_atual = maxi(0, atacante.vida_atual - recuo)
 				mensagens.append("%s foi atingido pelo recuo!" % _nome(lado))
 			"cura":
@@ -541,7 +552,14 @@ func _aplicar_efeitos(lado: int, golpe: AttackDef, dano_causado: int, sorteou: b
 			"troca_saida", "multiplos_golpes", "dois_golpes", "dano_nivel", "critico_alto":
 				pass
 			_:
-				if not sorteou or (golpe.eh_dano() and alvo.esta_desmaiado() and not efeito.begins_with("proprio:")):
+				if (
+					not sorteou
+					or (
+						golpe.eh_dano()
+						and alvo.esta_desmaiado()
+						and not efeito.begins_with("proprio:")
+					)
+				):
 					continue
 				_aplicar_efeito_secundario(lado, efeito, not golpe.eh_dano())
 	if golpe.efeito.contains("troca_saida") and lado == 0 and dano_causado > 0:
@@ -692,7 +710,7 @@ func _dar_experiencia(derrotado: CreatureInstance) -> void:
 	var ativo := jogador_ativo()
 	if ativo == null or ativo.esta_desmaiado():
 		return
-	var ganho := derrotado.xp_ao_ser_derrotado(de_treinador)
+	var ganho := maxi(1, roundi(derrotado.xp_ao_ser_derrotado(de_treinador) * bonus_xp))
 	var nivel_antes := ativo.nivel
 	var especie_antes := ativo.especie_id
 	var nome_antes := ativo.nome_exibido()
@@ -711,7 +729,11 @@ func _enviar_substituto_oponente() -> void:
 	var escolhido := -1
 	if escolher_substituto_oponente.is_valid():
 		escolhido = int(escolher_substituto_oponente.call(self))
-	if escolhido < 0 or escolhido >= equipe_oponente.size() or equipe_oponente[escolhido].esta_desmaiado():
+	if (
+		escolhido < 0
+		or escolhido >= equipe_oponente.size()
+		or equipe_oponente[escolhido].esta_desmaiado()
+	):
 		escolhido = _primeiro_index_capaz(equipe_oponente)
 	indice_oponente = escolhido
 	_resetar_volateis(1)

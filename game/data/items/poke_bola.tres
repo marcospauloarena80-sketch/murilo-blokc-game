@@ -9,3 +9,6 @@ nome = "Poké Bola"
 stack_maximo = 16
 cor = Color(0.55, 0.3, 0.75, 1)
 bloco_id = 0
+descricao = "Bola básica para capturar Pokémon selvagens."
+raridade = "comum"
+eh_bola = true

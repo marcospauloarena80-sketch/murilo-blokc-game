@@ -59,6 +59,22 @@ const NOMES: Array[String] = [
 	## Pokémon (ADR-040)
 	"ultra_bola",
 	"bola_mestra",
+	## Itens evolutivos (Missão 2, ADR-043)
+	"pedra_brilho",
+	"pedra_gelo",
+	"pedra_trovao",
+	"pedra_fogo",
+	"pedra_alvorecer",
+	"pedra_crepusculo",
+	"pedra_lunar",
+	"armadura_maldita",
+	"garra_afiada",
+	"melhoria",
+	"escama_prisma",
+	"eletrizador",
+	"casaco_metal",
+	"protetor",
+	"escama_dragao",
 ]
 
 static var _folha: Texture2D

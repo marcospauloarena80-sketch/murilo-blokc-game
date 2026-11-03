@@ -410,3 +410,18 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 - *Itens.* Ultra Bola e Bola Mestra existem como itens (sem loja ainda).
 
 **Pendente.** Lojas, pedras evolutivas como itens, troca simulada na interface, prédio físico dos ginásios, NPC de recepção, caixas com favoritos/ordenação, missões desligadas no Criativo.
+
+## ADR-043 — Coleção, economia e Ginásio Normal físico (03/nov/2026)
+
+**Contexto.** Missão 2 (F1 a F5): evolução por item e troca simulada, armazenamento com caixas e filtros, Pokédex com estados e prêmios, moedas com recompensas únicas, loja funcional e o primeiro ginásio que o jogador percorre a pé.
+
+**Decisão.**
+- *Evolução.* `core/pokemon/evolucao.gd`: pedra/item consome 1 unidade só depois da confirmação; troca simulada com a Professora Lina (o Pokémon nunca sai da equipe); "Impedir evolução" por Pokémon (`bloquear_evolucao`). Histórico de até 20 eventos por Pokémon (captura, evolução, item).
+- *Armazenamento.* `core/pokemon/armazenamento.gd`: equipe 1 a 6 (nunca vazia, mudança de regra intencional), 8 caixas, favoritos protegidos de soltar, busca por nome/número, filtros por tipo/caixa/favoritos/evolui e ordenação.
+- *Pokédex.* Estados desconhecido/avistado/capturado/evoluído; marcos únicos 10/25/50/100 capturados (`pokedex_N` em `recompensas_recebidas`); a Bola Mestra só sai no marco 50.
+- *Economia.* Missões pagam moedas só na 1ª conclusão. `core/economia/loja.gd` + `data/loja/catalogo.json` (23 produtos, requisito de insígnias, limite por produto, checagem de espaço sem efeito colateral). A tela pede confirmação e zera o pedido antes de debitar: clique repetido compra uma vez. Criativo não compra nem ganha.
+- *Ginásio físico.* `data/campanha/ginasio_normal.json` descreve planta (origem 52,85; 25×42), paleta, salas, NPCs e baús. `core/campanha/planta_ginasio.gd` gera os blocos por tipo de sala (pátio, fachada, recepção, jardim com baú secreto entre sebes, corredor, plataforma de obstáculos de altura 2, antessala, arena com arquibancada e mural). O gerador de mundo aplaina o retângulo no nível do vilarejo e põe os blocos do chunk; o spawner não cria Pokémon lá dentro. `systems/ginasio_fisico.gd` cria os 8 NPCs (posição fixa pela planta), placas das salas e entrega o conteúdo dos baús uma vez por campanha (`bau_<id>`; sorteio fixo pela semente; moedas creditadas na abertura).
+- *Bloqueio.* Lógico, não físico (o jogador pode quebrar blocos): o Desafiar segue a campanha — intermediários em ordem, André só após os 4; falas mudam para bloqueado/vencido.
+- *Modelo para os outros 17.* Outro ginásio = outro JSON (paleta, salas, NPCs, baús) + o tipo em `PlantaGinasio.FISICOS`; nenhum código novo por ginásio.
+
+**Pendente.** Nomes dos 8 líderes sem definição, efeito da chave simbólica da Helena, item especial do Rafael, referências visuais do prédio (o layout atual é técnico, sem aprovação visual), luz extra da arena.

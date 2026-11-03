@@ -12,3 +12,4 @@ alvo_id = "tabua"
 quantidade_alvo = 1
 proxima_quest_id = "quest_03_primeira_ferramenta"
 npc_id = "lina"
+recompensa_moedas = 20

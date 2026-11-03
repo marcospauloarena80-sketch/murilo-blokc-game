@@ -12,6 +12,9 @@ extends Resource
 @export var quantidade_alvo: int = 1
 @export var recompensa_receita: String = ""  ## "" = nenhuma; senão id de uma RecipeDef
 @export var recompensa_itens: Dictionary = {}  ## item_id -> quantidade
+## Moedas pagas só na primeira conclusão (missão repetível não vira fonte
+## infinita de moedas; ADR-043). Itens continuam como antes.
+@export var recompensa_moedas: int = 0
 ## Espécie dada de presente ao concluir. Sem isso não havia como ganhar o
 ## primeiro Cubelin: batalha exige ter um, e Cubelin só vinha de captura em
 ## batalha (dependência circular achada na auditoria, ADR-027).

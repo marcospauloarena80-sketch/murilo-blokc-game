@@ -12,3 +12,4 @@ alvo_id = "geodude"
 quantidade_alvo = 1
 proxima_quest_id = "quest_r1_coleta_diaria"
 npc_id = "lina"
+recompensa_moedas = 50

@@ -45,6 +45,12 @@ func _ready() -> void:
 	var ginasios := GinasiosScreen.new()
 	ginasios.name = "GinasiosScreen"
 	add_child(ginasios)
+	var loja := LojaScreen.new()
+	loja.name = "LojaScreen"
+	add_child(loja)
+	var ginasio_fisico := GinasioFisico.new()
+	ginasio_fisico.name = "GinasioFisico"
+	add_child(ginasio_fisico)
 
 
 func _posicionar_npcs_no_chunk(coord: Vector2i) -> void:
@@ -52,6 +58,8 @@ func _posicionar_npcs_no_chunk(coord: Vector2i) -> void:
 	## Vilarejo (Ciclo 8, 8D): dentro da casa, sobre o piso, ou no centro da arena.
 	for no: Node in get_tree().get_nodes_in_group("npc"):
 		var npc := no as Node3D
+		if npc.has_meta("posicao_fixa"):
+			continue  ## ginásio físico: a planta já sabe a altura (ADR-043)
 		var npc_id: String = str(npc.get("npc_id_inicial"))
 		var x: int = floori(npc.global_position.x)
 		var z: int = floori(npc.global_position.z)
@@ -271,6 +279,7 @@ func salvar_jogo() -> bool:
 		"insignias_conquistadas": GameState.insignias_conquistadas,
 		"especies_vistas": GameState.especies_vistas,
 		"especies_capturadas": GameState.especies_capturadas,
+		"especies_evoluidas": GameState.especies_evoluidas,
 		"treinadores_vencidos": GameState.treinadores_vencidos,
 		"campanha": GameState.campanha.serializar(),
 		"moedas": GameState.moedas,

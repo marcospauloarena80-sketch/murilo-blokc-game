@@ -11,3 +11,5 @@ cor = Color(0.8, 0.25, 0.55, 1)
 bloco_id = 0
 eh_pocao = true
 cura_pontos = 40
+descricao = "Recupera 40 de vida de um Pokémon."
+raridade = "incomum"

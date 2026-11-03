@@ -14,3 +14,22 @@ static func registrar_capturada(especie_id: String) -> void:
 	registrar_vista(especie_id)
 	if especie_id != "" and not GameState.especies_capturadas.has(especie_id):
 		GameState.especies_capturadas.append(especie_id)
+		RecompensasPokedex.verificar()
+
+
+## Espécie obtida evoluindo: conta como capturada e ganha o selo "Evoluído".
+static func registrar_evoluida(especie_id: String) -> void:
+	registrar_capturada(especie_id)
+	if especie_id != "" and not GameState.especies_evoluidas.has(especie_id):
+		GameState.especies_evoluidas.append(especie_id)
+
+
+## "desconhecido" | "avistado" | "capturado" | "evoluido".
+static func estado(especie_id: String) -> String:
+	if GameState.especies_evoluidas.has(especie_id):
+		return "evoluido"
+	if GameState.especies_capturadas.has(especie_id):
+		return "capturado"
+	if GameState.especies_vistas.has(especie_id):
+		return "avistado"
+	return "desconhecido"

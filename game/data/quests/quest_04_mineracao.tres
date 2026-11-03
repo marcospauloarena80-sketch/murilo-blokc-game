@@ -16,3 +16,4 @@ recompensa_itens = {
 recompensa_cubelin = "charmander"
 proxima_quest_id = "quest_06_primeira_captura"
 npc_id = "lina"
+recompensa_moedas = 30

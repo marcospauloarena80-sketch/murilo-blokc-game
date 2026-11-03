@@ -37,6 +37,19 @@ func test_fechar_despausa_e_esconde() -> void:
 
 
 func test_clicar_equipe_move_pro_deposito() -> void:
+	GameState.equipe_cubelins = [CreatureInstance.new("budew", 1), CreatureInstance.new("shinx", 1)]
+	var tela := LaboratorioScreenScene.instantiate() as LaboratorioScreen
+	add_child_autofree(tela)
+	tela._abrir()
+
+	tela._ao_clicar_equipe(0)
+
+	assert_eq(GameState.equipe_cubelins.size(), 1)
+	assert_eq(GameState.deposito_cubelins.size(), 1)
+
+
+func test_ultimo_da_equipe_nao_vai_pro_deposito() -> void:
+	## Missão 2 (ADR-043): a equipe nunca fica vazia.
 	GameState.equipe_cubelins = [CreatureInstance.new("budew", 1)]
 	var tela := LaboratorioScreenScene.instantiate() as LaboratorioScreen
 	add_child_autofree(tela)
@@ -44,8 +57,9 @@ func test_clicar_equipe_move_pro_deposito() -> void:
 
 	tela._ao_clicar_equipe(0)
 
-	assert_eq(GameState.equipe_cubelins.size(), 0)
-	assert_eq(GameState.deposito_cubelins.size(), 1)
+	assert_eq(GameState.equipe_cubelins.size(), 1)
+	assert_eq(GameState.deposito_cubelins.size(), 0)
+	assert_string_contains((tela.find_child("Mensagem", true, false) as Label).text, "pelo menos")
 
 
 func test_clicar_deposito_move_pra_equipe_se_tiver_espaco() -> void:

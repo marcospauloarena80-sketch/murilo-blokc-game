@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja da Aventura (ADR-043). preco em moedas; insignias = mínimo exigido; limite = máximo por campanha (0 = sem limite). A Bola Mestra não é vendida.",
+	"produtos": [
+		{"item": "poke_bola", "preco": 20, "insignias": 0, "limite": 0},
+		{"item": "grande_bola", "preco": 60, "insignias": 1, "limite": 0},
+		{"item": "ultra_bola", "preco": 150, "insignias": 3, "limite": 0},
+		{"item": "pocao_cura", "preco": 30, "insignias": 0, "limite": 0},
+		{"item": "pocao_maior", "preco": 90, "insignias": 1, "limite": 0},
+		{"item": "maca", "preco": 8, "insignias": 0, "limite": 0},
+		{"item": "pao", "preco": 15, "insignias": 0, "limite": 0},
+		{"item": "tocha", "preco": 10, "insignias": 0, "limite": 0},
+		{"item": "pedra_trovao", "preco": 400, "insignias": 2, "limite": 0},
+		{"item": "pedra_fogo", "preco": 400, "insignias": 2, "limite": 0},
+		{"item": "pedra_gelo", "preco": 400, "insignias": 2, "limite": 0},
+		{"item": "pedra_brilho", "preco": 400, "insignias": 2, "limite": 0},
+		{"item": "pedra_lunar", "preco": 400, "insignias": 2, "limite": 0},
+		{"item": "pedra_alvorecer", "preco": 600, "insignias": 4, "limite": 0},
+		{"item": "pedra_crepusculo", "preco": 600, "insignias": 4, "limite": 0},
+		{"item": "garra_afiada", "preco": 500, "insignias": 4, "limite": 0},
+		{"item": "armadura_maldita", "preco": 800, "insignias": 6, "limite": 1},
+		{"item": "melhoria", "preco": 500, "insignias": 1, "limite": 1},
+		{"item": "escama_prisma", "preco": 700, "insignias": 3, "limite": 1},
+		{"item": "eletrizador", "preco": 600, "insignias": 3, "limite": 0},
+		{"item": "casaco_metal", "preco": 600, "insignias": 3, "limite": 0},
+		{"item": "protetor", "preco": 600, "insignias": 5, "limite": 0},
+		{"item": "escama_dragao", "preco": 700, "insignias": 6, "limite": 0}
+	]
+}

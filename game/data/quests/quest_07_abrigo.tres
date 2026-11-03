@@ -15,3 +15,4 @@ recompensa_itens = {
 }
 proxima_quest_id = "quest_08_ferramentas_de_pedra"
 npc_id = "construtor"
+recompensa_moedas = 50

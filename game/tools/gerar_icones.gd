@@ -127,12 +127,22 @@ func _desenhar(item_id: String, atlas: Image) -> Image:
 		"enxada_madeira":
 			_enxada(img, MADEIRA)
 		_:
-			_quadrado(img, def.cor)
+			if def.eh_evolutivo:
+				_gema(img, _tons_de(def.cor))
+			else:
+				_quadrado(img, def.cor)
 	_contornar(img)
 	return img
 
 
 # --- utilidades -------------------------------------------------------------
+
+
+## Paleta [sombra, base, luz] a partir de uma cor só (itens evolutivos).
+func _tons_de(cor: Color) -> Array[String]:
+	return [
+		cor.darkened(0.4).to_html(false), cor.to_html(false), cor.lightened(0.45).to_html(false)
+	]
 
 
 func _cores(hexes: Array[String]) -> Array[Color]:

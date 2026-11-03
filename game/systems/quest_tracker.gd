@@ -55,6 +55,12 @@ func _avancar(tipo: String, alvo_id: String, quantidade: int) -> void:
 func _concluir_quest(quest: QuestDef) -> void:
 	for item_id: String in quest.recompensa_itens:
 		GameState.adicionar_item(item_id, int(quest.recompensa_itens[item_id]))
+	if (
+		quest.recompensa_moedas > 0
+		and not GameState.quests_concluidas.has(quest.quest_id)
+		and not ModoCriativo.ativo()
+	):
+		GameState.moedas += quest.recompensa_moedas
 	if quest.recompensa_cubelin != "":
 		GameState.adicionar_cubelin(
 			CreatureInstance.new(quest.recompensa_cubelin, NIVEL_CUBELIN_PRESENTE)
