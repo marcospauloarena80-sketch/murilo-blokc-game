@@ -193,12 +193,12 @@ func test_equipe_e_deposito_de_cubelins_sobrevivem_a_salvar_sair_continuar() -> 
 	add_child_autofree(main1)
 	_drenar_fila(main1)
 
-	var pedrolim := CreatureInstance.new("pedrolim", 7)
+	var pedrolim := CreatureInstance.new("geodude", 7)
 	pedrolim.xp = 42
 	pedrolim.vida_atual = 3
 	GameState.adicionar_cubelin(pedrolim)
 	for i in range(GameState.MAX_EQUIPE):
-		GameState.adicionar_cubelin(CreatureInstance.new("brotinho", 1))
+		GameState.adicionar_cubelin(CreatureInstance.new("budew", 1))
 
 	main1.call("salvar_jogo")
 	remove_child(main1)
@@ -216,7 +216,7 @@ func test_equipe_e_deposito_de_cubelins_sobrevivem_a_salvar_sair_continuar() -> 
 	assert_eq(GameState.deposito_cubelins.size(), 1)
 
 	var restaurado: CreatureInstance = GameState.equipe_cubelins[0]
-	assert_eq(restaurado.especie_id, "pedrolim")
+	assert_eq(restaurado.especie_id, "geodude")
 	assert_eq(restaurado.nivel, 7)
 	assert_eq(restaurado.xp, 42)
 	assert_eq(restaurado.vida_atual, 3)

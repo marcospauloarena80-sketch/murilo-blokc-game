@@ -29,42 +29,63 @@ func test_bioma_desconhecido_usa_faixa_dos_campos() -> void:
 func test_definir_nivel_escala_vida_e_mostra_na_placa() -> void:
 	var criatura := CreatureScene.instantiate() as Creature
 	add_child_autofree(criatura)
-	var def: CreatureDef = CreatureRegistry.get_creature("brotinho")
+	var def: CreatureDef = CreatureRegistry.get_creature("budew")
 	criatura.configurar(def)
 
 	criatura.definir_nivel(4)
 
-	var esperado: int = CreatureInstance.new("brotinho", 4).vida_maxima_efetiva()
+	## Vida no mundo (contato) é separada da vida de batalha (ADR-040): base
+	## da espécie + 10% por nível acima do 1.
+	var base: int = def.vida_maxima
+	var esperado: int = base + int(floor(base * Creature.CRESCIMENTO_VIDA_POR_NIVEL * 3))
 	assert_eq(criatura.nivel, 4)
 	assert_eq(criatura.vida_atual, esperado)
+	assert_gt(criatura.vida_atual, base, "o nível aumenta a vida")
 	assert_eq((criatura.get_node("Placa") as Label3D).text, "%s Nv.4" % def.nome)
 
 
 func test_sem_nivel_mantem_vida_base() -> void:
 	var criatura := CreatureScene.instantiate() as Creature
 	add_child_autofree(criatura)
-	var def: CreatureDef = CreatureRegistry.get_creature("brotinho")
+	var def: CreatureDef = CreatureRegistry.get_creature("budew")
 	criatura.configurar(def)
 
 	assert_eq(criatura.nivel, 0)
 	assert_eq(criatura.vida_atual, def.vida_maxima)
 
 
-func test_perto_do_vilarejo_so_pedrolim_e_faiscolt_entre_agressivos() -> void:
+func _ids(defs: Array[CreatureDef]) -> Array[String]:
+	var ids: Array[String] = []
+	for def: CreatureDef in defs:
+		ids.append(def.especie_id)
+	return ids
+
+
+func test_perto_do_vilarejo_so_agressivos_liberados_nascem() -> void:
 	var spawner := CreatureSpawner.new()
 	add_child_autofree(spawner)
-	for bioma: String in ["campos_dourados", "colinas_de_pedra", "floresta_cubica"]:
-		for def: CreatureDef in spawner._especies_do_periodo_e_bioma("noite", bioma, true):
-			if def.eh_agressivo:
-				assert_true(["pedrolim", "faiscolt"].has(def.especie_id), def.especie_id)
+	for periodo: String in ["dia", "noite"]:
+		for bioma: String in ["campos_dourados", "colinas_de_pedra", "floresta_cubica"]:
+			for def: CreatureDef in spawner._especies_do_periodo_e_bioma(periodo, bioma, true):
+				assert_false(
+					(
+						def.eh_agressivo
+						and not CreatureSpawner.AGRESSIVOS_PERTO_DO_VILAREJO.has(def.especie_id)
+					),
+					"%s agressivo perto do vilarejo" % def.especie_id
+				)
+	## Nidoran macho (agressivo, noite, Campos Dourados) só nasce longe.
+	var perto := _ids(spawner._especies_do_periodo_e_bioma("noite", "campos_dourados", true))
+	var longe := _ids(spawner._especies_do_periodo_e_bioma("noite", "campos_dourados", false))
+	assert_true(CreatureRegistry.get_creature("nidoran_m").eh_agressivo)
+	assert_false(perto.has("nidoran_m"))
+	assert_true(longe.has("nidoran_m"))
+	assert_true(perto.has("nidoran_f"), "passivos continuam nascendo perto")
 
 
 func test_longe_do_vilarejo_agressivos_fortes_podem_nascer() -> void:
 	var spawner := CreatureSpawner.new()
 	add_child_autofree(spawner)
-	var ids: Array[String] = []
-	for def: CreatureDef in spawner._especies_do_periodo_e_bioma(
-		"noite", "colinas_de_pedra", false
-	):
-		ids.append(def.especie_id)
-	assert_true(ids.has("rochedo"), "rochedo fora do anel central")
+	var ids := _ids(spawner._especies_do_periodo_e_bioma("dia", "deserto_de_ambar", false))
+	assert_true(ids.has("rhyhorn"), "Rhyhorn agressivo fora do anel central")
+	assert_true(ids.has("gible"), "Gible agressivo fora do anel central")

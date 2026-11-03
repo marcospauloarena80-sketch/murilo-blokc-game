@@ -6,7 +6,6 @@
 script = ExtResource("1")
 especie_id = "saltitao"
 nome = "Saltitão"
-elemento = ""
 cor = Color(0.55, 0.4, 0.25, 1)
 formato = "alto"
 vida_maxima = 5

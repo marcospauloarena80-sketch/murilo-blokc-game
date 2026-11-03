@@ -69,7 +69,7 @@ func test_criatura_mirada_da_nome_da_especie() -> void:
 	var player := _montar_jogador()
 	var criatura := CreatureScene.instantiate() as Creature
 	add_child_autofree(criatura)
-	criatura.configurar(CreatureRegistry.get_creature("brotinho"))
+	criatura.configurar(CreatureRegistry.get_creature("budew"))
 	criatura.set_physics_process(false)
 	criatura.global_position = POSICAO_ALVO
 	await wait_physics_frames(3)
@@ -77,7 +77,7 @@ func test_criatura_mirada_da_nome_da_especie() -> void:
 	player._processar_mira_e_interacao(0.0)
 
 	assert_eq(player.alvo_tipo, "criatura")
-	assert_eq(player.alvo_mirado, "Brotinho")
+	assert_eq(player.alvo_mirado, "Budew")
 
 
 func test_sem_nada_na_mira_o_alvo_e_zerado() -> void:

@@ -23,12 +23,19 @@ func test_curar_no_refugio_restaura_vida_fome_e_energia_do_jogador() -> void:
 
 
 func test_curar_no_refugio_restaura_a_equipe_inteira() -> void:
-	var cubelin := CreatureInstance.new("pedrolim", 5)
-	cubelin.vida_atual = 1
-	cubelin.energia_atual = 0
-	GameState.equipe_cubelins = [cubelin]
+	## Vida, PP e condição de todos — inclusive de quem desmaiou.
+	var ativo := CreatureInstance.new("geodude", 5)
+	ativo.vida_atual = 1
+	var golpe_id: String = ativo.ataques_conhecidos[0]
+	ativo.pp[golpe_id] = 0
+	ativo.status = "envenenado"
+	var desmaiado := CreatureInstance.new("budew", 5)
+	desmaiado.vida_atual = 0
+	GameState.equipe_cubelins = [ativo, desmaiado]
 
 	GameState.curar_no_refugio()
 
-	assert_eq(cubelin.vida_atual, cubelin.vida_maxima_efetiva())
-	assert_eq(cubelin.energia_atual, cubelin.energia_maxima_efetiva())
+	assert_eq(ativo.vida_atual, ativo.vida_maxima_efetiva())
+	assert_eq(ativo.pp_de(golpe_id), AttackRegistry.get_ataque(golpe_id).pp)
+	assert_eq(ativo.status, "")
+	assert_eq(desmaiado.vida_atual, desmaiado.vida_maxima_efetiva())

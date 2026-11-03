@@ -37,7 +37,7 @@ func test_fechar_despausa_e_esconde() -> void:
 
 
 func test_clicar_equipe_move_pro_deposito() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("brotinho", 1)]
+	GameState.equipe_cubelins = [CreatureInstance.new("budew", 1)]
 	var tela := LaboratorioScreenScene.instantiate() as LaboratorioScreen
 	add_child_autofree(tela)
 	tela._abrir()
@@ -49,7 +49,7 @@ func test_clicar_equipe_move_pro_deposito() -> void:
 
 
 func test_clicar_deposito_move_pra_equipe_se_tiver_espaco() -> void:
-	GameState.deposito_cubelins = [CreatureInstance.new("ventim", 1)]
+	GameState.deposito_cubelins = [CreatureInstance.new("rookidee", 1)]
 	var tela := LaboratorioScreenScene.instantiate() as LaboratorioScreen
 	add_child_autofree(tela)
 	tela._abrir()
@@ -61,17 +61,18 @@ func test_clicar_deposito_move_pra_equipe_se_tiver_espaco() -> void:
 
 
 func test_clicar_deposito_com_equipe_cheia_nao_faz_nada() -> void:
-	GameState.equipe_cubelins = [
-		CreatureInstance.new("brotinho", 1),
-		CreatureInstance.new("ventim", 1),
-		CreatureInstance.new("pedrolim", 1)
-	]
-	GameState.deposito_cubelins = [CreatureInstance.new("faiscolt", 1)]
+	## Equipe cheia = GameState.MAX_EQUIPE (6 desde o ADR-040).
+	var equipe: Array[CreatureInstance] = []
+	for especie_id: String in ["budew", "rookidee", "geodude", "starly", "magikarp", "buizel"]:
+		equipe.append(CreatureInstance.new(especie_id, 1))
+	assert_eq(equipe.size(), GameState.MAX_EQUIPE)
+	GameState.equipe_cubelins = equipe
+	GameState.deposito_cubelins = [CreatureInstance.new("shinx", 1)]
 	var tela := LaboratorioScreenScene.instantiate() as LaboratorioScreen
 	add_child_autofree(tela)
 	tela._abrir()
 
 	tela._ao_clicar_deposito(0)
 
-	assert_eq(GameState.equipe_cubelins.size(), 3)
+	assert_eq(GameState.equipe_cubelins.size(), GameState.MAX_EQUIPE)
 	assert_eq(GameState.deposito_cubelins.size(), 1)

@@ -27,7 +27,7 @@ func test_missao_de_mineracao_da_o_primeiro_cubelin_e_cubos() -> void:
 
 	assert_eq(GameState.equipe_cubelins.size(), 1, "recompensa entrega o primeiro Cubelin")
 	assert_true(GameState.tem_cubelin_disponivel(), "agora dá pra iniciar batalha")
-	assert_eq(GameState.inventario_mochila.contar("cubo_captura"), 3)
+	assert_eq(GameState.inventario_mochila.contar("poke_bola"), 3)
 
 
 func test_depois_da_mineracao_vem_a_captura_e_depois_o_combate_noturno() -> void:
@@ -38,7 +38,7 @@ func test_depois_da_mineracao_vem_a_captura_e_depois_o_combate_noturno() -> void
 	tracker._ao_coletar_item("pedra", 5)
 	assert_eq(GameState.quest_atual_id, "quest_06_primeira_captura", "captura de dia vem antes")
 
-	tracker._ao_capturar_criatura("brotinho")
+	tracker._ao_capturar_criatura("budew")
 	assert_eq(GameState.quest_atual_id, "quest_05_tutorial_de_combate")
 
 
@@ -53,11 +53,13 @@ func test_objetivo_no_hud_guia_o_primeiro_passo_e_mostra_progresso() -> void:
 
 func test_primeiro_cubelin_nao_derruba_o_brotinho_num_golpe_so() -> void:
 	## A missão seguinte pede captura: se o melhor golpe já desmaia o alvo com
-	## vida cheia, a batalha vira vitória e não sobra o que capturar.
+	## vida cheia, a batalha vira vitória e não sobra o que capturar. Pior caso:
+	## rolagem máxima e golpe crítico.
 	var quest := QuestRegistry.get_quest("quest_04_mineracao")
 	var meu := CreatureInstance.new(quest.recompensa_cubelin, QuestTracker.NIVEL_CUBELIN_PRESENTE)
-	var alvo := CreatureInstance.new("brotinho", BattleScreen.NIVEL_SELVAGEM_PADRAO)
+	var alvo_id := QuestRegistry.get_quest("quest_06_primeira_captura").alvo_id
+	var alvo := CreatureInstance.new(alvo_id, BattleScreen.NIVEL_SELVAGEM_PADRAO)
 	for ataque_id: String in meu.ataques_conhecidos:
 		var ataque := AttackRegistry.get_ataque(ataque_id)
-		var dano := BattleService.calcular_dano(meu, alvo, ataque, BattleScreen.VARIACAO_MAX)
-		assert_lt(dano, alvo.vida_maxima_efetiva(), "%s com variação máxima" % ataque_id)
+		var dano := BattleService.calcular_dano(meu, alvo, ataque, 1.0, 1.0, "", true, 1.0)
+		assert_lt(dano, alvo.vida_maxima_efetiva(), "%s com crítico e rolagem máxima" % ataque_id)

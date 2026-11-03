@@ -27,20 +27,25 @@ func test_acao_caderno_existe_com_tecla_j() -> void:
 	assert_true(tem_j)
 
 
-func test_todas_as_18_formas_tem_descricao() -> void:
+func test_todas_as_especies_do_catalogo_tem_descricao_e_numero() -> void:
 	var ids := CreatureRegistry.todos_os_ids()
-	assert_eq(ids.size(), 18)
+	assert_gte(ids.size(), 200)
+	var numeros: Dictionary = {}
 	for especie_id: String in ids:
-		assert_ne(CreatureRegistry.get_creature(especie_id).descricao, "", especie_id)
+		var def := CreatureRegistry.get_creature(especie_id)
+		assert_ne(def.descricao, "", especie_id)
+		assert_gt(def.numero_dex, 0, especie_id)
+		numeros[def.numero_dex] = true
+	assert_gte(numeros.size(), 200, "números da Pokédex distintos")
 
 
 func test_batalha_iniciada_registra_vista() -> void:
 	var criatura := Creature.new()
-	criatura.especie = CreatureRegistry.get_creature("pedrolim")
+	criatura.especie = CreatureRegistry.get_creature("geodude")
 	EventBus.battle_started.emit(criatura)
 	criatura.free()
-	assert_true(GameState.especies_vistas.has("pedrolim"))
-	assert_false(GameState.especies_capturadas.has("pedrolim"))
+	assert_true(GameState.especies_vistas.has("geodude"))
+	assert_false(GameState.especies_capturadas.has("geodude"))
 
 
 func test_batalha_com_null_nao_quebra() -> void:
@@ -49,16 +54,16 @@ func test_batalha_com_null_nao_quebra() -> void:
 
 
 func test_captura_registra_vista_e_capturada_sem_duplicar() -> void:
-	EventBus.creature_captured.emit("brotinho")
-	EventBus.creature_captured.emit("brotinho")
-	assert_eq(GameState.especies_vistas, ["brotinho"])
-	assert_eq(GameState.especies_capturadas, ["brotinho"])
+	EventBus.creature_captured.emit("budew")
+	EventBus.creature_captured.emit("budew")
+	assert_eq(GameState.especies_vistas, ["budew"])
+	assert_eq(GameState.especies_capturadas, ["budew"])
 
 
 func test_presente_de_missao_registra_capturada() -> void:
-	GameState.adicionar_cubelin(CreatureInstance.new("brasita", 4))
-	assert_true(GameState.especies_capturadas.has("brasita"))
-	assert_true(GameState.especies_vistas.has("brasita"))
+	GameState.adicionar_cubelin(CreatureInstance.new("charmander", 4))
+	assert_true(GameState.especies_capturadas.has("charmander"))
+	assert_true(GameState.especies_vistas.has("charmander"))
 
 
 func test_abrir_tela_entra_na_pilha_como_caderno() -> void:
@@ -72,29 +77,41 @@ func test_abrir_tela_entra_na_pilha_como_caderno() -> void:
 
 
 func test_grade_mostra_silhueta_vista_e_capturada() -> void:
-	CadernoRegistro.registrar_vista("ventim")
-	CadernoRegistro.registrar_capturada("brotinho")
+	CadernoRegistro.registrar_vista("rookidee")
+	CadernoRegistro.registrar_capturada("budew")
 	var tela := CadernoScreenScene.instantiate() as CadernoScreen
 	add_child_autofree(tela)
 	tela._abrir()
 	var grade: GridContainer = tela.get_node("Control/Painel/Margem/VBox/Grade")
-	assert_eq(grade.get_child_count(), 18)
-	assert_eq((grade.get_node("pedrolim") as Button).text, "???")
-	assert_eq((grade.get_node("ventim") as Button).text, "Ventim")
-	assert_string_contains((grade.get_node("brotinho") as Button).text, "Capturado")
+	assert_eq(grade.get_child_count(), CreatureRegistry.todos_os_ids().size())
+	assert_eq((grade.get_node("geodude") as Button).text, "???")
+	assert_eq((grade.get_node("rookidee") as Button).text, "Rookidee")
+	assert_string_contains((grade.get_node("budew") as Button).text, "Capturado")
 
 
 func test_detalhe_mostra_descricao_e_evolucao_so_para_vista() -> void:
-	assert_eq(CadernoScreen.texto_detalhe("pedrolim"), "Ainda não visto.")
-	CadernoRegistro.registrar_vista("pedrolim")
-	var texto := CadernoScreen.texto_detalhe("pedrolim")
-	assert_string_contains(texto, CreatureRegistry.get_creature("pedrolim").descricao)
-	assert_string_contains(texto, "Pedrargo")
+	assert_eq(CadernoScreen.texto_detalhe("geodude"), "Ainda não visto.")
+	CadernoRegistro.registrar_vista("geodude")
+	var texto := CadernoScreen.texto_detalhe("geodude")
+	assert_string_contains(texto, "#074 Geodude")
+	assert_string_contains(
+		texto, "Tipo: %s/%s" % [TabelaTipos.nome("rock"), TabelaTipos.nome("ground")]
+	)
+	assert_string_contains(texto, CreatureRegistry.get_creature("geodude").descricao)
+	assert_string_contains(texto, "Evolui para Graveler (nível 25).")
+	assert_false(texto.contains("Capturado"))
+
+
+func test_detalhe_de_forma_final_diz_que_nao_evolui() -> void:
+	CadernoRegistro.registrar_capturada("gyarados")
+	var texto := CadernoScreen.texto_detalhe("gyarados")
+	assert_string_contains(texto, "Não evolui mais.")
+	assert_string_contains(texto, "Capturado")
 
 
 func test_migracao_save_sem_campos_novos_usa_padrao() -> void:
-	var dados: Dictionary = {"especie_id": "brotinho", "nivel": 3}
+	var dados: Dictionary = {"especie_id": "budew", "nivel": 3}
 	var instancia := CreatureInstance.carregar_serializado(dados)
 	assert_eq(instancia.apelido, "")
-	assert_eq(instancia.nome_exibido(), "Brotinho")
+	assert_eq(instancia.nome_exibido(), "Budew")
 	assert_false(instancia.serializar().has("apelido"))

@@ -9,7 +9,7 @@ const QUEST_DO_RENATO := "quest_r4_capturador"
 
 
 func before_each() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 20)]
+	GameState.equipe_cubelins = [CreatureInstance.new("graveler", 20)]
 	GameState.insignias_conquistadas = []
 	GameState.treinadores_vencidos = {}
 	GameState.tempo_de_jogo_seg = 0.0

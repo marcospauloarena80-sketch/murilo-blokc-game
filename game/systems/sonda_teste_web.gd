@@ -261,9 +261,9 @@ func _especies(args: Array) -> void:
 		for def: CreatureDef in spawner.call("_especies_do_periodo_e_bioma", periodo, bioma_id):
 			nomes.append(def.especie_id)
 		dados["candidatas"] = nomes
-	var brotinho := CreatureRegistry.get_creature("brotinho")
-	if brotinho != null:
-		dados["brotinho"] = [brotinho.elemento, brotinho.periodo_spawn, brotinho.pode_ser_selvagem]
+	var budew := CreatureRegistry.get_creature("budew")
+	if budew != null:
+		dados["budew"] = [budew.tipos, budew.periodo_spawn, budew.pode_ser_selvagem]
 	_janela.muriloUltimasEspecies = JSON.stringify(dados)
 
 
@@ -375,6 +375,6 @@ func _dar(args: Array) -> void:
 
 
 func _dar_cubelin(args: Array) -> void:
-	## Só pra teste: entrega um Cubelin (muriloDarCubelin("brasita", 4)).
+	## Só pra teste: entrega um Cubelin (muriloDarCubelin("charmander", 4)).
 	if args.size() >= 2:
 		GameState.adicionar_cubelin(CreatureInstance.new(str(args[0]), int(args[1])))

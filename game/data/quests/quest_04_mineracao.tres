@@ -11,8 +11,8 @@ tipo = "coletar"
 alvo_id = "pedra"
 quantidade_alvo = 5
 recompensa_itens = {
-"cubo_captura": 3
+"poke_bola": 3
 }
-recompensa_cubelin = "brasita"
+recompensa_cubelin = "charmander"
 proxima_quest_id = "quest_06_primeira_captura"
 npc_id = "lina"

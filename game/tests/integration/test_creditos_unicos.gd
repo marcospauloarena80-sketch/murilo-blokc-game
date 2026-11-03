@@ -29,7 +29,12 @@ func before_each() -> void:
 	_remover_se_existir(SaveManager.BACKUP_PATH)
 
 	GameState.reiniciar_para_novo_jogo()
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 30)]
+	## Snorlax nv60 com Swift (nunca erra) é mais rápido que os três membros
+	## nv20 do Coração Dourado: com 1 de vida, cada um cai sem agir.
+	var snorlax := CreatureInstance.new("snorlax", 60)
+	snorlax.ataques_conhecidos.assign(["swift"])
+	snorlax.pp = {"swift": AttackRegistry.get_ataque("swift").pp}
+	GameState.equipe_cubelins = [snorlax]
 	_creditos = 0
 	_avisos = []
 	_ordem = []
@@ -72,6 +77,9 @@ func _nova_tela(salvador: Callable) -> BattleScreen:
 	var tela := BattleScreenScene.instantiate() as BattleScreen
 	add_child_autofree(tela)
 	tela.salvador = salvador
+	var gerador := RandomNumberGenerator.new()
+	gerador.seed = 7
+	tela.gerador = gerador
 	return tela
 
 

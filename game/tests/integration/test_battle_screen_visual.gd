@@ -1,5 +1,6 @@
 extends GutTest
-## Ciclo 9, Frente 9B: barras de vida, log das 3 últimas linhas e arena 3D.
+## Ciclo 9, Frente 9B: barras de vida, log das últimas linhas (LINHAS_LOG) e
+## arena 3D. Batalhas com gerador de semente fixa (ADR-040).
 
 const BattleScreenScene := preload("res://ui/battle_screen/battle_screen.tscn")
 const CreatureScene := preload("res://entities/creatures/creature.tscn")
@@ -12,10 +13,21 @@ func _criatura_selvagem(especie_id: String) -> Creature:
 	return criatura
 
 
-func _tela(especie_jogador: String, nivel: int, especie_selvagem: String) -> BattleScreen:
-	GameState.equipe_cubelins = [CreatureInstance.new(especie_jogador, nivel)]
+func _tela(
+	especie_jogador: String, nivel: int, especie_selvagem: String, golpes: Array[String] = []
+) -> BattleScreen:
+	var inst := CreatureInstance.new(especie_jogador, nivel)
+	if not golpes.is_empty():
+		inst.ataques_conhecidos.assign(golpes)
+		inst.pp.clear()
+		for golpe_id: String in golpes:
+			inst.pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
+	GameState.equipe_cubelins = [inst]
 	var tela := BattleScreenScene.instantiate() as BattleScreen
 	add_child_autofree(tela)
+	var gerador := RandomNumberGenerator.new()
+	gerador.seed = 7
+	tela.gerador = gerador
 	tela._abrir(_criatura_selvagem(especie_selvagem))
 	return tela
 
@@ -34,7 +46,7 @@ func after_each() -> void:
 
 
 func test_barras_refletem_a_vida() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
+	var tela := _tela("geodude", 20, "budew")
 	var jogador := tela._batalha.jogador_ativo()
 	var selvagem := tela._batalha.selvagem
 	tela._atualizar()
@@ -50,51 +62,48 @@ func test_barras_refletem_a_vida() -> void:
 
 
 func test_log_recebe_linha_apos_atacar() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
+	## Geodude nv20 derruba o Budew nv5 num Tackle: usou, perdeu, desmaiou, XP.
+	var tela := _tela("geodude", 20, "budew", ["tackle"])
 
 	tela._ao_atacar(0)
 
-	assert_string_contains(tela._log.text, "usou")
-	assert_string_contains(tela._log.text, "de dano!")
+	assert_string_contains(tela._log.text, "Geodude usou Tackle!")
+	assert_string_contains(tela._log.text, "Budew selvagem perdeu")
+	assert_string_contains(tela._log.text, "de vida.")
 
 
-func test_log_guarda_so_as_3_ultimas_linhas() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
-	for i in range(5):
+func test_log_guarda_so_as_ultimas_linhas() -> void:
+	var tela := _tela("geodude", 20, "budew")
+	var esperadas: Array[String] = []
+	for i in range(BattleScreen.LINHAS_LOG + 2):
 		tela._adicionar_log("linha %d" % i)
+		esperadas.append("linha %d" % i)
 
-	assert_eq(tela._log.text, "linha 2\nlinha 3\nlinha 4")
+	var ultimas := esperadas.slice(esperadas.size() - BattleScreen.LINHAS_LOG)
+	assert_eq(tela._log.text, "\n".join(PackedStringArray(ultimas)))
 
 
 func test_ataque_super_efetivo_registra_no_log() -> void:
-	## mato vence gota: ataque de mato contra um Cubelin de gota.
-	var tela := _tela("brotinho", 20, "gotelo")
-	var ataque_id: String = ""
-	for id in tela._batalha.jogador_ativo().ataques_conhecidos:
-		if AttackRegistry.get_ataque(id).elemento == "mato":
-			ataque_id = id
-	if ataque_id == "":
-		pending("sem ataque de mato neste nível")
-		return
+	## Planta vence Água: Absorb do Budew contra um Buizel.
+	var tela := _tela("budew", 20, "buizel", ["absorb"])
 
-	tela._registrar_ataque(
-		tela._batalha.jogador_ativo(), tela._batalha.selvagem, ataque_id, 5, Arena3D.Lado.JOGADOR
-	)
+	tela._ao_atacar(0)
 
+	assert_eq(tela._batalha.ultimo_multiplicador, 2.0)
 	assert_string_contains(tela._log.text, "É super efetivo!")
 
 
 func test_captura_registra_linha_no_log() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
-	GameState.inventario_hotbar.adicionar("cubo_captura", 1)
+	var tela := _tela("geodude", 20, "budew")
+	GameState.inventario_hotbar.adicionar("poke_bola", 1)
 
-	tela._usar_cubo_com_sorteio(0.0)
+	tela._usar_bola_com_sorteio("poke_bola", 0.0)
 
-	assert_string_contains(tela._log.text, "foi capturado!")
+	assert_string_contains(tela._log.text, "Budew foi capturado!")
 
 
 func test_arena_monta_as_duas_criaturas_frente_a_frente() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
+	var tela := _tela("geodude", 20, "budew")
 	var jogador := tela._arena_3d.corpo_do_lado(Arena3D.Lado.JOGADOR)
 	var oponente := tela._arena_3d.corpo_do_lado(Arena3D.Lado.OPONENTE)
 	assert_not_null(jogador)
@@ -103,7 +112,7 @@ func test_arena_monta_as_duas_criaturas_frente_a_frente() -> void:
 
 
 func test_animacoes_headless_nao_travam_nem_deixam_residuo() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
+	var tela := _tela("geodude", 20, "budew")
 	var arena := tela._arena_3d
 	arena.investida(Arena3D.Lado.JOGADOR)
 	arena.piscar_dano(Arena3D.Lado.OPONENTE)
@@ -115,7 +124,7 @@ func test_animacoes_headless_nao_travam_nem_deixam_residuo() -> void:
 
 
 func test_animacoes_ligadas_terminam_na_posicao_original() -> void:
-	var tela := _tela("pedrolim", 20, "brotinho")
+	var tela := _tela("geodude", 20, "budew")
 	var arena := tela._arena_3d
 	arena.animacoes_ligadas = true
 	var corpo := arena.corpo_do_lado(Arena3D.Lado.JOGADOR)
@@ -129,15 +138,13 @@ func test_animacoes_ligadas_terminam_na_posicao_original() -> void:
 
 
 func test_evolucao_troca_a_forma_na_arena() -> void:
-	var tela := _tela("folhaz", 1, "ventim")
+	## Bulbasaur nv15 sobe pro 16 e evolui pra Ivysaur.
+	var tela := _tela("bulbasaur", 15, "rookidee")
 	var antes := tela._arena_3d.corpo_do_lado(Arena3D.Lado.JOGADOR)
 	var inst := tela._batalha.jogador_ativo()
-	var evolucao: String = inst.especie_def().especie_evolucao
-	if evolucao == "":
-		pending("Folhaz sem evolução")
-		return
 
-	inst.especie_id = evolucao
+	inst.ganhar_xp(inst.xp_para_proximo_nivel())
+	assert_eq(inst.especie_id, "ivysaur", "pré-condição: evoluiu")
 	tela._atualizar()
 
 	assert_ne(tela._arena_3d.corpo_do_lado(Arena3D.Lado.JOGADOR), antes)

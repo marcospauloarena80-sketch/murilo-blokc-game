@@ -16,9 +16,12 @@ enum EstadoArquivo {
 	VERSAO_FUTURA,  ## schema_version maior que a suportada: lido, mas nunca regravado por cima
 }
 
-const SCHEMA_VERSION: int = 1
+const SCHEMA_VERSION: int = 2  ## 2 = Pokémon e Poké Bolas (ADR-040)
 const SAVE_PATH: String = "user://saves/slot1.json"
 const BACKUP_PATH: String = "user://saves/slot1.bak.json"
+## Cópia do save de cada versão antiga, feita antes da 1ª migração e nunca
+## sobrescrita: o progresso de antes da atualização fica guardado.
+const PASTA_LEGADO: String = "user://saves/legado"
 
 ## Pontos de injeção de falha SÓ PARA TESTES; vazios em produção, onde nada muda.
 ## `renomear_para_teste(origem, destino) -> Error` substitui `rename_absolute`;
@@ -207,14 +210,35 @@ func _ler_aproveitavel(caminho: String) -> Dictionary:
 
 
 func migrar(dados: Dictionary) -> Dictionary:
-	## Cadeia de migração (ADR-006). Só existe a v1 até agora — quando surgir
-	## a v2, encadear aqui: if versao == 1: dados = _migrar_v1_para_v2(dados).
+	## Cadeia de migração (ADR-006): cada passo leva da versão n para n+1.
+	## `schema_version` ausente conta como v1 (ValidadorSave).
 	if dados.is_empty():
 		return dados
-	var versao: int = dados.get("schema_version", SCHEMA_VERSION)
+	var versao: int = int(dados.get("schema_version", 1))
 	if versao > SCHEMA_VERSION:
 		push_warning("Save de versão futura (%d); tentando ler mesmo assim." % versao)
+		return dados
+	if versao < SCHEMA_VERSION:
+		_guardar_copia_legado(dados, versao)
+	if versao == 1:
+		dados = MigracaoSave.v1_para_v2(dados)
 	return dados
+
+
+## Guarda o save antigo como estava, antes de migrar. O nome leva a versão e
+## um resumo do conteúdo: o mesmo save não é copiado duas vezes e uma cópia
+## nunca é sobrescrita por outra.
+func _guardar_copia_legado(dados: Dictionary, versao: int) -> void:
+	var texto := JSON.stringify(dados, "\t")
+	var caminho := "%s/slot1.schema%d.%s.json" % [PASTA_LEGADO, versao, texto.md5_text().left(12)]
+	if FileAccess.file_exists(caminho) or not _garantir_pasta(PASTA_LEGADO):
+		return
+	var arquivo := FileAccess.open(caminho, FileAccess.WRITE)
+	if arquivo == null:
+		push_warning("Não foi possível guardar a cópia do save antigo em %s" % caminho)
+		return
+	arquivo.store_string(texto)
+	arquivo.close()
 
 
 func _ler_arquivo(caminho: String) -> Dictionary:

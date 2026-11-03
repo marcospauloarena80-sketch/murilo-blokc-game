@@ -28,13 +28,13 @@ func _completo() -> Dictionary:
 						"jogador_posicao": [64.5, 33.0, 64.5],
 						"ponto_respawn": [64, 33, 64],
 						"baus": {"1,2,3": [{}, {"item_id": "tocha", "quantidade": 1}]},
-						"equipe_cubelins": [{"especie_id": "brasita", "nivel": 4}],
+						"equipe_cubelins": [{"especie_id": "charmander", "nivel": 4}],
 						"deposito_cubelins": [],
 						"quest_atual_id": "quest_01_boas_vindas",
 						"progresso_quest_atual": 2,
 						"quests_concluidas": ["quest_a"],
 						"insignias_conquistadas": ["pedra"],
-						"especies_vistas": ["brotinho"],
+						"especies_vistas": ["budew"],
 						"especies_capturadas": [],
 						"treinadores_vencidos": {"treinador_tico": 0},
 						"schema_version": 1,
@@ -115,7 +115,7 @@ func test_tipo_errado_em_cada_familia_de_campo_presente_e_invalido() -> void:
 func test_elementos_com_tipo_errado_dentro_das_listas_sao_invalidos() -> void:
 	var casos := {
 		"hotbar": [1, 2],  ## slots são objetos
-		"equipe_cubelins": ["brasita"],  ## cubelins são objetos
+		"equipe_cubelins": ["charmander"],  ## cubelins são objetos
 		"insignias_conquistadas": [1],  ## textos
 		"quests_concluidas": [{"a": 1}],
 		"jogador_posicao": [1, "x", 3],  ## números

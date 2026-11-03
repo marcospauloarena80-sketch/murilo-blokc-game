@@ -11,7 +11,7 @@ const REPETIVEL := "quest_r3_cacador"
 
 
 func before_each() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 20)]
+	GameState.equipe_cubelins = [CreatureInstance.new("graveler", 20)]
 	GameState.quest_atual_id = ""
 	GameState.progresso_quest_atual = 0
 	GameState.quests_concluidas = []

@@ -8,13 +8,13 @@ arena_id = "faisca"
 elemento = "faisca"
 guardiao_nome = "Diego"
 equipe = [{
-"especie_id": "faiscolt",
+"especie_id": "shinx",
 "nivel": 14
 }, {
-"especie_id": "centelha",
+"especie_id": "pikachu",
 "nivel": 15
 }, {
-"especie_id": "faiscozap",
+"especie_id": "luxio",
 "nivel": 17
 }]
-recompensa_receita = "cubo_captura_avancado"
+recompensa_receita = "grande_bola"

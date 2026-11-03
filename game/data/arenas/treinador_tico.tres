@@ -8,10 +8,10 @@ arena_id = "treinador_tico"
 elemento = "mato"
 guardiao_nome = "Tico"
 equipe = [{
-"especie_id": "brotinho",
+"especie_id": "budew",
 "nivel": 6
 }, {
-"especie_id": "ventim",
+"especie_id": "rookidee",
 "nivel": 7
 }]
 da_insignia = false

@@ -6,7 +6,6 @@
 script = ExtResource("1")
 especie_id = "lanugo"
 nome = "Lanugo"
-elemento = ""
 cor = Color(0.96, 0.93, 0.86, 1)
 formato = "achatado"
 vida_maxima = 6

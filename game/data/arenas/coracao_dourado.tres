@@ -8,13 +8,13 @@ arena_id = "coracao_dourado"
 elemento = ""
 guardiao_nome = "Guardião do Coração Dourado"
 equipe = [{
-"especie_id": "pedrargo",
+"especie_id": "graveler",
 "nivel": 20
 }, {
-"especie_id": "folharaiz",
+"especie_id": "ivysaur",
 "nivel": 20
 }, {
-"especie_id": "brisura",
+"especie_id": "staravia",
 "nivel": 20
 }]
 requer_todas_insignias = true

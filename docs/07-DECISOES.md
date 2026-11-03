@@ -365,3 +365,33 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 **Compatibilidade.** Saves reais gravados pelo jogo têm esses campos inteiros (confirmado no navegador: save com seed 3356247210 continuou carregando). `treinadores_vencidos` não foi endurecido (o menu converte cada valor com `int()` e tolera o resto). Nenhum campo novo é obrigatório.
 
 **Testes.** 14 novos em `test_validador_save_inteiros.gd`: seed válida (inclusive 4294967295 e a que volta como float do JSON), decimal, texto, booleano, null, lista, objeto, ausente, infinita e fora do int64; demais campos `int`; tempos com fração; `schema_version`; arquivo com seed decimal classificado como estrutura inválida; `_gravar` recusa seed decimal/texto/booleano sem tocar em nada; principal com seed decimal recupera pelo backup, salvar depois preserva o backup byte a byte, e falha na troca (injetada) preserva backup e principal. Mutação (aceitar qualquer número como inteiro): 9 dos 14 testes novos falham.
+
+## ADR-040: Núcleo Pokémon oficial substitui Cubelins (02/nov/2026)
+
+**Origem.** Decisões aprovadas D1, D3, D4, D8, D14 a D17, D21 e D22 (missão de execução autônoma de 02/nov/2026).
+
+**O que muda.** Os 18 Cubelins e 6 elementos saem; entram espécies Pokémon com dados oficiais (número, nome, tipos, atributos-base, taxa de captura, experiência-base, curva de crescimento) em `data/pokemon/especies_1..3.json` (214 espécies: equipes dos 18 líderes, intermediários do Normal, linhas evolutivas e formas básicas selvagens) e 309 golpes em `data/pokemon/golpes.json`. `CatalogoPokemon` carrega os JSON uma vez; `CreatureRegistry` e `AttackRegistry` passam a ler dele (animais continuam `.tres`). `TabelaTipos` traz a tabela oficial dos 18 tipos (51 super efetivos, 61 pouco efetivos, 8 imunidades), com tipo duplo multiplicado.
+
+**Batalha.** `BattleService` reescrito: fórmula oficial de dano (geração V+), STAB 1,5, crítico 1/24 (1/8 com `critico_alto`) x1,5 ignorando estágios desfavoráveis, aleatório 0,85–1,0, precisão com estágios de precisão/evasão, prioridade e depois velocidade (empate sorteado), PP e Struggle, queimadura/veneno/veneno grave/paralisia/sono/congelamento/confusão com imunidades de tipo, estágios -6..+6, clima (sol, chuva, areia, neve) por 5 turnos, Protect (falha 2/3 seguido), dreno, recuo, cura, vários golpes, dano igual ao nível, U-turn, recuar (flinch). Equipes de até 6 dos dois lados; o substituto do oponente entra no fim do turno; quem desmaia antes de agir perde a vez; XP uma vez por desmaio, só para o ativo. Toda aleatoriedade vem de um `RandomNumberGenerator` injetado (mesma semente, mesma batalha). `GuardianBattle` foi removido (a batalha já trata a equipe inteira).
+
+**IA (D22).** `IaBatalha` com perfis fácil (golpe sorteado), média (maior dano esperado, 25% sorteado) e difícil (finaliza com prioridade, troca em clara desvantagem de tipo, usa status com vida cheia). Só usa informação visível: tipos e vida do ativo do jogador; nunca a ação escolhida nem a reserva dele.
+
+**Captura (D16).** Fórmula oficial: a = (3·máx − 2·atual)·taxa·bola / (3·máx) · status; chance = (a/255)^0,75 (4 balançadas). Poké Bola 1, Grande Bola 1,5, Ultra Bola 2, Master Ball sempre captura; sono/congelamento 2,5, outros estados 1,5.
+
+**Adaptações documentadas.** IV fixo 15 e sem EV. Ao aprender o 5º golpe esquece o mais antigo (sem tela de escolha). Subir de nível não cura (como nos jogos). Evoluções que dependem de condições impossíveis aqui viram "especial" por nível (Annihilape 35, Kingambit 64, Overqwil 30, Mamoswine 40); Sylveon por Pedra Brilho; troca simulada sem multiplayer. U-turn do jogador troca para o próximo capaz. Mega Manectric é uma espécie própria usada só pelo líder. Experiência-base: parte das espécies usa os valores da geração V, parte os mais recentes (registrado no relatório). Golpes ausentes do catálogo foram trocados pelo mais próximo nos learnsets.
+
+**Save.** Schema 2. `SaveManager.migrar` guarda uma cópia do save antigo em `user://saves/legado/slot1.schema1.json` (uma vez, nunca sobrescrita) e aplica `MigracaoSave.v1_para_v2`: cada Cubelin vira o Pokémon correspondente (`MigracaoCubelin`, mesmo papel e linha evolutiva) no mesmo nível e com o apelido; quem estava de pé volta com a vida cheia, desmaiado continua desmaiado; Cubos viram Poké Bolas; Caderno e baús são convertidos. Espécie desconhecida no save é ignorada com aviso, sem travar o Continuar.
+
+**Exportação.** `include_filter="*.json"` nos presets (teste em `test_export_config.gd`), senão o build sairia sem catálogo.
+
+## ADR-041: Campanha com 18 ginásios, sequência controlada e dificuldade (02/nov/2026)
+
+**Origem.** D2, D3, D6, D7, D11, D12 e documento da Fase 1 (Ginásio Normal).
+
+**Dados.** `data/campanha/ginasios.json`: líder e equipe dos 18 ginásios. Líderes sem nome confirmado (Psíquico, Fantasma, Dragão, Sombrio, Fada, Lutador, Venenoso, Metal) ficam vazios e aparecem como "Líder do tipo X" (pendência, nada inventado). "Flutzee" interpretado como Floatzel e "Fomantis ou evolução" como Lurantis, ambos marcados como pendência no próprio arquivo. O Normal tem os 4 intermediários aprovados (Theo, Marina, Rafael, Helena).
+
+**Sequência (D11).** Normal sempre primeiro. Os outros 17 são ordenados pela força média da equipe (soma dos atributos-base) em 3 faixas (6, 6, 5), embaralhados dentro da faixa pela semente da campanha e ajustados para evitar dois ginásios seguidos com fraqueza em comum. A sequência é salva e reaproveitada; só é gerada de novo se o save não tiver uma válida.
+
+**Níveis (D3, D12).** Ás do 1º líder 16/25/38 (Fácil/Média/Difícil) e do último 70/85/100, interpolado pela posição. O André usa exatamente a tabela aprovada; os demais têm passo de ~4% do ás entre membros. Intermediários: níveis aprovados no Fácil, +4 na Média e +9 na Difícil (adaptação). A IA usa o perfil da dificuldade.
+
+**Desbloqueio e recompensas (D6).** Cada ginásio exige o anterior da sequência; o líder do Normal exige os 4 intermediários, enfrentados em ordem. A recompensa completa sai uma vez por campanha (`recompensas_recebidas`); revanche paga 10% das moedas, no máximo uma vez por dia de jogo, sem itens. Moedas do líder: 500/1000/2000 no 1º, +25% por posição. Troféu único do André por dificuldade (Amuleto do Treinador, Medalhão da Maestria, Cristal do Mestre). Pendências: itens especiais dos demais líderes, "chave simbólica" da Helena e "item especial" do Rafael (usada Poção Maior).

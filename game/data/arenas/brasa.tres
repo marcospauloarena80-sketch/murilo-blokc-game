@@ -8,13 +8,13 @@ arena_id = "brasa"
 elemento = "brasa"
 guardiao_nome = "Flávia"
 equipe = [{
-"especie_id": "brasita",
+"especie_id": "charmander",
 "nivel": 10
 }, {
-"especie_id": "chamote",
+"especie_id": "torchic",
 "nivel": 12
 }, {
-"especie_id": "chamarao",
+"especie_id": "combusken",
 "nivel": 14
 }]
 recompensa_receita = "espada_cristal_dourado"

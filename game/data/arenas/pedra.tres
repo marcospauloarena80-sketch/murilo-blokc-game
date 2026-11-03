@@ -8,10 +8,10 @@ arena_id = "pedra"
 elemento = "pedra"
 guardiao_nome = "Renato"
 equipe = [{
-"especie_id": "pedrolim",
+"especie_id": "geodude",
 "nivel": 8
 }, {
-"especie_id": "rochedo",
+"especie_id": "onix",
 "nivel": 10
 }]
 recompensa_receita = "picareta_cristal_dourado"

@@ -8,7 +8,7 @@ const NpcScene := preload("res://entities/npcs/npc.tscn")
 
 
 func before_each() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 30)]
+	GameState.equipe_cubelins = [CreatureInstance.new("graveler", 30)]
 	GameState.deposito_cubelins = []
 	GameState.inventario_hotbar = InventoryModel.new(8)
 	GameState.inventario_mochila = InventoryModel.new(24)
@@ -67,7 +67,7 @@ func test_equipes_e_recompensas_do_plano() -> void:
 	assert_eq(tico.recompensa_itens, {"pocao_cura": 2})
 	var bia := ArenaRegistry.get_arena("treinador_bia")
 	assert_eq(bia.equipe.size(), 3)
-	assert_eq(bia.recompensa_itens, {"cubo_captura": 3})
+	assert_eq(bia.recompensa_itens, {"poke_bola": 3})
 
 
 func test_arenas_antigas_continuam_dando_insignia() -> void:
@@ -166,7 +166,7 @@ func test_vencer_tico_conclui_a_quest() -> void:
 	_vencer(tela, "treinador_tico")
 
 	assert_true(GameState.quests_concluidas.has("quest_07_primeiro_treinador"))
-	assert_eq(GameState.inventario_mochila.contar("cubo_captura"), 2)
+	assert_eq(GameState.inventario_mochila.contar("poke_bola"), 2)
 
 
 func test_dialogo_do_tico_nao_oferece_quest_antes_da_r1() -> void:

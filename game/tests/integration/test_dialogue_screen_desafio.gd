@@ -7,7 +7,7 @@ const NpcScene := preload("res://entities/npcs/npc.tscn")
 
 
 func before_each() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 20)]
+	GameState.equipe_cubelins = [CreatureInstance.new("graveler", 20)]
 	GameState.insignias_conquistadas = []
 
 

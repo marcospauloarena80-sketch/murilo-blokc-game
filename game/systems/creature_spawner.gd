@@ -1,10 +1,10 @@
 class_name CreatureSpawner
 extends Node3D
-## Spawna Cubelins periodicamente: passivos de dia, agressivos de noite —
+## Spawna Pokémon selvagens periodicamente: passivos de dia, agressivos de noite —
 ## sempre na superfície. Desde a F11 (ADR-024) o spawn também respeita o
-## bioma da posição sorteada — Cavernas (Pedra/Faísca) continuam onipresentes
-## à noite (mesmo comportamento da F7/ADR-020), os outros elementos exigem o
-## anel de bioma certo.
+## bioma da posição sorteada — espécies de caverna continuam onipresentes
+## à noite (mesmo comportamento da F7/ADR-020), as outras exigem o habitat
+## certo (ADR-040).
 
 const CreatureScene := preload("res://entities/creatures/creature.tscn")
 
@@ -23,8 +23,9 @@ const ALTURA_ACIMA_DO_CHAO: float = 0.4
 const GRAMA_ID: int = 1
 ## Perto do vilarejo (Ciclo 9, 9A) os agressivos fortes não nascem à noite.
 const RAIO_VILAREJO_SEGURO: float = 30.0
-const AGRESSIVOS_PERTO_DO_VILAREJO := ["pedrolim", "faiscolt"]
-const ELEMENTOS_CAVERNA := ["pedra", "faisca"]  ## camada onipresente à noite (F6/F7), não é anel
+const AGRESSIVOS_PERTO_DO_VILAREJO := ["geodude", "shinx"]
+const HABITAT_CAVERNA: String = "caverna"  ## camada onipresente à noite (F6/F7), não é anel
+const PESO_POR_RARIDADE: Dictionary = {"comum": 4, "incomum": 2, "rara": 1}
 
 ## Por que a última tentativa não gerou criatura (diagnóstico; "" = gerou).
 var ultimo_motivo_sem_spawn: String = ""
@@ -132,20 +133,17 @@ func _spawnar_animal(x: int, y: int, z: int, bioma_id: String) -> bool:
 func _especies_do_periodo_e_bioma(
 	periodo: String, bioma_id: String, perto_do_vilarejo: bool = false
 ) -> Array[CreatureDef]:
-	var elementos_permitidos: Array = ELEMENTOS_CAVERNA.duplicate() if periodo == "noite" else []
-	var bioma := BiomeRegistry.get_bioma(bioma_id)
-	if bioma != null:
-		for elemento: String in bioma.elementos_cubelin:
-			if not elementos_permitidos.has(elemento):
-				elementos_permitidos.append(elemento)
-
+	## Habitat da espécie (ADR-040): o bioma da posição, mais a camada de
+	## caverna, que continua onipresente à noite (F6/F7). Comuns pesam mais.
 	var tempestade := _tempestade_ativa()
 	var resultado: Array[CreatureDef] = []
-	for id: String in CreatureRegistry.todos_os_ids():
+	for id: String in CreatureRegistry.ids_selvagens():
 		var def: CreatureDef = CreatureRegistry.get_creature(id)
-		if not def.pode_ser_selvagem or def.periodo_spawn != periodo:
+		if def.periodo_spawn != periodo:
 			continue
-		if not elementos_permitidos.has(def.elemento):
+		var no_bioma := def.habitat.has(bioma_id)
+		var na_caverna := periodo == "noite" and def.habitat.has(HABITAT_CAVERNA)
+		if not (no_bioma or na_caverna):
 			continue
 		if (
 			perto_do_vilarejo
@@ -153,9 +151,11 @@ func _especies_do_periodo_e_bioma(
 			and not AGRESSIVOS_PERTO_DO_VILAREJO.has(def.especie_id)
 		):
 			continue
-		resultado.append(def)
-		if tempestade and def.elemento == "faisca":
-			resultado.append(def)  # peso dobrado durante tempestade (F11, ADR-024)
+		var peso: int = int(PESO_POR_RARIDADE.get(def.raridade, 1))
+		if tempestade and def.tipos.has("electric"):
+			peso *= 2  # peso dobrado durante tempestade (F11, ADR-024)
+		for _i in range(peso):
+			resultado.append(def)
 	return resultado
 
 

@@ -54,24 +54,24 @@ func test_coletar_item_que_nao_bate_nao_avanca() -> void:
 
 func test_capturar_criatura_avanca_quest_de_captura() -> void:
 	_quest.tipo = "capturar"
-	_quest.alvo_id = "brotinho"
+	_quest.alvo_id = "budew"
 	var tracker := QuestTracker.new()
 	add_child_autofree(tracker)
 	GameState.iniciar_quest("teste_quest")
 
-	tracker._ao_capturar_criatura("brotinho")
+	tracker._ao_capturar_criatura("budew")
 
 	assert_eq(GameState.progresso_quest_atual, 1)
 
 
 func test_derrotar_criatura_avanca_quest_de_derrota() -> void:
 	_quest.tipo = "derrotar"
-	_quest.alvo_id = "pedrolim"
+	_quest.alvo_id = "geodude"
 	var tracker := QuestTracker.new()
 	add_child_autofree(tracker)
 	GameState.iniciar_quest("teste_quest")
 
-	tracker._ao_derrotar_criatura("pedrolim")
+	tracker._ao_derrotar_criatura("geodude")
 
 	assert_eq(GameState.progresso_quest_atual, 1)
 

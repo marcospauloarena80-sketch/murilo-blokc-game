@@ -1,28 +1,47 @@
 class_name CreatureInstance
 extends RefCounted
-## Um Cubelin capturado/possuído: dados mutáveis (nível, XP, vida/energia
-## atuais, ataques conhecidos) — distinto de CreatureDef, que é o template
-## imutável da espécie. Ver docs/01-GDD.md §9 e docs/07-DECISOES.md ADR-021.
+## Um Pokémon possuído ou encontrado: nível 1..100, experiência, vida, golpes
+## (até 4, com PP), condição de status e amizade — distinto de CreatureDef,
+## que é o template imutável da espécie. Atributos pela fórmula oficial com
+## IV fixo e sem EV (adaptação documentada no ADR-040).
 
-const FATOR_CRESCIMENTO: float = 0.1
-const NIVEL_MAXIMO: int = 30  ## docs/01-GDD.md §9
+const NIVEL_MAXIMO: int = 100
+const IV_PADRAO: int = 15
+const MAX_GOLPES: int = 4
+const AMIZADE_INICIAL: int = 70
+const AMIZADE_EVOLUCAO: int = 160
+const AMIZADE_MAXIMA: int = 255
+const STATUS_VALIDOS: Array[String] = [
+	"", "queimado", "envenenado", "envenenado_grave", "paralisado", "dormindo", "congelado"
+]
 
 var especie_id: String
 var nivel: int
-var xp: int = 0
+var xp: int = 0  ## experiência acumulada dentro do nível atual
 var vida_atual: int
-var energia_atual: int
 var ataques_conhecidos: Array[String] = []
+var pp: Dictionary = {}  ## golpe_id -> PP restante
+var status: String = ""
+var turnos_sono: int = 0
+var amizade: int = AMIZADE_INICIAL
 ## Apelido dado no Laboratório (Ciclo 9, 9D); "" = usa o nome da espécie.
 var apelido: String = ""
+var favorito: bool = false
+## Golpes aprendidos ou trocados na última subida de nível (para o log da batalha).
+var golpes_novos: Array[String] = []
 
 
 func _init(especie: String, nivel_inicial: int = 1) -> void:
 	especie_id = especie
-	nivel = nivel_inicial
+	nivel = clampi(nivel_inicial, 1, NIVEL_MAXIMO)
 	vida_atual = vida_maxima_efetiva()
-	energia_atual = energia_maxima_efetiva()
-	_atualizar_ataques_conhecidos()
+	_aprender_golpes_ate_o_nivel()
+	golpes_novos.clear()
+
+
+static func especie_def_eh_pokemon(especie: String) -> bool:
+	var def := CreatureRegistry.get_creature(especie)
+	return def != null and def.eh_pokemon()
 
 
 func especie_def() -> CreatureDef:
@@ -35,73 +54,187 @@ func nome_exibido() -> String:
 	return especie_def().nome
 
 
-func _stat_no_nivel(base: int) -> int:
-	return base + int(floor(base * FATOR_CRESCIMENTO * (nivel - 1)))
+func tipos() -> Array[String]:
+	return especie_def().tipos
+
+
+## Fórmula oficial (geração III em diante) com IV fixo e sem EV.
+static func calcular_stat(base_stat: int, nivel_stat: int, eh_hp: bool) -> int:
+	var parte := int(floor(float(2 * base_stat + IV_PADRAO) * nivel_stat / 100.0))
+	if eh_hp:
+		return parte + nivel_stat + 10
+	return parte + 5
+
+
+func stat(nome_stat: String) -> int:
+	return calcular_stat(especie_def().stat_base(nome_stat), nivel, nome_stat == "hp")
 
 
 func vida_maxima_efetiva() -> int:
-	return _stat_no_nivel(especie_def().vida_maxima)
-
-
-func energia_maxima_efetiva() -> int:
-	return _stat_no_nivel(especie_def().energia_maxima)
-
-
-func forca_efetiva() -> int:
-	return _stat_no_nivel(especie_def().forca)
-
-
-func guarda_efetiva() -> int:
-	return _stat_no_nivel(especie_def().guarda)
-
-
-func agilidade_efetiva() -> int:
-	return _stat_no_nivel(especie_def().agilidade)
+	return stat("hp")
 
 
 func esta_desmaiado() -> bool:
 	return vida_atual <= 0
 
 
+## Experiência total para chegar ao nível n, pelas curvas oficiais.
+static func experiencia_total(crescimento: String, n: int) -> int:
+	if n <= 1:
+		return 0
+	var n3 := float(n * n * n)
+	match crescimento:
+		"rapido":
+			return int(floor(4.0 * n3 / 5.0))
+		"medio_lento":
+			return maxi(0, int(floor(6.0 * n3 / 5.0 - 15.0 * n * n + 100.0 * n - 140.0)))
+		"lento":
+			return int(floor(5.0 * n3 / 4.0))
+		_:
+			return int(n3)
+
+
 func xp_para_proximo_nivel() -> int:
-	return int(round(20.0 * pow(nivel, 1.5)))
+	var c := especie_def().crescimento
+	return maxi(1, experiencia_total(c, nivel + 1) - experiencia_total(c, nivel))
 
 
 func ganhar_xp(quantidade: int) -> void:
-	if nivel >= NIVEL_MAXIMO:
+	golpes_novos.clear()
+	if nivel >= NIVEL_MAXIMO or quantidade <= 0:
 		return
 	xp += quantidade
 	while nivel < NIVEL_MAXIMO and xp >= xp_para_proximo_nivel():
 		xp -= xp_para_proximo_nivel()
 		_subir_de_nivel()
+	if nivel >= NIVEL_MAXIMO:
+		xp = 0
+
+
+## Experiência por derrotar este Pokémon (fórmula clássica; 1,5x contra treinador).
+func xp_ao_ser_derrotado(de_treinador: bool) -> int:
+	var valor := float(especie_def().xp_base * nivel) / 7.0
+	if de_treinador:
+		valor *= 1.5
+	return maxi(1, int(floor(valor)))
 
 
 func _subir_de_nivel() -> void:
+	var vida_perdida := vida_maxima_efetiva() - vida_atual
 	nivel += 1
-	vida_atual = vida_maxima_efetiva()
-	energia_atual = energia_maxima_efetiva()
-	_atualizar_ataques_conhecidos()
-	var nivel_evolucao: int = especie_def().nivel_evolucao
-	if nivel_evolucao > 0 and nivel >= nivel_evolucao:
-		_evoluir()
+	## Como nos jogos: sobe a vida máxima, mas não cura — e desmaiado continua desmaiado.
+	if not esta_desmaiado():
+		vida_atual = maxi(1, vida_maxima_efetiva() - vida_perdida)
+	amizade = mini(AMIZADE_MAXIMA, amizade + 2)
+	_aprender_golpes_do_nivel(nivel)
+	var destino := evolucao_por_nivel()
+	if destino != "":
+		evoluir_para(destino)
 
 
-func _evoluir() -> void:
-	var proxima_especie: String = especie_def().especie_evolucao
-	if proxima_especie == "" or CreatureRegistry.get_creature(proxima_especie) == null:
+## Evolução que a subida de nível dispara agora ("" = nenhuma).
+func evolucao_por_nivel(periodo: String = "") -> String:
+	for evolucao: Dictionary in especie_def().evolucoes:
+		var metodo := String(evolucao.get("metodo", ""))
+		var valor: Variant = evolucao.get("valor", 0)
+		var para := String(evolucao.get("para", ""))
+		if CreatureRegistry.get_creature(para) == null:
+			continue
+		match metodo:
+			"nivel", "especial":
+				if (valor is int or valor is float) and int(valor) > 0 and nivel >= int(valor):
+					return para
+			"amizade":
+				if amizade >= AMIZADE_EVOLUCAO and (String(valor) in ["", periodo, "0"]):
+					return para
+	return ""
+
+
+## Pedra ou item evolutivo usado fora de batalha. Devolve a espécie nova ou "".
+func evolucao_por_item(item_id: String) -> String:
+	for evolucao: Dictionary in especie_def().evolucoes:
+		if String(evolucao.get("metodo", "")) != "pedra":
+			continue
+		if String(evolucao.get("valor", "")) == item_id:
+			var para := String(evolucao.get("para", ""))
+			if CreatureRegistry.get_creature(para) != null:
+				return para
+	return ""
+
+
+## Troca simulada (sem multiplayer): evolui as espécies que evoluem por troca,
+## exigindo o item segurado quando a espécie pede um.
+func evolucao_por_troca(item_segurado: String = "") -> String:
+	for evolucao: Dictionary in especie_def().evolucoes:
+		if String(evolucao.get("metodo", "")) != "troca":
+			continue
+		var item_pedido := String(evolucao.get("valor", ""))
+		if item_pedido in ["", "0"] or item_pedido == item_segurado:
+			var para := String(evolucao.get("para", ""))
+			if CreatureRegistry.get_creature(para) != null:
+				return para
+	return ""
+
+
+func evoluir_para(destino: String) -> void:
+	if CreatureRegistry.get_creature(destino) == null:
 		return
-	especie_id = proxima_especie
+	var vida_perdida := vida_maxima_efetiva() - vida_atual
+	especie_id = destino
+	if not esta_desmaiado():
+		vida_atual = maxi(1, vida_maxima_efetiva() - vida_perdida)
+	_aprender_golpes_do_nivel(nivel)
+	CadernoRegistro.registrar_capturada(destino)
+
+
+func _aprender_golpes_ate_o_nivel() -> void:
+	for par: Array in especie_def().golpes_por_nivel:
+		if int(par[0]) <= nivel:
+			_aprender(String(par[1]))
+
+
+func _aprender_golpes_do_nivel(n: int) -> void:
+	for par: Array in especie_def().golpes_por_nivel:
+		if int(par[0]) == n:
+			_aprender(String(par[1]))
+
+
+## Aprende um golpe; com 4 golpes, esquece o mais antigo (adaptação: sem tela
+## de escolha durante a batalha — ADR-040).
+func _aprender(golpe_id: String) -> void:
+	if ataques_conhecidos.has(golpe_id) or AttackRegistry.get_ataque(golpe_id) == null:
+		return
+	if ataques_conhecidos.size() >= MAX_GOLPES:
+		pp.erase(ataques_conhecidos[0])
+		ataques_conhecidos.remove_at(0)
+	ataques_conhecidos.append(golpe_id)
+	pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
+	golpes_novos.append(golpe_id)
+
+
+func pp_de(golpe_id: String) -> int:
+	return int(pp.get(golpe_id, 0))
+
+
+func gastar_pp(golpe_id: String) -> void:
+	pp[golpe_id] = maxi(0, pp_de(golpe_id) - 1)
+
+
+func tem_pp() -> bool:
+	for golpe_id: String in ataques_conhecidos:
+		if pp_de(golpe_id) > 0:
+			return true
+	return false
+
+
+func curar_tudo() -> void:
 	vida_atual = vida_maxima_efetiva()
-	energia_atual = energia_maxima_efetiva()
-	_atualizar_ataques_conhecidos()
-
-
-func _atualizar_ataques_conhecidos() -> void:
-	ataques_conhecidos.clear()
-	var aprendizado: Dictionary = especie_def().aprendizado_ataques
-	for nivel_aprendido: int in aprendizado:
-		if nivel_aprendido <= nivel:
-			ataques_conhecidos.append(aprendizado[nivel_aprendido])
+	status = ""
+	turnos_sono = 0
+	for golpe_id: String in ataques_conhecidos:
+		var def := AttackRegistry.get_ataque(golpe_id)
+		if def != null:
+			pp[golpe_id] = def.pp
 
 
 func serializar() -> Dictionary:
@@ -110,19 +243,54 @@ func serializar() -> Dictionary:
 		"nivel": nivel,
 		"xp": xp,
 		"vida_atual": vida_atual,
-		"energia_atual": energia_atual,
+		"golpes": ataques_conhecidos.duplicate(),
+		"pp": pp.duplicate(),
+		"status": status,
+		"amizade": amizade,
 	}
 	if apelido != "":
 		dados["apelido"] = apelido
+	if favorito:
+		dados["favorito"] = true
 	return dados
 
 
+## null quando a espécie não existe mais (save corrompido ou de outra versão).
 static func carregar_serializado(dados: Dictionary) -> CreatureInstance:
-	var instancia := CreatureInstance.new(
-		String(dados.get("especie_id", "")), int(dados.get("nivel", 1))
+	var especie := String(dados.get("especie_id", ""))
+	if not especie_def_eh_pokemon(especie):
+		push_warning("Espécie desconhecida no save, ignorada: %s" % especie)
+		return null
+	var instancia := CreatureInstance.new(especie, int(dados.get("nivel", 1)))
+	instancia.xp = maxi(0, int(dados.get("xp", 0)))
+	instancia.vida_atual = clampi(
+		int(dados.get("vida_atual", instancia.vida_atual)), 0, instancia.vida_maxima_efetiva()
 	)
-	instancia.xp = int(dados.get("xp", 0))
-	instancia.vida_atual = int(dados.get("vida_atual", instancia.vida_atual))
-	instancia.energia_atual = int(dados.get("energia_atual", instancia.energia_atual))
+	## Golpes salvos que ainda existem; nenhum válido = mantém os do nível.
+	var golpes_validos: Array[String] = []
+	var golpes: Variant = dados.get("golpes", null)
+	if golpes is Array:
+		for golpe: Variant in golpes:
+			var id := String(golpe)
+			if AttackRegistry.get_ataque(id) != null and not golpes_validos.has(id):
+				golpes_validos.append(id)
+	if not golpes_validos.is_empty():
+		instancia.ataques_conhecidos.clear()
+		instancia.pp.clear()
+		for id: String in golpes_validos.slice(0, MAX_GOLPES):
+			instancia.ataques_conhecidos.append(id)
+			instancia.pp[id] = AttackRegistry.get_ataque(id).pp
+	var pp_salvo: Variant = dados.get("pp", {})
+	if pp_salvo is Dictionary:
+		for golpe_id: String in instancia.ataques_conhecidos:
+			if (pp_salvo as Dictionary).has(golpe_id):
+				instancia.pp[golpe_id] = clampi(
+					int(pp_salvo[golpe_id]), 0, AttackRegistry.get_ataque(golpe_id).pp
+				)
+	var status_salvo := String(dados.get("status", ""))
+	instancia.status = status_salvo if STATUS_VALIDOS.has(status_salvo) else ""
+	instancia.amizade = clampi(int(dados.get("amizade", AMIZADE_INICIAL)), 0, AMIZADE_MAXIMA)
 	instancia.apelido = String(dados.get("apelido", ""))
+	instancia.favorito = bool(dados.get("favorito", false))
+	instancia.golpes_novos.clear()
 	return instancia

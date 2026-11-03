@@ -1,17 +1,24 @@
 extends GutTest
 ## ADR-033: cobertura determinística de "desmaiado não age, não ganha XP e não
 ## reaparece vivo por level-up", sem hook de depuração no jogo ou na sonda.
+## Desde o ADR-040 subir de nível nunca cura: nem o caminho direto revive.
 
 
 func _batalha_com_ativo_desmaiado() -> BattleService:
 	var equipe: Array[CreatureInstance] = [
-		CreatureInstance.new("brotinho", 1), CreatureInstance.new("ventim", 1)
+		CreatureInstance.new("budew", 1), CreatureInstance.new("rookidee", 1)
 	]
-	var oponente := CreatureInstance.new("pedrolim", 1)
+	var oponente := CreatureInstance.new("geodude", 1)
 	oponente.vida_atual = 1
-	var batalha := BattleService.new(equipe, oponente)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var batalha := BattleService.new(equipe, oponente, rng)
 	equipe[0].vida_atual = 0  ## derrubado pelo golpe do oponente, ainda marcado como ativo
 	return batalha
+
+
+func _golpe(id: String) -> Dictionary:
+	return {"tipo": "golpe", "golpe": id}
 
 
 func test_desmaiado_com_xp_a_um_ponto_do_proximo_nivel_nao_sobe_nem_revive() -> void:
@@ -20,30 +27,37 @@ func test_desmaiado_com_xp_a_um_ponto_do_proximo_nivel_nao_sobe_nem_revive() -> 
 	desmaiado.xp = desmaiado.xp_para_proximo_nivel() - 1
 	var nivel_antes := desmaiado.nivel
 
-	var dano := batalha.jogador_ataca(desmaiado.ataques_conhecidos[0], 1.0)
+	batalha.executar_turno(_golpe(desmaiado.ataques_conhecidos[0]), {"tipo": "nada"})
 
-	assert_eq(dano, 0)
 	assert_eq(desmaiado.nivel, nivel_antes, "sem golpe não há XP, logo não há level-up")
 	assert_eq(desmaiado.vida_atual, 0, "o level-up não pode reviver")
 	assert_true(desmaiado.esta_desmaiado())
+	assert_eq(batalha.xp_ganho, 0)
 	assert_eq(batalha.resultado, BattleService.Resultado.EM_ANDAMENTO)
+	assert_true(batalha.precisa_trocar())
 
 
-func test_desmaiado_nao_gasta_energia_nem_machuca_o_oponente() -> void:
+func test_desmaiado_nao_gasta_pp_nem_machuca_o_oponente() -> void:
 	var batalha := _batalha_com_ativo_desmaiado()
 	var desmaiado := batalha.jogador_ativo()
-	var energia := desmaiado.energia_atual
+	var golpe_id: String = desmaiado.ataques_conhecidos[0]
+	var pp := desmaiado.pp_de(golpe_id)
 
-	batalha.jogador_ataca(desmaiado.ataques_conhecidos[0], 1.0)
+	batalha.executar_turno(_golpe(golpe_id), {"tipo": "nada"})
 
-	assert_eq(desmaiado.energia_atual, energia)
+	assert_eq(desmaiado.pp_de(golpe_id), pp)
 	assert_eq(batalha.selvagem.vida_atual, 1)
+	for linha: String in batalha.mensagens:
+		assert_false(linha.begins_with("Budew usou"), "desmaiado não age: " + linha)
 
 
-func test_ataque_com_ataque_desconhecido_de_desmaiado_tambem_e_ignorado() -> void:
+func test_golpe_desconhecido_de_desmaiado_tambem_e_ignorado() -> void:
 	var batalha := _batalha_com_ativo_desmaiado()
 
-	assert_eq(batalha.jogador_ataca("ataque_que_nao_existe", 1.0), 0)
+	batalha.executar_turno(_golpe("ataque_que_nao_existe"), {"tipo": "nada"})
+
+	assert_eq(batalha.selvagem.vida_atual, 1)
+	assert_eq(batalha.resultado, BattleService.Resultado.EM_ANDAMENTO)
 
 
 func test_troca_para_um_vivo_volta_a_permitir_atacar_e_dar_xp() -> void:
@@ -53,20 +67,22 @@ func test_troca_para_um_vivo_volta_a_permitir_atacar_e_dar_xp() -> void:
 	var xp_antes := vivo.xp
 	var nivel_antes := vivo.nivel
 
-	var dano := batalha.jogador_ataca(vivo.ataques_conhecidos[0], 1.0)
+	batalha.executar_turno(_golpe(vivo.ataques_conhecidos[0]), {"tipo": "nada"})
 
-	assert_gt(dano, 0)
 	assert_eq(batalha.resultado, BattleService.Resultado.VITORIA)
+	assert_gt(batalha.xp_ganho, 0)
 	assert_true(vivo.xp > xp_antes or vivo.nivel > nivel_antes, "quem lutou ganha o XP")
+	assert_eq(batalha.equipe[0].xp, 0, "o desmaiado no banco não ganha XP")
 
 
-func test_ganhar_xp_direto_continua_sendo_o_unico_caminho_que_cura_no_level_up() -> void:
-	## Documenta o comportamento de CreatureInstance (não alterado): a cura vem
-	## de ganhar_xp. A proteção está em quem concede o XP, o BattleService.
-	var instancia := CreatureInstance.new("brotinho", 1)
+func test_ganhar_xp_direto_tambem_nao_revive_no_level_up() -> void:
+	## Documenta CreatureInstance (ADR-040): o level-up aumenta a vida máxima
+	## mas não cura, e desmaiado continua desmaiado.
+	var instancia := CreatureInstance.new("budew", 1)
 	instancia.vida_atual = 0
 
 	instancia.ganhar_xp(instancia.xp_para_proximo_nivel())
 
 	assert_eq(instancia.nivel, 2)
-	assert_gt(instancia.vida_atual, 0)
+	assert_eq(instancia.vida_atual, 0)
+	assert_true(instancia.esta_desmaiado())

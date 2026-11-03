@@ -12,6 +12,8 @@ const VELOCIDADE_GIRO_RAD_S: float = 6.0
 const COR_PUPILA: Color = Color(0.1, 0.1, 0.12)
 const COR_PUPILA_AGRESSIVA: Color = Color(0.9, 0.1, 0.1)
 ## Companheiro (Ciclo 9, 9C): teleporta se ficar além disso do jogador.
+## Vida no mundo cresce 10% da base por nível (era o fator da F8, 9A).
+const CRESCIMENTO_VIDA_POR_NIVEL: float = 0.1
 const DIST_TELEPORTE: float = 20.0
 const DESLOCAMENTO_TELEPORTE: float = 2.5
 ## Companheiro nunca anda mais devagar que isso, senão perde o jogador de vista.
@@ -52,7 +54,7 @@ func definir_nivel(novo_nivel: int) -> void:
 	if especie == null or novo_nivel <= 0:
 		return
 	var base: int = especie.vida_maxima
-	vida_atual = base + int(floor(base * CreatureInstance.FATOR_CRESCIMENTO * (novo_nivel - 1)))
+	vida_atual = base + int(floor(base * CRESCIMENTO_VIDA_POR_NIVEL * (novo_nivel - 1)))
 	var placa := get_node_or_null("Placa") as Label3D
 	if placa != null:
 		placa.text = "%s Nv.%d" % [especie.nome, novo_nivel]

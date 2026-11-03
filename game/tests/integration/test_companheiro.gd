@@ -21,7 +21,7 @@ func after_each() -> void:
 
 func _montar(com_brasita: bool) -> Companheiro:
 	if com_brasita:
-		GameState.equipe_cubelins = [CreatureInstance.new("brasita", 4)]
+		GameState.equipe_cubelins = [CreatureInstance.new("charmander", 4)]
 	_main = MainScene.instantiate()
 	add_child_autofree(_main)
 	var cm: ChunkManager = _main.get_node("ChunkManager")
@@ -75,14 +75,14 @@ func test_com_brasita_cria_criatura_no_grupo_companheiro() -> void:
 	assert_not_null(companheiro.criatura)
 	assert_true(companheiro.criatura.is_in_group("companheiro"))
 	assert_false(companheiro.criatura.is_in_group("creature"), "spawner e batalha não enxergam")
-	assert_eq(companheiro.criatura.especie.especie_id, "brasita")
+	assert_eq(companheiro.criatura.especie.especie_id, "charmander")
 
 
 func test_team_changed_refaz_o_companheiro() -> void:
 	var companheiro := _montar(false)
-	GameState.adicionar_cubelin(CreatureInstance.new("ventim", 2))
+	GameState.adicionar_cubelin(CreatureInstance.new("rookidee", 2))
 	assert_not_null(companheiro.criatura)
-	assert_eq(companheiro.criatura.especie.especie_id, "ventim")
+	assert_eq(companheiro.criatura.especie.especie_id, "rookidee")
 	GameState.equipe_cubelins.clear()
 	EventBus.team_changed.emit()
 	await wait_frames(2)  # queue_free do anterior
@@ -107,7 +107,7 @@ func test_aviso_mostra_nome_nivel_e_vida() -> void:
 	var cubelin: CreatureInstance = GameState.equipe_cubelins[0]
 	var texto: String = companheiro.criatura.texto_aviso()
 	assert_eq(
-		texto, "%s Nv.4  %d/%d" % ["Brasita", cubelin.vida_atual, cubelin.vida_maxima_efetiva()]
+		texto, "%s Nv.4  %d/%d" % ["Charmander", cubelin.vida_atual, cubelin.vida_maxima_efetiva()]
 	)
 
 

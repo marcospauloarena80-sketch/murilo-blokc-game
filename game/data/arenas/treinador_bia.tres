@@ -8,16 +8,16 @@ arena_id = "treinador_bia"
 elemento = "gota"
 guardiao_nome = "Bia"
 equipe = [{
-"especie_id": "folhaz",
+"especie_id": "bulbasaur",
 "nivel": 8
 }, {
-"especie_id": "brisim",
+"especie_id": "starly",
 "nivel": 8
 }, {
-"especie_id": "gotelo",
+"especie_id": "buizel",
 "nivel": 9
 }]
 da_insignia = false
 recompensa_itens = {
-"cubo_captura": 3
+"poke_bola": 3
 }

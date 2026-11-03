@@ -8,13 +8,13 @@ arena_id = "gota"
 elemento = "gota"
 guardiao_nome = "Mariana"
 equipe = [{
-"especie_id": "gotelo",
+"especie_id": "buizel",
 "nivel": 12
 }, {
-"especie_id": "maruja",
+"especie_id": "magikarp",
 "nivel": 13
 }, {
-"especie_id": "marejao",
+"especie_id": "gyarados",
 "nivel": 15
 }]
 recompensa_receita = "pocao_maior"

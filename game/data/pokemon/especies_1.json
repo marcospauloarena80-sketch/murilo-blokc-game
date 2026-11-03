@@ -1,0 +1,6411 @@
+{
+ "sentret": {
+  "num": 161,
+  "nome": "Sentret",
+  "descricao": "Fica de pé na cauda para vigiar os campos e avisa os amigos de qualquer perigo.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 35,
+   "atk": 46,
+   "def": 34,
+   "spa": 35,
+   "spd": 45,
+   "spe": 20
+  },
+  "captura": 255,
+  "xp_base": 43,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "furret",
+    "metodo": "nivel",
+    "valor": 15
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    6,
+    "quick_attack"
+   ],
+   [
+    11,
+    "bite"
+   ],
+   [
+    16,
+    "headbutt"
+   ],
+   [
+    21,
+    "rest"
+   ],
+   [
+    26,
+    "sucker_punch"
+   ],
+   [
+    31,
+    "body_slam"
+   ],
+   [
+    36,
+    "double_edge"
+   ],
+   [
+    41,
+    "hyper_voice"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#9c6b43",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "furret": {
+  "num": 162,
+  "nome": "Furret",
+  "descricao": "Corpo longo e macio que desliza por túneis estreitos num piscar de olhos.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 85,
+   "atk": 76,
+   "def": 64,
+   "spa": 45,
+   "spd": 55,
+   "spe": 90
+  },
+  "captura": 90,
+  "xp_base": 145,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "agility"
+   ],
+   [
+    11,
+    "bite"
+   ],
+   [
+    18,
+    "headbutt"
+   ],
+   [
+    25,
+    "rest"
+   ],
+   [
+    30,
+    "sucker_punch"
+   ],
+   [
+    36,
+    "body_slam"
+   ],
+   [
+    42,
+    "double_edge"
+   ],
+   [
+    48,
+    "hyper_voice"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#b07a4a",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "hoothoot": {
+  "num": 163,
+  "nome": "Hoothoot",
+  "descricao": "Pia sempre no mesmo ritmo, como um relógio que marca as horas da noite.",
+  "tipos": [
+   "normal",
+   "flying"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 30,
+   "def": 30,
+   "spa": 36,
+   "spd": 56,
+   "spe": 50
+  },
+  "captura": 255,
+  "xp_base": 52,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "noctowl",
+    "metodo": "nivel",
+    "valor": 20
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    3,
+    "hypnosis"
+   ],
+   [
+    6,
+    "peck"
+   ],
+   [
+    12,
+    "confusion"
+   ],
+   [
+    18,
+    "echoed_voice"
+   ],
+   [
+    21,
+    "take_down"
+   ],
+   [
+    24,
+    "air_slash"
+   ],
+   [
+    27,
+    "zen_headbutt"
+   ],
+   [
+    33,
+    "extrasensory"
+   ],
+   [
+    39,
+    "roost"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "noite",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#a0704a",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "noctowl": {
+  "num": 164,
+  "nome": "Noctowl",
+  "descricao": "Enxerga no escuro total e voa tão quieto que ninguém escuta suas asas.",
+  "tipos": [
+   "normal",
+   "flying"
+  ],
+  "base": {
+   "hp": 100,
+   "atk": 50,
+   "def": 50,
+   "spa": 86,
+   "spd": 96,
+   "spe": 70
+  },
+  "captura": 90,
+  "xp_base": 158,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "hypnosis"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    12,
+    "confusion"
+   ],
+   [
+    18,
+    "echoed_voice"
+   ],
+   [
+    23,
+    "take_down"
+   ],
+   [
+    28,
+    "air_slash"
+   ],
+   [
+    33,
+    "zen_headbutt"
+   ],
+   [
+    38,
+    "extrasensory"
+   ],
+   [
+    43,
+    "roost"
+   ],
+   [
+    48,
+    "hurricane"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "noite",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#8a6040",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "meowth": {
+  "num": 52,
+  "nome": "Meowth",
+  "descricao": "Adora tudo que brilha e passeia à noite procurando moedas perdidas.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 45,
+   "def": 35,
+   "spa": 40,
+   "spd": 40,
+   "spe": 90
+  },
+  "captura": 255,
+  "xp_base": 58,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "persian",
+    "metodo": "nivel",
+    "valor": 28
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    4,
+    "fake_out"
+   ],
+   [
+    12,
+    "bite"
+   ],
+   [
+    16,
+    "assurance"
+   ],
+   [
+    24,
+    "slash"
+   ],
+   [
+    29,
+    "nasty_plot"
+   ],
+   [
+    32,
+    "night_slash"
+   ],
+   [
+    36,
+    "screech"
+   ],
+   [
+    44,
+    "play_rough"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "noite",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#f0e0a8",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "persian": {
+  "num": 53,
+  "nome": "Persian",
+  "descricao": "Elegante e orgulhoso, anda sem fazer barulho e mostra as garras se provocado.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 65,
+   "atk": 70,
+   "def": 60,
+   "spa": 65,
+   "spd": 65,
+   "spe": 115
+  },
+  "captura": 90,
+  "xp_base": 154,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "fake_out"
+   ],
+   [
+    1,
+    "swift"
+   ],
+   [
+    12,
+    "bite"
+   ],
+   [
+    16,
+    "assurance"
+   ],
+   [
+    24,
+    "slash"
+   ],
+   [
+    31,
+    "nasty_plot"
+   ],
+   [
+    36,
+    "night_slash"
+   ],
+   [
+    42,
+    "screech"
+   ],
+   [
+    48,
+    "play_rough"
+   ],
+   [
+    54,
+    "hyper_voice"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "noite",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.9,
+  "cor": "#f0d890",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "eevee": {
+  "num": 133,
+  "nome": "Eevee",
+  "descricao": "Seu corpo muda conforme o ambiente, por isso pode evoluir de muitas formas.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 55,
+   "atk": 55,
+   "def": 50,
+   "spa": 45,
+   "spd": 65,
+   "spe": 55
+  },
+  "captura": 45,
+  "xp_base": 65,
+  "crescimento": "medio_rapido",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "espeon",
+    "metodo": "amizade",
+    "valor": "dia"
+   },
+   {
+    "para": "umbreon",
+    "metodo": "amizade",
+    "valor": "noite"
+   },
+   {
+    "para": "sylveon",
+    "metodo": "pedra",
+    "valor": "pedra_brilho"
+   },
+   {
+    "para": "glaceon",
+    "metodo": "pedra",
+    "valor": "pedra_gelo"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    5,
+    "sand_attack"
+   ],
+   [
+    10,
+    "quick_attack"
+   ],
+   [
+    15,
+    "baby_doll_eyes"
+   ],
+   [
+    20,
+    "swift"
+   ],
+   [
+    25,
+    "bite"
+   ],
+   [
+    30,
+    "charm"
+   ],
+   [
+    35,
+    "take_down"
+   ],
+   [
+    45,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#b07838",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "porygon": {
+  "num": 137,
+  "nome": "Porygon",
+  "descricao": "Feito de puro código, ele parece um bloco de pixels que anda sozinho.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 65,
+   "atk": 60,
+   "def": 70,
+   "spa": 85,
+   "spd": 75,
+   "spe": 40
+  },
+  "captura": 45,
+  "xp_base": 79,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "porygon2",
+    "metodo": "troca",
+    "valor": "melhoria"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    5,
+    "thunder_shock"
+   ],
+   [
+    10,
+    "psybeam"
+   ],
+   [
+    15,
+    "agility"
+   ],
+   [
+    20,
+    "recover"
+   ],
+   [
+    30,
+    "charge_beam"
+   ],
+   [
+    35,
+    "discharge"
+   ],
+   [
+    45,
+    "tri_attack"
+   ],
+   [
+    55,
+    "zap_cannon"
+   ]
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#f08080",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "porygon2": {
+  "num": 233,
+  "nome": "Porygon2",
+  "descricao": "Versão melhorada e arredondada que aprende coisas novas sozinha.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 85,
+   "atk": 80,
+   "def": 90,
+   "spa": 105,
+   "spd": 95,
+   "spe": 60
+  },
+  "captura": 45,
+  "xp_base": 180,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "psybeam"
+   ],
+   [
+    15,
+    "agility"
+   ],
+   [
+    20,
+    "recover"
+   ],
+   [
+    30,
+    "charge_beam"
+   ],
+   [
+    35,
+    "discharge"
+   ],
+   [
+    45,
+    "tri_attack"
+   ],
+   [
+    50,
+    "hyper_beam"
+   ],
+   [
+    55,
+    "zap_cannon"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#e05868",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "lickitung": {
+  "num": 108,
+  "nome": "Lickitung",
+  "descricao": "Sua língua enorme é mais comprida que o corpo e serve para pegar frutas.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 90,
+   "atk": 55,
+   "def": 75,
+   "spa": 60,
+   "spd": 75,
+   "spe": 30
+  },
+  "captura": 45,
+  "xp_base": 77,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "lick"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    6,
+    "supersonic"
+   ],
+   [
+    12,
+    "knock_off"
+   ],
+   [
+    18,
+    "headbutt"
+   ],
+   [
+    24,
+    "body_slam"
+   ],
+   [
+    30,
+    "screech"
+   ],
+   [
+    42,
+    "power_whip"
+   ],
+   [
+    48,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.1,
+  "cor": "#f0a0a8",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "tauros": {
+  "num": 128,
+  "nome": "Tauros",
+  "descricao": "Corre em manadas pelos campos e investe de chifres contra quem chega perto.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 75,
+   "atk": 100,
+   "def": 95,
+   "spa": 40,
+   "spd": 70,
+   "spe": 110
+  },
+  "captura": 45,
+  "xp_base": 172,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    5,
+    "focus_energy"
+   ],
+   [
+    10,
+    "headbutt"
+   ],
+   [
+    15,
+    "assurance"
+   ],
+   [
+    20,
+    "take_down"
+   ],
+   [
+    25,
+    "zen_headbutt"
+   ],
+   [
+    30,
+    "rest"
+   ],
+   [
+    35,
+    "body_slam"
+   ],
+   [
+    45,
+    "double_edge"
+   ],
+   [
+    55,
+    "giga_impact"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#a07040",
+  "formato": "achatado",
+  "agressivo": true
+ },
+ "teddiursa": {
+  "num": 216,
+  "nome": "Teddiursa",
+  "descricao": "Lambe as patas cheias de mel e esconde comida em vários cantos da floresta.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 80,
+   "def": 50,
+   "spa": 50,
+   "spd": 50,
+   "spe": 40
+  },
+  "captura": 120,
+  "xp_base": 66,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "ursaring",
+    "metodo": "nivel",
+    "valor": 30
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "lick"
+   ],
+   [
+    8,
+    "fake_tears"
+   ],
+   [
+    13,
+    "baby_doll_eyes"
+   ],
+   [
+    22,
+    "slash"
+   ],
+   [
+    25,
+    "charm"
+   ],
+   [
+    29,
+    "rest"
+   ],
+   [
+    37,
+    "body_slam"
+   ],
+   [
+    41,
+    "play_rough"
+   ],
+   [
+    45,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#c08040",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "ursaring": {
+  "num": 217,
+  "nome": "Ursaring",
+  "descricao": "Fareja comida a quilômetros e derruba árvores com uma patada só.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 90,
+   "atk": 130,
+   "def": 75,
+   "spa": 75,
+   "spd": 75,
+   "spe": 55
+  },
+  "captura": 60,
+  "xp_base": 175,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "lick"
+   ],
+   [
+    1,
+    "fake_tears"
+   ],
+   [
+    13,
+    "baby_doll_eyes"
+   ],
+   [
+    22,
+    "slash"
+   ],
+   [
+    29,
+    "rest"
+   ],
+   [
+    35,
+    "body_slam"
+   ],
+   [
+    41,
+    "play_rough"
+   ],
+   [
+    48,
+    "double_edge"
+   ],
+   [
+    56,
+    "giga_impact"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.5,
+  "cor": "#8a5a30",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "kangaskhan": {
+  "num": 115,
+  "nome": "Kangaskhan",
+  "descricao": "Carrega o filhote na bolsa da barriga e protege ele com muita coragem.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 105,
+   "atk": 95,
+   "def": 80,
+   "spa": 40,
+   "spd": 80,
+   "spe": 90
+  },
+  "captura": 45,
+  "xp_base": 172,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "pound"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    4,
+    "growl"
+   ],
+   [
+    8,
+    "fake_out"
+   ],
+   [
+    12,
+    "bite"
+   ],
+   [
+    16,
+    "double_hit"
+   ],
+   [
+    20,
+    "focus_energy"
+   ],
+   [
+    24,
+    "headbutt"
+   ],
+   [
+    28,
+    "sucker_punch"
+   ],
+   [
+    36,
+    "body_slam"
+   ],
+   [
+    44,
+    "outrage"
+   ],
+   [
+    50,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.6,
+  "cor": "#a08860",
+  "formato": "alto",
+  "agressivo": true
+ },
+ "snorlax": {
+  "num": 143,
+  "nome": "Snorlax",
+  "descricao": "Come uma montanha de comida e depois dorme tanto que bloqueia o caminho.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 160,
+   "atk": 110,
+   "def": 65,
+   "spa": 65,
+   "spd": 110,
+   "spe": 30
+  },
+  "captura": 25,
+  "xp_base": 189,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "lick"
+   ],
+   [
+    4,
+    "harden"
+   ],
+   [
+    8,
+    "screech"
+   ],
+   [
+    12,
+    "headbutt"
+   ],
+   [
+    16,
+    "rest"
+   ],
+   [
+    24,
+    "body_slam"
+   ],
+   [
+    28,
+    "crunch"
+   ],
+   [
+    32,
+    "heavy_slam"
+   ],
+   [
+    36,
+    "high_horsepower"
+   ],
+   [
+    44,
+    "giga_impact"
+   ],
+   [
+    48,
+    "hyper_beam"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.9,
+  "cor": "#3a6a78",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "audino": {
+  "num": 531,
+  "nome": "Audino",
+  "descricao": "Escuta o coração dos outros pelas antenas das orelhas e ajuda quem está mal.",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 103,
+   "atk": 60,
+   "def": 86,
+   "spa": 60,
+   "spd": 86,
+   "spe": 50
+  },
+  "captura": 255,
+  "xp_base": 390,
+  "crescimento": "rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "pound"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    4,
+    "disarming_voice"
+   ],
+   [
+    9,
+    "double_hit"
+   ],
+   [
+    16,
+    "draining_kiss"
+   ],
+   [
+    20,
+    "charm"
+   ],
+   [
+    24,
+    "take_down"
+   ],
+   [
+    32,
+    "hyper_voice"
+   ],
+   [
+    40,
+    "body_slam"
+   ],
+   [
+    48,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.9,
+  "cor": "#f0c8d0",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "feebas": {
+  "num": 349,
+  "nome": "Feebas",
+  "descricao": "Peixinho sem graça que ninguém nota, mas guarda uma beleza escondida.",
+  "tipos": [
+   "water"
+  ],
+  "base": {
+   "hp": 20,
+   "atk": 15,
+   "def": 20,
+   "spa": 10,
+   "spd": 55,
+   "spe": 80
+  },
+  "captura": 255,
+  "xp_base": 40,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "milotic",
+    "metodo": "troca",
+    "valor": "escama_prisma"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    10,
+    "tail_whip"
+   ],
+   [
+    15,
+    "water_pulse"
+   ],
+   [
+    25,
+    "aqua_jet"
+   ],
+   [
+    30,
+    "rain_dance"
+   ]
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#a08860",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "milotic": {
+  "num": 350,
+  "nome": "Milotic",
+  "descricao": "Suas escamas brilham com todas as cores e acalmam quem olha para elas.",
+  "tipos": [
+   "water"
+  ],
+  "base": {
+   "hp": 95,
+   "atk": 60,
+   "def": 79,
+   "spa": 100,
+   "spd": 125,
+   "spe": 81
+  },
+  "captura": 60,
+  "xp_base": 189,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    1,
+    "water_pulse"
+   ],
+   [
+    4,
+    "disarming_voice"
+   ],
+   [
+    8,
+    "twister"
+   ],
+   [
+    16,
+    "dragon_tail"
+   ],
+   [
+    24,
+    "recover"
+   ],
+   [
+    28,
+    "aqua_tail"
+   ],
+   [
+    32,
+    "surf"
+   ],
+   [
+    36,
+    "rain_dance"
+   ],
+   [
+    44,
+    "hydro_pump"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.8,
+  "cor": "#f0e8d0",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "magikarp": {
+  "num": 129,
+  "nome": "Magikarp",
+  "descricao": "Pula sem parar e quase não sabe lutar, mas nunca desiste de tentar.",
+  "tipos": [
+   "water"
+  ],
+  "base": {
+   "hp": 20,
+   "atk": 10,
+   "def": 55,
+   "spa": 15,
+   "spd": 20,
+   "spe": 80
+  },
+  "captura": 255,
+  "xp_base": 40,
+  "crescimento": "lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "gyarados",
+    "metodo": "nivel",
+    "valor": 20
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    5,
+    "harden"
+   ],
+   [
+    10,
+    "tail_whip"
+   ],
+   [
+    15,
+    "water_gun"
+   ],
+   [
+    25,
+    "protect"
+   ],
+   [
+    30,
+    "double_team"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#f06030",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "gyarados": {
+  "num": 130,
+  "nome": "Gyarados",
+  "descricao": "Serpente furiosa que agita lagos inteiros quando fica brava.",
+  "tipos": [
+   "water",
+   "flying"
+  ],
+  "base": {
+   "hp": 95,
+   "atk": 125,
+   "def": 79,
+   "spa": 60,
+   "spd": 100,
+   "spe": 81
+  },
+  "captura": 45,
+  "xp_base": 189,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "twister"
+   ],
+   [
+    21,
+    "ice_fang"
+   ],
+   [
+    24,
+    "waterfall"
+   ],
+   [
+    28,
+    "crunch"
+   ],
+   [
+    32,
+    "aqua_tail"
+   ],
+   [
+    36,
+    "rain_dance"
+   ],
+   [
+    40,
+    "hurricane"
+   ],
+   [
+    44,
+    "dragon_dance"
+   ],
+   [
+    48,
+    "hydro_pump"
+   ],
+   [
+    52,
+    "hyper_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 2.0,
+  "cor": "#3a70c0",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "buizel": {
+  "num": 418,
+  "nome": "Buizel",
+  "descricao": "Gira as duas caudas como uma hélice para nadar bem rápido.",
+  "tipos": [
+   "water"
+  ],
+  "base": {
+   "hp": 55,
+   "atk": 65,
+   "def": 35,
+   "spa": 60,
+   "spd": 30,
+   "spe": 85
+  },
+  "captura": 190,
+  "xp_base": 66,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "floatzel",
+    "metodo": "nivel",
+    "valor": 26
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    4,
+    "water_gun"
+   ],
+   [
+    7,
+    "quick_attack"
+   ],
+   [
+    11,
+    "aqua_jet"
+   ],
+   [
+    15,
+    "bite"
+   ],
+   [
+    18,
+    "swift"
+   ],
+   [
+    21,
+    "double_hit"
+   ],
+   [
+    24,
+    "ice_fang"
+   ],
+   [
+    31,
+    "aqua_tail"
+   ],
+   [
+    35,
+    "agility"
+   ],
+   [
+    41,
+    "hydro_pump"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#f09030",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "floatzel": {
+  "num": 419,
+  "nome": "Floatzel",
+  "descricao": "Infla a boia do pescoço para flutuar e resgatar quem cai na água.",
+  "tipos": [
+   "water"
+  ],
+  "base": {
+   "hp": 85,
+   "atk": 105,
+   "def": 55,
+   "spa": 85,
+   "spd": 50,
+   "spe": 115
+  },
+  "captura": 75,
+  "xp_base": 173,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    11,
+    "aqua_jet"
+   ],
+   [
+    15,
+    "bite"
+   ],
+   [
+    18,
+    "swift"
+   ],
+   [
+    21,
+    "double_hit"
+   ],
+   [
+    24,
+    "ice_fang"
+   ],
+   [
+    35,
+    "aqua_tail"
+   ],
+   [
+    46,
+    "liquidation"
+   ],
+   [
+    51,
+    "hydro_pump"
+   ],
+   [
+    55,
+    "wave_crash"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#e08030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "lapras": {
+  "num": 131,
+  "nome": "Lapras",
+  "descricao": "Gentil e inteligente, gosta de levar amigos nas costas pelo mar gelado.",
+  "tipos": [
+   "water",
+   "ice"
+  ],
+  "base": {
+   "hp": 130,
+   "atk": 85,
+   "def": 80,
+   "spa": 85,
+   "spd": 95,
+   "spe": 60
+  },
+  "captura": 45,
+  "xp_base": 187,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "sing"
+   ],
+   [
+    15,
+    "ice_shard"
+   ],
+   [
+    20,
+    "confuse_ray"
+   ],
+   [
+    25,
+    "water_pulse"
+   ],
+   [
+    30,
+    "icy_wind"
+   ],
+   [
+    35,
+    "body_slam"
+   ],
+   [
+    40,
+    "ice_beam"
+   ],
+   [
+    45,
+    "rain_dance"
+   ],
+   [
+    50,
+    "hydro_pump"
+   ],
+   [
+    55,
+    "blizzard"
+   ]
+  ],
+  "habitat": [
+   "picos_gelados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.7,
+  "cor": "#4890d0",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "shieldon": {
+  "num": 410,
+  "nome": "Shieldon",
+  "descricao": "Seu rosto é um escudo duro que aguenta qualquer pancada de frente.",
+  "tipos": [
+   "rock",
+   "steel"
+  ],
+  "base": {
+   "hp": 30,
+   "atk": 42,
+   "def": 118,
+   "spa": 42,
+   "spd": 88,
+   "spe": 30
+  },
+  "captura": 45,
+  "xp_base": 70,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "bastiodon",
+    "metodo": "nivel",
+    "valor": 30
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "protect"
+   ],
+   [
+    6,
+    "metal_sound"
+   ],
+   [
+    10,
+    "take_down"
+   ],
+   [
+    15,
+    "iron_defense"
+   ],
+   [
+    19,
+    "ancient_power"
+   ],
+   [
+    28,
+    "iron_head"
+   ],
+   [
+    33,
+    "rock_slide"
+   ],
+   [
+    37,
+    "heavy_slam"
+   ],
+   [
+    42,
+    "iron_tail"
+   ]
+  ],
+  "habitat": [
+   "colinas_de_pedra",
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#808890",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "bastiodon": {
+  "num": 411,
+  "nome": "Bastiodon",
+  "descricao": "Forma uma muralha com o rosto para proteger os filhotes do bando.",
+  "tipos": [
+   "rock",
+   "steel"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 52,
+   "def": 168,
+   "spa": 47,
+   "spd": 138,
+   "spe": 30
+  },
+  "captura": 45,
+  "xp_base": 173,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "protect"
+   ],
+   [
+    1,
+    "metal_sound"
+   ],
+   [
+    1,
+    "take_down"
+   ],
+   [
+    15,
+    "iron_defense"
+   ],
+   [
+    19,
+    "ancient_power"
+   ],
+   [
+    28,
+    "iron_head"
+   ],
+   [
+    36,
+    "rock_slide"
+   ],
+   [
+    43,
+    "heavy_slam"
+   ],
+   [
+    50,
+    "stone_edge"
+   ],
+   [
+    55,
+    "iron_tail"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#707880",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "gible": {
+  "num": 443,
+  "nome": "Gible",
+  "descricao": "Mora em buracos quentes e morde qualquer coisa que passe perto da toca.",
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "base": {
+   "hp": 58,
+   "atk": 70,
+   "def": 45,
+   "spa": 40,
+   "spd": 45,
+   "spe": 42
+  },
+  "captura": 45,
+  "xp_base": 60,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "gabite",
+    "metodo": "nivel",
+    "valor": 24
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    6,
+    "mud_slap"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    24,
+    "slash"
+   ],
+   [
+    30,
+    "dragon_claw"
+   ],
+   [
+    36,
+    "dig"
+   ],
+   [
+    42,
+    "sandstorm"
+   ],
+   [
+    48,
+    "take_down"
+   ],
+   [
+    54,
+    "dragon_rush"
+   ]
+  ],
+  "habitat": [
+   "deserto_de_ambar",
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#4870a0",
+  "formato": "cubo",
+  "agressivo": true
+ },
+ "gabite": {
+  "num": 444,
+  "nome": "Gabite",
+  "descricao": "Coleciona coisas brilhantes na caverna e voa baixo para caçar.",
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "base": {
+   "hp": 68,
+   "atk": 90,
+   "def": 65,
+   "spa": 50,
+   "spd": 55,
+   "spe": 82
+  },
+  "captura": 45,
+  "xp_base": 144,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "garchomp",
+    "metodo": "nivel",
+    "valor": 48
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    28,
+    "slash"
+   ],
+   [
+    34,
+    "dragon_claw"
+   ],
+   [
+    40,
+    "dig"
+   ],
+   [
+    46,
+    "sandstorm"
+   ],
+   [
+    52,
+    "take_down"
+   ],
+   [
+    58,
+    "dragon_rush"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.1,
+  "cor": "#3a5a90",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "garchomp": {
+  "num": 445,
+  "nome": "Garchomp",
+  "descricao": "Voa rápido como um jato com as asas dobradas e caça sem descanso.",
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "base": {
+   "hp": 108,
+   "atk": 130,
+   "def": 95,
+   "spa": 80,
+   "spd": 85,
+   "spe": 102
+  },
+  "captura": 45,
+  "xp_base": 300,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    1,
+    "crunch"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    28,
+    "slash"
+   ],
+   [
+    34,
+    "dragon_claw"
+   ],
+   [
+    40,
+    "dig"
+   ],
+   [
+    48,
+    "earthquake"
+   ],
+   [
+    54,
+    "dragon_rush"
+   ],
+   [
+    60,
+    "outrage"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.6,
+  "cor": "#3a4a80",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "pichu": {
+  "num": 172,
+  "nome": "Pichu",
+  "descricao": "Ainda não controla a eletricidade e leva um susto com as próprias faíscas.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 20,
+   "atk": 40,
+   "def": 15,
+   "spa": 35,
+   "spd": 35,
+   "spe": 60
+  },
+  "captura": 190,
+  "xp_base": 41,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "pikachu",
+    "metodo": "amizade",
+    "valor": ""
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "charm"
+   ],
+   [
+    4,
+    "tail_whip"
+   ],
+   [
+    8,
+    "baby_doll_eyes"
+   ],
+   [
+    12,
+    "nuzzle"
+   ],
+   [
+    16,
+    "thunder_wave"
+   ],
+   [
+    20,
+    "nasty_plot"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.5,
+  "cor": "#f8e070",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "pikachu": {
+  "num": 25,
+  "nome": "Pikachu",
+  "descricao": "Guarda energia nas bochechas vermelhas e solta raios quando se assusta.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 35,
+   "atk": 55,
+   "def": 40,
+   "spa": 50,
+   "spd": 50,
+   "spe": 90
+  },
+  "captura": 190,
+  "xp_base": 112,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "raichu",
+    "metodo": "pedra",
+    "valor": "pedra_trovao"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "nuzzle"
+   ],
+   [
+    4,
+    "thunder_wave"
+   ],
+   [
+    8,
+    "double_team"
+   ],
+   [
+    12,
+    "electro_ball"
+   ],
+   [
+    20,
+    "spark"
+   ],
+   [
+    24,
+    "agility"
+   ],
+   [
+    28,
+    "iron_tail"
+   ],
+   [
+    32,
+    "discharge"
+   ],
+   [
+    36,
+    "thunderbolt"
+   ],
+   [
+    44,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#f8d030",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "raichu": {
+  "num": 26,
+  "nome": "Raichu",
+  "descricao": "Prende a cauda no chão para descarregar a eletricidade que sobra.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 90,
+   "def": 55,
+   "spa": 90,
+   "spd": 80,
+   "spe": 110
+  },
+  "captura": 75,
+  "xp_base": 243,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "thunder_punch"
+   ],
+   [
+    12,
+    "electro_ball"
+   ],
+   [
+    20,
+    "spark"
+   ],
+   [
+    24,
+    "agility"
+   ],
+   [
+    28,
+    "iron_tail"
+   ],
+   [
+    32,
+    "discharge"
+   ],
+   [
+    36,
+    "thunderbolt"
+   ],
+   [
+    44,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.9,
+  "cor": "#e09030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "shinx": {
+  "num": 403,
+  "nome": "Shinx",
+  "descricao": "Seu pelo brilha com faíscas quando ele sente perigo por perto.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 65,
+   "def": 34,
+   "spa": 40,
+   "spd": 34,
+   "spe": 45
+  },
+  "captura": 235,
+  "xp_base": 53,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "luxio",
+    "metodo": "nivel",
+    "valor": 15
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    4,
+    "charge"
+   ],
+   [
+    8,
+    "baby_doll_eyes"
+   ],
+   [
+    12,
+    "spark"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    28,
+    "thunder_fang"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    40,
+    "discharge"
+   ],
+   [
+    44,
+    "wild_charge"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#4a90c8",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "luxio": {
+  "num": 404,
+  "nome": "Luxio",
+  "descricao": "As garras soltam choques fortes que deixam o oponente sem se mexer.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 85,
+   "def": 49,
+   "spa": 60,
+   "spd": 49,
+   "spe": 60
+  },
+  "captura": 120,
+  "xp_base": 127,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "luxray",
+    "metodo": "nivel",
+    "valor": 30
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "charge"
+   ],
+   [
+    8,
+    "baby_doll_eyes"
+   ],
+   [
+    12,
+    "spark"
+   ],
+   [
+    18,
+    "bite"
+   ],
+   [
+    28,
+    "thunder_fang"
+   ],
+   [
+    36,
+    "crunch"
+   ],
+   [
+    46,
+    "discharge"
+   ],
+   [
+    51,
+    "wild_charge"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.9,
+  "cor": "#3a70a8",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "luxray": {
+  "num": 405,
+  "nome": "Luxray",
+  "descricao": "Seus olhos dourados enxergam através de paredes e acham presas escondidas.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 80,
+   "atk": 120,
+   "def": 79,
+   "spa": 95,
+   "spd": 79,
+   "spe": 70
+  },
+  "captura": 45,
+  "xp_base": 262,
+  "crescimento": "medio_lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "charge"
+   ],
+   [
+    1,
+    "baby_doll_eyes"
+   ],
+   [
+    12,
+    "spark"
+   ],
+   [
+    18,
+    "bite"
+   ],
+   [
+    28,
+    "thunder_fang"
+   ],
+   [
+    38,
+    "crunch"
+   ],
+   [
+    44,
+    "discharge"
+   ],
+   [
+    50,
+    "wild_charge"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.3,
+  "cor": "#2a3a5a",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "electrike": {
+  "num": 309,
+  "nome": "Electrike",
+  "descricao": "Corre tão rápido que o atrito com o ar carrega seu pelo de eletricidade.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 45,
+   "def": 40,
+   "spa": 65,
+   "spd": 40,
+   "spe": 65
+  },
+  "captura": 120,
+  "xp_base": 59,
+  "crescimento": "lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "manectric",
+    "metodo": "nivel",
+    "valor": 26
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "thunder_wave"
+   ],
+   [
+    4,
+    "leer"
+   ],
+   [
+    8,
+    "quick_attack"
+   ],
+   [
+    12,
+    "shock_wave"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "spark"
+   ],
+   [
+    24,
+    "thunder_fang"
+   ],
+   [
+    28,
+    "charge"
+   ],
+   [
+    32,
+    "discharge"
+   ],
+   [
+    36,
+    "wild_charge"
+   ],
+   [
+    40,
+    "thunder"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#60b060",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "manectric": {
+  "num": 310,
+  "nome": "Manectric",
+  "descricao": "Sua juba solta raios que chamam trovões nas noites de tempestade.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 70,
+   "atk": 75,
+   "def": 60,
+   "spa": 105,
+   "spd": 60,
+   "spe": 105
+  },
+  "captura": 45,
+  "xp_base": 166,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "thunder_wave"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "fire_fang"
+   ],
+   [
+    8,
+    "quick_attack"
+   ],
+   [
+    12,
+    "shock_wave"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "spark"
+   ],
+   [
+    24,
+    "thunder_fang"
+   ],
+   [
+    30,
+    "charge"
+   ],
+   [
+    36,
+    "discharge"
+   ],
+   [
+    42,
+    "wild_charge"
+   ],
+   [
+    48,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#f0d050",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "manectric_mega": {
+  "num": 310,
+  "nome": "Mega Manectric",
+  "descricao": "Na megaevolução, sua juba vira um para-raios que brilha como relâmpago.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 70,
+   "atk": 75,
+   "def": 80,
+   "spa": 135,
+   "spd": 80,
+   "spe": 135
+  },
+  "captura": 45,
+  "xp_base": 201,
+  "crescimento": "lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "thunder_wave"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "fire_fang"
+   ],
+   [
+    8,
+    "quick_attack"
+   ],
+   [
+    12,
+    "shock_wave"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "spark"
+   ],
+   [
+    24,
+    "thunder_fang"
+   ],
+   [
+    30,
+    "charge"
+   ],
+   [
+    36,
+    "discharge"
+   ],
+   [
+    42,
+    "wild_charge"
+   ],
+   [
+    48,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "mega",
+  "tamanho": 1.4,
+  "cor": "#f0d850",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "elekid": {
+  "num": 239,
+  "nome": "Elekid",
+  "descricao": "Gira os braços como um moinho para gerar eletricidade.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 63,
+   "def": 37,
+   "spa": 65,
+   "spd": 55,
+   "spe": 95
+  },
+  "captura": 45,
+  "xp_base": 72,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "electabuzz",
+    "metodo": "nivel",
+    "valor": 30
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    4,
+    "thunder_shock"
+   ],
+   [
+    8,
+    "low_kick"
+   ],
+   [
+    12,
+    "swift"
+   ],
+   [
+    16,
+    "shock_wave"
+   ],
+   [
+    20,
+    "thunder_wave"
+   ],
+   [
+    24,
+    "electro_ball"
+   ],
+   [
+    32,
+    "thunder_punch"
+   ],
+   [
+    36,
+    "discharge"
+   ],
+   [
+    40,
+    "screech"
+   ],
+   [
+    44,
+    "thunderbolt"
+   ],
+   [
+    48,
+    "thunder"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados",
+   "colinas_de_pedra"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#f8d840",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "electabuzz": {
+  "num": 125,
+  "nome": "Electabuzz",
+  "descricao": "Adora tempestades e fica mais forte quando os raios caem por perto.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 65,
+   "atk": 83,
+   "def": 57,
+   "spa": 95,
+   "spd": 85,
+   "spe": 105
+  },
+  "captura": 45,
+  "xp_base": 172,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "electivire",
+    "metodo": "troca",
+    "valor": "eletrizador"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "low_kick"
+   ],
+   [
+    12,
+    "swift"
+   ],
+   [
+    16,
+    "shock_wave"
+   ],
+   [
+    20,
+    "thunder_wave"
+   ],
+   [
+    24,
+    "electro_ball"
+   ],
+   [
+    34,
+    "thunder_punch"
+   ],
+   [
+    40,
+    "discharge"
+   ],
+   [
+    46,
+    "screech"
+   ],
+   [
+    52,
+    "thunderbolt"
+   ],
+   [
+    58,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.1,
+  "cor": "#f8d030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "electivire": {
+  "num": 466,
+  "nome": "Electivire",
+  "descricao": "Prende os inimigos com as caudas e solta uma descarga enorme.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 75,
+   "atk": 123,
+   "def": 67,
+   "spa": 95,
+   "spd": 85,
+   "spe": 95
+  },
+  "captura": 30,
+  "xp_base": 270,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    1,
+    "low_kick"
+   ],
+   [
+    1,
+    "fire_punch"
+   ],
+   [
+    1,
+    "ice_punch"
+   ],
+   [
+    12,
+    "swift"
+   ],
+   [
+    16,
+    "shock_wave"
+   ],
+   [
+    24,
+    "electro_ball"
+   ],
+   [
+    34,
+    "thunder_punch"
+   ],
+   [
+    40,
+    "discharge"
+   ],
+   [
+    46,
+    "wild_charge"
+   ],
+   [
+    52,
+    "thunderbolt"
+   ],
+   [
+    58,
+    "thunder"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.5,
+  "cor": "#f0c030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "zeraora": {
+  "num": 807,
+  "nome": "Zeraora",
+  "descricao": "Corre na velocidade de um raio e ataca com garras cheias de eletricidade.",
+  "tipos": [
+   "electric"
+  ],
+  "base": {
+   "hp": 88,
+   "atk": 112,
+   "def": 75,
+   "spa": 102,
+   "spd": 80,
+   "spe": 143
+  },
+  "captura": 3,
+  "xp_base": 270,
+  "crescimento": "lento",
+  "raridade": "mitica",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "fake_out"
+   ],
+   [
+    1,
+    "spark"
+   ],
+   [
+    8,
+    "snarl"
+   ],
+   [
+    16,
+    "slash"
+   ],
+   [
+    24,
+    "volt_switch"
+   ],
+   [
+    32,
+    "thunder_punch"
+   ],
+   [
+    40,
+    "wild_charge"
+   ],
+   [
+    48,
+    "plasma_fists"
+   ],
+   [
+    56,
+    "bulk_up"
+   ],
+   [
+    64,
+    "close_combat"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#f0d040",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "zapdos": {
+  "num": 145,
+  "nome": "Zapdos",
+  "descricao": "Ave lendária que mora dentro das nuvens de tempestade e bate asas com trovões.",
+  "tipos": [
+   "electric",
+   "flying"
+  ],
+  "base": {
+   "hp": 90,
+   "atk": 90,
+   "def": 85,
+   "spa": 125,
+   "spd": 90,
+   "spe": 100
+  },
+  "captura": 3,
+  "xp_base": 290,
+  "crescimento": "lento",
+  "raridade": "lendaria",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "peck"
+   ],
+   [
+    1,
+    "thunder_shock"
+   ],
+   [
+    5,
+    "thunder_wave"
+   ],
+   [
+    10,
+    "ancient_power"
+   ],
+   [
+    15,
+    "charge"
+   ],
+   [
+    20,
+    "pluck"
+   ],
+   [
+    25,
+    "discharge"
+   ],
+   [
+    30,
+    "detect"
+   ],
+   [
+    35,
+    "drill_peck"
+   ],
+   [
+    40,
+    "roost"
+   ],
+   [
+    45,
+    "thunderbolt"
+   ],
+   [
+    50,
+    "thunder"
+   ],
+   [
+    55,
+    "zap_cannon"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.6,
+  "cor": "#f8d030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "charmander": {
+  "num": 4,
+  "nome": "Charmander",
+  "descricao": "A chama na ponta da cauda mostra como ele está: forte quando está feliz.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 39,
+   "atk": 52,
+   "def": 43,
+   "spa": 60,
+   "spd": 50,
+   "spe": 65
+  },
+  "captura": 45,
+  "xp_base": 62,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "charmeleon",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    4,
+    "ember"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    17,
+    "fire_fang"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "flamethrower"
+   ],
+   [
+    28,
+    "leer"
+   ],
+   [
+    40,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [
+   "deserto_de_ambar",
+   "colinas_de_pedra"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#f08030",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "charmeleon": {
+  "num": 5,
+  "nome": "Charmeleon",
+  "descricao": "Fica esquentado em batalha e a cauda solta chamas azuladas.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 58,
+   "atk": 64,
+   "def": 58,
+   "spa": 80,
+   "spd": 65,
+   "spe": 80
+  },
+  "captura": 45,
+  "xp_base": 142,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "charizard",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    19,
+    "fire_fang"
+   ],
+   [
+    24,
+    "slash"
+   ],
+   [
+    30,
+    "flamethrower"
+   ],
+   [
+    37,
+    "fire_blast"
+   ],
+   [
+    48,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#e05030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "charizard": {
+  "num": 6,
+  "nome": "Charizard",
+  "descricao": "Voa alto procurando rivais fortes e solta fogo capaz de derreter pedras.",
+  "tipos": [
+   "fire",
+   "flying"
+  ],
+  "base": {
+   "hp": 78,
+   "atk": 84,
+   "def": 78,
+   "spa": 109,
+   "spd": 85,
+   "spe": 100
+  },
+  "captura": 45,
+  "xp_base": 267,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "dragon_claw"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    19,
+    "fire_fang"
+   ],
+   [
+    24,
+    "slash"
+   ],
+   [
+    30,
+    "flamethrower"
+   ],
+   [
+    36,
+    "air_slash"
+   ],
+   [
+    46,
+    "heat_wave"
+   ],
+   [
+    54,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.7,
+  "cor": "#f08030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "growlithe": {
+  "num": 58,
+  "nome": "Growlithe",
+  "descricao": "Muito leal, late e morde para defender seu território de estranhos.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 55,
+   "atk": 70,
+   "def": 45,
+   "spa": 70,
+   "spd": 50,
+   "spe": 60
+  },
+  "captura": 190,
+  "xp_base": 70,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "arcanine",
+    "metodo": "pedra",
+    "valor": "pedra_fogo"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    8,
+    "ember"
+   ],
+   [
+    16,
+    "fire_fang"
+   ],
+   [
+    24,
+    "flame_wheel"
+   ],
+   [
+    32,
+    "agility"
+   ],
+   [
+    36,
+    "flamethrower"
+   ],
+   [
+    40,
+    "crunch"
+   ],
+   [
+    44,
+    "play_rough"
+   ],
+   [
+    48,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [
+   "deserto_de_ambar",
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.8,
+  "cor": "#f09040",
+  "formato": "cubo",
+  "agressivo": true
+ },
+ "arcanine": {
+  "num": 59,
+  "nome": "Arcanine",
+  "descricao": "Corre como o vento e sua juba de fogo brilha durante a corrida.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 90,
+   "atk": 110,
+   "def": 80,
+   "spa": 100,
+   "spd": 80,
+   "spe": 95
+  },
+  "captura": 75,
+  "xp_base": 194,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "extreme_speed"
+   ],
+   [
+    16,
+    "fire_fang"
+   ],
+   [
+    24,
+    "flame_wheel"
+   ],
+   [
+    32,
+    "agility"
+   ],
+   [
+    36,
+    "flamethrower"
+   ],
+   [
+    40,
+    "crunch"
+   ],
+   [
+    44,
+    "play_rough"
+   ],
+   [
+    48,
+    "flare_blitz"
+   ],
+   [
+    54,
+    "fire_blast"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.7,
+  "cor": "#f08030",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "torchic": {
+  "num": 255,
+  "nome": "Torchic",
+  "descricao": "Tem uma chaminha na barriga que deixa seu abraço sempre quentinho.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 60,
+   "def": 40,
+   "spa": 70,
+   "spd": 50,
+   "spe": 45
+  },
+  "captura": 45,
+  "xp_base": 62,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "combusken",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    3,
+    "ember"
+   ],
+   [
+    6,
+    "quick_attack"
+   ],
+   [
+    9,
+    "flame_charge"
+   ],
+   [
+    12,
+    "detect"
+   ],
+   [
+    15,
+    "sand_attack"
+   ],
+   [
+    18,
+    "aerial_ace"
+   ],
+   [
+    21,
+    "slash"
+   ],
+   [
+    27,
+    "focus_energy"
+   ],
+   [
+    30,
+    "flamethrower"
+   ],
+   [
+    36,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.5,
+  "cor": "#f89838",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "combusken": {
+  "num": 256,
+  "nome": "Combusken",
+  "descricao": "Treina as pernas o dia todo e dá dez chutes por segundo.",
+  "tipos": [
+   "fire",
+   "fighting"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 85,
+   "def": 60,
+   "spa": 85,
+   "spd": 60,
+   "spe": 55
+  },
+  "captura": 45,
+  "xp_base": 142,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "blaziken",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    9,
+    "flame_charge"
+   ],
+   [
+    12,
+    "detect"
+   ],
+   [
+    15,
+    "sand_attack"
+   ],
+   [
+    16,
+    "double_kick"
+   ],
+   [
+    20,
+    "aerial_ace"
+   ],
+   [
+    25,
+    "slash"
+   ],
+   [
+    30,
+    "bulk_up"
+   ],
+   [
+    35,
+    "sky_uppercut"
+   ],
+   [
+    40,
+    "flamethrower"
+   ],
+   [
+    50,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#e86030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "blaziken": {
+  "num": 257,
+  "nome": "Blaziken",
+  "descricao": "Pula prédios inteiros e luta com chutes envoltos em chamas.",
+  "tipos": [
+   "fire",
+   "fighting"
+  ],
+  "base": {
+   "hp": 80,
+   "atk": 120,
+   "def": 70,
+   "spa": 110,
+   "spd": 70,
+   "spe": 80
+  },
+  "captura": 45,
+  "xp_base": 265,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "double_kick"
+   ],
+   [
+    9,
+    "flame_charge"
+   ],
+   [
+    12,
+    "detect"
+   ],
+   [
+    20,
+    "aerial_ace"
+   ],
+   [
+    25,
+    "slash"
+   ],
+   [
+    30,
+    "bulk_up"
+   ],
+   [
+    36,
+    "blaze_kick"
+   ],
+   [
+    42,
+    "sky_uppercut"
+   ],
+   [
+    48,
+    "flamethrower"
+   ],
+   [
+    54,
+    "close_combat"
+   ],
+   [
+    60,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.5,
+  "cor": "#d04030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "chimchar": {
+  "num": 390,
+  "nome": "Chimchar",
+  "descricao": "Macaquinho travesso com fogo no bumbum que nem a chuva consegue apagar.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 44,
+   "atk": 58,
+   "def": 44,
+   "spa": 58,
+   "spd": 44,
+   "spe": 61
+  },
+  "captura": 45,
+  "xp_base": 62,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "monferno",
+    "metodo": "nivel",
+    "valor": 14
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    5,
+    "ember"
+   ],
+   [
+    9,
+    "rock_smash"
+   ],
+   [
+    15,
+    "flame_wheel"
+   ],
+   [
+    17,
+    "nasty_plot"
+   ],
+   [
+    25,
+    "facade"
+   ],
+   [
+    31,
+    "incinerate"
+   ],
+   [
+    39,
+    "flamethrower"
+   ],
+   [
+    47,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#e89048",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "monferno": {
+  "num": 391,
+  "nome": "Monferno",
+  "descricao": "Usa paredes e tetos para pular e confundir o oponente.",
+  "tipos": [
+   "fire",
+   "fighting"
+  ],
+  "base": {
+   "hp": 64,
+   "atk": 78,
+   "def": 52,
+   "spa": 78,
+   "spd": 52,
+   "spe": 81
+  },
+  "captura": 45,
+  "xp_base": 142,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "infernape",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    9,
+    "rock_smash"
+   ],
+   [
+    14,
+    "mach_punch"
+   ],
+   [
+    16,
+    "flame_wheel"
+   ],
+   [
+    19,
+    "nasty_plot"
+   ],
+   [
+    26,
+    "facade"
+   ],
+   [
+    33,
+    "incinerate"
+   ],
+   [
+    36,
+    "close_combat"
+   ],
+   [
+    39,
+    "flamethrower"
+   ],
+   [
+    46,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.9,
+  "cor": "#e07838",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "infernape": {
+  "num": 392,
+  "nome": "Infernape",
+  "descricao": "Luta com acrobacias rápidas e uma coroa de fogo na cabeça.",
+  "tipos": [
+   "fire",
+   "fighting"
+  ],
+  "base": {
+   "hp": 76,
+   "atk": 104,
+   "def": 71,
+   "spa": 104,
+   "spd": 71,
+   "spe": 108
+  },
+  "captura": 45,
+  "xp_base": 267,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "mach_punch"
+   ],
+   [
+    9,
+    "rock_smash"
+   ],
+   [
+    16,
+    "flame_wheel"
+   ],
+   [
+    19,
+    "nasty_plot"
+   ],
+   [
+    26,
+    "facade"
+   ],
+   [
+    33,
+    "incinerate"
+   ],
+   [
+    36,
+    "close_combat"
+   ],
+   [
+    42,
+    "flamethrower"
+   ],
+   [
+    48,
+    "flare_blitz"
+   ],
+   [
+    56,
+    "calm_mind"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#e07030",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "charcadet": {
+  "num": 935,
+  "nome": "Charcadet",
+  "descricao": "Feito de brasas, procura pedaços de armadura para se proteger.",
+  "tipos": [
+   "fire"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 50,
+   "def": 40,
+   "spa": 50,
+   "spd": 40,
+   "spe": 35
+  },
+  "captura": 90,
+  "xp_base": 51,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "ceruledge",
+    "metodo": "pedra",
+    "valor": "armadura_maldita"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    4,
+    "leer"
+   ],
+   [
+    8,
+    "clear_smog"
+   ],
+   [
+    12,
+    "will_o_wisp"
+   ],
+   [
+    16,
+    "night_shade"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    24,
+    "incinerate"
+   ],
+   [
+    28,
+    "lava_plume"
+   ]
+  ],
+  "habitat": [
+   "deserto_de_ambar",
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.8,
+  "cor": "#e05830",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "ceruledge": {
+  "num": 937,
+  "nome": "Ceruledge",
+  "descricao": "Guerreiro de armadura antiga que luta com espadas de fogo azul.",
+  "tipos": [
+   "fire",
+   "ghost"
+  ],
+  "base": {
+   "hp": 75,
+   "atk": 125,
+   "def": 80,
+   "spa": 60,
+   "spd": 100,
+   "spe": 85
+  },
+  "captura": 45,
+  "xp_base": 263,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "ember"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "bitter_blade"
+   ],
+   [
+    1,
+    "shadow_claw"
+   ],
+   [
+    12,
+    "will_o_wisp"
+   ],
+   [
+    16,
+    "night_shade"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    24,
+    "incinerate"
+   ],
+   [
+    28,
+    "hex"
+   ],
+   [
+    32,
+    "swords_dance"
+   ],
+   [
+    37,
+    "psycho_cut"
+   ],
+   [
+    42,
+    "phantom_force"
+   ],
+   [
+    48,
+    "flare_blitz"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "noite",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.5,
+  "cor": "#6050a0",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "fletchling": {
+  "num": 661,
+  "nome": "Fletchling",
+  "descricao": "Passarinho que canta bonito, mas defende seu ninho com bicadas fortes.",
+  "tipos": [
+   "normal",
+   "flying"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 50,
+   "def": 43,
+   "spa": 40,
+   "spd": 38,
+   "spe": 62
+  },
+  "captura": 255,
+  "xp_base": 56,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "fletchinder",
+    "metodo": "nivel",
+    "valor": 17
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    5,
+    "quick_attack"
+   ],
+   [
+    10,
+    "peck"
+   ],
+   [
+    15,
+    "agility"
+   ],
+   [
+    20,
+    "roost"
+   ],
+   [
+    25,
+    "aerial_ace"
+   ],
+   [
+    30,
+    "acrobatics"
+   ],
+   [
+    35,
+    "steel_wing"
+   ],
+   [
+    40,
+    "brave_bird"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.5,
+  "cor": "#e05040",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "fletchinder": {
+  "num": 662,
+  "nome": "Fletchinder",
+  "descricao": "O saco de fogo no peito esquenta e faz ele voar mais rápido.",
+  "tipos": [
+   "fire",
+   "flying"
+  ],
+  "base": {
+   "hp": 62,
+   "atk": 73,
+   "def": 55,
+   "spa": 56,
+   "spd": 52,
+   "spe": 84
+  },
+  "captura": 120,
+  "xp_base": 134,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "talonflame",
+    "metodo": "nivel",
+    "valor": 35
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    17,
+    "ember"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    25,
+    "roost"
+   ],
+   [
+    30,
+    "aerial_ace"
+   ],
+   [
+    34,
+    "acrobatics"
+   ],
+   [
+    38,
+    "steel_wing"
+   ],
+   [
+    45,
+    "brave_bird"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.8,
+  "cor": "#e06030",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "talonflame": {
+  "num": 663,
+  "nome": "Talonflame",
+  "descricao": "Mergulha do céu em altíssima velocidade com as penas em chamas.",
+  "tipos": [
+   "fire",
+   "flying"
+  ],
+  "base": {
+   "hp": 78,
+   "atk": 81,
+   "def": 71,
+   "spa": 74,
+   "spd": 69,
+   "spe": 126
+  },
+  "captura": 45,
+  "xp_base": 175,
+  "crescimento": "medio_lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    17,
+    "ember"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    25,
+    "roost"
+   ],
+   [
+    31,
+    "aerial_ace"
+   ],
+   [
+    35,
+    "acrobatics"
+   ],
+   [
+    39,
+    "steel_wing"
+   ],
+   [
+    45,
+    "fly"
+   ],
+   [
+    49,
+    "flare_blitz"
+   ],
+   [
+    55,
+    "brave_bird"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#d04830",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "bulbasaur": {
+  "num": 1,
+  "nome": "Bulbasaur",
+  "descricao": "Carrega uma semente nas costas que cresce junto com ele tomando sol.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 49,
+   "def": 49,
+   "spa": 65,
+   "spd": 65,
+   "spe": 45
+  },
+  "captura": 45,
+  "xp_base": 64,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "ivysaur",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    3,
+    "vine_whip"
+   ],
+   [
+    6,
+    "growth"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    15,
+    "poison_powder"
+   ],
+   [
+    15,
+    "sleep_powder"
+   ],
+   [
+    18,
+    "seed_bomb"
+   ],
+   [
+    21,
+    "take_down"
+   ],
+   [
+    24,
+    "sludge"
+   ],
+   [
+    27,
+    "synthesis"
+   ],
+   [
+    33,
+    "power_whip"
+   ],
+   [
+    36,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#78c8a0",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "ivysaur": {
+  "num": 2,
+  "nome": "Ivysaur",
+  "descricao": "O botão nas costas fica pesado e cheiroso quando está perto de abrir.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 62,
+   "def": 63,
+   "spa": 80,
+   "spd": 80,
+   "spe": 60
+  },
+  "captura": 45,
+  "xp_base": 142,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [
+   {
+    "para": "venusaur",
+    "metodo": "nivel",
+    "valor": 32
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    6,
+    "growth"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    15,
+    "poison_powder"
+   ],
+   [
+    15,
+    "sleep_powder"
+   ],
+   [
+    20,
+    "seed_bomb"
+   ],
+   [
+    25,
+    "take_down"
+   ],
+   [
+    28,
+    "sludge"
+   ],
+   [
+    35,
+    "synthesis"
+   ],
+   [
+    40,
+    "power_whip"
+   ],
+   [
+    45,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#60b088",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "venusaur": {
+  "num": 3,
+  "nome": "Venusaur",
+  "descricao": "A grande flor nas costas absorve o sol e espalha um perfume calmante.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 80,
+   "atk": 82,
+   "def": 83,
+   "spa": 100,
+   "spd": 100,
+   "spe": 80
+  },
+  "captura": 45,
+  "xp_base": 263,
+  "crescimento": "medio_lento",
+  "raridade": "rara",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    15,
+    "poison_powder"
+   ],
+   [
+    15,
+    "sleep_powder"
+   ],
+   [
+    20,
+    "seed_bomb"
+   ],
+   [
+    25,
+    "take_down"
+   ],
+   [
+    30,
+    "sludge"
+   ],
+   [
+    32,
+    "petal_dance"
+   ],
+   [
+    37,
+    "synthesis"
+   ],
+   [
+    44,
+    "power_whip"
+   ],
+   [
+    50,
+    "sludge_bomb"
+   ],
+   [
+    58,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.8,
+  "cor": "#509878",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "budew": {
+  "num": 406,
+  "nome": "Budew",
+  "descricao": "Botão de flor fechado que só desabrocha quando sente muito carinho.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 30,
+   "def": 35,
+   "spa": 50,
+   "spd": 70,
+   "spe": 55
+  },
+  "captura": 255,
+  "xp_base": 56,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "roselia",
+    "metodo": "amizade",
+    "valor": "dia"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "growth"
+   ],
+   [
+    4,
+    "poison_sting"
+   ],
+   [
+    7,
+    "stun_spore"
+   ],
+   [
+    10,
+    "mega_drain"
+   ],
+   [
+    13,
+    "sleep_powder"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.5,
+  "cor": "#70c050",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "roselia": {
+  "num": 315,
+  "nome": "Roselia",
+  "descricao": "Tem uma rosa em cada mão: uma solta perfume e a outra espinhos.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 50,
+   "atk": 60,
+   "def": 45,
+   "spa": 100,
+   "spd": 80,
+   "spe": 65
+  },
+  "captura": 150,
+  "xp_base": 140,
+  "crescimento": "medio_lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "roserade",
+    "metodo": "pedra",
+    "valor": "pedra_brilho"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "growth"
+   ],
+   [
+    1,
+    "poison_sting"
+   ],
+   [
+    5,
+    "stun_spore"
+   ],
+   [
+    10,
+    "mega_drain"
+   ],
+   [
+    15,
+    "sleep_powder"
+   ],
+   [
+    20,
+    "magical_leaf"
+   ],
+   [
+    25,
+    "venoshock"
+   ],
+   [
+    30,
+    "giga_drain"
+   ],
+   [
+    40,
+    "sludge_bomb"
+   ],
+   [
+    50,
+    "toxic"
+   ],
+   [
+    55,
+    "petal_dance"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.7,
+  "cor": "#58b048",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "roserade": {
+  "num": 407,
+  "nome": "Roserade",
+  "descricao": "Dança como um bailarino e esconde chicotes de espinhos nos buquês.",
+  "tipos": [
+   "grass",
+   "poison"
+  ],
+  "base": {
+   "hp": 60,
+   "atk": 70,
+   "def": 65,
+   "spa": 125,
+   "spd": 105,
+   "spe": 90
+  },
+  "captura": 75,
+  "xp_base": 258,
+  "crescimento": "medio_lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "growth"
+   ],
+   [
+    1,
+    "poison_sting"
+   ],
+   [
+    1,
+    "mega_drain"
+   ],
+   [
+    1,
+    "magical_leaf"
+   ],
+   [
+    10,
+    "stun_spore"
+   ],
+   [
+    15,
+    "sleep_powder"
+   ],
+   [
+    25,
+    "venoshock"
+   ],
+   [
+    30,
+    "giga_drain"
+   ],
+   [
+    40,
+    "sludge_bomb"
+   ],
+   [
+    45,
+    "energy_ball"
+   ],
+   [
+    50,
+    "toxic"
+   ],
+   [
+    55,
+    "petal_dance"
+   ],
+   [
+    60,
+    "leaf_storm"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#48a040",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "flabebe": {
+  "num": 669,
+  "nome": "Flabébé",
+  "descricao": "Escolhe uma flor favorita e passa a vida inteira cuidando dela.",
+  "tipos": [
+   "fairy"
+  ],
+  "base": {
+   "hp": 44,
+   "atk": 38,
+   "def": 39,
+   "spa": 61,
+   "spd": 79,
+   "spe": 42
+  },
+  "captura": 225,
+  "xp_base": 61,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "floette",
+    "metodo": "nivel",
+    "valor": 19
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    4,
+    "fairy_wind"
+   ],
+   [
+    10,
+    "razor_leaf"
+   ],
+   [
+    18,
+    "magical_leaf"
+   ],
+   [
+    24,
+    "draining_kiss"
+   ],
+   [
+    28,
+    "charm"
+   ],
+   [
+    34,
+    "moonblast"
+   ],
+   [
+    38,
+    "petal_dance"
+   ],
+   [
+    44,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.5,
+  "cor": "#e04858",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "floette": {
+  "num": 670,
+  "nome": "Floette",
+  "descricao": "Cuida dos canteiros e faz brotar flores onde as plantas murcharam.",
+  "tipos": [
+   "fairy"
+  ],
+  "base": {
+   "hp": 54,
+   "atk": 45,
+   "def": 47,
+   "spa": 75,
+   "spd": 98,
+   "spe": 52
+  },
+  "captura": 120,
+  "xp_base": 130,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "florges",
+    "metodo": "pedra",
+    "valor": "pedra_brilho"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    10,
+    "razor_leaf"
+   ],
+   [
+    18,
+    "magical_leaf"
+   ],
+   [
+    25,
+    "draining_kiss"
+   ],
+   [
+    30,
+    "charm"
+   ],
+   [
+    38,
+    "moonblast"
+   ],
+   [
+    43,
+    "petal_dance"
+   ],
+   [
+    51,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#e05868",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "florges": {
+  "num": 671,
+  "nome": "Florges",
+  "descricao": "Cria jardins enormes e protege cada flor como se fosse um tesouro.",
+  "tipos": [
+   "fairy"
+  ],
+  "base": {
+   "hp": 78,
+   "atk": 65,
+   "def": 68,
+   "spa": 112,
+   "spd": 154,
+   "spe": 75
+  },
+  "captura": 45,
+  "xp_base": 248,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "magical_leaf"
+   ],
+   [
+    20,
+    "draining_kiss"
+   ],
+   [
+    28,
+    "charm"
+   ],
+   [
+    34,
+    "dazzling_gleam"
+   ],
+   [
+    40,
+    "moonblast"
+   ],
+   [
+    46,
+    "petal_dance"
+   ],
+   [
+    52,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#e8e0e8",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "fomantis": {
+  "num": 753,
+  "nome": "Fomantis",
+  "descricao": "Dorme de dia tomando sol e solta um cheiro doce de folhas.",
+  "tipos": [
+   "grass"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 55,
+   "def": 35,
+   "spa": 50,
+   "spd": 35,
+   "spe": 35
+  },
+  "captura": 190,
+  "xp_base": 50,
+  "crescimento": "medio_rapido",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "lurantis",
+    "metodo": "nivel",
+    "valor": 34
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "fury_cutter"
+   ],
+   [
+    1,
+    "absorb"
+   ],
+   [
+    5,
+    "razor_leaf"
+   ],
+   [
+    10,
+    "growth"
+   ],
+   [
+    15,
+    "trailblaze"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    25,
+    "x_scissor"
+   ],
+   [
+    30,
+    "synthesis"
+   ],
+   [
+    35,
+    "leaf_blade"
+   ],
+   [
+    40,
+    "sunny_day"
+   ]
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#f0a0b0",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "lurantis": {
+  "num": 754,
+  "nome": "Lurantis",
+  "descricao": "Parece uma flor elegante, mas suas foices de pétala cortam com força.",
+  "tipos": [
+   "grass"
+  ],
+  "base": {
+   "hp": 70,
+   "atk": 105,
+   "def": 90,
+   "spa": 80,
+   "spd": 90,
+   "spe": 45
+  },
+  "captura": 75,
+  "xp_base": 168,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "fury_cutter"
+   ],
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "razor_leaf"
+   ],
+   [
+    10,
+    "growth"
+   ],
+   [
+    15,
+    "trailblaze"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    25,
+    "x_scissor"
+   ],
+   [
+    30,
+    "synthesis"
+   ],
+   [
+    37,
+    "night_slash"
+   ],
+   [
+    44,
+    "leaf_blade"
+   ],
+   [
+    51,
+    "swords_dance"
+   ],
+   [
+    58,
+    "solar_beam"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#e86890",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "geodude": {
+  "num": 74,
+  "nome": "Geodude",
+  "descricao": "Fica parado nas trilhas parecendo uma pedra comum e assusta quem pisa.",
+  "tipos": [
+   "rock",
+   "ground"
+  ],
+  "base": {
+   "hp": 40,
+   "atk": 80,
+   "def": 100,
+   "spa": 30,
+   "spd": 30,
+   "spe": 20
+  },
+  "captura": 255,
+  "xp_base": 60,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "graveler",
+    "metodo": "nivel",
+    "valor": 25
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    4,
+    "mud_slap"
+   ],
+   [
+    6,
+    "rock_polish"
+   ],
+   [
+    12,
+    "rock_throw"
+   ],
+   [
+    16,
+    "smack_down"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    24,
+    "rock_blast"
+   ],
+   [
+    28,
+    "rock_slide"
+   ],
+   [
+    34,
+    "earthquake"
+   ],
+   [
+    40,
+    "double_edge"
+   ],
+   [
+    42,
+    "stone_edge"
+   ]
+  ],
+  "habitat": [
+   "colinas_de_pedra",
+   "caverna"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#908870",
+  "formato": "achatado",
+  "agressivo": false
+ },
+ "graveler": {
+  "num": 75,
+  "nome": "Graveler",
+  "descricao": "Desce as montanhas rolando e come pedras pelo caminho.",
+  "tipos": [
+   "rock",
+   "ground"
+  ],
+  "base": {
+   "hp": 55,
+   "atk": 95,
+   "def": 115,
+   "spa": 45,
+   "spd": 45,
+   "spe": 35
+  },
+  "captura": 120,
+  "xp_base": 137,
+  "crescimento": "medio_lento",
+  "raridade": "comum",
+  "evolucoes": [
+   {
+    "para": "golem",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    1,
+    "rock_polish"
+   ],
+   [
+    12,
+    "rock_throw"
+   ],
+   [
+    16,
+    "smack_down"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    24,
+    "rock_blast"
+   ],
+   [
+    30,
+    "rock_slide"
+   ],
+   [
+    38,
+    "earthquake"
+   ],
+   [
+    44,
+    "double_edge"
+   ],
+   [
+    50,
+    "stone_edge"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.0,
+  "cor": "#8a8070",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "golem": {
+  "num": 76,
+  "nome": "Golem",
+  "descricao": "Sua casca de rocha é tão dura que nem uma explosão consegue rachar.",
+  "tipos": [
+   "rock",
+   "ground"
+  ],
+  "base": {
+   "hp": 80,
+   "atk": 120,
+   "def": 130,
+   "spa": 55,
+   "spd": 65,
+   "spe": 45
+  },
+  "captura": 45,
+  "xp_base": 223,
+  "crescimento": "medio_lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    1,
+    "rock_polish"
+   ],
+   [
+    1,
+    "heavy_slam"
+   ],
+   [
+    12,
+    "rock_throw"
+   ],
+   [
+    16,
+    "smack_down"
+   ],
+   [
+    18,
+    "bulldoze"
+   ],
+   [
+    24,
+    "rock_blast"
+   ],
+   [
+    30,
+    "rock_slide"
+   ],
+   [
+    38,
+    "earthquake"
+   ],
+   [
+    44,
+    "double_edge"
+   ],
+   [
+    50,
+    "stone_edge"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.5,
+  "cor": "#8a8a70",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "onix": {
+  "num": 95,
+  "nome": "Onix",
+  "descricao": "Cava túneis enormes debaixo da terra numa velocidade incrível.",
+  "tipos": [
+   "rock",
+   "ground"
+  ],
+  "base": {
+   "hp": 35,
+   "atk": 45,
+   "def": 160,
+   "spa": 30,
+   "spd": 45,
+   "spe": 70
+  },
+  "captura": 45,
+  "xp_base": 77,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "steelix",
+    "metodo": "troca",
+    "valor": "casaco_metal"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    4,
+    "smack_down"
+   ],
+   [
+    8,
+    "rock_polish"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    20,
+    "rock_slide"
+   ],
+   [
+    24,
+    "screech"
+   ],
+   [
+    36,
+    "body_slam"
+   ],
+   [
+    40,
+    "sandstorm"
+   ],
+   [
+    44,
+    "dig"
+   ],
+   [
+    48,
+    "iron_tail"
+   ],
+   [
+    52,
+    "stone_edge"
+   ],
+   [
+    56,
+    "double_edge"
+   ]
+  ],
+  "habitat": [
+   "caverna",
+   "colinas_de_pedra"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 2.0,
+  "cor": "#9a9a90",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "steelix": {
+  "num": 208,
+  "nome": "Steelix",
+  "descricao": "Seu corpo virou metal depois de viver muito tempo bem fundo na terra.",
+  "tipos": [
+   "steel",
+   "ground"
+  ],
+  "base": {
+   "hp": 75,
+   "atk": 85,
+   "def": 200,
+   "spa": 55,
+   "spd": 65,
+   "spe": 30
+  },
+  "captura": 25,
+  "xp_base": 179,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    1,
+    "crunch"
+   ],
+   [
+    4,
+    "smack_down"
+   ],
+   [
+    8,
+    "rock_polish"
+   ],
+   [
+    12,
+    "dragon_breath"
+   ],
+   [
+    20,
+    "rock_slide"
+   ],
+   [
+    24,
+    "screech"
+   ],
+   [
+    32,
+    "iron_defense"
+   ],
+   [
+    36,
+    "iron_head"
+   ],
+   [
+    44,
+    "dig"
+   ],
+   [
+    48,
+    "iron_tail"
+   ],
+   [
+    56,
+    "earthquake"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 2.0,
+  "cor": "#8890a0",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "rhyhorn": {
+  "num": 111,
+  "nome": "Rhyhorn",
+  "descricao": "Só sabe correr em linha reta e derruba tudo o que estiver na frente.",
+  "tipos": [
+   "ground",
+   "rock"
+  ],
+  "base": {
+   "hp": 80,
+   "atk": 85,
+   "def": 95,
+   "spa": 30,
+   "spd": 30,
+   "spe": 25
+  },
+  "captura": 120,
+  "xp_base": 69,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "rhydon",
+    "metodo": "nivel",
+    "valor": 42
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    5,
+    "smack_down"
+   ],
+   [
+    10,
+    "bulldoze"
+   ],
+   [
+    15,
+    "headbutt"
+   ],
+   [
+    25,
+    "stomping_tantrum"
+   ],
+   [
+    30,
+    "rock_blast"
+   ],
+   [
+    35,
+    "drill_run"
+   ],
+   [
+    40,
+    "take_down"
+   ],
+   [
+    45,
+    "earthquake"
+   ],
+   [
+    50,
+    "stone_edge"
+   ],
+   [
+    55,
+    "megahorn"
+   ]
+  ],
+  "habitat": [
+   "colinas_de_pedra",
+   "deserto_de_ambar"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 1.2,
+  "cor": "#a0a0a8",
+  "formato": "achatado",
+  "agressivo": true
+ },
+ "rhydon": {
+  "num": 112,
+  "nome": "Rhydon",
+  "descricao": "Anda sobre duas patas e seu chifre perfura até pedras duras.",
+  "tipos": [
+   "ground",
+   "rock"
+  ],
+  "base": {
+   "hp": 105,
+   "atk": 130,
+   "def": 120,
+   "spa": 45,
+   "spd": 45,
+   "spe": 40
+  },
+  "captura": 60,
+  "xp_base": 170,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "rhyperior",
+    "metodo": "troca",
+    "valor": "protetor"
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "smack_down"
+   ],
+   [
+    10,
+    "bulldoze"
+   ],
+   [
+    15,
+    "headbutt"
+   ],
+   [
+    25,
+    "stomping_tantrum"
+   ],
+   [
+    30,
+    "rock_blast"
+   ],
+   [
+    35,
+    "drill_run"
+   ],
+   [
+    40,
+    "take_down"
+   ],
+   [
+    47,
+    "earthquake"
+   ],
+   [
+    54,
+    "stone_edge"
+   ],
+   [
+    61,
+    "megahorn"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.6,
+  "cor": "#9898a0",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "rhyperior": {
+  "num": 464,
+  "nome": "Rhyperior",
+  "descricao": "Atira pedras pelas palmas das mãos como se fossem canhões.",
+  "tipos": [
+   "ground",
+   "rock"
+  ],
+  "base": {
+   "hp": 115,
+   "atk": 140,
+   "def": 130,
+   "spa": 55,
+   "spd": 55,
+   "spe": 40
+  },
+  "captura": 30,
+  "xp_base": 268,
+  "crescimento": "lento",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "smack_down"
+   ],
+   [
+    10,
+    "bulldoze"
+   ],
+   [
+    15,
+    "headbutt"
+   ],
+   [
+    25,
+    "stomping_tantrum"
+   ],
+   [
+    30,
+    "rock_blast"
+   ],
+   [
+    35,
+    "drill_run"
+   ],
+   [
+    40,
+    "take_down"
+   ],
+   [
+    47,
+    "earthquake"
+   ],
+   [
+    54,
+    "stone_edge"
+   ],
+   [
+    61,
+    "megahorn"
+   ],
+   [
+    68,
+    "head_smash"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.9,
+  "cor": "#807868",
+  "formato": "alto",
+  "agressivo": false
+ },
+ "rockruff": {
+  "num": 744,
+  "nome": "Rockruff",
+  "descricao": "Cachorrinho fiel que esfrega as pedras do pescoço para mostrar carinho.",
+  "tipos": [
+   "rock"
+  ],
+  "base": {
+   "hp": 45,
+   "atk": 65,
+   "def": 40,
+   "spa": 30,
+   "spd": 40,
+   "spe": 60
+  },
+  "captura": 190,
+  "xp_base": 56,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [
+   {
+    "para": "lycanroc",
+    "metodo": "nivel",
+    "valor": 25
+   }
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    4,
+    "sand_attack"
+   ],
+   [
+    8,
+    "double_team"
+   ],
+   [
+    12,
+    "rock_throw"
+   ],
+   [
+    20,
+    "bite"
+   ],
+   [
+    24,
+    "rock_tomb"
+   ],
+   [
+    32,
+    "rock_slide"
+   ],
+   [
+    36,
+    "crunch"
+   ],
+   [
+    48,
+    "stone_edge"
+   ]
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "periodo": "dia",
+  "selvagem": true,
+  "forma": "",
+  "tamanho": 0.6,
+  "cor": "#b08860",
+  "formato": "cubo",
+  "agressivo": false
+ },
+ "lycanroc": {
+  "num": 745,
+  "nome": "Lycanroc",
+  "descricao": "Rápido e leal, ataca com as pedras afiadas da juba como se fossem lâminas.",
+  "tipos": [
+   "rock"
+  ],
+  "base": {
+   "hp": 75,
+   "atk": 115,
+   "def": 65,
+   "spa": 55,
+   "spd": 65,
+   "spe": 112
+  },
+  "captura": 90,
+  "xp_base": 170,
+  "crescimento": "medio_rapido",
+  "raridade": "incomum",
+  "evolucoes": [],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    1,
+    "accelerock"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    12,
+    "rock_throw"
+   ],
+   [
+    20,
+    "bite"
+   ],
+   [
+    24,
+    "rock_tomb"
+   ],
+   [
+    32,
+    "rock_slide"
+   ],
+   [
+    36,
+    "crunch"
+   ],
+   [
+    44,
+    "rock_polish"
+   ],
+   [
+    48,
+    "stone_edge"
+   ]
+  ],
+  "habitat": [],
+  "periodo": "dia",
+  "selvagem": false,
+  "forma": "",
+  "tamanho": 1.1,
+  "cor": "#c09060",
+  "formato": "achatado",
+  "agressivo": false
+ }
+}

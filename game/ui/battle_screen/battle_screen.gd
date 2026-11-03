@@ -1,18 +1,17 @@
 class_name BattleScreen
 extends CanvasLayer
-## Tela de batalha por turnos 1x1 (F8). Abre via EventBus.battle_started.
-## Ver docs/01-GDD.md §11 e docs/07-DECISOES.md ADR-021.
+## Tela de batalha por turnos 1x1 com equipes de até 6 (F8, ADR-040). Abre via
+## EventBus.battle_started (selvagem) ou arena_challenge_started (treinador ou
+## líder). Cada ação do jogador vira um turno do BattleService; a ação do
+## oponente vem da IaBatalha, que decide sem ver a escolha do jogador.
 ##
-## Ordem de turno (quem_age_primeiro) só se aplica ao Atacar — trocar/item/
-## fugir são resolvidos antes do contra-ataque selvagem, exceto quando bem
-## sucedidos (captura/fuga bem sucedidas encerram a batalha antes do selvagem
-## agir). Troca voluntária gasta o turno; troca forçada (ativo já desmaiado)
-## não dá golpe grátis ao selvagem — ele já agiu ao derrubar o Cubelin.
+## Troca voluntária, item, Poké Bola que falha e fuga que falha gastam o turno
+## (o oponente age). Troca forçada (ativo desmaiado) é livre.
 
-const VARIACAO_MIN: float = 0.9
-const VARIACAO_MAX: float = 1.1
 const NIVEL_SELVAGEM_PADRAO: int = 5
-const LINHAS_LOG: int = 3
+const LINHAS_LOG: int = 4
+## Ordem em que o botão de Poké Bola lista as bolas da mochila.
+const BOLAS_EM_ORDEM: Array[String] = ["poke_bola", "grande_bola", "ultra_bola", "bola_mestra"]
 const MENSAGEM_FALHA_AO_SALVAR: String = (
 	"Vitória! Mas não foi possível salvar o jogo, então a conclusão ainda não está gravada.\n"
 	+ "Tente salvar de novo, ou saia sem ver os créditos."
@@ -21,16 +20,19 @@ const MENSAGEM_FALHA_AO_SALVAR: String = (
 ## Persiste o jogo (devolve true se gravou). Vazio = usa `salvar_jogo` da cena
 ## principal; os testes injetam o próprio.
 var salvador: Callable = Callable()
+## Gerador da próxima batalha (testes injetam um com semente fixa).
+var gerador: RandomNumberGenerator = null
 
 var _batalha: BattleService
 var _criatura_mundo: Creature
-var _guardiao: GuardianBattle
 var _arena: ArenaDef
 var _vitoria_inedita: bool = false  ## 1ª vitória contra o desafio final nesta partida (E0-3)
+var _vitoria_tratada: bool = false
 ## A gravação da conclusão falhou: a batalha fica aberta, só com as duas saídas.
 var _salvamento_pendente: bool = false
 var _botao_tentar_salvar: Button
 var _botao_sair_sem_creditos: Button
+var _painel_escolha: VBoxContainer
 var _aberto: bool = false
 var _botoes_ataque: Array[Button] = []
 var _linhas_log: Array[String] = []
@@ -60,10 +62,16 @@ func _ready() -> void:
 		botao.pressed.connect(_ao_atacar.bind(i))
 		_grid_ataques.add_child(botao)
 		_botoes_ataque.append(botao)
+	_painel_escolha = VBoxContainer.new()
+	_painel_escolha.name = "PainelEscolha"
+	_painel_escolha.visible = false
+	_grid_ataques.get_parent().add_child(_painel_escolha)
+	_grid_ataques.get_parent().move_child(_painel_escolha, _grid_ataques.get_index() + 1)
+	_botao_cubo.text = "Poké Bola"
 
 	_botao_trocar.pressed.connect(_ao_trocar)
 	_botao_pocao.pressed.connect(_ao_usar_pocao)
-	_botao_cubo.pressed.connect(_ao_usar_cubo)
+	_botao_cubo.pressed.connect(_ao_usar_bola)
 	_botao_fugir.pressed.connect(_ao_fugir)
 	_botao_fechar.pressed.connect(_fechar)
 	_botao_tentar_salvar = _criar_botao_de_falha(
@@ -79,32 +87,55 @@ func _ready() -> void:
 
 func _abrir(criatura: Creature) -> void:
 	_criatura_mundo = criatura
-	_guardiao = null
 	_arena = null
 	var nivel_selvagem: int = criatura.nivel if criatura.nivel > 0 else NIVEL_SELVAGEM_PADRAO
 	var selvagem := CreatureInstance.new(criatura.especie.especie_id, nivel_selvagem)
-	_batalha = BattleService.new(GameState.equipe_cubelins, selvagem)
-	_limpar_log()
-	_aberto = true
-	visible = true
-	GameState.abrir_tela("batalha")
-	_atualizar()
+	_batalha = BattleService.new(GameState.equipe_cubelins, selvagem, _novo_gerador())
+	_iniciar()
 
 
 func _abrir_arena(arena_id: String) -> void:
 	_criatura_mundo = null
 	_arena = ArenaRegistry.get_arena(arena_id)
-	_guardiao = GuardianBattle.new(GameState.equipe_cubelins, _arena.construir_equipe())
-	_batalha = _guardiao.batalha_atual
+	_batalha = BattleService.new(GameState.equipe_cubelins, _arena.construir_equipe(), _novo_gerador())
+	_batalha.de_treinador = true
+	_batalha.escolher_substituto_oponente = func(b: BattleService) -> int:
+		return IaBatalha.escolher_substituto(b, _perfil_ia())
 	_vitoria_inedita = false
 	_salvamento_pendente = false
-	for membro: CreatureInstance in _guardiao.equipe_guardiao:
+	for membro: CreatureInstance in _batalha.equipe_oponente:
 		CadernoRegistro.registrar_vista(membro.especie_id)  ## E0-5
+	_iniciar()
+
+
+func _iniciar() -> void:
+	_vitoria_tratada = false
+	_esconder_escolhas()
 	_limpar_log()
+	if _arena != null:
+		_adicionar_log("%s quer batalhar!" % _arena.guardiao_nome)
+		_adicionar_log("%s enviou %s!" % [_arena.guardiao_nome, _batalha.oponente_ativo().nome_exibido()])
+	else:
+		_adicionar_log("Um %s selvagem apareceu!" % _batalha.oponente_ativo().nome_exibido())
 	_aberto = true
 	visible = true
 	GameState.abrir_tela("batalha")
 	_atualizar()
+
+
+func _novo_gerador() -> RandomNumberGenerator:
+	if gerador != null:
+		return gerador
+	var novo := RandomNumberGenerator.new()
+	novo.randomize()
+	return novo
+
+
+## Perfil da IA: selvagens agem ao acaso; treinadores e líderes jogam melhor.
+func _perfil_ia() -> String:
+	if _arena == null:
+		return IaBatalha.FACIL
+	return IaBatalha.MEDIA
 
 
 func _fechar() -> void:
@@ -130,8 +161,8 @@ func _encerrar() -> void:
 	_inst_selvagem_exibida = null
 	_batalha = null
 	_criatura_mundo = null
-	_guardiao = null
 	_arena = null
+	_esconder_escolhas()
 	GameState.fechar_tela("batalha")
 	EventBus.battle_ended.emit()
 
@@ -205,31 +236,62 @@ func _pode_agir() -> bool:
 	return jogador != null and not jogador.esta_desmaiado()
 
 
-func _ao_atacar(indice_ataque: int) -> void:
-	if not _pode_agir():
-		return
-	var conhecidos := _batalha.jogador_ativo().ataques_conhecidos
-	if indice_ataque >= conhecidos.size():
-		return
-	var ataque_id: String = conhecidos[indice_ataque]
-	_resolver_turno_com_ataque(ataque_id)
-	_avancar_guardiao_se_necessario()
+## Um turno completo: ação do jogador + ação da IA, depois log e animações.
+func _jogar_turno(acao_jogador: Dictionary) -> void:
+	var acao_oponente := IaBatalha.escolher_acao(_batalha, _perfil_ia())
+	var vida_jogador := _vida_ativa(0)
+	var vida_oponente := _vida_ativa(1)
+	var jogador_antes := _batalha.jogador_ativo()
+	var oponente_antes := _batalha.oponente_ativo()
+	_batalha.executar_turno(acao_jogador, acao_oponente)
+	for linha: String in _batalha.mensagens:
+		_adicionar_log(linha)
+	if _batalha.oponente_ativo() == oponente_antes and _vida_ativa(1) < vida_oponente:
+		_arena_3d.investida(Arena3D.Lado.JOGADOR)
+		_arena_3d.piscar_dano(Arena3D.Lado.OPONENTE)
+	if _batalha.jogador_ativo() == jogador_antes and _vida_ativa(0) < vida_jogador:
+		_arena_3d.investida(Arena3D.Lado.OPONENTE)
+		_arena_3d.piscar_dano(Arena3D.Lado.JOGADOR)
+	_tratar_vitoria_de_arena()
+	if _batalha.precisa_trocar():
+		_mostrar_troca(true)
 	_atualizar()
 
 
-func _avancar_guardiao_se_necessario() -> void:
-	## Vitória contra 1 membro do Guardião não encerra a luta se houver mais
-	## (F10, ADR-023) — encadeia pro próximo mantendo a equipe do jogador.
-	if _guardiao == null or _batalha.resultado != BattleService.Resultado.VITORIA:
+func _vida_ativa(lado: int) -> int:
+	var membro := _batalha.jogador_ativo() if lado == 0 else _batalha.oponente_ativo()
+	return membro.vida_atual if membro != null else 0
+
+
+func _ao_atacar(indice_ataque: int) -> void:
+	if not _pode_agir():
 		return
-	if _guardiao.tem_proximo_adversario():
-		_guardiao.avancar_para_proximo()
-		_batalha = _guardiao.batalha_atual
-	elif not _arena.da_insignia:
+	var ativo := _batalha.jogador_ativo()
+	if not ativo.tem_pp():
+		_jogar_turno({"tipo": "golpe", "golpe": BattleService.GOLPE_LUTA})
+		return
+	if indice_ataque >= ativo.ataques_conhecidos.size():
+		return
+	var golpe_id: String = ativo.ataques_conhecidos[indice_ataque]
+	if ativo.pp_de(golpe_id) <= 0:
+		_adicionar_log("Não há PP para esse golpe!")
+		return
+	_jogar_turno({"tipo": "golpe", "golpe": golpe_id})
+
+
+## Vitória contra o último membro: insígnia (líder) ou prêmio (treinador).
+func _tratar_vitoria_de_arena() -> void:
+	if _arena == null or _vitoria_tratada:
+		return
+	if _batalha.resultado != BattleService.Resultado.VITORIA:
+		return
+	_vitoria_tratada = true
+	if not _arena.da_insignia:
 		_vitoria_inedita = not GameState.treinadores_vencidos.has(_arena.arena_id)
 		_premiar_treinador()
 	elif not GameState.tem_insignia(_arena.arena_id):
 		GameState.conquistar_insignia(_arena.arena_id)
+		_adicionar_log("Você conquistou a insígnia de %s!" % _arena.guardiao_nome)
 
 
 func _premiar_treinador() -> void:
@@ -241,61 +303,6 @@ func _premiar_treinador() -> void:
 		return
 	for item_id: String in _arena.recompensa_itens:
 		GameState.adicionar_item(item_id, int(_arena.recompensa_itens[item_id]))
-
-
-func _resolver_turno_com_ataque(ataque_id: String) -> void:
-	if _batalha.quem_age_primeiro() == "jogador":
-		_jogador_ataca_com_efeitos(ataque_id)
-		if _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO:
-			_ataque_selvagem_aleatorio()
-	else:
-		_ataque_selvagem_aleatorio()
-		if _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO:
-			_jogador_ataca_com_efeitos(ataque_id)
-
-
-func _jogador_ataca_com_efeitos(ataque_id: String) -> void:
-	var atacante := _batalha.jogador_ativo()
-	if atacante == null or atacante.esta_desmaiado():
-		return  ## caiu no golpe do oponente neste turno (E0-2)
-	var alvo := _batalha.selvagem
-	var dano := _batalha.jogador_ataca(ataque_id, randf_range(VARIACAO_MIN, VARIACAO_MAX))
-	_registrar_ataque(atacante, alvo, ataque_id, dano, Arena3D.Lado.JOGADOR)
-
-
-func _ataque_selvagem_aleatorio() -> void:
-	var conhecidos := _batalha.selvagem.ataques_conhecidos
-	if conhecidos.is_empty():
-		return
-	var ataque_id: String = conhecidos[randi() % conhecidos.size()]
-	var atacante := _batalha.selvagem
-	var alvo := _batalha.jogador_ativo()
-	var dano := _batalha.selvagem_ataca(ataque_id, randf_range(VARIACAO_MIN, VARIACAO_MAX))
-	_registrar_ataque(atacante, alvo, ataque_id, dano, Arena3D.Lado.OPONENTE)
-
-
-## Linhas do log e animações (investida do atacante, piscar do alvo).
-func _registrar_ataque(
-	atacante: CreatureInstance,
-	alvo: CreatureInstance,
-	ataque_id: String,
-	dano: int,
-	lado_atacante: int
-) -> void:
-	var ataque := AttackRegistry.get_ataque(ataque_id)
-	_adicionar_log("%s usou %s: %d de dano!" % [atacante.especie_def().nome, ataque.nome, dano])
-	var multiplicador := BattleService.multiplicador_elemental(
-		ataque.elemento, alvo.especie_def().elemento
-	)
-	if multiplicador > 1.0:
-		_adicionar_log("É super efetivo!")
-	elif multiplicador < 1.0:
-		_adicionar_log("Pouco efetivo...")
-	var lado_alvo: int = (
-		Arena3D.Lado.OPONENTE if lado_atacante == Arena3D.Lado.JOGADOR else Arena3D.Lado.JOGADOR
-	)
-	_arena_3d.investida(lado_atacante)
-	_arena_3d.piscar_dano(lado_alvo)
 
 
 func _limpar_log() -> void:
@@ -310,24 +317,82 @@ func _adicionar_log(linha: String) -> void:
 	_log.text = "\n".join(_linhas_log)
 
 
-func _proximo_indice_disponivel() -> int:
+func _indices_para_troca() -> Array[int]:
+	var indices: Array[int] = []
 	for i in range(_batalha.equipe.size()):
 		if i != _batalha.indice_ativo and not _batalha.equipe[i].esta_desmaiado():
-			return i
-	return -1
+			indices.append(i)
+	return indices
 
 
 func _ao_trocar() -> void:
 	if _batalha == null or _batalha.resultado != BattleService.Resultado.EM_ANDAMENTO:
 		return
-	var proximo := _proximo_indice_disponivel()
-	if proximo == -1:
+	_mostrar_troca(_batalha.precisa_trocar())
+
+
+func _mostrar_troca(forcada: bool) -> void:
+	var opcoes: Array[Dictionary] = []
+	for i: int in _indices_para_troca():
+		var membro := _batalha.equipe[i]
+		opcoes.append(
+			{
+				"texto":
+				(
+					"%s Nv.%d — HP %d/%d"
+					% [
+						membro.nome_exibido(),
+						membro.nivel,
+						membro.vida_atual,
+						membro.vida_maxima_efetiva()
+					]
+				),
+				"acao": _escolher_troca.bind(i),
+			}
+		)
+	_mostrar_escolhas(opcoes, not forcada)
+
+
+func _escolher_troca(indice: int) -> void:
+	_esconder_escolhas()
+	if _batalha == null or _batalha.resultado != BattleService.Resultado.EM_ANDAMENTO:
 		return
-	var troca_forcada := _batalha.jogador_ativo().esta_desmaiado()
-	_batalha.trocar_ativo(proximo)
-	if not troca_forcada and _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO:
-		_ataque_selvagem_aleatorio()
-	_atualizar()
+	if _batalha.precisa_trocar():
+		## Troca forçada: o oponente já agiu ao derrubar o ativo.
+		_batalha.mensagens.clear()
+		_batalha.trocar_ativo(indice)
+		for linha: String in _batalha.mensagens:
+			_adicionar_log(linha)
+		_atualizar()
+		return
+	_jogar_turno({"tipo": "troca", "indice": indice})
+
+
+func _mostrar_escolhas(opcoes: Array[Dictionary], com_voltar: bool) -> void:
+	_esconder_escolhas()
+	for opcao: Dictionary in opcoes:
+		var botao := Button.new()
+		botao.text = String(opcao["texto"])
+		botao.pressed.connect(opcao["acao"] as Callable)
+		_painel_escolha.add_child(botao)
+	if com_voltar:
+		var voltar := Button.new()
+		voltar.name = "BotaoVoltar"
+		voltar.text = "Voltar"
+		voltar.pressed.connect(_esconder_escolhas)
+		_painel_escolha.add_child(voltar)
+	_painel_escolha.visible = true
+	_grid_ataques.visible = false
+
+
+func _esconder_escolhas() -> void:
+	if _painel_escolha == null:
+		return
+	for filho: Node in _painel_escolha.get_children():
+		_painel_escolha.remove_child(filho)
+		filho.queue_free()
+	_painel_escolha.visible = false
+	_grid_ataques.visible = true
 
 
 func _contar_item(item_id: String) -> int:
@@ -348,56 +413,95 @@ func _ao_usar_pocao() -> void:
 	if not _consumir_item("pocao_cura"):
 		return
 	var def := ItemRegistry.get_item("pocao_cura")
-	_batalha.usar_pocao(_batalha.jogador_ativo(), def.cura_pontos)
-	if _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO:
-		_ataque_selvagem_aleatorio()
-	_atualizar()
+	_jogar_turno({"tipo": "item", "cura": def.cura_pontos})
 
 
-func _ao_usar_cubo() -> void:
-	_usar_cubo_com_sorteio(randf())
+func _bolas_disponiveis() -> Array[String]:
+	var lista: Array[String] = []
+	for bola: String in BOLAS_EM_ORDEM:
+		if _contar_item(bola) > 0:
+			lista.append(bola)
+	return lista
 
 
-func _usar_cubo_com_sorteio(sorteio: float) -> void:
-	if not _pode_agir() or _guardiao != null:
+func _ao_usar_bola() -> void:
+	if not _pode_agir() or _arena != null:
 		return
-	var tier := 2
-	if not _consumir_item("cubo_captura_avancado"):
-		tier = 1
-		if not _consumir_item("cubo_captura"):
-			return
-	var sucesso := CaptureService.tentar_capturar(_batalha.selvagem, tier, sorteio)
+	var opcoes: Array[Dictionary] = []
+	for bola: String in _bolas_disponiveis():
+		var def := ItemRegistry.get_item(bola)
+		opcoes.append(
+			{
+				"texto": "%s (%d)" % [def.nome if def != null else bola, _contar_item(bola)],
+				"acao": _lancar_bola.bind(bola),
+			}
+		)
+	_mostrar_escolhas(opcoes, true)
+
+
+func _lancar_bola(bola: String) -> void:
+	_esconder_escolhas()
+	_usar_bola_com_sorteio(bola, _batalha.rng.randf() if _batalha != null else 1.0)
+
+
+func _usar_bola_com_sorteio(bola: String, sorteio: float) -> void:
+	if not _pode_agir() or _arena != null:
+		return
+	if not _consumir_item(bola):
+		return
+	var alvo := _batalha.oponente_ativo()
+	var sucesso := CaptureService.tentar_capturar(alvo, CaptureService.bonus_da_bola(bola), sorteio)
 	_arena_3d.animar_captura(sucesso)
-	if not sucesso:
-		_adicionar_log("%s escapou do cubo!" % _batalha.selvagem.especie_def().nome)
 	if sucesso:
 		_batalha.capturar()
-		_adicionar_log("%s foi capturado!" % _batalha.selvagem.especie_def().nome)
-		GameState.adicionar_cubelin(_batalha.selvagem)
-		EventBus.creature_captured.emit(_batalha.selvagem.especie_id)
+		_adicionar_log("Peguei! %s foi capturado!" % alvo.especie_def().nome)
+		GameState.adicionar_cubelin(alvo)
+		EventBus.creature_captured.emit(alvo.especie_id)
 		if _criatura_mundo != null:
 			_criatura_mundo.queue_free()
-	elif _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO:
-		_ataque_selvagem_aleatorio()
-	_atualizar()
+		_atualizar()
+		return
+	_adicionar_log("Ah, não! %s escapou da Poké Bola!" % alvo.especie_def().nome)
+	_jogar_turno({"tipo": "nada"})
 
 
 func _ao_fugir() -> void:
-	_fugir_com_sorteio(randf())
+	_fugir_com_sorteio(_batalha.rng.randf() if _batalha != null else 1.0)
 
 
 func _fugir_com_sorteio(sorteio: float) -> void:
-	if not _pode_agir() or _guardiao != null:
+	if not _pode_agir() or _arena != null:
 		return
-	var sucesso := _batalha.tentar_fugir(sorteio)
-	if not sucesso:
-		_ataque_selvagem_aleatorio()
-	_atualizar()
+	if _batalha.tentar_fugir(sorteio):
+		_adicionar_log("Você fugiu em segurança!")
+		_atualizar()
+		return
+	_adicionar_log("Não conseguiu fugir!")
+	_jogar_turno({"tipo": "nada"})
 
 
 func _process(_delta: float) -> void:
 	if visible:
 		_atualizar()
+
+
+func _texto_membro(membro: CreatureInstance) -> String:
+	var tipos: Array[String] = []
+	for tipo: String in membro.tipos():
+		tipos.append(TabelaTipos.nome(tipo))
+	var texto := (
+		"%s Nv.%d [%s] — HP %d/%d"
+		% [
+			membro.nome_exibido(),
+			membro.nivel,
+			"/".join(tipos),
+			membro.vida_atual,
+			membro.vida_maxima_efetiva()
+		]
+	)
+	if membro.status != "":
+		texto += " (%s)" % BattleService.NOMES_STATUS[membro.status]
+	return texto
 
 
 func _atualizar() -> void:
@@ -408,60 +512,36 @@ func _atualizar() -> void:
 	var pode_agir := _pode_agir()
 
 	if jogador != null:
-		_label_jogador.text = (
-			"%s Nv.%d — HP %d/%d"
-			% [
-				jogador.nome_exibido(),
-				jogador.nivel,
-				jogador.vida_atual,
-				jogador.vida_maxima_efetiva()
-			]
-		)
-	var selvagem := _batalha.selvagem
-	_sincronizar_arena(jogador, selvagem)
-	_barra_selvagem.max_value = selvagem.vida_maxima_efetiva()
-	_barra_selvagem.value = selvagem.vida_atual
+		_label_jogador.text = _texto_membro(jogador)
+	var oponente := _batalha.oponente_ativo()
+	_sincronizar_arena(jogador, oponente)
+	_barra_selvagem.max_value = oponente.vida_maxima_efetiva()
+	_barra_selvagem.value = oponente.vida_atual
 	if jogador != null:
 		_barra_jogador.max_value = jogador.vida_maxima_efetiva()
 		_barra_jogador.value = jogador.vida_atual
-	if _guardiao != null:
+	if _arena != null:
 		_label_selvagem.text = (
-			"%s (%d/%d): %s — HP %d/%d"
+			"%s (%d/%d): %s"
 			% [
 				_arena.guardiao_nome,
-				_guardiao.indice_guardiao + 1,
-				_guardiao.equipe_guardiao.size(),
-				selvagem.nome_exibido(),
-				selvagem.vida_atual,
-				selvagem.vida_maxima_efetiva()
+				_batalha.capazes_restantes_oponente(),
+				_batalha.equipe_oponente.size(),
+				_texto_membro(oponente)
 			]
 		)
 	else:
-		_label_selvagem.text = (
-			"%s selvagem — HP %d/%d"
-			% [selvagem.nome_exibido(), selvagem.vida_atual, selvagem.vida_maxima_efetiva()]
-		)
+		_label_selvagem.text = "Selvagem: " + _texto_membro(oponente)
 
-	for i in range(4):
-		var botao: Button = _botoes_ataque[i]
-		if jogador != null and i < jogador.ataques_conhecidos.size():
-			var ataque := AttackRegistry.get_ataque(jogador.ataques_conhecidos[i])
-			botao.text = ataque.nome
-			botao.visible = true
-			botao.disabled = not pode_agir
-		else:
-			botao.visible = false
+	_atualizar_botoes_de_golpe(jogador, pode_agir)
 
 	var em_andamento := _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO
-	var eh_guardiao := _guardiao != null
-	_botao_trocar.disabled = not em_andamento or _proximo_indice_disponivel() == -1
+	var eh_arena := _arena != null
+	_botao_trocar.disabled = not em_andamento or _indices_para_troca().is_empty()
 	_botao_pocao.disabled = not pode_agir or _contar_item("pocao_cura") <= 0
-	_botao_cubo.visible = not eh_guardiao
-	_botao_cubo.disabled = (
-		not pode_agir
-		or (_contar_item("cubo_captura") <= 0 and _contar_item("cubo_captura_avancado") <= 0)
-	)
-	_botao_fugir.visible = not eh_guardiao
+	_botao_cubo.visible = not eh_arena
+	_botao_cubo.disabled = not pode_agir or _bolas_disponiveis().is_empty()
+	_botao_fugir.visible = not eh_arena
 	_botao_fugir.disabled = not pode_agir
 
 	_botao_fechar.visible = not em_andamento and not _salvamento_pendente
@@ -470,26 +550,46 @@ func _atualizar() -> void:
 	_label_status.text = MENSAGEM_FALHA_AO_SALVAR if _salvamento_pendente else _texto_resultado()
 
 	if _batalha.resultado == BattleService.Resultado.VITORIA and _criatura_mundo != null:
-		EventBus.creature_defeated.emit(_batalha.selvagem.especie_id)
+		EventBus.creature_defeated.emit(oponente.especie_id)
 		if is_instance_valid(_criatura_mundo):
 			_criatura_mundo.queue_free()
 		_criatura_mundo = null
 
 
-func _sincronizar_arena(jogador: CreatureInstance, selvagem: CreatureInstance) -> void:
-	## Remonta as criaturas 3D só quando mudam (troca, próximo do Guardião);
+func _atualizar_botoes_de_golpe(jogador: CreatureInstance, pode_agir: bool) -> void:
+	var sem_pp := jogador != null and not jogador.tem_pp()
+	for i in range(4):
+		var botao: Button = _botoes_ataque[i]
+		if sem_pp and i == 0:
+			botao.text = "Struggle (sem PP)"
+			botao.visible = true
+			botao.disabled = not pode_agir
+		elif not sem_pp and jogador != null and i < jogador.ataques_conhecidos.size():
+			var golpe_id: String = jogador.ataques_conhecidos[i]
+			var ataque := AttackRegistry.get_ataque(golpe_id)
+			botao.text = (
+				"%s (%s) PP %d/%d"
+				% [ataque.nome, TabelaTipos.nome(ataque.tipo), jogador.pp_de(golpe_id), ataque.pp]
+			)
+			botao.visible = true
+			botao.disabled = not pode_agir or jogador.pp_de(golpe_id) <= 0
+		else:
+			botao.visible = false
+
+
+func _sincronizar_arena(jogador: CreatureInstance, oponente: CreatureInstance) -> void:
+	## Remonta as criaturas 3D só quando mudam (troca, próximo do treinador);
 	## mesma instância com espécie nova é evolução e ganha o flash.
 	if jogador != null:
 		if jogador != _inst_jogador_exibida:
 			_arena_3d.trocar_corpo(Arena3D.Lado.JOGADOR, jogador.especie_def())
 		elif jogador.especie_id != _especie_jogador_exibida:
 			_arena_3d.evoluir_jogador(jogador.especie_def())
-			_adicionar_log("%s evoluiu!" % jogador.especie_def().nome)
 		_inst_jogador_exibida = jogador
 		_especie_jogador_exibida = jogador.especie_id
-	if selvagem != _inst_selvagem_exibida:
-		_arena_3d.trocar_corpo(Arena3D.Lado.OPONENTE, selvagem.especie_def())
-		_inst_selvagem_exibida = selvagem
+	if oponente != _inst_selvagem_exibida:
+		_arena_3d.trocar_corpo(Arena3D.Lado.OPONENTE, oponente.especie_def())
+		_inst_selvagem_exibida = oponente
 
 
 func _texto_resultado() -> String:
@@ -497,10 +597,10 @@ func _texto_resultado() -> String:
 		BattleService.Resultado.VITORIA:
 			return "Vitória!"
 		BattleService.Resultado.DERROTA:
-			return "Seus Cubelins desmaiaram..."
+			return "Seus Pokémon desmaiaram..."
 		BattleService.Resultado.FUGIU:
 			return "Fugiu da batalha."
 		BattleService.Resultado.CAPTUROU:
-			return "Cubelin capturado!"
+			return "Pokémon capturado!"
 		_:
 			return ""

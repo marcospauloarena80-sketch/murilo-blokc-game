@@ -119,7 +119,9 @@ static func _dicionario_para_baus(dados: Dictionary) -> Dictionary:
 static func _array_para_cubelins(dados: Array) -> Array[CreatureInstance]:
 	var resultado: Array[CreatureInstance] = []
 	for item: Dictionary in dados:
-		resultado.append(CreatureInstance.carregar_serializado(item))
+		var instancia := CreatureInstance.carregar_serializado(item)
+		if instancia != null:
+			resultado.append(instancia)
 	return resultado
 
 

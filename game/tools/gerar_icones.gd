@@ -86,9 +86,9 @@ func _desenhar(item_id: String, atlas: Image) -> Image:
 			_pocao(img, POCAO_CURA)
 		"pocao_maior":
 			_pocao(img, CRISTAL)
-		"cubo_captura":
+		"poke_bola":
 			_cubo(img, AZUL)
-		"cubo_captura_avancado":
+		"grande_bola":
 			_cubo(img, CRISTAL)
 		"carne_crua":
 			_carne(img, CARNE_CRUA)

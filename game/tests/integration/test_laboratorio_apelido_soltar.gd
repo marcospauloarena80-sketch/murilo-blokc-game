@@ -23,8 +23,8 @@ func _tela() -> LaboratorioScreen:
 
 
 func test_nome_exibido_usa_apelido_e_serializa() -> void:
-	var c := CreatureInstance.new("brasita", 2)
-	assert_eq(c.nome_exibido(), "Brasita")
+	var c := CreatureInstance.new("charmander", 2)
+	assert_eq(c.nome_exibido(), "Charmander")
 	c.apelido = "Fofo"
 	assert_eq(c.nome_exibido(), "Fofo")
 	var volta := CreatureInstance.carregar_serializado(c.serializar())
@@ -32,7 +32,7 @@ func test_nome_exibido_usa_apelido_e_serializa() -> void:
 
 
 func test_apelido_limitado_a_12_letras() -> void:
-	var c := CreatureInstance.new("brasita", 2)
+	var c := CreatureInstance.new("charmander", 2)
 	GameState.equipe_cubelins = [c]
 	var tela := _tela()
 	tela.pedir_apelido(c)
@@ -45,19 +45,19 @@ func test_apelido_limitado_a_12_letras() -> void:
 
 
 func test_apelido_vazio_volta_ao_nome_da_especie() -> void:
-	var c := CreatureInstance.new("brasita", 2)
+	var c := CreatureInstance.new("charmander", 2)
 	c.apelido = "Fofo"
 	GameState.equipe_cubelins = [c]
 	var tela := _tela()
 	tela.pedir_apelido(c)
 	(tela.find_child("CampoApelido", true, false) as LineEdit).text = ""
 	tela.confirmar_apelido()
-	assert_eq(c.nome_exibido(), "Brasita")
+	assert_eq(c.nome_exibido(), "Charmander")
 
 
 func test_soltar_so_no_deposito_e_com_confirmacao() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("brotinho", 1)]
-	GameState.deposito_cubelins = [CreatureInstance.new("ventim", 1)]
+	GameState.equipe_cubelins = [CreatureInstance.new("budew", 1)]
+	GameState.deposito_cubelins = [CreatureInstance.new("rookidee", 1)]
 	var tela := _tela()
 	var botoes_soltar := tela.find_children("BotaoSoltar", "Button", true, false)
 	assert_eq(botoes_soltar.size(), 1, "só o Cubelin do depósito tem Soltar")
@@ -70,7 +70,7 @@ func test_soltar_so_no_deposito_e_com_confirmacao() -> void:
 
 
 func test_nao_solta_da_equipe() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("brotinho", 1)]
+	GameState.equipe_cubelins = [CreatureInstance.new("budew", 1)]
 	var tela := _tela()
 	tela.pedir_soltar(0)
 	tela.confirmar_soltar()
@@ -78,7 +78,7 @@ func test_nao_solta_da_equipe() -> void:
 
 
 func test_detalhe_mostra_vida_nivel_e_ataques() -> void:
-	var c := CreatureInstance.new("brasita", 6)
+	var c := CreatureInstance.new("charmander", 6)
 	var texto := LaboratorioScreen.texto_detalhe(c)
 	assert_string_contains(texto, "Vida %d/%d" % [c.vida_atual, c.vida_maxima_efetiva()])
 	assert_string_contains(texto, "Nv.6")

@@ -6,7 +6,7 @@ enum State { BOOT, MENU, CHARACTER_CREATION, PLAYING, PAUSED, BATTLE }
 
 const DURACAO_CICLO_SEG: float = 900.0  ## dia 10min + noite 5min (GDD F6)
 const FRACAO_DIA: float = 600.0 / 900.0
-const MAX_EQUIPE: int = 3  ## docs/01-GDD.md §10 (F8)
+const MAX_EQUIPE: int = 6  ## equipe de até 6 Pokémon (D4, ADR-040)
 const PONTO_REFUGIO: Vector3 = Vector3(70, 45, 64)  ## Vilarejo Raiz, perto do spawn (F9)
 
 var current_state: State = State.BOOT
@@ -192,9 +192,8 @@ func curar_no_refugio() -> void:
 	vida_atual = vida_maxima
 	fome_atual = fome_maxima
 	energia_atual = energia_maxima
-	for cubelin: CreatureInstance in equipe_cubelins:
-		cubelin.vida_atual = cubelin.vida_maxima_efetiva()
-		cubelin.energia_atual = cubelin.energia_maxima_efetiva()
+	for membro: CreatureInstance in equipe_cubelins:
+		membro.curar_tudo()
 
 
 func iniciar_quest(quest_id: String) -> void:

@@ -8,7 +8,7 @@ quest_id = "quest_06_primeira_captura"
 nome = "Tutorial de Captura"
 descricao = "Capture um Brotinho selvagem."
 tipo = "capturar"
-alvo_id = "brotinho"
+alvo_id = "budew"
 quantidade_alvo = 1
 recompensa_itens = {
 "pocao_cura": 2

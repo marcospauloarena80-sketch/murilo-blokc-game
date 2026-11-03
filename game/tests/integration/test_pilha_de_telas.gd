@@ -12,7 +12,7 @@ const NpcScene := preload("res://entities/npcs/npc.tscn")
 
 
 func before_each() -> void:
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrolim", 20)]
+	GameState.equipe_cubelins = [CreatureInstance.new("geodude", 20)]
 	GameState.deposito_cubelins = []
 	GameState.insignias_conquistadas = []
 	GameState.inventario_hotbar = InventoryModel.new(8)
@@ -160,7 +160,7 @@ func test_fechar_o_laboratorio_vindo_do_dialogo_volta_a_jogar() -> void:
 func test_vencer_o_coracao_dourado_abre_os_creditos_com_o_jogo_pausado() -> void:
 	## Pedrargo nível 30 (o Pedrolim ficou fraco demais no Ciclo 4b e o teste
 	## oscilava quando o guardião agia primeiro e o derrubava).
-	GameState.equipe_cubelins = [CreatureInstance.new("pedrargo", 30)]
+	GameState.equipe_cubelins = [CreatureInstance.new("graveler", 30)]
 	var batalha := BattleScreenScene.instantiate() as BattleScreen
 	add_child_autofree(batalha)
 	batalha.salvador = func() -> bool: return true

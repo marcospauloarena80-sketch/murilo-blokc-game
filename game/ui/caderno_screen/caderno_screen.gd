@@ -73,13 +73,36 @@ static func texto_detalhe(especie_id: String) -> String:
 	var def := CreatureRegistry.get_creature(especie_id)
 	if def == null or not GameState.especies_vistas.has(especie_id):
 		return "Ainda não visto."
-	var linhas: Array[String] = [def.nome, "Elemento: %s" % def.elemento, def.descricao]
-	if def.especie_evolucao != "":
-		var proxima := CreatureRegistry.get_creature(def.especie_evolucao)
-		var nome_proxima: String = proxima.nome if proxima != null else def.especie_evolucao
-		linhas.append("Evolui para %s no nível %d." % [nome_proxima, def.nivel_evolucao])
-	else:
+	var tipos: Array[String] = []
+	for tipo: String in def.tipos:
+		tipos.append(TabelaTipos.nome(tipo))
+	var linhas: Array[String] = [
+		"#%03d %s" % [def.numero_dex, def.nome], "Tipo: %s" % "/".join(tipos), def.descricao
+	]
+	var evolucoes: Array[String] = []
+	for evolucao: Dictionary in def.evolucoes:
+		var proxima := CreatureRegistry.get_creature(String(evolucao.get("para", "")))
+		if proxima != null:
+			evolucoes.append("%s (%s)" % [proxima.nome, texto_metodo(evolucao)])
+	if evolucoes.is_empty():
 		linhas.append("Não evolui mais.")
+	else:
+		linhas.append("Evolui para " + ", ".join(evolucoes) + ".")
 	if GameState.especies_capturadas.has(especie_id):
 		linhas.append("Capturado")
 	return "\n".join(PackedStringArray(linhas))
+
+
+static func texto_metodo(evolucao: Dictionary) -> String:
+	var valor: Variant = evolucao.get("valor", "")
+	match String(evolucao.get("metodo", "")):
+		"nivel", "especial":
+			return "nível %d" % int(valor)
+		"amizade":
+			return "amizade" + (" de " + String(valor) if String(valor) != "" else "")
+		"pedra":
+			var item := ItemRegistry.get_item(String(valor))
+			return item.nome if item != null else String(valor)
+		"troca":
+			return "troca" + (" segurando item" if String(valor) != "" else "")
+	return "?"

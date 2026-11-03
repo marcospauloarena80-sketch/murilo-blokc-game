@@ -37,7 +37,7 @@ func test_animal_entra_no_grupo_animal_e_nao_tem_faixa() -> void:
 
 func test_cubelin_continua_com_faixa_e_fora_do_grupo_animal() -> void:
 	var cubelin := CreatureScene.instantiate() as Creature
-	cubelin.configurar(CreatureRegistry.get_creature("brotinho"))
+	cubelin.configurar(CreatureRegistry.get_creature("budew"))
 	add_child_autofree(cubelin)
 	assert_false(cubelin.is_in_group("animal"))
 	assert_not_null(cubelin.get_node_or_null("MeshInstance3D/Faixa"))
