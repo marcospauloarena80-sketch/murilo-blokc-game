@@ -62,30 +62,61 @@ func _montar(tipo: String) -> void:
 	for bau: Dictionary in c["baus"]:
 		_baus[GameState.chave_posicao(posicao_do_bau(tipo, bau))] = {"tipo": tipo, "bau": bau}
 	var o := PlantaGinasio.origem(tipo)
-	var porta: Array = c["porta"]
-	var meio_porta := (float(porta[0]) + float(porta[1]) + 1.0) / 2.0
-	_criar_placa(
-		"Ginásio %s" % TabelaTipos.nome(tipo),
-		Vector3(
-			o.x + meio_porta,
-			_nivel_piso + 1 + int(c["altura_parede"]) + 1.0,
-			PlantaGinasio.z_mundo(tipo, 2.5)
-		),
-		96
-	)
-	for sala: Dictionary in c["salas"]:
+	if c.has("placas"):
+		for placa: Dictionary in c["placas"]:
+			var p: Array = placa["pos"]
+			_criar_placa(
+				String(placa["texto"]),
+				Vector3(
+					o.x + float(p[0]),
+					_nivel_piso + 1 + float(p[1]),
+					PlantaGinasio.z_mundo(tipo, p[2])
+				),
+				int(placa.get("tamanho", 64))
+			)
+	else:
+		var porta: Array = c["porta"]
+		var meio_porta := (float(porta[0]) + float(porta[1]) + 1.0) / 2.0
+		_criar_placa(
+			"Ginásio %s" % TabelaTipos.nome(tipo),
+			Vector3(
+				o.x + meio_porta,
+				_nivel_piso + 1 + int(c["altura_parede"]) + 1.0,
+				PlantaGinasio.z_mundo(tipo, 2.5)
+			),
+			96
+		)
+	for ambiente: Dictionary in c.get("ambientes", []):
+		if not ambiente.has("placa"):
+			continue
+		var p: Array = ambiente["placa"]
+		_criar_placa(
+			String(ambiente["nome"]),
+			Vector3(
+				o.x + float(p[0]) + 0.5,
+				_nivel_piso + 1 + ALTURA_PLACA_SALA,
+				PlantaGinasio.z_mundo(tipo, float(p[1]) + 0.5)
+			),
+			48
+		)
+	for sala: Dictionary in c.get("salas", []):
 		if not sala.has("nome") or String(sala["tipo"]).begins_with("patio"):
 			continue
 		var z0 := int((sala["z"] as Array)[0])
 		_criar_placa(
 			String(sala["nome"]),
 			Vector3(
-				o.x + meio_porta,
+				o.x + meio_da_porta(c),
 				_nivel_piso + 1 + ALTURA_PLACA_SALA,
 				PlantaGinasio.z_mundo(tipo, z0 + 0.5)
 			),
 			48
 		)
+
+
+static func meio_da_porta(c: Dictionary) -> float:
+	var porta: Array = c["porta"]
+	return (float(porta[0]) + float(porta[1]) + 1.0) / 2.0
 
 
 func _criar_npc(tipo: String, cfg: Dictionary) -> void:
@@ -238,14 +269,16 @@ func _resgatar_jogador_preso() -> void:
 	var tipo := PlantaGinasio.tipo_em(x, z)
 	if tipo == "" or jogador.global_position.y < _nivel_piso:
 		return
-	var z_rel := PlantaGinasio.coluna_relativa(tipo, x, z).y
+	var coluna := PlantaGinasio.coluna_relativa(tipo, x, z)
+	var abertos: Array = []
 	for portao: Dictionary in PlantaGinasio.portoes(tipo):
-		if z_rel > int(portao["z"]) and not portao_aberto(tipo, String(portao["abre"])):
-			jogador.global_position = posicao_de_entrada(tipo)
-			EventBus.aviso.emit(
-				"Você voltou para a entrada do Ginásio %s." % TabelaTipos.nome(tipo)
-			)
+		if portao_aberto(tipo, String(portao["abre"])):
+			abertos.append(portao["abre"])
+	for p: Vector3i in PlantaGinasio.alcancaveis(tipo, abertos):
+		if p.x == coluna.x and p.z == coluna.y:
 			return
+	jogador.global_position = posicao_de_entrada(tipo)
+	EventBus.aviso.emit("Você voltou para a entrada do Ginásio %s." % TabelaTipos.nome(tipo))
 
 
 ## Centro do pátio, em frente à porta (posição do corpo do jogador).

@@ -100,6 +100,34 @@ func _desenhar(nome: String, semente: int) -> Image:
 			_porta(img, rng, false)
 		"porta_cima":
 			_porta(img, rng, true)
+		"tijolo_pedra":
+			_tijolos(
+				img, rng, _paleta(["9a9ca4", "aeb0b8", "c4c6cc", "7c7e86"]), Color.html("5f6168")
+			)
+		"pedra_clara":
+			_pedra_lisa(img, rng, _paleta(["ddd5c4", "e8e1d2", "f4efe4", "c9bfac"]))
+		"pedra_escura":
+			_tijolos(
+				img, rng, _paleta(["34353c", "3e4048", "4c4e58", "26272c"]), Color.html("18181c")
+			)
+		"la_vermelha":
+			_la(img, rng, _paleta(["b51f24", "c8282d", "dc3c3f", "8e171b"]))
+		"la_branca":
+			_la(img, rng, _paleta(["e4e4e0", "eeeeea", "fafaf7", "d2d2cc"]))
+		"la_preta":
+			_la(img, rng, _paleta(["1c1c21", "24242a", "303038", "141418"]))
+		"luminaria":
+			_luminaria(img, rng)
+		"tabuas_escuras":
+			_tabuas_cor(
+				img, rng, _paleta(["4e3420", "5c3e26", "6e4c30", "3e2818"]), Color.html("26180c")
+			)
+		"prateleira":
+			_prateleira(img, rng)
+		"armario":
+			_armario(img, rng)
+		"tela":
+			_tela(img, rng)
 	return img
 
 
@@ -561,3 +589,139 @@ func _porta(img: Image, rng: RandomNumberGenerator, parte_de_cima: bool) -> void
 		for y: int in range(14, 19):
 			for x: int in range(23, 28):
 				img.set_pixel(x, y, Color.html("e8c24a") if y < 17 else Color.html("b8901f"))
+
+
+# --- Missão 4: acabamento do Ginásio Normal ----------------------------------
+
+
+func _tijolos(img: Image, rng: RandomNumberGenerator, paleta: Array[Color], junta: Color) -> void:
+	## Fiadas de 8 px; meio tijolo de deslocamento a cada fiada, emenda nas bordas.
+	_pintar_ruido(img, rng, paleta)
+	for y: int in range(L):
+		var fiada: int = y / 8
+		for x: int in range(L):
+			var desloc: int = 8 if fiada % 2 else 0
+			if y % 8 == 7 or posmod(x + desloc, 16) == 15:
+				img.set_pixel(x, y, junta)
+			elif y % 8 == 0 or posmod(x + desloc, 16) == 0:
+				img.set_pixel(x, y, paleta[2])
+
+
+func _pedra_lisa(img: Image, rng: RandomNumberGenerator, paleta: Array[Color]) -> void:
+	## Bloco polido: miolo quase liso e moldura em relevo.
+	var n := _fbm(rng)
+	for y: int in range(L):
+		for x: int in range(L):
+			var v: float = n[y * L + x] * 0.35 + 0.45 + rng.randf_range(-0.04, 0.04)
+			var cor: Color = _tom(paleta, clampf(v, 0.0, 0.999))
+			var borda: int = mini(mini(x, L - 1 - x), mini(y, L - 1 - y))
+			if borda == 0:
+				cor = paleta[3]
+			elif borda == 1:
+				cor = paleta[2] if x < L / 2 or y < L / 2 else paleta[0]
+			img.set_pixel(x, y, cor)
+
+
+func _la(img: Image, rng: RandomNumberGenerator, paleta: Array[Color]) -> void:
+	## Tecido: ruído fino com trama diagonal suave.
+	_pintar_ruido(img, rng, paleta)
+	for y: int in range(L):
+		for x: int in range(L):
+			if posmod(x + y * 2, 6) == 0:
+				img.set_pixel(x, y, img.get_pixel(x, y).darkened(0.08))
+			elif posmod(x * 2 - y, 7) == 0:
+				img.set_pixel(x, y, img.get_pixel(x, y).lightened(0.06))
+
+
+func _luminaria(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Lanterna de ferro com vidro aceso (o shader soma o brilho próprio).
+	var centro := Vector2(15.5, 15.5)
+	for y: int in range(L):
+		for x: int in range(L):
+			var borda: int = mini(mini(x, L - 1 - x), mini(y, L - 1 - y))
+			if borda < 3:
+				img.set_pixel(x, y, Color.html("2a2622") if borda != 1 else Color.html("4a4238"))
+			elif x == 15 or x == 16 or y == 10 or y == 21:
+				img.set_pixel(x, y, Color.html("3a332b"))
+			else:
+				var t: float = clampf(Vector2(x, y).distance_to(centro) / 14.0, 0.0, 1.0)
+				img.set_pixel(x, y, Color.html("fff8d0").lerp(Color.html("ffb040"), t))
+
+
+func _tabuas_cor(
+	img: Image, rng: RandomNumberGenerator, madeira: Array[Color], junta: Color
+) -> void:
+	var n := _ruido(rng, 16)
+	for y: int in range(L):
+		for x: int in range(L):
+			var v: float = n[(y / 2) * L + x]
+			var cor: Color = madeira[2] if v > 0.66 else (madeira[1] if v > 0.4 else madeira[0])
+			if y % 8 == 7:
+				cor = junta
+			elif y % 8 == 0:
+				cor = madeira[2]
+			img.set_pixel(x, y, cor)
+
+
+func _prateleira(img: Image, rng: RandomNumberGenerator) -> void:
+	## Duas prateleiras de madeira escura com bolas e poções da loja.
+	_tabuas_cor(img, rng, _paleta(["4e3420", "5c3e26", "6e4c30", "3e2818"]), Color.html("26180c"))
+	for y: int in range(L):
+		for x: int in range(L):
+			var fundo: bool = x > 1 and x < L - 2 and (y % 16) > 1 and (y % 16) < 13
+			if fundo:
+				img.set_pixel(x, y, Color.html("2a1a0e"))
+	var produtos: Array[Color] = [
+		Color.html("d93636"), Color.html("3a7bd5"), Color.html("8b4fd1"), Color.html("4fbf5a")
+	]
+	for fileira: int in range(2):
+		var base: int = fileira * 16 + 12
+		for i: int in range(5):
+			var cx: int = 4 + i * 6
+			var cor: Color = produtos[rng.randi_range(0, produtos.size() - 1)]
+			for dy: int in range(0, 6):
+				for dx: int in range(-2, 2):
+					var px: int = cx + dx
+					var py: int = base - dy
+					var bola: bool = Vector2(dx + 0.5, dy - 2.5).length() < 2.8
+					if not bola:
+						continue
+					var c: Color = cor if dy > 2 else Color.html("f4f4f0")
+					if dy == 2 or dy == 3 and dx == -2:
+						c = Color.html("1a1a1a")
+					img.set_pixel(px, py, c)
+
+
+func _armario(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Porta de armário vermelha com frestas e puxador.
+	for y: int in range(L):
+		for x: int in range(L):
+			var cor := Color.html("b8262b")
+			if x < 2 or x > L - 3 or y < 2 or y > L - 3:
+				cor = Color.html("2a2a2e")
+			elif x == 15 or x == 16:
+				cor = Color.html("6e1418")
+			elif y >= 5 and y <= 10 and y % 2 == 1:
+				cor = Color.html("6e1418")
+			elif y == 2 or x == 2 or x == 17:
+				cor = Color.html("d84a4e")
+			img.set_pixel(x, y, cor)
+	for y: int in range(14, 20):
+		img.set_pixel(12, y, Color.html("e6e6e6"))
+		img.set_pixel(19, y, Color.html("e6e6e6"))
+
+
+func _tela(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Monitor do Centro Pokémon: moldura escura e tela azul acesa.
+	for y: int in range(L):
+		for x: int in range(L):
+			var borda: int = mini(mini(x, L - 1 - x), mini(y, L - 1 - y))
+			var cor: Color
+			if borda < 2:
+				cor = Color.html("1c1c22")
+			else:
+				var t: float = float(y) / L
+				cor = Color.html("8fd4ff").lerp(Color.html("2a6fd6"), t)
+				if (x + y) % 9 == 0:
+					cor = cor.lightened(0.25)
+			img.set_pixel(x, y, cor)

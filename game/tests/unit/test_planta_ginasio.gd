@@ -73,12 +73,25 @@ func _alcancaveis(tipo: String, mapa: Dictionary) -> Dictionary:
 	return visitados
 
 
-func _perto_de_algum(alcancaveis: Dictionary, alvo: Vector3) -> bool:
+## Alcance de interação de algum ponto pisável, com linha de visão livre
+## (a mira do jogo é um raio: não atravessa parede nem vidro).
+func _perto_de_algum(alcancaveis: Dictionary, alvo: Vector3, mapa: Dictionary) -> bool:
 	for p: Vector3i in alcancaveis:
 		var olho := Vector3(p.x + 0.5, p.y + 2.6, p.z + 0.5)
-		if olho.distance_to(alvo) <= ALCANCE - 1.0:
+		if olho.distance_to(alvo) <= ALCANCE - 1.0 and _ve(mapa, olho, alvo):
 			return true
 	return false
+
+
+func _ve(mapa: Dictionary, olho: Vector3, alvo: Vector3) -> bool:
+	var celula_alvo := Vector3i(floori(alvo.x), floori(alvo.y), floori(alvo.z))
+	var passos := ceili(olho.distance_to(alvo) / 0.1)
+	for k in range(1, passos):
+		var q := olho.lerp(alvo, float(k) / passos)
+		var c := Vector3i(floori(q.x), floori(q.y), floori(q.z))
+		if c != celula_alvo and _bloqueia(mapa, c.x, c.y, c.z):
+			return false
+	return true
 
 
 func test_os_dois_ginasios_sao_fisicos() -> void:
@@ -121,71 +134,126 @@ func test_baus_no_lugar_certo() -> void:
 
 func test_entrada_leva_a_todos_os_npcs_e_baus_com_portoes_abertos() -> void:
 	for tipo: String in PlantaGinasio.FISICOS:
-		var alcancaveis := _alcancaveis(tipo, _com_portoes(tipo, false))
+		var mapa := _com_portoes(tipo, false)
+		var alcancaveis := _alcancaveis(tipo, mapa)
 		for cfg: Dictionary in PlantaGinasio.config(tipo)["npcs"]:
 			var pos: Array = cfg["pos"]
 			var alvo := Vector3(
 				int(pos[0]) + 0.5, int(cfg.get("altura", 0)) + 2.0, int(pos[1]) + 0.5
 			)
-			assert_true(_perto_de_algum(alcancaveis, alvo), "%s alcançável" % cfg["id"])
+			assert_true(_perto_de_algum(alcancaveis, alvo, mapa), "%s alcançável" % cfg["id"])
 		for bau: Dictionary in PlantaGinasio.config(tipo)["baus"]:
 			var pos: Array = bau["pos"]
 			var alvo := Vector3(
 				int(pos[0]) + 0.5, 1 + int(bau.get("altura", 0)) + 0.5, int(pos[1]) + 0.5
 			)
-			assert_true(_perto_de_algum(alcancaveis, alvo), "baú %s alcançável" % bau["id"])
+			assert_true(_perto_de_algum(alcancaveis, alvo, mapa), "baú %s alcançável" % bau["id"])
+
+
+func _com_abertos(tipo: String, abertos: Array) -> Dictionary:
+	var mapa: Dictionary = (_mapas[tipo] as Dictionary).duplicate()
+	for portao: Dictionary in PlantaGinasio.portoes(tipo):
+		for celula: Vector3i in portao["celulas"]:
+			if abertos.has(portao["abre"]):
+				mapa.erase(celula)
+			else:
+				mapa[celula] = PlantaGinasio.id_portao(tipo)
+	return mapa
+
+
+func _npc_da_arena(tipo: String, arena_id: String) -> Dictionary:
+	for cfg: Dictionary in PlantaGinasio.config(tipo)["npcs"]:
+		if String(cfg.get("arena", "")) == arena_id:
+			return cfg
+	return {}
+
+
+func _alcanca_npc(alcancaveis: Dictionary, cfg: Dictionary, mapa: Dictionary) -> bool:
+	var pos: Array = cfg["pos"]
+	var alvo := Vector3(int(pos[0]) + 0.5, int(cfg.get("altura", 0)) + 2.0, int(pos[1]) + 0.5)
+	return _perto_de_algum(alcancaveis, alvo, mapa)
 
 
 func test_portao_fechado_segura_o_jogador_na_sala() -> void:
-	## Com os portões fechados ninguém passa do primeiro: o líder fica fora do
-	## alcance mesmo sem quebrar nada.
+	## Com os portões fechados (e o prédio aberto) só o primeiro treinador fica
+	## ao alcance: os outros e o líder não, mesmo sem quebrar nada.
 	for tipo: String in PlantaGinasio.FISICOS:
 		var portoes := PlantaGinasio.portoes(tipo)
 		assert_false(portoes.is_empty(), "%s tem portões" % tipo)
-		var primeiro := int(portoes[0]["z"])
-		var alcancaveis := _alcancaveis(tipo, _com_portoes(tipo, true))
-		var passou := false
-		for p: Vector3i in alcancaveis:
-			if p.z > primeiro:
-				passou = true
-		assert_false(passou, "%s: ninguém passa do portão z=%d" % [tipo, primeiro])
+		var mapa := _com_abertos(tipo, [GinasioFisico.ABRE_GINASIO])
+		var alcancaveis := _alcancaveis(tipo, mapa)
+		var lider := _npc_da_arena(tipo, "ginasio_%s" % tipo)
+		assert_false(lider.is_empty(), "%s tem líder" % tipo)
+		assert_false(_alcanca_npc(alcancaveis, lider, mapa), "%s: líder fora do alcance" % tipo)
+		var treinadores: Array[String] = []
+		for portao: Dictionary in portoes:
+			if portao["abre"] != GinasioFisico.ABRE_GINASIO:
+				treinadores.append(String(portao["abre"]))
+		assert_true(_alcanca_npc(alcancaveis, _npc_da_arena(tipo, treinadores[0]), mapa))
+		for arena_id: String in treinadores.slice(1):
+			var cfg := _npc_da_arena(tipo, arena_id)
+			assert_false(_alcanca_npc(alcancaveis, cfg, mapa), "%s: %s fechado" % [tipo, cfg["id"]])
 
 
 func test_cada_treinador_fica_antes_do_portao_que_abre() -> void:
-	## O portão que a vitória de X abre fica depois de X (senão travaria).
+	## Abrindo os portões um a um, na ordem: o treinador que abre o próximo
+	## portão fica ao alcance e o seguinte (ou o líder) ainda não.
 	for tipo: String in PlantaGinasio.FISICOS:
-		var z_do_npc: Dictionary = {}
-		for cfg: Dictionary in PlantaGinasio.config(tipo)["npcs"]:
-			if cfg.has("arena"):
-				z_do_npc[String(cfg["arena"])] = int(cfg["pos"][1])
+		var abertos: Array = [GinasioFisico.ABRE_GINASIO]
+		var ordem: Array[String] = []
 		for portao: Dictionary in PlantaGinasio.portoes(tipo):
-			var abre := String(portao["abre"])
-			if abre == GinasioFisico.ABRE_GINASIO:
-				continue
-			assert_true(z_do_npc.has(abre), "%s: treinador %s existe" % [tipo, abre])
-			assert_lt(int(z_do_npc.get(abre, 999)), int(portao["z"]), abre)
+			if portao["abre"] != GinasioFisico.ABRE_GINASIO:
+				ordem.append(String(portao["abre"]))
+		ordem.append("ginasio_%s" % tipo)
+		for i in range(ordem.size()):
+			var mapa := _com_abertos(tipo, abertos)
+			var alcancaveis := _alcancaveis(tipo, mapa)
+			var atual := _npc_da_arena(tipo, ordem[i])
+			assert_false(atual.is_empty(), "%s: treinador de %s existe" % [tipo, ordem[i]])
+			assert_true(
+				_alcanca_npc(alcancaveis, atual, mapa), "%s: %s alcançável" % [tipo, ordem[i]]
+			)
+			if i + 1 < ordem.size():
+				var proximo := _npc_da_arena(tipo, ordem[i + 1])
+				assert_false(
+					_alcanca_npc(alcancaveis, proximo, mapa),
+					"%s: %s ainda fechado" % [tipo, ordem[i + 1]]
+				)
+			abertos.append(ordem[i])
 
 
 func test_teto_fecha_as_salas_por_cima() -> void:
-	## Sem buraco no teto: entrar pulando de uma torre por fora não funciona.
+	## Sem buraco no teto: todo lugar que só se alcança passando por portão tem
+	## bloco por cima — entrar pulando de uma torre construída por fora não dá.
 	for tipo: String in PlantaGinasio.FISICOS:
-		var c := PlantaGinasio.config(tipo)
 		var mapa: Dictionary = _mapas[tipo]
-		var y := int(c["altura_parede"]) + 1
+		var todos: Array = [GinasioFisico.ABRE_GINASIO]
+		for portao: Dictionary in PlantaGinasio.portoes(tipo):
+			todos.append(portao["abre"])
+		var livre := _alcancaveis(tipo, _com_abertos(tipo, []))
 		var abertos := 0
-		for z in range(5, int(c["profundidade"]) - 1):
-			for x in range(int(c["largura"])):
-				if not _bloqueia(mapa, x, y, z):
-					abertos += 1
+		for p: Vector3i in _alcancaveis(tipo, _com_abertos(tipo, todos)):
+			if livre.has(p):
+				continue
+			var coberto := false
+			for y in range(p.y + 3, 40):
+				if _bloqueia(mapa, p.x, y, p.z):
+					coberto = true
+					break
+			if not coberto:
+				abertos += 1
 		assert_eq(abertos, 0, "%s: teto inteiro" % tipo)
 
 
 func test_ginasio_pedra_nao_e_copia_do_normal() -> void:
 	var normal := PlantaGinasio.config("normal")
 	var pedra := PlantaGinasio.config("rock")
-	assert_ne(normal["paleta"]["parede"], pedra["paleta"]["parede"])
+	var parede_normal: int = (normal["paleta"] as Dictionary).get(
+		"parede", GinasioMonumental.TIJOLO
+	)
+	assert_ne(parede_normal, int(pedra["paleta"]["parede"]))
 	var salas_normal: Array[String] = []
-	for sala: Dictionary in normal["salas"]:
+	for sala: Dictionary in normal.get("salas", []) + normal.get("ambientes", []):
 		salas_normal.append(String(sala["tipo"]))
 	var novas := 0
 	for sala: Dictionary in pedra["salas"]:

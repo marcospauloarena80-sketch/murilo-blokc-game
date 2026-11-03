@@ -49,6 +49,18 @@ static var _blocos: Dictionary = {
 	28: preload("res://data/blocks/porta_aberta.tres"),
 	29: preload("res://data/blocks/porta_topo.tres"),
 	30: preload("res://data/blocks/cerca.tres"),
+	## Missão 4 (ADR-045): blocos de acabamento do Ginásio Normal, sem item.
+	31: preload("res://data/blocks/tijolo_pedra.tres"),
+	32: preload("res://data/blocks/pedra_clara.tres"),
+	33: preload("res://data/blocks/pedra_escura.tres"),
+	34: preload("res://data/blocks/bloco_vermelho.tres"),
+	35: preload("res://data/blocks/bloco_branco.tres"),
+	36: preload("res://data/blocks/bloco_preto.tres"),
+	37: preload("res://data/blocks/lanterna.tres"),
+	38: preload("res://data/blocks/madeira_escura.tres"),
+	39: preload("res://data/blocks/prateleira.tres"),
+	40: preload("res://data/blocks/armario.tres"),
+	41: preload("res://data/blocks/tela.tres"),
 }
 
 static var _tabela_solidos: PackedByteArray = PackedByteArray()

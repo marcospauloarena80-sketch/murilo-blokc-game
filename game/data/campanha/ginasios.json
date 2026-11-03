@@ -15,7 +15,7 @@
 	"grass": {"lider": "Bianca", "equipe": ["floette", "florges", "audino", "lurantis", "roserade", "venusaur"], "pendencias": ["Fomantis ou evolução: usado Lurantis até confirmação"]},
 	"flying": {"lider": "Sofia", "equipe": ["dragonite", "corviknight", "noivern", "staraptor", "salamence", "talonflame"]},
 	"rock": {
-		"lider": "Rafael",
+		"lider": "Romeu",
 		"equipe": ["rockruff", "onix", "geodude", "larvitar", "rhyhorn", "aron"],
 		"intermediarios": [
 			{"id": "rock_mineira", "nome": "Mineira", "nivel_relativo": true, "equipe": [["geodude", -3], ["shieldon", -2]], "moedas": 150, "itens": {"poke_bola": 3}},

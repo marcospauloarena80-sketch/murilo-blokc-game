@@ -19,9 +19,13 @@ func _chunks_do_bioma(bioma: String) -> Array[Vector2i]:
 	return coords
 
 
-func _tem_bloco(chunk: ChunkData, id: int) -> bool:
+## Procura o bloco no terreno natural do chunk. Colunas do prédio de ginásio
+## ficam de fora: os chafarizes do Ginásio Normal (ADR-045) são construção.
+func _tem_bloco(chunk: ChunkData, id: int, coord := Vector2i(-1, -1)) -> bool:
 	for x in range(16):
 		for z in range(16):
+			if coord.x >= 0 and PlantaGinasio.dentro_de_algum(coord.x * 16 + x, coord.y * 16 + z):
+				continue
 			for y in range(64):
 				if chunk.get_block(x, y, z) == id:
 					return true
@@ -94,7 +98,7 @@ func test_deserto_de_ambar_fica_seco() -> void:
 	assert_gt(chunks.size(), 0)
 	for coord: Vector2i in chunks:
 		var chunk := gerador.gerar_chunk(coord.x, coord.y)
-		assert_false(_tem_bloco(chunk, BlockRegistry.AGUA_ID), "deserto não deve ter água")
+		assert_false(_tem_bloco(chunk, BlockRegistry.AGUA_ID, coord), "deserto não deve ter água")
 
 
 func test_vilarejo_fica_seco_em_qualquer_semente() -> void:

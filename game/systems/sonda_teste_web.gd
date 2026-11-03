@@ -28,6 +28,10 @@ var _cb_matar: JavaScriptObject
 var _cb_audio: JavaScriptObject
 ## Frente 8A (crescimento)
 var _cb_crescimento: JavaScriptObject
+## Missão 4: câmera livre para as capturas das vistas do ginásio.
+var _cb_camera: JavaScriptObject
+var _camera_sonda: Camera3D
+var _cb_clicar: JavaScriptObject
 var _janela: JavaScriptObject
 ## Missão 3: tempos dos últimos quadros, para média e pior quadro (travadas).
 var _quadros_ms: PackedFloat32Array = PackedFloat32Array()
@@ -72,6 +76,11 @@ func _ready() -> void:
 	## Frente 8A (crescimento)
 	_cb_crescimento = JavaScriptBridge.create_callback(_acelerar_crescimento)
 	_janela.muriloAcelerarCrescimento = _cb_crescimento
+	## Missão 4 (câmera livre)
+	_cb_camera = JavaScriptBridge.create_callback(_camera)
+	_janela.muriloCamera = _cb_camera
+	_cb_clicar = JavaScriptBridge.create_callback(_clicar)
+	_janela.muriloClicar = _cb_clicar
 
 
 func _process(delta: float) -> void:
@@ -102,6 +111,8 @@ func _estado(_args: Array) -> void:
 			func(m: CreatureInstance) -> String: return "%s nv%d" % [m.especie_id, m.nivel]
 		),
 		"vistas": GameState.especies_vistas.size(),
+		## Missão 4: vida da equipe, para conferir a cura do Centro Pokémon.
+		"vida_equipe": GameState.equipe_cubelins.map(_vida_de),
 	}
 	var sob_mouse := get_viewport().gui_get_hovered_control()
 	dados["sob_mouse"] = str(sob_mouse.get_path()) if sob_mouse != null else "nada"
@@ -311,6 +322,15 @@ func _medir(_args: Array) -> void:
 			pior = maxf(pior, ms)
 		dados["quadro_medio_ms"] = snappedf(soma / _quadros_ms.size(), 0.01)
 		dados["quadro_pior_ms"] = snappedf(pior, 0.01)
+		## Missão 4: p95 e quadros acima de 50 ms na mesma janela.
+		var ordenados := _quadros_ms.duplicate()
+		ordenados.sort()
+		dados["quadro_p95_ms"] = snappedf(ordenados[int(ordenados.size() * 0.95)], 0.01)
+		var lentos := 0
+		for ms: float in _quadros_ms:
+			if ms > 50.0:
+				lentos += 1
+		dados["quadros_acima_50ms"] = lentos
 	var cm := get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
 	var jogador := _jogador()
 	if cm != null:
@@ -415,3 +435,50 @@ func _dar_cubelin(args: Array) -> void:
 	## Só pra teste: entrega um Cubelin (muriloDarCubelin("charmander", 4)).
 	if args.size() >= 2:
 		GameState.adicionar_cubelin(CreatureInstance.new(str(args[0]), int(args[1])))
+
+
+func _camera(args: Array) -> void:
+	## Só pra teste (Missão 4): câmera livre em (x, y, z) olhando para (ax, ay, az),
+	## para capturar as vistas do ginásio. Sem argumentos, volta à câmera do jogador.
+	if args.size() < 6:
+		if _camera_sonda != null:
+			_camera_sonda.queue_free()
+			_camera_sonda = null
+		var jogador := _jogador()
+		if jogador != null:
+			(jogador.get_node("CameraPivot/SpringArm3D/Camera3D") as Camera3D).make_current()
+		return
+	if _camera_sonda == null:
+		_camera_sonda = Camera3D.new()
+		_camera_sonda.far = 400.0
+		get_tree().current_scene.add_child(_camera_sonda)
+	_camera_sonda.global_position = Vector3(float(args[0]), float(args[1]), float(args[2]))
+	var alvo := Vector3(float(args[3]), float(args[4]), float(args[5]))
+	var cima := (
+		Vector3.FORWARD if absf(alvo.x - args[0]) + absf(alvo.z - args[2]) < 0.01 else Vector3.UP
+	)
+	_camera_sonda.look_at(alvo, cima)
+	_camera_sonda.make_current()
+
+
+func _clicar(args: Array) -> void:
+	## Só pra teste (Missão 4): aperta o botão visível cujo texto contém args[0]
+	## (o mesmo sinal do clique). window.muriloUltimosBotoes lista os visíveis.
+	var visiveis: Array[String] = []
+	var apertou := ""
+	var pilha: Array[Node] = [get_tree().root]
+	while not pilha.is_empty():
+		var no: Node = pilha.pop_back()
+		pilha.append_array(no.get_children())
+		var botao := no as Button
+		if botao == null or not botao.is_visible_in_tree() or botao.disabled:
+			continue
+		visiveis.append(botao.text)
+		if apertou == "" and args.size() >= 1 and botao.text.contains(str(args[0])):
+			apertou = botao.text
+			botao.pressed.emit()
+	_janela.muriloUltimosBotoes = JSON.stringify({"apertou": apertou, "visiveis": visiveis})
+
+
+func _vida_de(m: CreatureInstance) -> String:
+	return "%d/%d" % [m.vida_atual, m.vida_maxima_efetiva()]

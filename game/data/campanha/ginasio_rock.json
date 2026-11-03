@@ -1,5 +1,5 @@
 {
-	"_leia": "Planta do Ginásio Pedra (ADR-044), segundo ginásio físico: prova de que um ginásio novo é um JSON novo. Mesmo formato de ginasio_normal.json. Fica ao norte do vilarejo; espelhar_z vira a frente (z 0 relativo) para o lado do vilarejo. Nomes 'Mineira' e 'Alpinista' são funções, não personagens: aguardam nomes do dono.",
+	"_leia": "Planta do Ginásio Pedra (ADR-044; líder Romeu desde a Missão 4, ADR-045), segundo ginásio físico: prova de que um ginásio novo é um JSON novo. Mesmo formato de ginasio_normal.json. Fica ao norte do vilarejo; espelhar_z vira a frente (z 0 relativo) para o lado do vilarejo. Nomes 'Mineira' e 'Alpinista' são funções, não personagens: aguardam nomes do dono.",
 	"tipo": "rock",
 	"origem": [51, 6],
 	"largura": 27,
@@ -39,7 +39,7 @@
 		{"tipo": "divisoria", "z": [17, 17]},
 		{"tipo": "escalada", "z": [18, 24], "nome": "Paredão"},
 		{"tipo": "divisoria", "z": [25, 25]},
-		{"tipo": "arena", "z": [26, 34], "nome": "Arena do Rafael", "estilo": "rochas"},
+		{"tipo": "arena", "z": [26, 34], "nome": "Arena do Romeu", "estilo": "rochas"},
 		{"tipo": "fundo", "z": [35, 35]}
 	],
 	"portoes": [
@@ -53,7 +53,7 @@
 			"cores": ["#c68642", "#2b1a10", "#c9a27a", "#5a4632"],
 			"falas": [
 				"Bem-vindo ao Ginásio Pedra! Aqui se vence com firmeza e paciência.",
-				"Para chegar à arena do Rafael, vença a Mineira na gruta e a Alpinista no alto do paredão, nessa ordem.",
+				"Para chegar à arena do Romeu, vença a Mineira na gruta e a Alpinista no alto do paredão, nessa ordem.",
 				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
 			],
 			"falas_ginasio_fechado": [
@@ -87,13 +87,13 @@
 				"Subiu bem! Aqui em cima quem escorrega perde.",
 				"Vamos ver se sua equipe aguenta a altura."
 			],
-			"falas_vencido": ["O portão da arena está aberto. O Rafael já sabe que você chegou."]
+			"falas_vencido": ["O portão da arena está aberto. O Romeu já sabe que você chegou."]
 		},
 		{
-			"id": "rock_lider", "nome": "Líder Rafael", "pos": [13, 33], "arena": "ginasio_rock",
+			"id": "rock_lider", "nome": "Líder Romeu", "pos": [13, 33], "arena": "ginasio_rock",
 			"cores": ["#e0ac69", "#1b1b1b", "#8a6a4a", "#3a3026"],
 			"falas": [
-				"Eu sou o Rafael, líder do Ginásio Pedra.",
+				"Eu sou o Romeu, líder do Ginásio Pedra.",
 				"Pokémon de Pedra aguentam muito. Mostre que sua equipe é mais firme."
 			],
 			"falas_bloqueado": [

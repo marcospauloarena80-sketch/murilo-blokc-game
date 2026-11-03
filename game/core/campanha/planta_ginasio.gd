@@ -1,7 +1,9 @@
 class_name PlantaGinasio
 extends RefCounted
 ## Construção física de um ginásio a partir de data/campanha/ginasio_<tipo>.json
-## (ADR-043). Puro e determinístico, no mesmo formato do Vilarejo: lista de
+## (ADR-043). Plantas com "ambientes" (ADR-045) são construídas por
+## GinasioMonumental; as com "salas" usam os geradores abaixo. Puro e
+## determinístico, no mesmo formato do Vilarejo: lista de
 ## {"pos": Vector3i relativo (y 0 = piso), "id": bloco}. Cada sala da planta
 ## usa um gerador daqui (patio, patio_rochoso, fachada, fachada_arco,
 ## recepcao, divisoria, jardim, corredor, obstaculos, antessala, caverna,
@@ -108,15 +110,22 @@ static func no_mundo(tipo: String, rel: Array, altura: int, nivel_piso: int) -> 
 
 
 ## Células (relativas) do portão de cada passagem: [{"abre": cond, "celulas": []}].
+## Formato antigo: "z" e a largura da "porta"; formato "ambientes" (ADR-045):
+## "x" e "z" como intervalos, para portões em paredes nos dois sentidos.
 static func portoes(tipo: String) -> Array[Dictionary]:
 	var c := config(tipo)
 	var lista: Array[Dictionary] = []
 	for portao: Dictionary in c.get("portoes", []):
+		var xs: Array = portao.get("x", c["porta"])
+		var zs: Variant = portao["z"]
+		var z0 := int(zs[0]) if zs is Array else int(zs)
+		var z1 := int(zs[1]) if zs is Array else int(zs)
 		var celulas: Array[Vector3i] = []
-		for x in range(int(c["porta"][0]), int(c["porta"][1]) + 1):
-			for y in range(1, ALTURA_PORTAO + 1):
-				celulas.append(Vector3i(x, y, int(portao["z"])))
-		lista.append({"abre": String(portao["abre"]), "z": int(portao["z"]), "celulas": celulas})
+		for x in range(int(xs[0]), int(xs[1]) + 1):
+			for z in range(z0, z1 + 1):
+				for y in range(1, ALTURA_PORTAO + 1):
+					celulas.append(Vector3i(x, y, z))
+		lista.append({"abre": String(portao["abre"]), "z": z0, "celulas": celulas})
 	return lista
 
 
@@ -133,11 +142,14 @@ static func blocos(tipo: String) -> Array[Dictionary]:
 		_cache_blocos[tipo] = lista
 		return lista
 	var mapa: Dictionary = {}  ## Vector3i -> id (o último gerador vence)
-	for sala: Dictionary in c.get("salas", []):
-		_gerar_sala(c, sala, mapa)
-	_paredes_laterais(c, mapa)
-	if bool(c.get("coberto", false)):
-		_cobrir(c, mapa)
+	if c.has("ambientes"):
+		GinasioMonumental.gerar(c, mapa)
+	else:
+		for sala: Dictionary in c.get("salas", []):
+			_gerar_sala(c, sala, mapa)
+		_paredes_laterais(c, mapa)
+		if bool(c.get("coberto", false)):
+			_cobrir(c, mapa)
 	for portao: Dictionary in portoes(String(c.get("tipo", ""))):
 		for celula: Vector3i in portao["celulas"]:
 			mapa[celula] = int((c["paleta"] as Dictionary).get("portao", PORTAO_PADRAO))
@@ -173,6 +185,58 @@ static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
 			por_chunk[c].append({"pos": mundo, "id": bloco["id"]})
 		_cache_por_chunk[tipo] = por_chunk
 	return _cache_por_chunk[tipo].get(coord, [])
+
+
+## Posições (x, y do bloco pisado, z) alcançáveis a pé a partir da frente da
+## porta, com os portões de "abertos" (condições) livres e os outros fechados:
+## pulo de 1 bloco com espaço para a cabeça, queda livre, 2 de altura livre e
+## cerca não se pisa. Serve para saber se o jogador ficou preso (ADR-045).
+static func alcancaveis(tipo: String, abertos: Array) -> Dictionary:
+	var mapa: Dictionary = {}
+	for bloco: Dictionary in blocos(tipo):
+		mapa[bloco["pos"]] = bloco["id"]
+	for portao: Dictionary in portoes(tipo):
+		for celula: Vector3i in portao["celulas"]:
+			if abertos.has(portao["abre"]):
+				mapa.erase(celula)
+			else:
+				mapa[celula] = id_portao(tipo)
+	var porta: Array = config(tipo)["porta"]
+	var inicio := Vector3i(int(porta[0]), 0, 0)
+	var t := tamanho(tipo)
+	var visitados := {inicio: true}
+	var fila: Array[Vector3i] = [inicio]
+	while not fila.is_empty():
+		var p: Vector3i = fila.pop_front()
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var nx := p.x + d.x
+			var nz := p.z + d.y
+			if nx < 0 or nz < 0 or nx >= t.x or nz >= t.y:
+				continue
+			for ns in range(p.y + 1, -1, -1):
+				if ns == p.y + 1 and _bloqueia(mapa, Vector3i(p.x, p.y + 3, p.z)):
+					continue
+				if ns < p.y - 1 and _bloqueia(mapa, Vector3i(nx, ns + 3, nz)):
+					break
+				if _da_pra_ficar(mapa, nx, ns, nz):
+					var q := Vector3i(nx, ns, nz)
+					if not visitados.has(q):
+						visitados[q] = true
+						fila.append(q)
+					break
+	return visitados
+
+
+static func _bloqueia(mapa: Dictionary, pos: Vector3i) -> bool:
+	var id := int(mapa.get(pos, 0))
+	return id != 0 and BlockRegistry.e_solido(id)
+
+
+static func _da_pra_ficar(mapa: Dictionary, x: int, s: int, z: int) -> bool:
+	var chao := int(mapa.get(Vector3i(x, s, z), 0))
+	if chao == 0 or chao == PORTAO_PADRAO or not BlockRegistry.e_solido(chao):
+		return false
+	return not _bloqueia(mapa, Vector3i(x, s + 1, z)) and not _bloqueia(mapa, Vector3i(x, s + 2, z))
 
 
 # --- geradores de sala ------------------------------------------------------

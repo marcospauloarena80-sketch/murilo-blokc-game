@@ -23,7 +23,7 @@ func test_catalogo_tem_os_18_tipos_com_equipes_validas() -> void:
 
 func test_lideres_confirmados_e_pendentes() -> void:
 	assert_eq(CatalogoGinasios.nome_do_lider("normal"), "André")
-	assert_eq(CatalogoGinasios.nome_do_lider("rock"), "Rafael")
+	assert_eq(CatalogoGinasios.nome_do_lider("rock"), "Romeu")
 	assert_eq(CatalogoGinasios.nome_do_lider("ground"), "Maya")
 	assert_false(CatalogoGinasios.lider_confirmado("psychic"), "nome não inventado")
 	assert_eq(CatalogoGinasios.nome_do_lider("psychic"), "Líder do tipo Psíquico")

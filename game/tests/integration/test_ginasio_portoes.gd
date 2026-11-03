@@ -165,7 +165,7 @@ func test_jogador_na_recepcao_nao_e_movido() -> void:
 	var jogador := Node3D.new()
 	jogador.add_to_group("player")
 	add_child_autofree(jogador)
-	var na_recepcao := PlantaGinasio.no_mundo("normal", [12, 6], 0, ginasio.nivel_piso())
+	var na_recepcao := PlantaGinasio.no_mundo("normal", [26, 10], 0, ginasio.nivel_piso())
 	jogador.global_position = na_recepcao
 	ginasio._sincronizar_blocos()
 	assert_eq(jogador.global_position, na_recepcao)

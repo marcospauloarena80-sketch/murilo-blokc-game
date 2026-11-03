@@ -45,6 +45,18 @@ const NOMES: Array[String] = [
 	"vidro",
 	"porta_baixo",
 	"porta_cima",
+	## Missão 4 (acabamento do Ginásio Normal)
+	"tijolo_pedra",
+	"pedra_clara",
+	"pedra_escura",
+	"la_vermelha",
+	"la_branca",
+	"la_preta",
+	"luminaria",
+	"tabuas_escuras",
+	"prateleira",
+	"armario",
+	"tela",
 ]
 
 static var _textura: Texture2DArray
