@@ -502,3 +502,19 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 - *Separação.* `TelaDificuldade.criar_moldura/posicionar/criar_area` aceitam outra textura e outro tamanho; a tela inicial usa só a arte dela. A arte de dificuldade só aparece depois de Novo Jogo. Navegação, saves, campanha e Criativo não mudaram.
 
 **Pendente.** Arte inicial em 1375×768 (é ampliada em telas maiores); marcas de terceiros na arte (ver ADR-047).
+
+## ADR-049 — Tela inicial responsiva: composição vertical para celular e tablet em pé (03/nov/2026)
+
+**Contexto.** Missão de refinamento da tela inicial. Pedidos: arte em resolução maior (ideal 4K) com a mesma composição; desktop preservado; tablet e celular em pé com composição própria, sem só encolher a imagem, e botões grandes para tocar. A arte do ADR-048 é larga (1,79:1): em 375×812 ocupava uma faixa de 210 px de altura com letra de 8 a 10 px.
+
+**Decisão.**
+- *4K.* Não foi possível: a API de imagem do Gemini responde 429 (cota 0 no plano gratuito). A arte aprovada de 1375×768 continua; nenhuma imagem foi inventada ou redesenhada.
+- *Orientação.* Janela mais larga que alta (inclui 1024×768, 1280×720, 1920×1080 e 2560×1080) usa a composição aprovada sem mudança. Janela mais alta que larga (375×812, 768×1024) troca para `LayoutRetrato`.
+- *Composição vertical, feita só de recortes da própria arte* (`assets/ui/`): `menu_inicial_logo.png` (logo recortado pelo contorno escuro, fundo transparente), `menu_inicial_cena.png` (treinador, Eevee, Centro e cachoeira, bordas esfumadas) e `menu_inicial_fundo.jpg` (a mesma área desfocada e escurecida, cobre a tela). De cima para baixo: ⚙ e ?, logo, cena, painel de madeira e pedra com os 4 botões. O painel é o próprio painel desenhado da arte como `NinePatchRect` (cantos de pedra preservados, miolo em cor sólida da madeira para não esticar a textura).
+- *Medidas em pé.* Botão = 6,2% da altura (48 a 72 px), espaço = 28% do botão, letra = 40% do botão (16 a 30 px); ícones de 44 a 64 px; logo limitado a 42% da altura para sobrar espaço à cena. Em 375×812: botões de 50 px, letra 20 px.
+- *Faixas.* Fora da proporção da arte deitada (ultrawide), as faixas mostram o fundo desfocado em vez de preto.
+- *Caixa de escolhas* (ajuda, Criativo, confirmação): largura = mín(560, janela − 32) para caber em celular.
+- *Desempenho.* O mundo 3D do menu (Frente 6D) fica totalmente coberto pela arte desde o ADR-048; o `SubViewport` deixa de ser desenhado e o `ChunkManager` do cenário para de gerar chunks. A órbita da câmera e os nós continuam (testes existentes inalterados).
+- *Não mudou.* Os 4 botões, seus destinos, Continuar desabilitado sem save, tela de dificuldade, saves, campanha, Criativo, opções e criador de personagem.
+
+**Pendente.** Arte 4K quando houver cota de geração; tela de dificuldade continua só deitada (pequena em celular em pé); toque em aparelho real não testado.

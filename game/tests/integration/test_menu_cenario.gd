@@ -115,23 +115,57 @@ func test_botao_opcoes_abre_a_tela_de_opcoes_sem_sair_do_menu() -> void:
 	assert_eq(GameState.current_state, GameState.State.MENU)
 
 
-func test_botoes_cabem_no_painel_da_arte_ate_no_celular_em_pe() -> void:
-	for tamanho: Vector2 in [Vector2(1672, 941), Vector2(375, 812)]:
-		var raiz := Control.new()
-		raiz.size = tamanho
-		add_child_autofree(raiz)
-		var menu: Control = MenuScene.instantiate()
-		raiz.add_child(menu)
-		menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		for _i in 4:
-			await get_tree().process_frame
+func _menu_em(tamanho: Vector2) -> Control:
+	var raiz := Control.new()
+	raiz.size = tamanho
+	add_child_autofree(raiz)
+	var menu: Control = MenuScene.instantiate()
+	raiz.add_child(menu)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for _i in 4:
+		await get_tree().process_frame
+	return menu
+
+
+func test_janela_deitada_usa_o_painel_da_arte() -> void:
+	for tamanho: Vector2 in [Vector2(1672, 941), Vector2(1024, 768)]:
+		var menu: Control = await _menu_em(tamanho)
 		var painel: Control = menu.find_child("PainelInicial", true, false)
-		var caixa: Control = menu.get_node("VBox")
+		assert_true(painel.is_visible_in_tree(), "arte deitada em %s" % tamanho)
+		assert_false(menu.find_child("LayoutRetrato", true, false).visible)
 		assert_true(
-			painel.get_global_rect().encloses(caixa.get_global_rect()),
+			painel.get_global_rect().encloses(menu.get_node("VBox").get_global_rect()),
 			"botões no painel em %s" % tamanho
 		)
-		assert_not_null(menu.get_node_or_null("Faixas"), "letterbox escuro")
+
+
+func test_janela_em_pe_tem_composicao_vertical_com_botoes_de_tocar() -> void:
+	for tamanho: Vector2 in [Vector2(375, 812), Vector2(768, 1024)]:
+		var menu: Control = await _menu_em(tamanho)
+		var retrato: Control = menu.find_child("LayoutRetrato", true, false)
+		assert_true(retrato.visible, "vertical em %s" % tamanho)
+		assert_false(menu.find_child("ArteMenu", true, false).visible)
+		var tela := Rect2(Vector2.ZERO, tamanho)
+		var logo: Rect2 = retrato.get_node("LogoRetrato").get_global_rect()
+		var cena: Rect2 = retrato.get_node("CenaRetrato").get_global_rect()
+		var painel: Rect2 = retrato.get_node("PainelRetrato").get_global_rect()
+		for r: Rect2 in [logo, cena, painel]:
+			assert_true(tela.encloses(r), "nada cortado em %s" % tamanho)
+		assert_false(logo.intersects(cena) or cena.intersects(painel), "sem sobreposição")
+		assert_gt(cena.size.y, tamanho.y * 0.25, "treinador e Eevee com espaço")
+		assert_true(painel.encloses(menu.get_node("VBox").get_global_rect()))
+		var botao: Button = menu.get_node("VBox/BotaoNovoJogo")
+		assert_gte(botao.size.y, 48.0, "área de toque")
+		assert_gte(botao.get_theme_font_size("font_size"), 16, "letra legível")
+		for chave: String in ["opcoes", "ajuda"]:
+			var area: Control = retrato.get_node("AreaRetrato_" + chave)
+			assert_gte(area.size.x, 44.0, "toque no ícone " + chave)
+			assert_true(tela.encloses(area.get_global_rect()))
+		menu.mostrar_ajuda()
+		for _i in 2:
+			await get_tree().process_frame
+		var caixa: Control = menu.get_node("PainelEscolhas").get_child(0)
+		assert_true(tela.encloses(caixa.get_global_rect()), "ajuda cabe em %s" % tamanho)
 
 
 func test_tela_inicial_tem_arte_propria_sem_os_cartoes_de_dificuldade() -> void:
@@ -141,6 +175,12 @@ func test_tela_inicial_tem_arte_propria_sem_os_cartoes_de_dificuldade() -> void:
 	var arte: TextureRect = menu.find_child("Arte", true, false)
 	assert_eq(arte.texture, menu.ARTE_INICIAL, "fundo é a arte da tela inicial")
 	assert_ne(arte.texture, TelaDificuldade.ARTE, "a arte da dificuldade não é fundo do menu")
+	var cenario: SubViewport = menu.get_node("Cenario3D/SubViewport")
+	assert_eq(
+		cenario.render_target_update_mode,
+		SubViewport.UPDATE_DISABLED,
+		"mundo 3D coberto pela arte não é desenhado"
+	)
 	assert_null(
 		menu.find_child("TelaDificuldade", true, false), "dificuldade só depois de Novo Jogo"
 	)

@@ -27,6 +27,15 @@ const ICONES: Dictionary = {
 const ALTURA_BOTAO: float = 64.0
 const ESPACO_BOTOES: float = 24.0
 const LETRA_BOTAO: float = 26.0
+## Celular ou tablet em pé (janela mais alta que larga): composição vertical com
+## recortes da mesma arte (logo em cima, treinador e Eevee no meio, painel de
+## madeira e pedra embaixo) sobre um fundo desfocado dela.
+const FUNDO_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_fundo.jpg")
+const LOGO_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_logo.png")
+const CENA_RETRATO: Texture2D = preload("res://assets/ui/menu_inicial_cena.png")
+## Moldura do painel na arte, em pixels dela, e o tamanho dos cantos de pedra.
+const MOLDURA_PAINEL := Rect2(587, 177, 714, 491)
+const CANTO_PAINEL: int = 75
 const COR_BOTAO_PRINCIPAL := Color(0.24, 0.55, 0.18)
 const COR_BOTAO := Color(0.40, 0.41, 0.44)
 const AJUDA: String = (
@@ -42,6 +51,9 @@ var _painel: CenterContainer
 var _botao_criativo: Button
 var _tela_dificuldade: TelaDificuldade
 var _painel_inicial: Control
+var _paisagem: Array[Control] = []
+var _retrato: Control
+var _painel_retrato: Control
 
 @onready var _botao_novo_jogo: Button = $VBox/BotaoNovoJogo
 @onready var _botao_continuar: Button = $VBox/BotaoContinuar
@@ -77,10 +89,13 @@ func _ready() -> void:
 ## Tela inicial com arte própria: o título já está nela, então os rótulos somem;
 ## os 4 botões ficam no painel desenhado; engrenagem e "?" no canto.
 func _montar_arte_inicial() -> void:
-	## Faixas escuras fora da proporção da arte (letterbox).
-	var faixas := ColorRect.new()
+	## Fora da proporção da arte (ultrawide), as faixas mostram a própria arte
+	## desfocada em vez de preto.
+	var faixas := TextureRect.new()
 	faixas.name = "Faixas"
-	faixas.color = Color(0.03, 0.04, 0.06, 1)
+	faixas.texture = FUNDO_RETRATO
+	faixas.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	faixas.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	faixas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	faixas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(faixas)
@@ -93,22 +108,20 @@ func _montar_arte_inicial() -> void:
 	TelaDificuldade.posicionar(_painel_inicial, AREA_BOTOES, TAMANHO_INICIAL)
 	moldura.add_child(_painel_inicial)
 	for chave: String in ICONES:
-		var icone := TextureRect.new()
-		icone.name = "Icone_" + chave
-		var recorte := AtlasTexture.new()
-		recorte.atlas = TelaDificuldade.ARTE
-		recorte.region = TelaDificuldade.AREAS[chave]
-		icone.texture = recorte
-		icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icone.stretch_mode = TextureRect.STRETCH_SCALE
-		icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var icone := _icone(chave)
 		TelaDificuldade.posicionar(icone, ICONES[chave], TAMANHO_INICIAL)
 		moldura.add_child(icone)
-	var acoes := {"opcoes": _opcoes.abrir, "ajuda": mostrar_ajuda}
 	for chave: String in ICONES:
 		moldura.add_child(
-			TelaDificuldade.criar_area(chave, acoes[chave], ICONES[chave], TAMANHO_INICIAL)
+			TelaDificuldade.criar_area(chave, _acao_icone(chave), ICONES[chave], TAMANHO_INICIAL)
 		)
+	## A arte cobre a tela toda: o mundo 3D do fundo não aparece, então não
+	## precisa ser desenhado nem gerar chunks (economiza GPU e CPU na Web).
+	$Cenario3D.visible = false
+	$Cenario3D/SubViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_camera_cenario.get_parent().get_node("ChunkManager").process_mode = PROCESS_MODE_DISABLED
+	_paisagem = [faixas, moldura.get_parent()]
+	_montar_retrato()
 	$VBox/Titulo.visible = false
 	$VBox/Subtitulo.visible = false
 	for botao: Button in [_botao_novo_jogo, _botao_continuar, _botao_criativo, _botao_opcoes]:
@@ -118,6 +131,122 @@ func _montar_arte_inicial() -> void:
 	_painel_inicial.resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
 	resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
 	_alinhar_botoes.call_deferred()
+
+
+func _icone(chave: String) -> TextureRect:
+	var icone := TextureRect.new()
+	icone.name = "Icone_" + chave
+	var recorte := AtlasTexture.new()
+	recorte.atlas = TelaDificuldade.ARTE
+	recorte.region = TelaDificuldade.AREAS[chave]
+	icone.texture = recorte
+	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icone.stretch_mode = TextureRect.STRETCH_SCALE
+	icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icone
+
+
+func _acao_icone(chave: String) -> Callable:
+	return _opcoes.abrir if chave == "opcoes" else mostrar_ajuda
+
+
+## Composição vertical; os tamanhos saem de `_layout_retrato`.
+func _montar_retrato() -> void:
+	_retrato = Control.new()
+	_retrato.name = "LayoutRetrato"
+	_retrato.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_retrato)
+	move_child(_retrato, $VBox.get_index())
+	var fundo := TextureRect.new()
+	fundo.name = "FundoRetrato"
+	fundo.texture = FUNDO_RETRATO
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_retrato.add_child(fundo)
+	for par: Array in [["LogoRetrato", LOGO_RETRATO], ["CenaRetrato", CENA_RETRATO]]:
+		var imagem := TextureRect.new()
+		imagem.name = par[0]
+		imagem.texture = par[1]
+		imagem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		imagem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_retrato.add_child(imagem)
+	var moldura := NinePatchRect.new()
+	moldura.name = "MolduraRetrato"
+	moldura.texture = ARTE_INICIAL
+	moldura.region_rect = MOLDURA_PAINEL
+	## O miolo da arte é cenário desfocado; esticado ficaria em faixas. No lugar,
+	## madeira escura lisa.
+	moldura.draw_center = false
+	var miolo := ColorRect.new()
+	miolo.name = "MioloRetrato"
+	miolo.color = Color(0.17, 0.12, 0.08, 0.92)
+	_retrato.add_child(miolo)
+	for lado: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		moldura.set_patch_margin(lado, CANTO_PAINEL)
+	_retrato.add_child(moldura)
+	_painel_retrato = Control.new()
+	_painel_retrato.name = "PainelRetrato"
+	_retrato.add_child(_painel_retrato)
+	for chave: String in ICONES:
+		_retrato.add_child(_icone(chave))
+		var area := TelaDificuldade.criar_area(chave, _acao_icone(chave), Rect2(0, 0, 1, 1))
+		area.name = "AreaRetrato_" + chave
+		_retrato.add_child(area)
+	for no: Control in _retrato.get_children():
+		no.mouse_filter = (
+			Control.MOUSE_FILTER_STOP if no is Button else Control.MOUSE_FILTER_IGNORE
+		)
+
+
+## Posições da composição vertical para a janela atual. Devolve a altura dos
+## botões, o espaço entre eles e a letra.
+func _layout_retrato() -> Vector3:
+	var largura := size.x
+	var altura := size.y
+	var margem := roundf(largura * 0.04)
+	var lado_icone := clampf(largura * 0.11, 44.0, 64.0)
+	for i in ICONES.size():
+		var chave: String = ICONES.keys()[i]
+		var pos := Vector2(
+			largura - margem - (ICONES.size() - i) * (lado_icone + 8.0) + 8.0, margem
+		)
+		for nome: String in ["Icone_", "AreaRetrato_"]:
+			var no: Control = _retrato.get_node(nome + chave)
+			no.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+			no.position = pos
+			no.size = Vector2.ONE * lado_icone
+	var logo: Control = _retrato.get_node("LogoRetrato")
+	var largura_logo := minf(minf(largura - 2.0 * margem, 620.0), altura * 0.42)
+	logo.position = Vector2((largura - largura_logo) / 2.0, margem + lado_icone + 4.0)
+	logo.size = Vector2(
+		largura_logo, largura_logo * LOGO_RETRATO.get_height() / LOGO_RETRATO.get_width()
+	)
+	var altura_botao := roundf(clampf(altura * 0.062, 48.0, 72.0))
+	var espaco := roundf(altura_botao * 0.28)
+	var k := clampf(largura / 1000.0, 0.35, 0.6)
+	var canto := roundf(CANTO_PAINEL * k + 6.0)
+	var tamanho_painel := Vector2(
+		minf(largura - 2.0 * margem, 640.0), 4.0 * altura_botao + 3.0 * espaco + 2.0 * canto
+	)
+	var pos_painel := Vector2(
+		(largura - tamanho_painel.x) / 2.0, altura - margem - tamanho_painel.y
+	)
+	var moldura: NinePatchRect = _retrato.get_node("MolduraRetrato")
+	moldura.position = pos_painel
+	moldura.scale = Vector2.ONE * k
+	moldura.size = tamanho_painel / k
+	var miolo: Control = _retrato.get_node("MioloRetrato")
+	miolo.position = pos_painel + Vector2.ONE * canto * 0.5
+	miolo.size = tamanho_painel - Vector2.ONE * canto
+	_painel_retrato.position = pos_painel + Vector2.ONE * canto
+	_painel_retrato.size = tamanho_painel - Vector2.ONE * 2.0 * canto
+	var cena: Control = _retrato.get_node("CenaRetrato")
+	var topo := logo.position.y + logo.size.y + 4.0
+	cena.position = Vector2(margem, topo)
+	cena.size = Vector2(largura - 2.0 * margem, maxf(pos_painel.y - 4.0 - topo, 0.0))
+	return Vector3(altura_botao, espaco, clampf(altura_botao * 0.4, 16.0, 30.0))
 
 
 ## Botão de bloco: cor sólida, borda escura, sombra; mais claro no foco do mouse.
@@ -151,17 +280,32 @@ func _estilizar(botao: Button, cor: Color) -> void:
 	botao.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
-## Os botões ocupam o miolo do painel da arte e crescem ou encolhem com ela.
+## Janela deitada: os botões ocupam o miolo do painel da arte e crescem ou
+## encolhem com ela. Em pé: composição vertical com botões grandes de tocar.
 func _alinhar_botoes() -> void:
+	var em_pe := size.x < size.y
+	for no: Control in _paisagem:
+		no.visible = not em_pe
+	_retrato.visible = em_pe
+	var medidas: Vector3
+	var painel: Control
+	if em_pe:
+		medidas = _layout_retrato()
+		painel = _painel_retrato
+	else:
+		var escala := _painel_inicial.size.y / AREA_BOTOES.size.y
+		medidas = Vector3(
+			ALTURA_BOTAO * escala, ESPACO_BOTOES * escala, maxf(LETRA_BOTAO * escala, 8.0)
+		)
+		painel = _painel_inicial
 	var caixa: VBoxContainer = $VBox
-	var escala := _painel_inicial.size.y / AREA_BOTOES.size.y
-	caixa.add_theme_constant_override("separation", roundi(ESPACO_BOTOES * escala))
+	caixa.add_theme_constant_override("separation", roundi(medidas.y))
 	for botao: Button in [_botao_novo_jogo, _botao_continuar, _botao_criativo, _botao_opcoes]:
-		botao.custom_minimum_size = Vector2(0, roundf(ALTURA_BOTAO * escala))
-		botao.add_theme_font_size_override("font_size", maxi(roundi(LETRA_BOTAO * escala), 8))
+		botao.custom_minimum_size = Vector2(0, roundf(medidas.x))
+		botao.add_theme_font_size_override("font_size", roundi(medidas.z))
 	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
-	caixa.size = _painel_inicial.size
-	caixa.global_position = _painel_inicial.global_position
+	caixa.size = painel.size
+	caixa.global_position = painel.global_position
 
 
 func mostrar_ajuda() -> void:
@@ -291,7 +435,8 @@ func mostrar_escolhas(pergunta: String, opcoes: Array) -> void:
 	_painel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_painel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var caixa := PanelContainer.new()
-	caixa.custom_minimum_size = Vector2(560, 0)
+	## Em celular em pé a caixa encolhe para caber com 16 px de cada lado.
+	caixa.custom_minimum_size = Vector2(minf(560.0, size.x - 32.0), 0)
 	_painel.add_child(caixa)
 	var vbox := VBoxContainer.new()
 	caixa.add_child(vbox)
