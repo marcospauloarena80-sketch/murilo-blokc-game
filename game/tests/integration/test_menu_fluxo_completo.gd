@@ -13,6 +13,7 @@ var _conteudo_backup: String = ""
 
 
 func before_each() -> void:
+	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
 	_tinha_save = FileAccess.file_exists(SaveManager.SAVE_PATH)
 	if _tinha_save:
 		_conteudo_save = FileAccess.open(SaveManager.SAVE_PATH, FileAccess.READ).get_as_text()
@@ -39,6 +40,9 @@ func after_each() -> void:
 		get_tree().unload_current_scene()
 	GameState.veio_de_continuar = false
 	GameState.delta_blocos_carregado = {}
+	if FileAccess.file_exists(DesbloqueioDificuldade.caminho):
+		DirAccess.remove_absolute(DesbloqueioDificuldade.caminho)
+	DesbloqueioDificuldade.caminho = DesbloqueioDificuldade.CAMINHO_PADRAO
 
 
 func _remover_se_existir(caminho: String) -> void:
@@ -230,10 +234,10 @@ func test_novo_jogo_pede_dificuldade_e_confirma_antes_de_substituir() -> void:
 	var menu := MenuScene.instantiate()
 	add_child_autofree(menu)
 	menu._ao_novo_jogo()
-	var painel: Node = menu.get_node("PainelEscolhas")
-	assert_not_null(painel, "sem save, Novo Jogo abre a escolha de dificuldade")
-	assert_true(painel is CenterContainer, "painel centraliza (antes saía da tela)")
-	assert_eq([(painel as Control).anchor_right, (painel as Control).anchor_bottom], [1.0, 1.0])
+	var tela: Node = menu.get_node("TelaDificuldade")
+	assert_not_null(tela, "sem save, Novo Jogo abre a escolha de dificuldade")
+	assert_true(tela is TelaDificuldade, "a arte do Modo Aventura (ADR-047)")
+	assert_eq([(tela as Control).anchor_right, (tela as Control).anchor_bottom], [1.0, 1.0])
 	menu.iniciar_aventura(Campanha.DIFICIL)
 	assert_eq(GameState.campanha.dificuldade, Campanha.DIFICIL)
 	assert_eq(GameState.campanha.sequencia[0], "normal")
@@ -249,3 +253,29 @@ func test_novo_jogo_pede_dificuldade_e_confirma_antes_de_substituir() -> void:
 	var painel2: CenterContainer = menu2.get_node("PainelEscolhas")
 	var pergunta: Label = painel2.get_child(0).get_child(0).get_child(0)
 	assert_string_contains(pergunta.text, "Tem certeza")
+
+
+## ADR-047: Médio bloqueado não inicia nada; Voltar fecha a tela sem tocar no
+## save; com o Fácil concluído o Médio inicia pela mesma tela.
+func test_tela_de_dificuldade_respeita_desbloqueio_e_voltar_preserva_o_save() -> void:
+	SaveManager.salvar({"seed": 99, "schema_version": SaveManager.SCHEMA_VERSION})
+	var antes := FileAccess.get_file_as_string(SaveManager.SAVE_PATH)
+	GameState.campanha = Campanha.new()
+	var menu := MenuScene.instantiate()
+	add_child_autofree(menu)
+	menu._escolher_dificuldade()
+	var tela: TelaDificuldade = menu.get_node("TelaDificuldade")
+	(tela.find_child("Area_" + Campanha.MEDIA, true, false) as Button).pressed.emit()
+	assert_false(GameState.campanha.ativa(), "Médio bloqueado não inicia campanha")
+	assert_string_contains(tela.aviso_visivel(), "modo Fácil")
+	(tela.find_child("Area_voltar", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	assert_false(is_instance_valid(tela), "Voltar fecha a tela")
+	assert_eq(FileAccess.get_file_as_string(SaveManager.SAVE_PATH), antes, "save intacto")
+	## Sem save, iniciar não arquiva nada em user://saves/legado.
+	_remover_se_existir(SaveManager.SAVE_PATH)
+	DesbloqueioDificuldade.registrar(Campanha.FACIL)
+	menu._escolher_dificuldade()
+	var tela2: TelaDificuldade = menu.get_node("TelaDificuldade")
+	(tela2.find_child("Area_" + Campanha.MEDIA, true, false) as Button).pressed.emit()
+	assert_eq(GameState.campanha.dificuldade, Campanha.MEDIA, "liberado, o Médio inicia")

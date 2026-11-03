@@ -473,3 +473,20 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 - *Testes.* Novos: `test_ginasio_normal_exterior.gd` (blocos, quantidades, escada central, mosaico, bandeiras, portões) e luz no `test_chunk_mesher.gd`. Ajustados para as coordenadas novas: monumental, portões; o teste de lagos dos Picos Gelados passa a ignorar colunas de ginásio, como o do deserto já fazia, e usa a semente 5 (na 7 todo vale gelado caía na pegada nova). Chunk novo com lanterna devolve à fila de malha os vizinhos já montados, para a luz não parar na borda.
 
 **Pendente.** Ver relatório da Missão 4b (comparação visual por vista, notas e desempenho).
+
+## ADR-047 — Tela de dificuldade e tela inicial com a arte do dono (Missão 5, 03/nov/2026)
+
+**Contexto.** Missão 5: o dono enviou a arte "Menu de Dificuldade Cobblemon" (1672×941, 16:9) e pediu que a escolha de dificuldade do Modo Aventura fique exatamente igual a ela, que a mesma arte seja a tela inicial e que Médio e Difícil só liberem depois de concluir a jornada na dificuldade anterior. A escolha antiga era um painel de botões (`mostrar_escolhas`) com Média e Difícil sempre liberadas.
+
+**Decisão.**
+- *Arte intacta.* `assets/ui/menu_dificuldade.png` é cópia byte a byte do arquivo do dono, importada sem compressão e sem mipmaps (pixels idênticos, testado). Aparece inteira num `AspectRatioContainer` (STRETCH_FIT) com faixas escuras fora de 16:9; nada é recortado, filtrado ou redimensionado fora de proporção.
+- *Áreas de clique.* `ui/tela_dificuldade/tela_dificuldade.gd` (`TelaDificuldade`) põe botões sem desenho por cima, com âncoras = retângulo em pixels da arte ÷ 1672×941, então acompanham a imagem em qualquer janela. Fácil, Médio, Difícil, Voltar, engrenagem (abre `OptionsScreen`) e "?" (ajuda pelo `mostrar_escolhas` do menu).
+- *Desbloqueio.* `core/campanha/desbloqueio_dificuldade.gd` grava as dificuldades concluídas em `user://saves/dificuldades.json`, separado do slot, porque Novo Jogo arquiva a Aventura anterior. "Concluída" = `Campanha.concluida()` (os 18 ginásios). O menu registra ao abrir, lendo o save da Aventura (toda Aventura passa pelo menu antes de ser arquivada). Clique em cartão bloqueado não inicia nada e mostra por 3 s "Conclua toda a jornada no modo Fácil/Médio para desbloquear o Médio/Difícil."
+- *Cartão liberado.* A arte só tem cartões bloqueados para Médio e Difícil. Quando um libera, o selo "DISPONÍVEL" do cartão Fácil (recorte da própria arte, `AtlasTexture`) cobre a caixa do cadeado. O cadeado sobre o Pokémon e a palavra "Bloqueado" fazem parte da imagem e continuam (sem uma arte de cartão liberado, cobrir isso exigiria redesenhar).
+- *Tela inicial.* Mesma arte inteira ao fundo; os rótulos de título somem (o logo está na arte); painel translúcido do tema sobre a placa e os cartões, com Novo Jogo, Continuar, Modo Criativo e Opções centralizados (encolhem em janela estreita). Engrenagem e "?" funcionam; o VOLTAR desenhado na arte não faz nada ali (não há tela anterior). O cenário 3D do menu (Frente 6D) continua por baixo.
+- *Fluxo.* Novo Jogo → confirmação de substituir (inalterada) → `TelaDificuldade` → `iniciar_aventura(dificuldade)` → criador de personagem. Nenhum sistema de campanha novo.
+- *Sonda Web (só depuração).* `window.muriloConcluirCampanha()` marca os 18 ginásios vencidos, para validar o desbloqueio no navegador.
+
+**Riscos.** A arte tem Pikachu, Charizard, Mewtwo, Eevee, Pokébola e a palavra "COBBLEMON": marcas de terceiros. Publicar (o CI publica a `main` no Pages) tem risco jurídico; ver A5 no plano.
+
+**Pendente.** Ver relatório da Missão 5.

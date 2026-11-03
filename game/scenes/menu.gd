@@ -1,7 +1,10 @@
 extends Control
 ## Menu principal: Novo Jogo / Continuar / Opções. Ver docs/02-ARQUITETURA.md §4.1 (F5).
-## Ao fundo, o mundo de verdade (Frente 6D): um ChunkManager pequeno dentro de
-## um SubViewport gera só os 3x3 chunks do centro e a câmera orbita devagar.
+## Ao fundo, a arte do Modo Aventura enviada pelo dono (ADR-047), inteira e na
+## proporção dela; o painel de botões cobre a placa e os cartões, que só valem
+## na escolha de dificuldade. Fora de 16:9, faixas escuras. Por baixo continua o
+## mundo de verdade (Frente 6D): um ChunkManager pequeno dentro de um SubViewport
+## gera só os 3x3 chunks do centro e a câmera orbita devagar.
 
 ## Órbita da câmera do cenário: ponto olhado, raio, altura e velocidade angular.
 const CENTRO_CENARIO := Vector3(64, 34, 64)
@@ -9,16 +12,21 @@ const RAIO_ORBITA: float = 22.0
 const ALTURA_ORBITA: float = 42.0
 const VELOCIDADE_ORBITA_RAD_S: float = 0.08
 
-const DESCRICOES_DIFICULDADE: Dictionary = {
-	"facil": "líderes em níveis mais baixos e adversários menos espertos",
-	"media": "desafio equilibrado",
-	"dificil": "líderes fortes, adversários espertos e prêmios maiores",
-}
+## Placa e cartões da arte, em pixels dela: o painel de botões fica por cima.
+const AREA_PAINEL_INICIAL := Rect2(370, 195, 1225, 665)
+const AJUDA: String = (
+	"Modo Aventura: percorra os 18 ginásios. O Médio libera quando você conclui "
+	+ "toda a jornada no Fácil; o Difícil, quando conclui no Médio.\n"
+	+ "Controles: WASD anda, Espaço pula, E conversa/usa, Q quebra, C coloca, "
+	+ "I mochila, Esc pausa. Configurações: botão da engrenagem."
+)
 
 var _angulo_orbita: float = 0.0
-## Painel de escolhas do menu (confirmação, dificuldade, Criativo).
+## Painel de escolhas do menu (confirmação, Criativo, ajuda).
 var _painel: CenterContainer
 var _botao_criativo: Button
+var _tela_dificuldade: TelaDificuldade
+var _painel_inicial: PanelContainer
 
 @onready var _botao_novo_jogo: Button = $VBox/BotaoNovoJogo
 @onready var _botao_continuar: Button = $VBox/BotaoContinuar
@@ -47,6 +55,51 @@ func _ready() -> void:
 	_botao_continuar.pressed.connect(_ao_continuar)
 	_botao_opcoes.pressed.connect(_opcoes.abrir)
 	_posicionar_camera()
+	DesbloqueioDificuldade.registrar_do_save(SaveManager.carregar_aventura())
+	_montar_arte_inicial()
+
+
+## Tela inicial com a mesma arte da escolha de dificuldade: o título já está
+## na arte, então os rótulos somem; engrenagem e "?" funcionam aqui também.
+func _montar_arte_inicial() -> void:
+	## Faixas escuras fora de 16:9 (letterbox), como na escolha de dificuldade.
+	var faixas := ColorRect.new()
+	faixas.name = "Faixas"
+	faixas.color = Color(0.03, 0.04, 0.06, 1)
+	faixas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	faixas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(faixas)
+	move_child(faixas, $VBox.get_index())
+	var moldura := TelaDificuldade.criar_moldura(self)
+	move_child(moldura.get_parent(), $VBox.get_index())
+	_painel_inicial = PanelContainer.new()
+	_painel_inicial.name = "PainelInicial"
+	_painel_inicial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	TelaDificuldade.posicionar(_painel_inicial, AREA_PAINEL_INICIAL)
+	moldura.add_child(_painel_inicial)
+	moldura.add_child(TelaDificuldade.criar_area("opcoes", _opcoes.abrir))
+	moldura.add_child(TelaDificuldade.criar_area("ajuda", mostrar_ajuda))
+	$VBox/Titulo.visible = false
+	$VBox/Subtitulo.visible = false
+	_painel_inicial.resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
+	resized.connect(_alinhar_botoes, CONNECT_DEFERRED)
+	_alinhar_botoes.call_deferred()
+
+
+## Os botões ficam no centro do painel, que acompanha a arte em qualquer janela;
+## em janela estreita (celular em pé) encolhem até caber nele.
+func _alinhar_botoes() -> void:
+	var caixa: VBoxContainer = $VBox
+	var livre := _painel_inicial.size * 0.9
+	var fator := minf(1.0, minf(livre.x / caixa.size.x, livre.y / caixa.size.y))
+	caixa.scale = Vector2.ONE * fator
+	var centro := _painel_inicial.position + _painel_inicial.size / 2.0
+	var origem := _painel_inicial.get_parent_control().global_position - global_position
+	caixa.position = origem + centro - caixa.size * fator / 2.0
+
+
+func mostrar_ajuda() -> void:
+	mostrar_escolhas(AJUDA, [])
 
 
 func _process(delta: float) -> void:
@@ -75,30 +128,28 @@ func _ao_novo_jogo() -> void:
 	_escolher_dificuldade()
 
 
+## Tela da arte do Modo Aventura (ADR-047). Médio e Difícil só iniciam
+## liberados; Voltar fecha a tela sem mexer em save nem desbloqueio.
 func _escolher_dificuldade() -> void:
-	var opcoes: Array[Dictionary] = []
-	for dificuldade: String in Campanha.DIFICULDADES:
-		(
-			opcoes
-			. append(
-				{
-					"texto":
-					(
-						"%s — %s"
-						% [
-							Campanha.NOMES_DIFICULDADE[dificuldade],
-							DESCRICOES_DIFICULDADE[dificuldade]
-						]
-					),
-					"acao": iniciar_aventura.bind(dificuldade),
-				}
-			)
-		)
-	mostrar_escolhas("Escolha a dificuldade da Aventura", opcoes)
+	_esconder_escolhas()
+	_fechar_tela_dificuldade()
+	_tela_dificuldade = TelaDificuldade.new(DesbloqueioDificuldade.concluidas())
+	_tela_dificuldade.escolheu.connect(iniciar_aventura)
+	_tela_dificuldade.voltou.connect(_fechar_tela_dificuldade)
+	_tela_dificuldade.pediu_opcoes.connect(_opcoes.abrir)
+	_tela_dificuldade.pediu_ajuda.connect(mostrar_ajuda)
+	add_child(_tela_dificuldade)
+
+
+func _fechar_tela_dificuldade() -> void:
+	if _tela_dificuldade != null and is_instance_valid(_tela_dificuldade):
+		_tela_dificuldade.queue_free()
+	_tela_dificuldade = null
 
 
 func iniciar_aventura(dificuldade: String) -> void:
 	_esconder_escolhas()
+	_fechar_tela_dificuldade()
 	SaveManager.modo_criativo = false
 	SaveManager.arquivar_aventura()
 	GameState.reiniciar_para_novo_jogo(dificuldade)

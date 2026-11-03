@@ -17,6 +17,7 @@ var _conteudo_backup: String = ""
 
 
 func before_each() -> void:
+	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
 	_tinha_save = FileAccess.file_exists(SaveManager.SAVE_PATH)
 	if _tinha_save:
 		_conteudo_save = FileAccess.open(SaveManager.SAVE_PATH, FileAccess.READ).get_as_text()
@@ -36,6 +37,7 @@ func after_each() -> void:
 		FileAccess.open(SaveManager.BACKUP_PATH, FileAccess.WRITE).store_string(_conteudo_backup)
 	GameState.veio_de_continuar = false
 	GameState.reiniciar_para_novo_jogo()
+	DesbloqueioDificuldade.caminho = DesbloqueioDificuldade.CAMINHO_PADRAO
 
 
 func _remover_se_existir(caminho: String) -> void:

@@ -32,6 +32,8 @@ var _cb_crescimento: JavaScriptObject
 var _cb_camera: JavaScriptObject
 var _camera_sonda: Camera3D
 var _cb_clicar: JavaScriptObject
+## Missão 5 (ADR-047): marca a jornada atual como concluída (desbloqueio).
+var _cb_concluir: JavaScriptObject
 var _janela: JavaScriptObject
 ## Missão 3: tempos dos últimos quadros, para média e pior quadro (travadas).
 var _quadros_ms: PackedFloat32Array = PackedFloat32Array()
@@ -81,6 +83,8 @@ func _ready() -> void:
 	_janela.muriloCamera = _cb_camera
 	_cb_clicar = JavaScriptBridge.create_callback(_clicar)
 	_janela.muriloClicar = _cb_clicar
+	_cb_concluir = JavaScriptBridge.create_callback(_concluir_campanha)
+	_janela.muriloConcluirCampanha = _cb_concluir
 
 
 func _process(delta: float) -> void:
@@ -482,3 +486,12 @@ func _clicar(args: Array) -> void:
 
 func _vida_de(m: CreatureInstance) -> String:
 	return "%d/%d" % [m.vida_atual, m.vida_maxima_efetiva()]
+
+
+func _concluir_campanha(_args: Array) -> void:
+	## Só pra teste: vence todos os ginásios da campanha atual, para validar o
+	## desbloqueio da próxima dificuldade sem jogar os 18 ginásios.
+	var campanha := GameState.campanha
+	if campanha != null and campanha.ativa():
+		campanha.ginasios_vencidos = campanha.sequencia.duplicate()
+	_janela.muriloUltimaConclusao = campanha != null and campanha.concluida()

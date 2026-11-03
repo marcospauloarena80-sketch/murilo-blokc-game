@@ -8,7 +8,12 @@ const MenuScene := preload("res://scenes/menu.tscn")
 const CENTRO := Vector3(64, 34, 64)
 
 
+func before_each() -> void:
+	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
+
+
 func after_each() -> void:
+	DesbloqueioDificuldade.caminho = DesbloqueioDificuldade.CAMINHO_PADRAO
 	GameState.veio_de_continuar = false
 	GameState.posicao_salva = Vector3(64, 45, 64)
 	GameState.mudar_estado(GameState.State.MENU)
@@ -108,3 +113,22 @@ func test_botao_opcoes_abre_a_tela_de_opcoes_sem_sair_do_menu() -> void:
 
 	assert_true(opcoes.visible)
 	assert_eq(GameState.current_state, GameState.State.MENU)
+
+
+func test_botoes_cabem_no_painel_da_arte_ate_no_celular_em_pe() -> void:
+	for tamanho: Vector2 in [Vector2(1672, 941), Vector2(375, 812)]:
+		var raiz := Control.new()
+		raiz.size = tamanho
+		add_child_autofree(raiz)
+		var menu: Control = MenuScene.instantiate()
+		raiz.add_child(menu)
+		menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for _i in 4:
+			await get_tree().process_frame
+		var painel: Control = menu.find_child("PainelInicial", true, false)
+		var caixa: Control = menu.get_node("VBox")
+		assert_true(
+			painel.get_global_rect().encloses(caixa.get_global_rect()),
+			"botões no painel em %s" % tamanho
+		)
+		assert_not_null(menu.get_node_or_null("Faixas"), "letterbox escuro")
