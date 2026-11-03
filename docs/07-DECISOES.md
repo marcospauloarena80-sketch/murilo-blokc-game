@@ -458,3 +458,18 @@ O save atual só é trocado depois de o novo já estar conferido, então uma fal
 - *Sonda (só build de depuração Web).* `muriloCamera` (câmera livre para as capturas das vistas), `muriloClicar` (aperta botão visível pelo texto), vida da equipe no estado, p95 e quadros acima de 50 ms no `muriloMedir`.
 
 **Pendente.** Comparação com a referência é visual e manual (relatório da Missão 4); a traseira termina na borda do mundo (z 126 de 127); itens especiais dos líderes, nomes da Mineira e da Alpinista, balanceamento em Média e Difícil continuam como no ADR-044.
+
+## ADR-046 — Exterior do Ginásio Normal como complexo único (Missão 4b, 03/nov/2026)
+
+**Contexto.** Missão 4b: o dono enviou quatro vistas do mesmo prédio (fachada, lateral, traseira, superior) e uma folha de detalhes. O exterior do ADR-045 cabia em 53×42 e não tinha embasamento, telhados vermelhos escalonados, cascatas, flores, guarda-sóis nem luz de noite. A frente é limitada pela arena do Coração Dourado (64,80) e o fundo pela borda do mundo (z 127), então o complexo cresce para os lados.
+
+**Decisão.**
+- *Pegada.* Origem (24,85), 81×43. Prédio x 18–62, z 6–37 (eixo x 40), porta x 38–42. O prédio fica sobre um embasamento de 2 blocos (`"elevacao": 2`): os ambientes do prédio são gerados num mapa à parte e subidos 2; praça, jardins laterais, terraço e embasamento (`GinasioMonumental.EXTERIORES`) ficam no chão. Altura relativa máxima 25 (`ALTURA_MAXIMA`), porque o piso do vilarejo pode chegar a 38 num mundo de 64.
+- *Gerador do exterior.* `core/campanha/ginasio_exterior.gd` (`GinasioExterior`): praça com mosaico do emblema, faixas vermelhas, canteiros, espelhos d'água e postes; jardins laterais com sebe, flores vermelhas, caminho com faixas, canal, ponte e árvores; terraço com lago aberto para as cascatas e pátios com guarda-sóis e mesas; embasamento com guarda-corpo de vidro, postes com lanterna, escadas (frente, dois lados, dois atrás) e sete cascatas.
+- *Prédio.* Paredes com base escura, faixa de vidro, janelas acesas e cornija clara; telhados de telha vermelha em três degraus com faixa luminosa sob o beiral; torres com sacada, emblema com aro luminoso, telhado escalonado, lanterna e bandeira; fachada com volume central, emblema de raio 6 com aro, pórtico de colunas com lanternas e marquise; fachada traseira com emblema, varanda e estandartes; cobertura da arena em vidro com vigas.
+- *Blocos novos (42–46).* Janela Acesa (brilho 0,55), Cascata (água animada no shader, sólida), Flores Vermelhas (cruz), Telha Vermelha, Faixa Luminosa (brilho 0,9). Atlas 256×224. Nenhum dropa item.
+- *Luz noturna sem brilho global.* O alfa da cor do vértice passa a ter duas metades: ≥ 0,5 é brilho próprio do bloco; < 0,5 é luz recebida de lanterna ou tocha num raio de 4 (núcleo pré-calculado, `ChunkManager._luzes_perto` acha as fontes com `PackedByteArray.find` nos 9 chunks). O shader só soma essa luz quando `luz_noturna` (do ciclo dia/noite) sobe. Nenhuma `OmniLight3D` nova; o orçamento de 11 tochas segue.
+- *Portões e NPCs.* `portoes()` aceita `"y"` (piso da sala). Posições de NPCs, baús e portões deslocadas +14 em x e +2 em altura; ids, falas, equipes, recompensas e ordem não mudaram.
+- *Testes.* Novos: `test_ginasio_normal_exterior.gd` (blocos, quantidades, escada central, mosaico, bandeiras, portões) e luz no `test_chunk_mesher.gd`. Ajustados para as coordenadas novas: monumental, portões; o teste de lagos dos Picos Gelados passa a ignorar colunas de ginásio, como o do deserto já fazia, e usa a semente 5 (na 7 todo vale gelado caía na pegada nova). Chunk novo com lanterna devolve à fila de malha os vizinhos já montados, para a luz não parar na borda.
+
+**Pendente.** Ver relatório da Missão 4b (comparação visual por vista, notas e desempenho).

@@ -57,6 +57,12 @@ const NOMES: Array[String] = [
 	"prateleira",
 	"armario",
 	"tela",
+	## Missão 4b (exterior do Ginásio Normal, ADR-046)
+	"janela_acesa",
+	"cascata",
+	"flor_vermelha",
+	"telha_vermelha",
+	"faixa_luz",
 ]
 
 static var _textura: Texture2DArray

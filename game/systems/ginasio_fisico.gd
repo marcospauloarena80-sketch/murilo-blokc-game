@@ -86,15 +86,18 @@ func _montar(tipo: String) -> void:
 			),
 			96
 		)
+	var elevacao := int(c.get("elevacao", 0))
 	for ambiente: Dictionary in c.get("ambientes", []):
 		if not ambiente.has("placa"):
 			continue
 		var p: Array = ambiente["placa"]
+		## Salas do prédio ficam sobre o embasamento; praça e jardins, no chão.
+		var piso := 0 if GinasioMonumental.EXTERIORES.has(ambiente["tipo"]) else elevacao
 		_criar_placa(
 			String(ambiente["nome"]),
 			Vector3(
 				o.x + float(p[0]) + 0.5,
-				_nivel_piso + 1 + ALTURA_PLACA_SALA,
+				_nivel_piso + 1 + piso + ALTURA_PLACA_SALA,
 				PlantaGinasio.z_mundo(tipo, float(p[1]) + 0.5)
 			),
 			48

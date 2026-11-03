@@ -78,13 +78,13 @@ func test_cada_npc_fica_no_seu_ambiente() -> void:
 func test_emblema_na_fachada_e_no_piso_da_arena() -> void:
 	var cores := {}
 	for p: Vector3i in _mapa:
-		if p.z == 6 and p.x == 26 and p.y >= 5 and p.y <= 17:
+		if p.z >= 2 and p.z <= 6 and p.x == 40 and p.y >= 7 and p.y <= 21:
 			cores[_mapa[p]] = true
 	assert_true(cores.has(GinasioMonumental.VERMELHO), "fachada tem vermelho")
 	assert_true(cores.has(GinasioMonumental.BRANCO), "fachada tem branco")
 	assert_true(cores.has(GinasioMonumental.PRETO), "fachada tem preto")
-	assert_eq(_id(26, 0, 24), GinasioMonumental.BRANCO, "botão no centro da arena")
-	var piso := [_id(26, 0, 20), _id(26, 0, 28)]
+	assert_eq(_id(40, 2, 24), GinasioMonumental.BRANCO, "botão no centro da arena")
+	var piso := [_id(40, 2, 20), _id(40, 2, 28)]
 	assert_has(piso, GinasioMonumental.VERMELHO, "metade vermelha no piso")
 
 
@@ -116,7 +116,14 @@ func test_planta_cabe_no_mundo_e_respeita_a_altura() -> void:
 	var tam := PlantaGinasio.tamanho("normal")
 	var fora: Array[Vector3i] = []
 	for p: Vector3i in _mapa:
-		if p.x < 0 or p.x >= tam.x or p.z < 0 or p.z >= tam.y or p.y < 0 or p.y >= 40:
+		if (
+			p.x < 0
+			or p.x >= tam.x
+			or p.z < 0
+			or p.z >= tam.y
+			or p.y < 0
+			or p.y > GinasioMonumental.ALTURA_MAXIMA
+		):
 			fora.append(p)
 	assert_eq(fora, [] as Array[Vector3i], "blocos fora do terreno do ginásio")
 
@@ -134,8 +141,9 @@ func test_atendentes_visiveis_por_cima_do_balcao() -> void:
 			continue
 		var pos: Array = cfg["pos"]
 		var d: Vector2i = frente[cfg["id"]]
-		var olho := Vector3(int(pos[0]) + d.x + 0.5, 2.6, int(pos[1]) + d.y + 0.5)
-		var cabeca := Vector3(int(pos[0]) + 0.5, 2.5, int(pos[1]) + 0.5)
+		var y := float(cfg.get("altura", 0))
+		var olho := Vector3(int(pos[0]) + d.x + 0.5, y + 2.6, int(pos[1]) + d.y + 0.5)
+		var cabeca := Vector3(int(pos[0]) + 0.5, y + 2.5, int(pos[1]) + 0.5)
 		var bloqueio := Vector3i(-1, -1, -1)
 		for k in range(1, 40):
 			var q := olho.lerp(cabeca, k / 40.0)

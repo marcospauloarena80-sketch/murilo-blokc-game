@@ -226,6 +226,7 @@ func _atualizar_iluminacao() -> void:
 	ceu.set_shader_parameter("noite", r["noite"])
 	ambiente.fog_light_color = horizonte
 	_chunk_manager.definir_cor_do_ceu(horizonte.lerp(topo, 0.3))
+	_chunk_manager.definir_noite(float(r["noite"]))
 	_atualizar_cor_ambiente(horizonte.lerp(topo, 0.35).lerp(Color.WHITE, 0.35))
 
 

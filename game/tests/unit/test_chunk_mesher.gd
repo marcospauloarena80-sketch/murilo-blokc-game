@@ -79,3 +79,35 @@ func test_callable_so_e_consultado_na_borda() -> void:
 		return false
 	mesher.construir_malha(chunk, contar)
 	assert_eq(chamadas[0], 0, "bloco no meio do chunk não precisa consultar o vizinho")
+
+
+func _alfas(malha: ArrayMesh) -> PackedFloat32Array:
+	var alfas := PackedFloat32Array()
+	for cor: Color in malha.surface_get_arrays(0)[Mesh.ARRAY_COLOR]:
+		alfas.append(cor.a)
+	return alfas
+
+
+## ADR-046: lanterna e tocha acendem as faces vizinhas à noite. O canal alfa
+## guarda brilho próprio (>= 0.5) ou luz recebida (< 0.5), nunca os dois.
+func test_lanterna_perto_acende_faces_sem_virar_brilho_proprio() -> void:
+	var chunk := ChunkData.new()
+	chunk.set_block(5, 5, 5, 3)
+	var mesher := ChunkMesher.new()
+	var vizinho_solido := func(_x: int, _y: int, _z: int) -> bool: return false
+	var escuro := _alfas(mesher.construir_malha(chunk, vizinho_solido))
+	var luzes: Array[Vector3i] = [Vector3i(7, 5, 5)]
+	var aceso := _alfas(mesher.construir_malha(chunk, vizinho_solido, luzes))
+	assert_eq(Array(escuro).max(), 0.0, "sem lanterna, sem luz")
+	assert_gt(Array(aceso).max(), 0.0, "face virada para a lanterna recebe luz")
+	assert_lt(Array(aceso).max(), 0.5, "luz recebida não vira brilho próprio")
+
+
+func test_bloco_emissivo_codifica_brilho_proprio_acima_de_meio() -> void:
+	var chunk := ChunkData.new()
+	chunk.set_block(5, 5, 5, GinasioMonumental.FAIXA)
+	var mesher := ChunkMesher.new()
+	var vizinho_solido := func(_x: int, _y: int, _z: int) -> bool: return false
+	var luzes: Array[Vector3i] = [Vector3i(7, 5, 5)]
+	var alfas := Array(_alfas(mesher.construir_malha(chunk, vizinho_solido, luzes)))
+	assert_gte(alfas.min(), 0.5, "faixa luminosa usa a metade de cima do alfa")

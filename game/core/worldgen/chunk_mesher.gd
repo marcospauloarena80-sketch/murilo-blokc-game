@@ -10,7 +10,8 @@ extends RefCounted
 ## entrada no mundo na Web. Agora monta arrays compactos e um único add_surface.
 ## Ciclo 4 (ADR-027): cada vértice leva UV da face e uma cor que não é cor:
 ## r = oclusão de ambiente do canto, g = camada da textura / 255, b = direção da
-## face / 255 (o shader reconstrói a normal) e a = brilho próprio. Assim são só
+## face / 255 (o shader reconstrói a normal) e a = luz (ADR-046: brilho próprio
+## de 0,5 a 1; abaixo de 0,5, a luz das lanternas por perto). Assim são só
 ## 3 arrays por vértice, o que pesa no laço em GDScript. Os vizinhos ficam numa
 ## grade com 1 bloco de margem, então face e oclusão leem sem ramificar na borda.
 ## Ver docs/02-ARQUITETURA.md §4.2.
@@ -41,13 +42,24 @@ const _GRAMA_ID: int = 1
 const _DENSIDADE_DECORACAO: float = 0.14  ## fração das gramas com capim ou flor
 const _ALTURA_AGUA: float = 0.88  ## topo do lago um pouco abaixo da margem
 const _ESPESSURA_PORTA: float = 0.2
+## Luz das lanternas (ADR-046): alcance em blocos e o teto do canal a para a
+## luz de fora (a >= 0,5 é o brilho próprio do bloco; ver terreno.gdshader).
+const RAIO_LUZ: int = 4
+const _TETO_LUZ: float = 0.49
 
 ## Cantos e UVs por (face * 4 + canto), montados uma vez (sem match por vértice).
 static var _tab_cantos := PackedVector3Array()
 static var _tab_uvs := PackedVector2Array()
+## Vizinhança da lanterna: deslocamentos e intensidade (0-255), montada uma vez.
+static var _nucleo_luz_desloc: Array[Vector3i] = []
+static var _nucleo_luz_valor := PackedByteArray()
 
 
-func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
+## luzes: posições locais (podem passar da borda até RAIO_LUZ) das lanternas e
+## tochas deste chunk e dos vizinhos; acendem as faces em volta à noite.
+func construir_malha(
+	chunk: ChunkData, vizinho_solido: Callable, luzes: Array[Vector3i] = []
+) -> ArrayMesh:
 	var dados: PackedByteArray = chunk.dados()
 	var solidos: PackedByteArray = BlockRegistry.tabela_solidos()
 	var oclusao: PackedByteArray = BlockRegistry.tabela_oclusao()
@@ -96,6 +108,8 @@ func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
 	var ao_b := PackedInt32Array()
 	_montar_deslocamentos_de_oclusao(ao_a, ao_b, h2, a2)
 
+	var luz_grade := _grade_de_luz(luzes, h, h2, a2, v)
+	var tem_luz: bool = not luz_grade.is_empty()
 	var verts := PackedVector3Array()
 	var cores_v := PackedColorArray()
 	var uvs := PackedVector2Array()
@@ -122,7 +136,7 @@ func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
 				):
 					continue  # bloco enterrado: o caso mais comum, sai cedo
 				var origem := Vector3(x, y, z)
-				var brilho: float = brilhos[id]
+				var brilho: float = 0.5 + 0.5 * brilhos[id] if brilhos[id] > 0.0 else 0.0
 				var forma_id: int = formas[id]
 				if forma_id >= BlockRegistry.FORMA_LAJE:
 					var abaixo: int = dados[i - camada_h] if y > 0 else BlockRegistry.AR_ID
@@ -153,6 +167,9 @@ func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
 					var base: int = verts.size()
 					var camada_tex: float = texturas[id * 6 + f] / 255.0
 					var face: float = f / 255.0
+					var alfa: float = brilho
+					if tem_luz and brilho == 0.0:
+						alfa = luz_grade[fora] * (_TETO_LUZ / 255.0)
 					for c in range(4):
 						var k: int = f * 4 + c
 						var lado_a: int = grade[fora + ao_a[k]]
@@ -164,7 +181,7 @@ func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
 						var l: float = _LUZ_AO[nivel]
 						luz[c] = l
 						verts.append(origem + _tab_cantos[k])
-						cores_v.append(Color(l, camada_tex, face, brilho))
+						cores_v.append(Color(l, camada_tex, face, alfa))
 						uvs.append(_tab_uvs[k])
 					## Ordem invertida (0-2-1, 0-3-2): os cantos de _CANTOS estão em
 					## sentido anti-horário visto de fora, e o Godot trata horário
@@ -197,6 +214,36 @@ func construir_malha(chunk: ChunkData, vizinho_solido: Callable) -> ArrayMesh:
 	var malha := ArrayMesh.new()
 	malha.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return malha
+
+
+## Grade com a mesma margem e índice da grade de sólidos: luz 0-255 de cada
+## célula de ar, a mais forte das lanternas por perto (sem sombra: é o brilho
+## em volta da luminária, não iluminação de verdade).
+static func _grade_de_luz(
+	luzes: Array[Vector3i], h: int, h2: int, a2: int, v: int
+) -> PackedByteArray:
+	var grade := PackedByteArray()
+	if luzes.is_empty():
+		return grade
+	if _nucleo_luz_desloc.is_empty():
+		for dy in range(-RAIO_LUZ, RAIO_LUZ + 1):
+			for dz in range(-RAIO_LUZ, RAIO_LUZ + 1):
+				for dx in range(-RAIO_LUZ, RAIO_LUZ + 1):
+					var d := Vector3(dx, dy, dz).length()
+					if d > RAIO_LUZ + 0.5:
+						continue
+					_nucleo_luz_desloc.append(Vector3i(dx, dy, dz))
+					_nucleo_luz_valor.append(int(255.0 * (1.0 - d / (RAIO_LUZ + 1.0))))
+	grade.resize(a2 * (v + 2))
+	for luz: Vector3i in luzes:
+		for k in range(_nucleo_luz_desloc.size()):
+			var p: Vector3i = luz + _nucleo_luz_desloc[k]
+			if p.x < -1 or p.x > h or p.z < -1 or p.z > h or p.y < -1 or p.y > v:
+				continue
+			var g: int = (p.y + 1) * a2 + (p.z + 1) * h2 + (p.x + 1)
+			if _nucleo_luz_valor[k] > grade[g]:
+				grade[g] = _nucleo_luz_valor[k]
+	return grade
 
 
 static func _caixas_da_forma(forma_id: int, id: int, id_abaixo: int) -> Array:

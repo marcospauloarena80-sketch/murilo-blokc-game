@@ -72,13 +72,18 @@ func test_bioma_com_agua_enche_o_vale_com_agua_e_fundo_de_areia_sem_arvore() -> 
 
 
 func test_picos_gelados_lago_e_gelo_solido_sem_agua() -> void:
-	var gerador := WorldGenerator.new(7)
+	## Semente 5: na 7, todo vale gelado abaixo do nível cai na pegada do
+	## Ginásio Normal ampliado (ADR-046) e o teste ficaria sem coluna para checar.
+	var gerador := WorldGenerator.new(5)
 	var colunas_baixas := 0
 	for coord: Vector2i in _chunks_do_bioma("picos_gelados"):
 		var chunk := gerador.gerar_chunk(coord.x, coord.y)
-		assert_false(_tem_bloco(chunk, BlockRegistry.AGUA_ID), "Picos Gelados não têm água")
+		assert_false(_tem_bloco(chunk, BlockRegistry.AGUA_ID, coord), "Picos Gelados não têm água")
 		for lx in range(16):
 			for lz in range(16):
+				## O ginásio (ADR-046) tem espelhos d'água próprios e aplaina o terreno.
+				if PlantaGinasio.dentro_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
+					continue
 				var altura: int = gerador._altura_em(coord.x * 16 + lx, coord.y * 16 + lz)
 				if altura >= WorldGenerator.NIVEL_AGUA:
 					continue

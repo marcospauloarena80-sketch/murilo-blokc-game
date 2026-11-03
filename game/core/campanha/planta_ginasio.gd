@@ -111,7 +111,8 @@ static func no_mundo(tipo: String, rel: Array, altura: int, nivel_piso: int) -> 
 
 ## Células (relativas) do portão de cada passagem: [{"abre": cond, "celulas": []}].
 ## Formato antigo: "z" e a largura da "porta"; formato "ambientes" (ADR-045):
-## "x" e "z" como intervalos, para portões em paredes nos dois sentidos.
+## "x" e "z" como intervalos, para portões em paredes nos dois sentidos; "y" é
+## o piso da sala (prédio sobre embasamento, ADR-046).
 static func portoes(tipo: String) -> Array[Dictionary]:
 	var c := config(tipo)
 	var lista: Array[Dictionary] = []
@@ -121,9 +122,10 @@ static func portoes(tipo: String) -> Array[Dictionary]:
 		var z0 := int(zs[0]) if zs is Array else int(zs)
 		var z1 := int(zs[1]) if zs is Array else int(zs)
 		var celulas: Array[Vector3i] = []
+		var piso := int(portao.get("y", 0))
 		for x in range(int(xs[0]), int(xs[1]) + 1):
 			for z in range(z0, z1 + 1):
-				for y in range(1, ALTURA_PORTAO + 1):
+				for y in range(piso + 1, piso + ALTURA_PORTAO + 1):
 					celulas.append(Vector3i(x, y, z))
 		lista.append({"abre": String(portao["abre"]), "z": z0, "celulas": celulas})
 	return lista

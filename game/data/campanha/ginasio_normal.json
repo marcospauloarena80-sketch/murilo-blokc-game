@@ -1,16 +1,17 @@
 {
-	"_leia": "Planta do Ginásio Normal (ADR-043; construção definitiva da Missão 4, ADR-045, a partir da referência visual oficial). Formato 'ambientes': cada ambiente tem tipo e retângulo (x e z relativos, inclusivos; z 0 = frente voltada ao vilarejo; y 0 = piso) e é construído por GinasioMonumental, na ordem desta lista. Rota: praça -> recepção (loja à esquerda, Centro Pokémon à direita) -> jardim interno (Theo) -> galeria (Marina) -> percurso de desafios (Rafael) -> vestiário (Helena) -> túnel -> arena (André).",
+	"_leia": "Planta do Ginásio Normal (ADR-043; construção da Missão 4, ADR-045; exterior refeito na Missão 4b, ADR-046, a partir das quatro referências: fachada, lateral, traseira e vista superior). Formato 'ambientes': cada ambiente tem tipo e retângulo (x e z relativos, inclusivos; z 0 = frente voltada ao vilarejo; y 0 = chão da praça) e é construído por GinasioMonumental, na ordem desta lista. Os ambientes de exterior (praça, jardins laterais, terraço e embasamento) ficam no chão; os do prédio sobem 'elevacao' blocos (o prédio fica sobre um embasamento com escadarias, como nas referências), por isso NPCs, baús e portões têm altura própria. Rota: praça -> escadaria -> recepção (loja à esquerda, Centro Pokémon à direita) -> jardim interno (Theo) -> galeria (Marina) -> percurso de desafios (Rafael) -> vestiário (Helena) -> túnel -> arena (André).",
 	"tipo": "normal",
 	"origem": [
-		38,
+		24,
 		85
 	],
-	"largura": 53,
-	"profundidade": 42,
+	"largura": 81,
+	"profundidade": 43,
 	"altura_parede": 9,
+	"elevacao": 2,
 	"porta": [
-		24,
-		28
+		38,
+		42
 	],
 	"paleta": {
 		"portao": 30
@@ -19,18 +20,18 @@
 		{
 			"texto": "Ginásio Normal",
 			"pos": [
-				26.5,
-				23.5,
-				5.0
+				40.5,
+				27.6,
+				4.0
 			],
 			"tamanho": 110
 		},
 		{
 			"texto": "Líder: André",
 			"pos": [
-				26.5,
-				21.8,
-				5.0
+				40.5,
+				26.0,
+				4.0
 			],
 			"tamanho": 60
 		}
@@ -40,57 +41,255 @@
 			"tipo": "praca",
 			"x": [
 				0,
-				52
+				80
 			],
 			"z": [
 				0,
 				5
 			],
-			"nome": "Praça"
-		},
-		{
-			"tipo": "jardim_lateral",
-			"x": [
-				0,
-				3
+			"nome": "Praça",
+			"mosaico": [
+				40,
+				2
 			],
-			"z": [
-				6,
-				37
+			"piscinas": [
+				[
+					26,
+					33
+				],
+				[
+					47,
+					54
+				]
 			]
 		},
 		{
 			"tipo": "jardim_lateral",
 			"x": [
-				49,
-				52
+				0,
+				14
 			],
 			"z": [
 				6,
 				37
+			],
+			"lado": "oeste",
+			"escada": [
+				20,
+				22
+			],
+			"piscinas": [
+				[
+					9,
+					13
+				],
+				[
+					27,
+					31
+				]
+			]
+		},
+		{
+			"tipo": "jardim_lateral",
+			"x": [
+				66,
+				80
+			],
+			"z": [
+				6,
+				37
+			],
+			"lado": "leste",
+			"escada": [
+				20,
+				22
+			],
+			"piscinas": [
+				[
+					9,
+					13
+				],
+				[
+					27,
+					31
+				]
 			]
 		},
 		{
 			"tipo": "terraco",
 			"x": [
 				0,
-				52
+				80
 			],
 			"z": [
 				38,
-				41
+				42
 			],
 			"nome": "Terraço",
 			"placa": [
-				26,
+				8,
 				40
+			],
+			"lago": [
+				34,
+				46
+			]
+		},
+		{
+			"tipo": "embasamento",
+			"x": [
+				15,
+				65
+			],
+			"z": [
+				5,
+				40
+			],
+			"predio": {
+				"x": [
+					18,
+					62
+				],
+				"z": [
+					6,
+					37
+				]
+			},
+			"degraus": [
+				{
+					"x": [
+						36,
+						44
+					],
+					"z": [
+						5,
+						5
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						15,
+						15
+					],
+					"z": [
+						20,
+						22
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						65,
+						65
+					],
+					"z": [
+						20,
+						22
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						22,
+						24
+					],
+					"z": [
+						40,
+						40
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						56,
+						58
+					],
+					"z": [
+						40,
+						40
+					],
+					"topo": 1
+				}
+			],
+			"cascatas": [
+				{
+					"x": [
+						27,
+						32
+					],
+					"z": [
+						5,
+						5
+					]
+				},
+				{
+					"x": [
+						48,
+						53
+					],
+					"z": [
+						5,
+						5
+					]
+				},
+				{
+					"x": [
+						36,
+						44
+					],
+					"z": [
+						40,
+						40
+					]
+				},
+				{
+					"x": [
+						15,
+						15
+					],
+					"z": [
+						10,
+						12
+					]
+				},
+				{
+					"x": [
+						15,
+						15
+					],
+					"z": [
+						28,
+						30
+					]
+				},
+				{
+					"x": [
+						65,
+						65
+					],
+					"z": [
+						10,
+						12
+					]
+				},
+				{
+					"x": [
+						65,
+						65
+					],
+					"z": [
+						28,
+						30
+					]
+				}
 			]
 		},
 		{
 			"tipo": "predio",
 			"x": [
-				4,
-				48
+				18,
+				62
 			],
 			"z": [
 				6,
@@ -101,8 +300,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				12,
-				12
+				26,
+				26
 			],
 			"z": [
 				7,
@@ -111,8 +310,8 @@
 			"aberturas": [
 				{
 					"x": [
-						12,
-						12
+						26,
+						26
 					],
 					"z": [
 						8,
@@ -121,8 +320,8 @@
 				},
 				{
 					"x": [
-						12,
-						12
+						26,
+						26
 					],
 					"z": [
 						13,
@@ -134,8 +333,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				40,
-				40
+				54,
+				54
 			],
 			"z": [
 				7,
@@ -144,8 +343,8 @@
 			"aberturas": [
 				{
 					"x": [
-						40,
-						40
+						54,
+						54
 					],
 					"z": [
 						9,
@@ -154,8 +353,8 @@
 				},
 				{
 					"x": [
-						40,
-						40
+						54,
+						54
 					],
 					"z": [
 						18,
@@ -164,8 +363,8 @@
 				},
 				{
 					"x": [
-						40,
-						40
+						54,
+						54
 					],
 					"z": [
 						33,
@@ -177,8 +376,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				5,
-				11
+				19,
+				25
 			],
 			"z": [
 				12,
@@ -188,8 +387,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				13,
-				39
+				27,
+				53
 			],
 			"z": [
 				16,
@@ -199,8 +398,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				41,
-				47
+				55,
+				61
 			],
 			"z": [
 				16,
@@ -210,8 +409,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				5,
-				11
+				19,
+				25
 			],
 			"z": [
 				25,
@@ -220,8 +419,8 @@
 			"aberturas": [
 				{
 					"x": [
-						7,
-						9
+						21,
+						23
 					],
 					"z": [
 						25,
@@ -233,8 +432,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				41,
-				47
+				55,
+				61
 			],
 			"z": [
 				21,
@@ -243,8 +442,8 @@
 			"aberturas": [
 				{
 					"x": [
-						43,
-						45
+						57,
+						59
 					],
 					"z": [
 						21,
@@ -256,8 +455,8 @@
 		{
 			"tipo": "parede",
 			"x": [
-				13,
-				39
+				27,
+				53
 			],
 			"z": [
 				32,
@@ -267,8 +466,8 @@
 		{
 			"tipo": "salao",
 			"x": [
-				13,
-				39
+				27,
+				53
 			],
 			"z": [
 				7,
@@ -276,15 +475,15 @@
 			],
 			"nome": "Recepção",
 			"placa": [
-				26,
+				40,
 				10
 			]
 		},
 		{
 			"tipo": "loja",
 			"x": [
-				5,
-				11
+				19,
+				25
 			],
 			"z": [
 				7,
@@ -292,15 +491,15 @@
 			],
 			"nome": "Loja do Bento",
 			"placa": [
-				9,
+				23,
 				9
 			]
 		},
 		{
 			"tipo": "centro_pokemon",
 			"x": [
-				41,
-				47
+				55,
+				61
 			],
 			"z": [
 				7,
@@ -308,15 +507,15 @@
 			],
 			"nome": "Centro Pokémon",
 			"placa": [
-				43,
+				57,
 				11
 			]
 		},
 		{
 			"tipo": "jardim_interno",
 			"x": [
-				5,
-				11
+				19,
+				25
 			],
 			"z": [
 				13,
@@ -324,15 +523,15 @@
 			],
 			"nome": "Jardim Interno",
 			"placa": [
-				8,
+				22,
 				18
 			]
 		},
 		{
 			"tipo": "galeria",
 			"x": [
-				5,
-				11
+				19,
+				25
 			],
 			"z": [
 				26,
@@ -343,8 +542,8 @@
 		{
 			"tipo": "galeria",
 			"x": [
-				5,
-				47
+				19,
+				61
 			],
 			"z": [
 				33,
@@ -352,15 +551,15 @@
 			],
 			"nome": "Galeria",
 			"placa": [
-				26,
+				40,
 				35
 			]
 		},
 		{
 			"tipo": "percurso",
 			"x": [
-				41,
-				47
+				55,
+				61
 			],
 			"z": [
 				22,
@@ -368,7 +567,7 @@
 			],
 			"nome": "Percurso de Desafios",
 			"placa": [
-				44,
+				58,
 				30
 			],
 			"degraus": [
@@ -420,21 +619,21 @@
 			"barreiras": [
 				[
 					28,
-					41,
-					42
+					55,
+					56
 				],
 				[
 					25,
-					46,
-					47
+					60,
+					61
 				]
 			]
 		},
 		{
 			"tipo": "vestiario",
 			"x": [
-				41,
-				47
+				55,
+				61
 			],
 			"z": [
 				17,
@@ -442,15 +641,15 @@
 			],
 			"nome": "Vestiário",
 			"placa": [
-				44,
+				58,
 				19
 			]
 		},
 		{
 			"tipo": "arena_monumental",
 			"x": [
-				13,
-				39
+				27,
+				53
 			],
 			"z": [
 				17,
@@ -458,7 +657,7 @@
 			],
 			"nome": "Arena do André",
 			"placa": [
-				26,
+				40,
 				20
 			],
 			"altura": 13
@@ -466,8 +665,8 @@
 		{
 			"tipo": "telhado",
 			"x": [
-				4,
-				48
+				18,
+				62
 			],
 			"z": [
 				6,
@@ -476,8 +675,8 @@
 			"altura": 10,
 			"vao": {
 				"x": [
-					12,
-					40
+					26,
+					54
 				],
 				"z": [
 					16,
@@ -487,8 +686,8 @@
 			"claraboias": [
 				{
 					"x": [
-						6,
-						10
+						20,
+						24
 					],
 					"z": [
 						14,
@@ -497,8 +696,8 @@
 				},
 				{
 					"x": [
-						20,
-						32
+						34,
+						46
 					],
 					"z": [
 						10,
@@ -507,20 +706,30 @@
 				},
 				{
 					"x": [
-						14,
-						38
+						28,
+						52
 					],
 					"z": [
 						34,
 						35
+					]
+				},
+				{
+					"x": [
+						56,
+						60
+					],
+					"z": [
+						13,
+						15
 					]
 				}
 			],
 			"canteiros": [
 				{
 					"x": [
-						13,
-						15
+						27,
+						29
 					],
 					"z": [
 						13,
@@ -529,8 +738,8 @@
 				},
 				{
 					"x": [
-						37,
-						39
+						51,
+						53
 					],
 					"z": [
 						13,
@@ -539,8 +748,8 @@
 				},
 				{
 					"x": [
-						6,
-						10
+						20,
+						24
 					],
 					"z": [
 						34,
@@ -549,8 +758,8 @@
 				},
 				{
 					"x": [
-						42,
-						46
+						56,
+						60
 					],
 					"z": [
 						34,
@@ -562,8 +771,8 @@
 		{
 			"tipo": "torre",
 			"x": [
-				4,
-				10
+				18,
+				24
 			],
 			"z": [
 				6,
@@ -575,8 +784,8 @@
 		{
 			"tipo": "torre",
 			"x": [
-				42,
-				48
+				56,
+				62
 			],
 			"z": [
 				6,
@@ -588,55 +797,73 @@
 		{
 			"tipo": "torre",
 			"x": [
-				4,
-				10
+				18,
+				24
 			],
 			"z": [
 				31,
 				37
 			],
 			"base": 10,
-			"topo": 15
+			"topo": 17
 		},
 		{
 			"tipo": "torre",
 			"x": [
-				42,
-				48
+				56,
+				62
 			],
 			"z": [
 				31,
 				37
 			],
 			"base": 10,
-			"topo": 15
+			"topo": 17
 		},
 		{
 			"tipo": "fachada_monumental",
 			"x": [
-				17,
-				35
+				31,
+				49
 			],
 			"z": [
 				6,
 				6
 			],
-			"topo": 18,
+			"topo": 19,
 			"porta": [
-				24,
-				28
+				38,
+				42
 			],
 			"estandartes": [
-				9,
-				13,
-				37,
-				41
+				23,
+				27,
+				51,
+				55
 			],
 			"arandelas": [
-				8,
-				16,
-				36,
-				44
+				22,
+				30,
+				50,
+				58
+			]
+		},
+		{
+			"tipo": "fachada_traseira",
+			"x": [
+				31,
+				49
+			],
+			"z": [
+				37,
+				37
+			],
+			"topo": 19,
+			"estandartes": [
+				23,
+				27,
+				51,
+				55
 			]
 		}
 	],
@@ -644,46 +871,50 @@
 		{
 			"abre": "intermediario_theo",
 			"x": [
-				7,
-				9
+				21,
+				23
 			],
 			"z": [
 				25,
 				25
-			]
+			],
+			"y": 2
 		},
 		{
 			"abre": "intermediario_marina",
 			"x": [
-				40,
-				40
+				54,
+				54
 			],
 			"z": [
 				33,
 				36
-			]
+			],
+			"y": 2
 		},
 		{
 			"abre": "intermediario_rafael_normal",
 			"x": [
-				43,
-				45
+				57,
+				59
 			],
 			"z": [
 				21,
 				21
-			]
+			],
+			"y": 2
 		},
 		{
 			"abre": "intermediario_helena",
 			"x": [
-				40,
-				40
+				54,
+				54
 			],
 			"z": [
 				18,
 				20
-			]
+			],
+			"y": 2
 		}
 	],
 	"npcs": [
@@ -691,7 +922,7 @@
 			"id": "normal_recepcao",
 			"nome": "Recepcionista Lia",
 			"pos": [
-				26,
+				40,
 				14
 			],
 			"cores": [
@@ -705,13 +936,14 @@
 				"Para enfrentar o líder André, vença os quatro treinadores do caminho, nesta ordem: Theo no jardim interno, Marina na galeria, Rafael no percurso de desafios e Helena no vestiário.",
 				"Cada portão só abre depois que você vence o treinador antes dele. Não adianta pular: o André confere.",
 				"A loja do Bento fica à esquerda e o Centro Pokémon da Dora à direita. Dizem que o jardim interno esconde um baú atrás das sebes."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_enfermeira",
 			"nome": "Enfermeira Dora",
 			"pos": [
-				46,
+				60,
 				11
 			],
 			"cura": true,
@@ -723,13 +955,14 @@
 			],
 			"falas": [
 				"Pronto! Seus Pokémon estão descansados. Boa sorte lá dentro."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_vendedor",
 			"nome": "Vendedor Bento",
 			"pos": [
-				6,
+				20,
 				9
 			],
 			"loja": true,
@@ -741,13 +974,14 @@
 			],
 			"falas": [
 				"Poké Bolas e poções antes do desafio? Aqui é a mesma loja do Comerciante da vila."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_theo",
 			"nome": "Theo",
 			"pos": [
-				9,
+				23,
 				22
 			],
 			"arena": "intermediario_theo",
@@ -763,13 +997,14 @@
 			],
 			"falas_vencido": [
 				"Você foi muito bem! A Marina está na galeria. Ela pensa em tudo antes de agir."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_marina",
 			"nome": "Marina",
 			"pos": [
-				26,
+				40,
 				34
 			],
 			"arena": "intermediario_marina",
@@ -785,16 +1020,17 @@
 			],
 			"falas_vencido": [
 				"Estratégia boa. O Rafael te espera no alto do percurso de desafios. Ele não para de atacar."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_rafael",
 			"nome": "Rafael",
 			"pos": [
-				44,
+				58,
 				24
 			],
-			"altura": 3,
+			"altura": 5,
 			"arena": "intermediario_rafael_normal",
 			"cores": [
 				"#e0ac69",
@@ -814,7 +1050,7 @@
 			"id": "normal_helena",
 			"nome": "Helena",
 			"pos": [
-				44,
+				58,
 				18
 			],
 			"arena": "intermediario_helena",
@@ -830,13 +1066,14 @@
 			],
 			"falas_vencido": [
 				"A arena está aberta: é só passar pelo túnel. O André já sabe que você chegou."
-			]
+			],
+			"altura": 2
 		},
 		{
 			"id": "normal_andre",
 			"nome": "Líder André",
 			"pos": [
-				26,
+				40,
 				29
 			],
 			"arena": "ginasio_normal",
@@ -856,39 +1093,42 @@
 			],
 			"falas_vencido": [
 				"Você tem a Insígnia Normal. Quando quiser treinar, aceito uma revanche."
-			]
+			],
+			"altura": 2
 		}
 	],
 	"baus": [
 		{
 			"id": "normal_recepcao",
 			"pos": [
-				14,
+				28,
 				8
 			],
 			"itens": {
 				"poke_bola": 5,
 				"pocao_cura": 2
-			}
+			},
+			"altura": 2
 		},
 		{
 			"id": "normal_jardim_secreto",
 			"pos": [
-				5,
+				19,
 				24
 			],
 			"itens": {
 				"grande_bola": 3,
 				"moedas": 150
-			}
+			},
+			"altura": 2
 		},
 		{
 			"id": "normal_plataforma",
 			"pos": [
-				41,
+				55,
 				23
 			],
-			"altura": 2,
+			"altura": 4,
 			"sorteio": [
 				{
 					"pedra_brilho": 1
@@ -907,13 +1147,14 @@
 		{
 			"id": "normal_arena",
 			"pos": [
-				34,
+				48,
 				31
 			],
 			"itens": {
 				"pocao_maior": 2,
 				"moedas": 300
-			}
+			},
+			"altura": 2
 		}
 	]
 }

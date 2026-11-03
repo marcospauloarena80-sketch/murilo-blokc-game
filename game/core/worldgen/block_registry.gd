@@ -61,6 +61,12 @@ static var _blocos: Dictionary = {
 	39: preload("res://data/blocks/prateleira.tres"),
 	40: preload("res://data/blocks/armario.tres"),
 	41: preload("res://data/blocks/tela.tres"),
+	## Missão 4b (ADR-046): exterior do Ginásio Normal, sem item.
+	42: preload("res://data/blocks/janela_acesa.tres"),
+	43: preload("res://data/blocks/cascata.tres"),
+	44: preload("res://data/blocks/flores_vermelhas.tres"),
+	45: preload("res://data/blocks/telha_vermelha.tres"),
+	46: preload("res://data/blocks/faixa_luminosa.tres"),
 }
 
 static var _tabela_solidos: PackedByteArray = PackedByteArray()

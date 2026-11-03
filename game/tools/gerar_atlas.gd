@@ -128,6 +128,16 @@ func _desenhar(nome: String, semente: int) -> Image:
 			_armario(img, rng)
 		"tela":
 			_tela(img, rng)
+		"janela_acesa":
+			_janela_acesa(img, rng)
+		"cascata":
+			_cascata(img, rng)
+		"flor_vermelha":
+			_flores_vermelhas(img, rng)
+		"telha_vermelha":
+			_telha(img, rng)
+		"faixa_luz":
+			_faixa_luz(img, rng)
 	return img
 
 
@@ -724,4 +734,95 @@ func _tela(img: Image, _rng: RandomNumberGenerator) -> void:
 				cor = Color.html("8fd4ff").lerp(Color.html("2a6fd6"), t)
 				if (x + y) % 9 == 0:
 					cor = cor.lightened(0.25)
+			img.set_pixel(x, y, cor)
+
+
+# --- Missão 4b: exterior do Ginásio Normal (ADR-046) -------------------------
+
+
+func _janela_acesa(img: Image, rng: RandomNumberGenerator) -> void:
+	## Janela de 4 vidraças com luz quente de dentro: caixilho de ferro e o
+	## interior em degradê âmbar (o shader soma o brilho próprio do bloco).
+	for y: int in range(L):
+		for x: int in range(L):
+			var borda: int = mini(mini(x, L - 1 - x), mini(y, L - 1 - y))
+			var cor: Color
+			if borda < 2:
+				cor = Color.html("3a3129") if borda == 0 else Color.html("54483c")
+			elif x == 15 or x == 16 or y == 15 or y == 16:
+				cor = Color.html("3a3129")
+			else:
+				var t: float = float(y % 16) / 16.0
+				cor = Color.html("fff0c0").lerp(Color.html("f2a54a"), t)
+				if rng.randf() < 0.05:
+					cor = cor.lightened(0.2)
+			img.set_pixel(x, y, cor)
+	for k: int in range(3, 9):  # reflexo
+		img.set_pixel(k, 12 - k, Color.html("fffbe8"))
+		img.set_pixel(k + 16, 12 - k, Color.html("fffbe8"))
+
+
+func _cascata(img: Image, rng: RandomNumberGenerator) -> void:
+	## Cortina d'água: faixas verticais (o shader desliza a textura para baixo)
+	## e espuma clara; emenda em cima e embaixo.
+	var azuis := _paleta(["3a8cc8", "5fb8e8", "8fd6f5", "d8f4ff"])
+	var colunas := PackedFloat32Array()
+	for x: int in range(L):
+		colunas.append(rng.randf())
+	for y: int in range(L):
+		for x: int in range(L):
+			var v: float = colunas[x] * 0.7 + 0.3 * sin((y + x * 7) * TAU / L) * 0.5 + 0.15
+			var cor: Color = _tom(azuis, clampf(v, 0.0, 0.999))
+			if posmod(y + int(colunas[x] * 40.0), 11) == 0:
+				cor = Color.html("eefaff")
+			img.set_pixel(x, y, cor)
+
+
+func _flores_vermelhas(img: Image, rng: RandomNumberGenerator) -> void:
+	## Moita baixa com flores vermelhas (canteiros do ginásio). Fundo transparente.
+	var verdes := _paleta(["2f7a2c", "3f9a36", "5cba48", "245f22"])
+	_bolha(img, 9, L - 7, 6.0, verdes)
+	_bolha(img, 22, L - 7, 6.5, verdes)
+	_bolha(img, 16, L - 12, 7.0, verdes)
+	for i: int in range(9):
+		var cx: int = rng.randi_range(5, L - 6)
+		var cy: int = L - rng.randi_range(8, 19)
+		for dy: int in range(-1, 2):
+			for dx: int in range(-1, 2):
+				if absi(dx) + absi(dy) < 2:
+					_ponto(img, cx + dx, cy + dy, Color.html("e8252e"))
+		_ponto(img, cx, cy, Color.html("ffd447"))
+
+
+func _telha(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Telhas vermelhas em fiadas de 8 px: borda de baixo escura e arredondada,
+	## topo claro (lembra o telhado escalonado das referências).
+	var tons := _paleta(["8a1a1e", "b8262b", "cf3434", "e65a52"])
+	for y: int in range(L):
+		var fiada: int = y / 8
+		var dentro: int = y % 8
+		for x: int in range(L):
+			var desloc: int = 4 if fiada % 2 else 0
+			var u: int = posmod(x + desloc, 8)
+			var cor: Color = tons[1]
+			if dentro == 7 or (dentro == 6 and (u == 0 or u == 7)):
+				cor = tons[0]
+			elif dentro <= 1:
+				cor = tons[3] if u > 0 and u < 7 else tons[2]
+			elif u == 0:
+				cor = tons[0]
+			elif dentro <= 3:
+				cor = tons[2]
+			img.set_pixel(x, y, cor)
+
+
+func _faixa_luz(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Friso aceso sob os beirais: luz quente contínua com juntas finas a cada
+	## 8 px (emenda com o vizinho e vira uma linha de luz no contorno do prédio).
+	for y: int in range(L):
+		for x: int in range(L):
+			var t: float = absf(y - 15.5) / 16.0
+			var cor: Color = Color.html("fff4c8").lerp(Color.html("ffb348"), t)
+			if x % 8 == 0:
+				cor = cor.darkened(0.18)
 			img.set_pixel(x, y, cor)

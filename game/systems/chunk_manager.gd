@@ -18,6 +18,8 @@ signal chunk_remontado(coord: Vector2i)
 signal mundo_gerado
 
 const TerrenoShader := preload("res://assets/shaders/terreno.gdshader")
+## Blocos que acendem as faces em volta à noite (lanterna e tocha, ADR-046).
+const IDS_LUZ: Array[int] = [37, 9]
 const DecoracaoShader := preload("res://assets/shaders/decoracao.gdshader")
 const AguaShader := preload("res://assets/shaders/agua.gdshader")
 const WORLD_CHUNKS_X: int = 8
@@ -72,6 +74,7 @@ func _ready() -> void:
 	_material.shader = TerrenoShader
 	_material.set_shader_parameter("texturas", AtlasBlocos.textura_array())
 	_material.set_shader_parameter("camada_folhas", float(AtlasBlocos.indice("folhas")))
+	_material.set_shader_parameter("camada_cascata", float(AtlasBlocos.indice("cascata")))
 	_material_decoracao = ShaderMaterial.new()
 	_material_decoracao.shader = DecoracaoShader
 	_material_decoracao.set_shader_parameter("texturas", AtlasBlocos.textura_array())
@@ -111,6 +114,7 @@ func _process(_delta: float) -> void:
 			var coord: Vector2i = _fila_geracao.pop_front()
 			_gerar_um_chunk(coord)
 			_fila_malha.append(coord)
+			_reacender_vizinhos(coord)
 		houve_trabalho = true
 		if Time.get_ticks_usec() - inicio >= orcamento:
 			break
@@ -430,7 +434,7 @@ func _remesh_chunk(coord: Vector2i) -> void:
 		var wx: int = coord.x * ChunkData.SIZE_H + lx
 		var wz: int = coord.y * ChunkData.SIZE_H + lz
 		return BlockRegistry.e_oclusor(get_block(Vector3i(wx, ly, wz)))
-	var malha := _mesher.construir_malha(chunk, vizinho_solido)
+	var malha := _mesher.construir_malha(chunk, vizinho_solido, _luzes_perto(coord))
 	var detalhes := _mesher.construir_detalhes(
 		chunk, coord.x * 7919 + coord.y * 104729 + world_seed
 	)
@@ -439,6 +443,51 @@ func _remesh_chunk(coord: Vector2i) -> void:
 		_chunks_com_malha[coord] = true
 		chunk_pronto.emit(coord)
 	chunk_remontado.emit(coord)
+
+
+## Lanternas e tochas do chunk e dos vizinhos, em coordenadas locais do chunk
+## (ADR-046): o mesher acende as faces em volta. find() é nativo, então varrer
+## os 9 chunks custa pouco mesmo sem lanterna nenhuma.
+func _luzes_perto(coord: Vector2i) -> Array[Vector3i]:
+	var luzes: Array[Vector3i] = []
+	var h := ChunkData.SIZE_H
+	var r := ChunkMesher.RAIO_LUZ
+	for dcx in range(-1, 2):
+		for dcz in range(-1, 2):
+			var vizinho := coord + Vector2i(dcx, dcz)
+			if not _chunks.has(vizinho):
+				continue
+			var dados: PackedByteArray = (_chunks[vizinho] as ChunkData).dados()
+			for id: int in IDS_LUZ:
+				var i := dados.find(id)
+				while i != -1:
+					var x := i % h + dcx * h
+					var z := (i / h) % h + dcz * h
+					if x >= -r and x < h + r and z >= -r and z < h + r:
+						luzes.append(Vector3i(x, i / (h * h), z))
+					i = dados.find(id, i + 1)
+	return luzes
+
+
+## Chunk novo com lanterna ou tocha: os vizinhos que já têm malha foram montados
+## sem essa luz e voltam para a fila (senão a luz para na borda do chunk).
+func _reacender_vizinhos(coord: Vector2i) -> void:
+	var dados: PackedByteArray = (_chunks[coord] as ChunkData).dados()
+	var tem_luz := false
+	for id: int in IDS_LUZ:
+		tem_luz = tem_luz or dados.find(id) != -1
+	if not tem_luz:
+		return
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			var vizinho := coord + Vector2i(dx, dz)
+			if vizinho != coord and _chunks_com_malha.has(vizinho):
+				if not _fila_malha.has(vizinho):
+					_fila_malha.append(vizinho)
+
+
+func definir_noite(intensidade: float) -> void:
+	_material.set_shader_parameter("luz_noturna", intensidade)
 
 
 func _atualizar_no_chunk(coord: Vector2i, malha: ArrayMesh, detalhes: Dictionary = {}) -> void:
