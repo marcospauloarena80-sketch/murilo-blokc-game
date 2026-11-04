@@ -11,6 +11,11 @@ extends CanvasLayer
 const NIVEL_SELVAGEM_PADRAO: int = 5
 const LINHAS_LOG: int = 30  ## guardadas na rolagem do log
 const LINHAS_VISIVEIS_LOG: int = 3  ## altura da caixa do log
+## Tela mais estreita que isto (celular em pé) ganha o painel compacto (QA-026).
+const LARGURA_TELA_ESTREITA: float = 600.0
+const MARGEM_TELA: float = 8.0
+const ALTURA_BOTAO_TOQUE: float = 44.0
+const FONTE_TELA_ESTREITA: int = 16  ## textos e botões do painel (o tema usa 18)
 ## Ordem em que o botão de Poké Bola lista as bolas da mochila.
 const BOLAS_EM_ORDEM: Array[String] = ["poke_bola", "grande_bola", "ultra_bola", "bola_mestra"]
 const MENSAGEM_FALHA_AO_SALVAR: String = (
@@ -40,7 +45,12 @@ var _linhas_log: Array[String] = []
 var _inst_jogador_exibida: CreatureInstance
 var _especie_jogador_exibida: String = ""
 var _inst_selvagem_exibida: CreatureInstance
+var _tela_estreita: bool = false
+var _meia_largura_da_cena: float
+var _tema_tela_estreita: Theme
 
+@onready var _painel: PanelContainer = $Control/Painel
+@onready var _acoes: GridContainer = $Control/Painel/Margem/VBox/Acoes
 @onready var _label_jogador: Label = $Control/Painel/Margem/VBox/LabelJogador
 @onready var _label_selvagem: Label = $Control/Painel/Margem/VBox/LabelSelvagem
 @onready var _barra_jogador: ProgressBar = $Control/Painel/Margem/VBox/BarraJogador
@@ -82,6 +92,12 @@ func _ready() -> void:
 	_botao_sair_sem_creditos = _criar_botao_de_falha(
 		"BotaoSairSemCreditos", "Sair sem créditos", _ao_sair_sem_creditos
 	)
+	_meia_largura_da_cena = _painel.offset_right
+	_tema_tela_estreita = Theme.new()
+	for tipo: String in ["Label", "Button"]:
+		_tema_tela_estreita.set_font_size("font_size", tipo, FONTE_TELA_ESTREITA)
+	_caber_na_tela()
+	get_viewport().size_changed.connect(_caber_na_tela)
 
 	EventBus.battle_started.connect(_abrir)
 	EventBus.arena_challenge_started.connect(_abrir_arena)
@@ -367,6 +383,38 @@ func _ajustar_altura_do_log() -> void:
 	)
 
 
+## Auditoria QA-026: no celular em pé (375 px) o painel tinha a largura natural
+## dos textos (526 px) e passava da tela. Em tela estreita ele ocupa a largura
+## menos MARGEM_TELA, os textos e os botões quebram linha com fonte um pouco
+## menor (cabe também na altura), as ações viram 2x2 e os botões têm
+## ALTURA_BOTAO_TOQUE. Na tela larga (desktop) fica tudo como na cena.
+func _caber_na_tela() -> void:
+	var largura := get_viewport().get_visible_rect().size.x
+	_tela_estreita = largura < LARGURA_TELA_ESTREITA
+	var meia := largura / 2.0 - MARGEM_TELA if _tela_estreita else _meia_largura_da_cena
+	_painel.offset_left = -meia
+	_painel.offset_right = meia
+	_painel.theme = _tema_tela_estreita if _tela_estreita else null
+	for rotulo: Label in [_label_selvagem, _label_jogador, _label_status]:
+		rotulo.autowrap_mode = (
+			TextServer.AUTOWRAP_WORD_SMART if _tela_estreita else TextServer.AUTOWRAP_OFF
+		)
+	_acoes.columns = 2 if _tela_estreita else 4
+	for botao: Node in _painel.find_children("*", "Button", true, false):
+		_ajustar_botao(botao as Button)
+
+
+func _ajustar_botao(botao: Button) -> void:
+	botao.autowrap_mode = (
+		TextServer.AUTOWRAP_WORD_SMART if _tela_estreita else TextServer.AUTOWRAP_OFF
+	)
+	botao.custom_minimum_size.y = ALTURA_BOTAO_TOQUE if _tela_estreita else 0.0
+	if botao.get_parent() == _acoes:
+		botao.size_flags_horizontal = (
+			Control.SIZE_EXPAND_FILL if _tela_estreita else Control.SIZE_FILL
+		)
+
+
 func _limpar_log() -> void:
 	_linhas_log.clear()
 	_log.text = ""
@@ -439,12 +487,14 @@ func _mostrar_escolhas(opcoes: Array[Dictionary], com_voltar: bool) -> void:
 		var botao := Button.new()
 		botao.text = String(opcao["texto"])
 		botao.pressed.connect(opcao["acao"] as Callable)
+		_ajustar_botao(botao)
 		_painel_escolha.add_child(botao)
 	if com_voltar:
 		var voltar := Button.new()
 		voltar.name = "BotaoVoltar"
 		voltar.text = "Voltar"
 		voltar.pressed.connect(_esconder_escolhas)
+		_ajustar_botao(voltar)
 		_painel_escolha.add_child(voltar)
 	_painel_escolha.visible = true
 	_grid_ataques.visible = false

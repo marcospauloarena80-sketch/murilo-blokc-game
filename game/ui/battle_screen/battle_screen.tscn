@@ -86,8 +86,9 @@ text = ""
 [node name="GridAtaques" type="VBoxContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
 
-[node name="Acoes" type="HBoxContainer" parent="Control/Painel/Margem/VBox"]
+[node name="Acoes" type="GridContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
+columns = 4
 
 [node name="BotaoTrocar" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
 layout_mode = 2
