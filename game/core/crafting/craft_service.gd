@@ -77,6 +77,35 @@ func craftar_em(
 	return true
 
 
+## Auditoria QA-006: o que falta (bancada, fornalha, ingredientes) em texto
+## curto para a tela; "" quando nada falta. Gates de missão/insígnia ficam no
+## GameState (ver InventoryScreen.motivo_bloqueio).
+static func motivo_em(
+	principal: InventoryModel,
+	extra: InventoryModel,
+	receita: RecipeDef,
+	tem_bancada: bool,
+	tem_fornalha: bool = false
+) -> String:
+	var partes: PackedStringArray = []
+	var estacoes: PackedStringArray = []
+	if receita.exige_bancada and not tem_bancada:
+		estacoes.append("bancada")
+	if receita.exige_fornalha and not tem_fornalha:
+		estacoes.append("fornalha")
+	if not estacoes.is_empty():
+		partes.append("Precisa de %s na mochila" % " e ".join(estacoes))
+	var faltas: PackedStringArray = []
+	for item_id: String in receita.ingredientes:
+		var falta: int = int(receita.ingredientes[item_id]) - _contar_em(principal, extra, item_id)
+		if falta > 0:
+			var def := ItemRegistry.get_item(item_id)
+			faltas.append("%s ×%d" % [def.nome if def != null else item_id, falta])
+	if not faltas.is_empty():
+		partes.append("Falta: %s" % ", ".join(faltas))
+	return " · ".join(partes)
+
+
 static func _contar_em(principal: InventoryModel, extra: InventoryModel, item_id: String) -> int:
 	var total: int = principal.contar(item_id)
 	if extra != null:

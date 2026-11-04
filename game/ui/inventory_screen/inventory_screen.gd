@@ -13,6 +13,8 @@ var _botoes_mochila: Array[Button] = []
 var _slots_mochila: Array[SlotItem] = []
 var _aberto: bool = false
 var _info: Label
+var _motivo: Label
+var _receita_escolhida: RecipeDef
 
 @onready var _grid_mochila: GridContainer = $Control/Painel/Margem/VBox/GridMochila
 @onready var _lista_receitas: VBoxContainer = $Control/Painel/Margem/VBox/ListaReceitas
@@ -36,6 +38,7 @@ func _ready() -> void:
 	_botao_fechar.pressed.connect(_fechar)
 	_criar_organizacao()
 	_preparar_rolagem()
+	_criar_motivo()
 	if _toque():
 		_preparar_toque()
 
@@ -106,6 +109,62 @@ func _preparar_rolagem() -> void:
 	vbox.add_child(rolagem)
 	vbox.move_child(rolagem, 0)
 	get_viewport().size_changed.connect(_caber_na_tela)
+
+
+## Auditoria QA-006: receita cinza não dizia por quê. Linha fixa acima do
+## Fechar (fora da rolagem, sempre à vista) com o motivo da receita tocada ou
+## sob o mouse — dica de mouse não existe no celular.
+func _criar_motivo() -> void:
+	_motivo = Label.new()
+	_motivo.name = "MotivoReceita"
+	_motivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_motivo.add_theme_font_size_override("font_size", 13)
+	_motivo.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	var verbo := "Toque" if _toque() else "Clique ou passe o mouse"
+	_motivo.text = "Receita cinza? %s nela para ver o que falta." % verbo
+	_botao_fechar.get_parent().add_child(_motivo)
+	_botao_fechar.get_parent().move_child(_motivo, _botao_fechar.get_index())
+
+
+## O que impede a receita: missão, insígnia e depois o que falta no inventário.
+static func motivo_bloqueio(receita: RecipeDef) -> String:
+	if GameState.pode_craftar(receita):
+		return ""
+	if receita.requer_quest != "" and not GameState.quests_concluidas.has(receita.requer_quest):
+		var quest := QuestRegistry.get_quest(receita.requer_quest)
+		return "Libera na missão %s" % (quest.nome if quest != null else receita.requer_quest)
+	if receita.requer_insignia != "" and not GameState.tem_insignia(receita.requer_insignia):
+		var arena := ArenaRegistry.get_arena(receita.requer_insignia)
+		var dono: String = arena.guardiao_nome if arena != null else receita.requer_insignia
+		return "Precisa da insígnia de %s" % dono
+	return CraftService.motivo_em(
+		GameState.inventario_mochila,
+		GameState.inventario_hotbar,
+		receita,
+		GameState.tem_bancada(),
+		GameState.tem_fornalha()
+	)
+
+
+func _escolher_receita(receita: RecipeDef) -> void:
+	_receita_escolhida = receita
+	_mostrar_motivo()
+
+
+func _ao_tocar_receita(evento: InputEvent, receita: RecipeDef) -> void:
+	## Botão desabilitado não emite pressed, mas recebe gui_input.
+	var apertou := evento is InputEventMouseButton or evento is InputEventScreenTouch
+	if apertou and evento.is_pressed():
+		_escolher_receita(receita)
+
+
+func _mostrar_motivo() -> void:
+	if _receita_escolhida == null:
+		return
+	var motivo := motivo_bloqueio(_receita_escolhida)
+	if motivo == "":
+		motivo = "pronta para craftar"
+	_motivo.text = "%s: %s" % [_receita_escolhida.nome, motivo]
 
 
 ## No toque os textos falam de tocar, as receitas quebram linha e o Fechar
@@ -183,6 +242,9 @@ func _criar_linha_receita(receita: RecipeDef) -> void:
 	var botao := Button.new()
 	botao.text = "Craftar"
 	botao.pressed.connect(_ao_craftar.bind(receita))
+	botao.mouse_entered.connect(_escolher_receita.bind(receita))
+	botao.gui_input.connect(_ao_tocar_receita.bind(receita))
+	linha.gui_input.connect(_ao_tocar_receita.bind(receita))
 	linha.add_child(botao)
 	_lista_receitas.add_child(linha)
 
@@ -213,3 +275,4 @@ func _atualizar() -> void:
 		var receita: RecipeDef = receitas[i]
 		var botao_craftar: Button = linha.get_child(linha.get_child_count() - 1)
 		botao_craftar.disabled = not GameState.pode_craftar(receita)
+	_mostrar_motivo()
