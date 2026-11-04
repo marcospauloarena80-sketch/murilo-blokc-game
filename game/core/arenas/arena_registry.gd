@@ -3,6 +3,11 @@ extends RefCounted
 ## Registro estático das ArenaDef por arena_id (String). Ver docs/02-ARQUITETURA.md §4.2.
 ## Não é autoload (ADR: máximo 5) — acesso via métodos estáticos.
 
+## Elemento como os guardiões falam ("Sou o Guardião da Arena de Faísca.").
+const NOMES_ELEMENTO: Dictionary = {
+	"pedra": "Pedra", "brasa": "Brasa", "gota": "Gota", "faisca": "Faísca"
+}
+
 static var _arenas: Dictionary = {
 	"pedra": preload("res://data/arenas/pedra.tres"),
 	"brasa": preload("res://data/arenas/brasa.tres"),
@@ -20,6 +25,16 @@ static func get_arena(arena_id: String) -> ArenaDef:
 	if Campanha.eh_arena_de_campanha(arena_id):
 		return GameState.campanha.construir_arena(arena_id)
 	return _arenas.get(arena_id, null)
+
+
+## Auditoria QA-029: como nos ginásios (QA-014), a insígnia tem o nome do
+## lugar, não do guardião: "Insígnia da Arena de Pedra" no log e na receita.
+static func nome_da_insignia(arena_id: String) -> String:
+	if arena_id.begins_with(Campanha.PREFIXO_GINASIO):
+		return CatalogoGinasios.nome_da_insignia(arena_id.trim_prefix(Campanha.PREFIXO_GINASIO))
+	var arena: ArenaDef = _arenas.get(arena_id, null)
+	var elemento := arena.elemento if arena != null else arena_id
+	return "Insígnia da Arena de %s" % NOMES_ELEMENTO.get(elemento, elemento.capitalize())
 
 
 static func ids_com_insignia() -> Array[String]:

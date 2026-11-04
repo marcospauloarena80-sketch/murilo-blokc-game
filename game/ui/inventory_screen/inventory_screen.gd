@@ -134,9 +134,7 @@ static func motivo_bloqueio(receita: RecipeDef) -> String:
 		var quest := QuestRegistry.get_quest(receita.requer_quest)
 		return "Libera na missão %s" % (quest.nome if quest != null else receita.requer_quest)
 	if receita.requer_insignia != "" and not GameState.tem_insignia(receita.requer_insignia):
-		var arena := ArenaRegistry.get_arena(receita.requer_insignia)
-		var dono: String = arena.guardiao_nome if arena != null else receita.requer_insignia
-		return "Precisa da insígnia de %s" % dono
+		return "Precisa da %s" % ArenaRegistry.nome_da_insignia(receita.requer_insignia)
 	return CraftService.motivo_em(
 		GameState.inventario_mochila,
 		GameState.inventario_hotbar,

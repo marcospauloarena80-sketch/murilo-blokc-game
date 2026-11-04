@@ -135,6 +135,21 @@ func test_lider_da_campanha_da_a_insignia_com_o_nome_do_ginasio() -> void:
 	GameState.reiniciar_para_novo_jogo()
 
 
+func test_guardiao_antigo_da_a_insignia_com_o_nome_da_arena() -> void:
+	## Auditoria QA-029: as arenas antigas diziam "insígnia de Renato"; os
+	## ginásios, "Insígnia Normal" (QA-014). Um nome só, o do lugar.
+	var tela := _tela()
+	tela._abrir_arena("pedra")
+
+	for i in range(tela._batalha.equipe_oponente.size()):
+		tela._batalha.selvagem.vida_atual = 1
+		tela._ao_atacar(0)
+
+	assert_eq(tela._batalha.resultado, BattleService.Resultado.VITORIA)
+	assert_true(GameState.tem_insignia("pedra"))
+	assert_has(tela._linhas_log, "Você conquistou a Insígnia da Arena de Pedra!")
+
+
 func _vencer_o_final(tela: BattleScreen) -> void:
 	tela._abrir_arena("coracao_dourado")
 	# Deixar cada adversário com 1 HP garante 1 golpe por membro, sem depender

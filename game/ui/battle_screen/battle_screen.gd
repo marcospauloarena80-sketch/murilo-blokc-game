@@ -314,7 +314,7 @@ func _tratar_vitoria_de_arena() -> void:
 		_premiar_treinador()
 	elif not GameState.tem_insignia(_arena.arena_id):
 		GameState.conquistar_insignia(_arena.arena_id)
-		_adicionar_log("Você conquistou a insígnia de %s!" % _arena.guardiao_nome)
+		_adicionar_log("Você conquistou a %s!" % ArenaRegistry.nome_da_insignia(_arena.arena_id))
 
 
 ## Ginásio ou treinador da campanha: insígnia e prêmio completo só na 1ª

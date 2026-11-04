@@ -45,6 +45,30 @@ func test_arenas_regulares_tem_receita_exclusiva() -> void:
 		assert_not_null(RecipeRegistry.get_receita(arena.recompensa_receita))
 
 
+func test_insignia_das_arenas_antigas_tem_o_nome_da_arena() -> void:
+	## Auditoria QA-029: o log dizia "insígnia de Renato"; os ginásios usam o
+	## nome do lugar ("Insígnia Normal", QA-014). É a arena com que o guardião
+	## se apresenta, sem repetir o nome de um ginásio ("Insígnia Pedra" é a do
+	## Ginásio Pedra, outra insígnia).
+	assert_eq(ArenaRegistry.nome_da_insignia("pedra"), "Insígnia da Arena de Pedra")
+	assert_eq(ArenaRegistry.nome_da_insignia("faisca"), "Insígnia da Arena de Faísca")
+	assert_eq(ArenaRegistry.nome_da_insignia("ginasio_rock"), "Insígnia Pedra")
+	var dos_ginasios: Array[String] = []
+	for tipo: String in CatalogoGinasios.tipos():
+		dos_ginasios.append(CatalogoGinasios.nome_da_insignia(tipo))
+	var guardioes := 0
+	for npc_id: String in NpcRegistry.todos_os_ids():
+		var npc := NpcRegistry.get_npc(npc_id)
+		if not ARENAS_REGULARES.has(npc.abre_arena):
+			continue
+		guardioes += 1
+		var nome := ArenaRegistry.nome_da_insignia(npc.abre_arena)
+		assert_does_not_have(dos_ginasios, nome, npc.abre_arena)
+		var falas := " ".join(npc.linhas_dialogo)
+		assert_string_contains(falas, nome.trim_prefix("Insígnia da "), npc_id)
+	assert_eq(guardioes, ARENAS_REGULARES.size())
+
+
 func test_construir_equipe_cria_instancias_no_nivel_certo() -> void:
 	var arena := ArenaRegistry.get_arena("pedra")
 	var equipe := arena.construir_equipe()

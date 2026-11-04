@@ -58,7 +58,8 @@ func test_motivo_da_tela_cobre_insignia_e_some_quando_da_pra_craftar() -> void:
 	GameState.inventario_mochila.adicionar("bancada", 1)
 	var receita := RecipeRegistry.get_receita("picareta_cristal_dourado")
 
-	assert_eq(InventoryScreen.motivo_bloqueio(receita), "Precisa da insígnia de Renato")
+	## Auditoria QA-029: a insígnia tem o nome da arena, não do guardião (Renato).
+	assert_eq(InventoryScreen.motivo_bloqueio(receita), "Precisa da Insígnia da Arena de Pedra")
 	GameState.conquistar_insignia("pedra")
 	assert_eq(InventoryScreen.motivo_bloqueio(receita), "")
 
