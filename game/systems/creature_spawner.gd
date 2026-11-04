@@ -105,7 +105,7 @@ func _spawnar_cubelin(
 ) -> void:
 	var perto: bool = Vector2(x, z).distance_to(WorldGenerator.CENTRO_MUNDO) <= RAIO_VILAREJO_SEGURO
 	var candidatas: Array[CreatureDef] = _especies_do_periodo_e_bioma(periodo, bioma_id, perto)
-	var def: CreatureDef = _alvo_de_captura_faltando(candidatas)
+	var def: CreatureDef = _alvo_de_missao_faltando(candidatas)
 	if def == null:
 		if cheio_de_cubelins:
 			ultimo_motivo_sem_spawn = "limite de criaturas"
@@ -124,12 +124,13 @@ func _spawnar_cubelin(
 
 
 ## Auditoria QA-017: a missão 6 pede um Budew (4 de 61 no sorteio da floresta
-## de dia) e o limite enchia com outras espécies. Sem nenhum alvo vivo da
-## missão de captura, ele nasce na próxima posição do habitat dele, mesmo com
-## o limite cheio (no máximo um a mais). null = sorteio normal.
-func _alvo_de_captura_faltando(candidatas: Array[CreatureDef]) -> CreatureDef:
+## de dia), a 5 um Geodude (só à noite) e o limite enchia com outras espécies.
+## Sem nenhum alvo vivo da missão de capturar ou derrotar, ele nasce na próxima
+## posição do habitat dele, mesmo com o limite cheio (no máximo um a mais).
+## null = sorteio normal.
+func _alvo_de_missao_faltando(candidatas: Array[CreatureDef]) -> CreatureDef:
 	var quest := GameState.quest_atual()
-	if quest == null or quest.tipo != "capturar":
+	if quest == null or not quest.tipo in ["capturar", "derrotar"]:
 		return null
 	var alvo: CreatureDef = null
 	for def: CreatureDef in candidatas:

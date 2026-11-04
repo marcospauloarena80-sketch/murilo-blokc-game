@@ -1,8 +1,9 @@
 extends GutTest
 ## Auditoria QA-017 (04/nov/2026): a missão 6 pede um Budew, 4 de 61 no
 ## sorteio da floresta de dia, e o limite de 8 enchia com espécies das colinas
-## (15 min de jogo sem nenhum). Sem um alvo vivo da missão de captura, ele
-## nasce na próxima posição do habitat dele, mesmo com o limite cheio.
+## (15 min de jogo sem nenhum). Sem um alvo vivo da missão de capturar ou
+## derrotar, ele nasce na próxima posição do habitat dele, mesmo com o limite
+## cheio.
 
 const CreatureScene := preload("res://entities/creatures/creature.tscn")
 const MISSAO_BUDEW := "quest_06_primeira_captura"
@@ -64,6 +65,16 @@ func test_fora_do_habitat_o_alvo_nao_aparece_nem_fura_o_limite() -> void:
 
 	spawner._spawnar_cubelin(110, 28, 76, "dia", "colinas_de_pedra", false)
 	assert_ne(_especie_nascida(spawner), "budew")
+
+
+## A missão 5 (derrotar um Geodude, só à noite) tinha a mesma raridade.
+func test_alvo_de_missao_de_derrotar_tambem_nasce() -> void:
+	GameState.quest_atual_id = "quest_05_tutorial_de_combate"
+	var spawner := _spawner()
+
+	spawner._spawnar_cubelin(88, 32, 88, "noite", "floresta_cubica", true)
+
+	assert_eq(_especie_nascida(spawner), "geodude")
 
 
 func test_sem_missao_de_captura_o_sorteio_e_o_de_sempre() -> void:
