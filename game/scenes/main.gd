@@ -204,6 +204,7 @@ func _processar_morte() -> void:
 	GameState.vida_atual = GameState.vida_maxima
 	_player.global_position = GameState.ponto_respawn
 	_player.velocity = Vector3.ZERO
+	_player.desencalhar()
 	EventBus.player_died.emit()
 
 

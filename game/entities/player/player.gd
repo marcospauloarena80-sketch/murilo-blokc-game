@@ -147,8 +147,32 @@ func _ao_area_pronta() -> void:
 		)
 		if y >= 0:
 			global_position.y = float(y) + ALTURA_ACIMA_DO_BLOCO
+	desencalhar()
 	velocity = Vector3.ZERO
 	set_physics_process(true)
+
+
+## Auditoria QA-021: o respawn da cama (cama + 1,0) punha o centro da cápsula
+## no topo do bloco, metade do corpo dentro dele, e o jogador não andava mais;
+## o save gravava essa posição. Sobe até o corpo caber em dois blocos livres.
+func desencalhar() -> void:
+	if _chunk_manager == null:
+		return
+	var x := floori(global_position.x)
+	var z := floori(global_position.z)
+	var pes := floori(global_position.y - 0.5)
+	var livre := pes
+	while (
+		livre < ChunkData.SIZE_V
+		and (
+			BlockRegistry.e_solido(_chunk_manager.get_block(Vector3i(x, livre, z)))
+			or BlockRegistry.e_solido(_chunk_manager.get_block(Vector3i(x, livre + 1, z)))
+		)
+	):
+		livre += 1
+	if livre != pes:
+		global_position.y = float(livre - 1) + ALTURA_ACIMA_DO_BLOCO
+		velocity = Vector3.ZERO
 
 
 func _criar_outline() -> MeshInstance3D:
@@ -223,6 +247,7 @@ func _physics_process(delta: float) -> void:
 		## Caiu pela borda do mundo finito: volta pro ponto de respawn.
 		global_position = GameState.ponto_respawn
 		velocity = Vector3.ZERO
+		desencalhar()
 		return
 	## Centro OU pés na água: só o centro deixava o jogador sair do modo nado
 	## na superfície com os pés 0,6 abaixo do topo, sem alcançar a margem.
