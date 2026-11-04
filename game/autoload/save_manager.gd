@@ -17,14 +17,31 @@ enum EstadoArquivo {
 }
 
 const SCHEMA_VERSION: int = 2  ## 2 = Pokémon e Poké Bolas (ADR-040)
-const SAVE_PATH: String = "user://saves/slot1.json"
-const BACKUP_PATH: String = "user://saves/slot1.bak.json"
+
+## Os caminhos abaixo eram constantes; viraram propriedades montadas sobre
+## PastaUsuario.raiz a cada leitura (QA-031). No jogo dão exatamente
+## "user://saves/..."; nos testes, a pasta da execução do GUT. Os nomes ficam em
+## maiúsculas para todo chamador continuar lendo `SaveManager.SAVE_PATH`.
+# gdlint: disable=class-variable-name
+var SAVE_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/slot1.json")
+var BACKUP_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/slot1.bak.json")
 ## Modo Criativo grava em arquivos próprios: nunca toca na Aventura (D9, D13).
-const CRIATIVO_PATH: String = "user://saves/criativo.json"
-const CRIATIVO_BACKUP_PATH: String = "user://saves/criativo.bak.json"
+var CRIATIVO_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/criativo.json")
+var CRIATIVO_BACKUP_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/criativo.bak.json")
 ## Cópia do save de cada versão antiga, feita antes da 1ª migração e nunca
 ## sobrescrita: o progresso de antes da atualização fica guardado.
-const PASTA_LEGADO: String = "user://saves/legado"
+var PASTA_LEGADO: String:
+	get:
+		return PastaUsuario.caminho("saves/legado")
+# gdlint: enable=class-variable-name
 
 ## Pontos de injeção de falha SÓ PARA TESTES; vazios em produção, onde nada muda.
 ## `renomear_para_teste(origem, destino) -> Error` substitui `rename_absolute`;

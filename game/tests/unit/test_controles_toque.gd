@@ -2,17 +2,17 @@ extends GutTest
 ## ADR-051: preferências do toque em arquivo próprio, separado de opcoes.cfg e
 ## do save. Os testes usam um caminho próprio e voltam ao padrão no fim.
 
-const CAMINHO_TESTE: String = "user://controles_toque_teste.cfg"
+var _caminho_teste: String = PastaUsuario.caminho("controles_toque_teste.cfg")
 
 
 func before_each() -> void:
 	ControlesToque.restaurar_padrao()
-	_remover_se_existir(CAMINHO_TESTE)
+	_remover_se_existir(_caminho_teste)
 
 
 func after_each() -> void:
 	ControlesToque.restaurar_padrao()
-	_remover_se_existir(CAMINHO_TESTE)
+	_remover_se_existir(_caminho_teste)
 
 
 func _remover_se_existir(caminho: String) -> void:
@@ -39,10 +39,10 @@ func test_salvar_e_carregar_preserva_tudo() -> void:
 	ControlesToque.definir("mao_esquerda", true)
 	ControlesToque.definir("vibracao", false)
 	ControlesToque.definir("ajudas", false)
-	ControlesToque.salvar(CAMINHO_TESTE)
+	ControlesToque.salvar(_caminho_teste)
 	ControlesToque.restaurar_padrao()
 
-	ControlesToque.carregar(CAMINHO_TESTE)
+	ControlesToque.carregar(_caminho_teste)
 
 	assert_eq(ControlesToque.modo, "dpad")
 	assert_almost_eq(ControlesToque.sensibilidade, 0.01, 0.0001)
@@ -68,7 +68,7 @@ func test_valores_fora_da_faixa_sao_limitados() -> void:
 
 func test_arquivo_ausente_usa_padrao() -> void:
 	ControlesToque.definir("modo", "fixo")
-	ControlesToque.carregar("user://nao_existe_controles.cfg")
+	ControlesToque.carregar(PastaUsuario.caminho("nao_existe_controles.cfg"))
 	assert_eq(ControlesToque.modo, "flutuante")
 
 

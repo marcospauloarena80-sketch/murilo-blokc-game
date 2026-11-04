@@ -8,7 +8,7 @@ var _backup: String = ""
 
 
 func before_each() -> void:
-	_raiz = "user://_teste_save_%d" % Time.get_ticks_usec()
+	_raiz = PastaUsuario.caminho("_teste_save_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(_raiz)
 	_save = _raiz + "/saves/slot.json"
 	_backup = _raiz + "/saves/slot.bak.json"

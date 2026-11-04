@@ -17,7 +17,7 @@ var _conteudo_backup: String = ""
 
 
 func before_each() -> void:
-	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
+	DesbloqueioDificuldade.caminho = PastaUsuario.caminho("dificuldades_teste.json")
 	_tinha_save = FileAccess.file_exists(SaveManager.SAVE_PATH)
 	if _tinha_save:
 		_conteudo_save = FileAccess.open(SaveManager.SAVE_PATH, FileAccess.READ).get_as_text()
@@ -54,9 +54,7 @@ func _escrever_save_minimo_da_f5() -> void:
 		"delta_blocos": {},
 		"jogador_posicao": [64.0, 45.0, 64.0],
 	}
-	var dir := DirAccess.open("user://")
-	if not dir.dir_exists("saves"):
-		dir.make_dir("saves")
+	DirAccess.make_dir_recursive_absolute(SaveManager.SAVE_PATH.get_base_dir())
 	FileAccess.open(SaveManager.SAVE_PATH, FileAccess.WRITE).store_string(JSON.stringify(dados))
 
 

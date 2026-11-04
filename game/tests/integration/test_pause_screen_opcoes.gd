@@ -4,7 +4,7 @@ extends GutTest
 ## opções abertas fecha só as opções.
 
 const PauseScreenScene := preload("res://ui/pause_screen/pause_screen.tscn")
-const CAMINHO_TESTE: String = "user://opcoes_teste.cfg"
+var _caminho_teste: String = PastaUsuario.caminho("opcoes_teste.cfg")
 
 var _sensibilidade_antes: float = 0.0
 var _musica_antes: float = 0.0
@@ -28,8 +28,8 @@ func after_each() -> void:
 	Opcoes.sensibilidade = _sensibilidade_antes
 	Opcoes.volume_musica_db = _musica_antes
 	Opcoes.volume_sfx_db = _sfx_antes
-	if FileAccess.file_exists(CAMINHO_TESTE):
-		DirAccess.remove_absolute(CAMINHO_TESTE)
+	if FileAccess.file_exists(_caminho_teste):
+		DirAccess.remove_absolute(_caminho_teste)
 	GameState.mudar_estado(GameState.State.PLAYING)
 
 
@@ -37,7 +37,7 @@ func _pausa_com_opcoes() -> PauseScreen:
 	var tela: PauseScreen = PauseScreenScene.instantiate()
 	add_child_autofree(tela)
 	var opcoes: OptionsScreen = tela.get_node("OptionsScreen")
-	opcoes.caminho_cfg = CAMINHO_TESTE
+	opcoes.caminho_cfg = _caminho_teste
 	return tela
 
 

@@ -9,7 +9,7 @@ const CENTRO := Vector3(64, 34, 64)
 
 
 func before_each() -> void:
-	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
+	DesbloqueioDificuldade.caminho = PastaUsuario.caminho("dificuldades_teste.json")
 
 
 func after_each() -> void:
@@ -107,7 +107,7 @@ func test_botao_opcoes_abre_a_tela_de_opcoes_sem_sair_do_menu() -> void:
 	var menu := MenuScene.instantiate()
 	add_child_autofree(menu)
 	var opcoes: OptionsScreen = menu.get_node("OptionsScreen")
-	opcoes.caminho_cfg = "user://opcoes_teste.cfg"
+	opcoes.caminho_cfg = PastaUsuario.caminho("opcoes_teste.cfg")
 
 	menu.get_node("VBox/BotaoOpcoes").pressed.emit()
 

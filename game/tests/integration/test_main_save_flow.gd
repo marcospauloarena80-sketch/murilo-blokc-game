@@ -1,7 +1,7 @@
 extends GutTest
 ## Ver docs/07-DECISOES.md ADR-006 (F5) — scenes/main.gd orquestra o save real.
-## Cuidado: mesma proteção de SAVE_PATH/BACKUP_PATH do test_save_manager.gd
-## pra não apagar um save de playtest real nem deixar lixo entre execuções.
+## Mesma proteção de SAVE_PATH/BACKUP_PATH do test_save_manager.gd (que, nos
+## testes, ficam na pasta da execução do GUT, QA-031) pra não deixar lixo.
 
 const MainScene := preload("res://scenes/main.tscn")
 

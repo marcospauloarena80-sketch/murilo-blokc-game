@@ -6,7 +6,6 @@ extends RefCounted
 ## parte do slot porque Novo Jogo arquiva a Aventura anterior e o desbloqueio
 ## tem que sobreviver a isso.
 
-const CAMINHO_PADRAO: String = "user://saves/dificuldades.json"
 ## Dificuldade que precisa estar concluída para liberar cada uma.
 const REQUISITO: Dictionary = {
 	Campanha.FACIL: "",
@@ -14,7 +13,14 @@ const REQUISITO: Dictionary = {
 	Campanha.DIFICIL: Campanha.MEDIA,
 }
 
-## Os testes apontam para um arquivo próprio.
+## Era constante; é montado sobre PastaUsuario.raiz (QA-031). No jogo dá
+## "user://saves/dificuldades.json".
+# gdlint:ignore = class-variable-name
+static var CAMINHO_PADRAO: String:
+	get:
+		return PastaUsuario.caminho("saves/dificuldades.json")
+## Os testes apontam para um arquivo próprio. Calculado quando a classe carrega:
+## o gancho do GUT o reaponta depois de trocar a raiz.
 static var caminho: String = CAMINHO_PADRAO
 
 

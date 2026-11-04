@@ -1,9 +1,9 @@
 extends GutTest
-## Ver docs/07-DECISOES.md ADR-006. Cuidado: SAVE_PATH/BACKUP_PATH são os
-## mesmos arquivos que o jogo de verdade usaria nesta máquina — cada teste
-## faz backup dos dois e restaura no fim, pra não apagar um save de playtest
-## real nem deixar lixo pro próximo teste (carregar() cai no backup se o
-## save principal não existir).
+## Ver docs/07-DECISOES.md ADR-006. SAVE_PATH/BACKUP_PATH apontam para a pasta
+## desta execução do GUT (tests/gancho_pre_execucao.gd, QA-031), nunca para o
+## save real; cada teste ainda guarda os dois e restaura no fim, pra não deixar
+## lixo pro próximo teste (carregar() cai no backup se o save principal não
+## existir).
 
 var _tinha_save: bool = false
 var _conteudo_save: String = ""

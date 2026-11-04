@@ -6,11 +6,16 @@ extends RefCounted
 ## user://opcoes.cfg via ConfigFile; arquivo faltando ou chave ausente usa o
 ## padrão. Ver docs/superpowers/plans/2026-10-17-ciclos-5-a-9.md Frente 6D.
 
-const CAMINHO_PADRAO: String = "user://opcoes.cfg"
 const SECAO: String = "opcoes"
 const SENSIBILIDADE_PADRAO: float = 0.003
 const VOLUME_PADRAO_DB: float = 0.0
 
+## Era constante; é montado sobre PastaUsuario.raiz (QA-031). No jogo dá
+## "user://opcoes.cfg".
+# gdlint:ignore = class-variable-name
+static var CAMINHO_PADRAO: String:
+	get:
+		return PastaUsuario.caminho("opcoes.cfg")
 static var sensibilidade: float = SENSIBILIDADE_PADRAO
 static var volume_musica_db: float = VOLUME_PADRAO_DB
 static var volume_sfx_db: float = VOLUME_PADRAO_DB

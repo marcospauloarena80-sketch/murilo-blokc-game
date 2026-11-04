@@ -4,7 +4,7 @@ extends GutTest
 ## menu não mexe no estado.
 
 const OptionsScreenScene := preload("res://ui/options_screen/options_screen.tscn")
-const CAMINHO_TESTE: String = "user://opcoes_teste.cfg"
+var _caminho_teste: String = PastaUsuario.caminho("opcoes_teste.cfg")
 
 var _sensibilidade_antes: float = 0.0
 var _musica_antes: float = 0.0
@@ -19,7 +19,7 @@ func before_each() -> void:
 	_sfx_antes = Opcoes.volume_sfx_db
 	_bus_musica_antes = _volume_do_bus("Música")
 	_bus_sfx_antes = _volume_do_bus("SFX")
-	_remover_se_existir(CAMINHO_TESTE)
+	_remover_se_existir(_caminho_teste)
 	GameState.mudar_estado(GameState.State.MENU)
 
 
@@ -29,7 +29,7 @@ func after_each() -> void:
 	Opcoes.volume_sfx_db = _sfx_antes
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Música"), _bus_musica_antes)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), _bus_sfx_antes)
-	_remover_se_existir(CAMINHO_TESTE)
+	_remover_se_existir(_caminho_teste)
 	GameState.mudar_estado(GameState.State.MENU)
 
 
@@ -44,7 +44,7 @@ func _remover_se_existir(caminho: String) -> void:
 
 func _instanciar() -> OptionsScreen:
 	var tela: OptionsScreen = OptionsScreenScene.instantiate()
-	tela.caminho_cfg = CAMINHO_TESTE
+	tela.caminho_cfg = _caminho_teste
 	add_child_autofree(tela)
 	return tela
 
@@ -80,7 +80,7 @@ func test_abrir_reflete_os_valores_atuais_sem_salvar() -> void:
 	assert_almost_eq(tela._slider_sensibilidade.value, 0.005, 0.000001)
 	assert_almost_eq(tela._slider_musica.value, -30.0, 0.000001)
 	assert_almost_eq(tela._slider_sfx.value, -15.0, 0.000001)
-	assert_false(FileAccess.file_exists(CAMINHO_TESTE), "só abrir não grava nada")
+	assert_false(FileAccess.file_exists(_caminho_teste), "só abrir não grava nada")
 
 
 func test_slider_de_musica_altera_opcoes_e_o_bus() -> void:
@@ -118,9 +118,9 @@ func test_mudar_um_slider_salva_no_arquivo() -> void:
 
 	tela._slider_musica.value = -20.0
 
-	assert_true(FileAccess.file_exists(CAMINHO_TESTE), "mudar o slider deveria salvar")
+	assert_true(FileAccess.file_exists(_caminho_teste), "mudar o slider deveria salvar")
 	Opcoes.volume_musica_db = 0.0
-	Opcoes.carregar(CAMINHO_TESTE)
+	Opcoes.carregar(_caminho_teste)
 	assert_almost_eq(Opcoes.volume_musica_db, -20.0, 0.01)
 
 

@@ -13,7 +13,7 @@ var _conteudo_backup: String = ""
 
 
 func before_each() -> void:
-	DesbloqueioDificuldade.caminho = "user://dificuldades_teste.json"
+	DesbloqueioDificuldade.caminho = PastaUsuario.caminho("dificuldades_teste.json")
 	_tinha_save = FileAccess.file_exists(SaveManager.SAVE_PATH)
 	if _tinha_save:
 		_conteudo_save = FileAccess.open(SaveManager.SAVE_PATH, FileAccess.READ).get_as_text()

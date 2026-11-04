@@ -7,7 +7,6 @@ extends RefCounted
 ## o save do jogo não guarda preferência de aparelho. `versao` sobe a cada
 ## mudança para os TouchControls e o Hud se rearrumarem sem sinal estático.
 
-const CAMINHO_PADRAO: String = "user://controles_toque.cfg"
 const SECAO: String = "toque"
 const MODOS: PackedStringArray = ["flutuante", "fixo", "dpad"]
 const MODO_PADRAO: String = "flutuante"
@@ -21,6 +20,12 @@ const OPACIDADE_PADRAO: float = 0.85
 const OPACIDADE_MIN: float = 0.35
 const OPACIDADE_MAX: float = 1.0
 
+## Era constante; é montado sobre PastaUsuario.raiz (QA-031). No jogo dá
+## "user://controles_toque.cfg".
+# gdlint:ignore = class-variable-name
+static var CAMINHO_PADRAO: String:
+	get:
+		return PastaUsuario.caminho("controles_toque.cfg")
 static var modo: String = MODO_PADRAO
 static var sensibilidade: float = SENSIBILIDADE_PADRAO
 static var tamanho: float = TAMANHO_PADRAO

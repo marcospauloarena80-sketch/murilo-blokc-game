@@ -3,11 +3,11 @@ extends GutTest
 ## Difícil depois de concluir no Médio. O registro fica num arquivo à parte do
 ## slot da Aventura (sobrevive ao Novo Jogo).
 
-const CAMINHO_TESTE: String = "user://dificuldades_teste.json"
+var _caminho_teste: String = PastaUsuario.caminho("dificuldades_teste.json")
 
 
 func before_each() -> void:
-	DesbloqueioDificuldade.caminho = CAMINHO_TESTE
+	DesbloqueioDificuldade.caminho = _caminho_teste
 	_apagar()
 
 
@@ -17,8 +17,8 @@ func after_each() -> void:
 
 
 func _apagar() -> void:
-	if FileAccess.file_exists(CAMINHO_TESTE):
-		DirAccess.remove_absolute(CAMINHO_TESTE)
+	if FileAccess.file_exists(_caminho_teste):
+		DirAccess.remove_absolute(_caminho_teste)
 
 
 func _campanha(dificuldade: String, concluida: bool) -> Dictionary:
@@ -65,5 +65,5 @@ func test_save_com_jornada_concluida_registra_a_dificuldade() -> void:
 
 
 func test_arquivo_corrompido_nao_libera_nada() -> void:
-	FileAccess.open(CAMINHO_TESTE, FileAccess.WRITE).store_string("{lixo")
+	FileAccess.open(_caminho_teste, FileAccess.WRITE).store_string("{lixo")
 	assert_eq(DesbloqueioDificuldade.concluidas().size(), 0)
