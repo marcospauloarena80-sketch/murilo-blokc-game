@@ -268,7 +268,9 @@ func _alinhar() -> void:
 	if em_pe:
 		_layout_retrato()
 	else:
-		_aviso.grow_vertical = Control.GROW_DIRECTION_END
+		## Auditoria QA-001: texto em duas linhas é mais alto que a região; cresce
+		## para cima, senão sai pela borda de baixo da janela.
+		_aviso.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		posicionar(_aviso, REGIAO_AVISO)
 		_ajustar_fonte_aviso()
 

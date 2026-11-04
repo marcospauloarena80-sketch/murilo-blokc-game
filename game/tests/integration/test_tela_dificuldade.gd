@@ -101,6 +101,26 @@ func test_com_facil_concluido_o_medio_libera_e_ganha_o_selo() -> void:
 	assert_eq(_escolhida, Campanha.MEDIA)
 
 
+## Auditoria QA-001: em 1280×720 o aviso do cartão bloqueado quebrava em duas
+## linhas, crescia para baixo e saía pela borda da janela.
+func test_aviso_do_cartao_bloqueado_cabe_inteiro_na_janela() -> void:
+	for tamanho: Vector2 in [
+		Vector2(1280, 720), Vector2(1920, 1080), Vector2(375, 812), Vector2(844, 390)
+	]:
+		var tela := _tela([], tamanho)
+		await _arrumar()
+		var prefixo := "AreaRetrato_" if tamanho.x < tamanho.y else "Area_"
+		for chave: String in [Campanha.MEDIA, Campanha.DIFICIL]:
+			(tela.find_child(prefixo + chave, true, false) as Button).pressed.emit()
+			await _arrumar()
+			assert_ne(tela.aviso_visivel(), "", "aviso aparece em %s" % tamanho)
+			var aviso: Control = tela.find_child("Aviso", true, false)
+			var dentro := Rect2(Vector2.ZERO, tamanho).encloses(aviso.get_global_rect())
+			assert_true(
+				dentro, "aviso de %s inteiro em %s: %s" % [chave, tamanho, aviso.get_global_rect()]
+			)
+
+
 func test_voltar_avisa_quem_abriu() -> void:
 	var tela := _tela([], Vector2(1672, 941))
 	await _arrumar()
