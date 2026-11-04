@@ -60,7 +60,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("caderno"):
+	## Auditoria QA-023: Esc fecha como no diálogo; consumido, para a pausa não
+	## abrir com o mesmo Esc depois que o jogo volta a PLAYING.
+	if _aberto and event.is_action_pressed("pausar"):
+		_fechar()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("caderno"):
 		if _aberto:
 			_fechar()
 		elif GameState.current_state == GameState.State.PLAYING:
@@ -134,7 +139,7 @@ func filtrar(filtro: String) -> void:
 func _atualizar() -> void:
 	var filtro: String = _filtros[maxi(0, _filtro.selected)]
 	_titulo.text = (
-		"Pokédex: %d vistos, %d capturados, %d evoluídos de %d (J fecha)%s"
+		"Pokédex: %d vistos, %d capturados, %d evoluídos de %d (J ou Esc fecha)%s"
 		% [
 			GameState.especies_vistas.size(),
 			GameState.especies_capturadas.size(),

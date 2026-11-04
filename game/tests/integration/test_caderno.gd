@@ -2,6 +2,7 @@ extends GutTest
 ## Caderno de Cubelins (Ciclo 9, 9D): registro de espécies e tela.
 
 const CadernoScreenScene := preload("res://ui/caderno_screen/caderno_screen.tscn")
+const PauseScreenScene := preload("res://ui/pause_screen/pause_screen.tscn")
 
 
 func before_each() -> void:
@@ -73,6 +74,25 @@ func test_abrir_tela_entra_na_pilha_como_caderno() -> void:
 	assert_true(tela.visible)
 	assert_eq(GameState.telas_abertas, ["caderno"])
 	tela._fechar()
+	assert_eq(GameState.current_state, GameState.State.PLAYING)
+
+
+## Auditoria QA-023: só J e o Fechar fechavam; diálogo e pausa fecham com Esc.
+func test_esc_fecha_a_pokedex_e_nao_abre_a_pausa() -> void:
+	## Mesma ordem do main.tscn: a pausa vem antes, o Esc chega primeiro na Pokédex.
+	var pausa := PauseScreenScene.instantiate() as PauseScreen
+	add_child_autofree(pausa)
+	var tela := CadernoScreenScene.instantiate() as CadernoScreen
+	add_child_autofree(tela)
+	GameState.mudar_estado(GameState.State.PLAYING)
+	tela._abrir()
+	var esc := InputEventAction.new()
+	esc.action = "pausar"
+	esc.pressed = true
+	get_viewport().push_input(esc)
+	assert_false(tela.visible, "Esc fecha a Pokédex")
+	assert_false(pausa.visible, "o mesmo Esc não abre a pausa")
+	assert_eq(GameState.telas_abertas, [] as Array[String])
 	assert_eq(GameState.current_state, GameState.State.PLAYING)
 
 
