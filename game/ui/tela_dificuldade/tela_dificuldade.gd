@@ -43,6 +43,14 @@ const DICAS: Dictionary = {
 }
 const SEGUNDOS_AVISO: float = 3.0
 const REGIAO_AVISO := Rect2(560, 855, 840, 70)
+const FONTE_AVISO_MIN: int = 14
+## Auditoria QA-028: com a letra no piso (celular deitado) ela para de encolher
+## com a arte, o texto quebra em duas linhas na região acima e o aviso subia
+## por cima da caixa "Bloqueado" do cartão. Aí o aviso usa a faixa embaixo dos
+## cartões à direita do Voltar, numa linha só e com menos margem em cima e
+## embaixo.
+const REGIAO_AVISO_FAIXA := Rect2(290, 855, 1360, 70)
+const MARGEM_AVISO_FAIXA: float = 4.0
 ## Janela em pé (ADR-050): recortes da mesma arte, um abaixo do outro, numa
 ## coluna que rola. Fundo = a arte desfocada.
 const FUNDO_RETRATO: Texture2D = preload("res://assets/ui/menu_dificuldade_fundo.jpg")
@@ -60,6 +68,7 @@ var concluidas: Array[String] = []
 var _moldura: Control
 var _aviso: PanelContainer
 var _texto_aviso: Label
+var _estilo_aviso_faixa: StyleBox
 var _tempo_aviso: float = 0.0
 var _retrato: Control
 var _rolagem: ScrollContainer
@@ -149,15 +158,25 @@ func _criar_aviso() -> void:
 	_texto_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.add_child(_texto_aviso)
 	_moldura.add_child(_aviso)
+	_estilo_aviso_faixa = _aviso.get_theme_stylebox("panel").duplicate() as StyleBox
+	_estilo_aviso_faixa.content_margin_top = MARGEM_AVISO_FAIXA
+	_estilo_aviso_faixa.content_margin_bottom = MARGEM_AVISO_FAIXA
 	_moldura.resized.connect(_ajustar_fonte_aviso)
 
 
-## A letra do aviso acompanha o tamanho da arte na tela (14 a 28 px).
+## A letra do aviso acompanha o tamanho da arte na tela (14 a 28 px); no piso
+## o aviso desce para a faixa embaixo dos cartões (REGIAO_AVISO_FAIXA).
 func _ajustar_fonte_aviso() -> void:
 	if _retrato != null and _retrato.visible:
 		return
-	var tamanho := clampi(roundi(_moldura.size.y * 0.028), 14, 28)
+	var tamanho := clampi(roundi(_moldura.size.y * 0.028), FONTE_AVISO_MIN, 28)
 	_texto_aviso.add_theme_font_size_override("font_size", tamanho)
+	var na_faixa := tamanho == FONTE_AVISO_MIN
+	posicionar(_aviso, REGIAO_AVISO_FAIXA if na_faixa else REGIAO_AVISO)
+	if na_faixa:
+		_aviso.add_theme_stylebox_override("panel", _estilo_aviso_faixa)
+	else:
+		_aviso.remove_theme_stylebox_override("panel")
 
 
 ## Recorte da arte do tamanho que o layout der (proporção mantida por quem
@@ -271,7 +290,6 @@ func _alinhar() -> void:
 		## Auditoria QA-001: texto em duas linhas é mais alto que a região; cresce
 		## para cima, senão sai pela borda de baixo da janela.
 		_aviso.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		posicionar(_aviso, REGIAO_AVISO)
 		_ajustar_fonte_aviso()
 
 
@@ -323,6 +341,7 @@ func _layout_retrato() -> void:
 		)
 	_texto_aviso.add_theme_font_size_override("font_size", clampi(roundi(largura * 0.038), 14, 22))
 	## Preso acima do Voltar; cresce para cima conforme o texto.
+	_aviso.remove_theme_stylebox_override("panel")
 	_aviso.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_aviso.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_aviso.offset_left = margem

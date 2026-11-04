@@ -121,6 +121,51 @@ func test_aviso_do_cartao_bloqueado_cabe_inteiro_na_janela() -> void:
 			)
 
 
+func _arte_na_tela(tela: TelaDificuldade, regiao: Rect2) -> Rect2:
+	var arte: Control = tela.find_child("Arte", true, false)
+	var escala := arte.size.y / TelaDificuldade.TAMANHO_ARTE.y
+	return Rect2(arte.global_position + regiao.position * escala, regiao.size * escala)
+
+
+## Auditoria QA-028: no celular deitado (844×390) a letra fica no piso e o
+## aviso, em duas linhas na região reservada, crescia para cima por cima da
+## caixa "Bloqueado" do próprio cartão tocado.
+func test_no_celular_deitado_o_aviso_nao_cobre_o_texto_do_cartao() -> void:
+	for tamanho: Vector2 in [
+		Vector2(844, 390), Vector2(932, 430), Vector2(740, 360), Vector2(667, 375)
+	]:
+		var tela := _tela([], tamanho)
+		await _arrumar()
+		for chave: String in [Campanha.MEDIA, Campanha.DIFICIL]:
+			_area(tela, chave).pressed.emit()
+			await _arrumar()
+			var aviso := (tela.find_child("Aviso", true, false) as Control).get_global_rect()
+			var texto := _arte_na_tela(tela, TelaDificuldade.CAIXA_CADEADO[chave])
+			assert_true(
+				Rect2(Vector2.ZERO, tamanho).encloses(aviso),
+				"aviso de %s inteiro em %s: %s" % [chave, tamanho, aviso]
+			)
+			assert_false(
+				aviso.intersects(texto),
+				"aviso %s cobre o texto %s de %s em %s" % [aviso, texto, chave, tamanho]
+			)
+
+
+## Auditoria QA-001 segue valendo: em 1280×720 o aviso fica na região
+## reservada da arte, preso ao pé dela e crescendo para cima.
+func test_em_1280_o_aviso_segue_na_regiao_reservada() -> void:
+	var tela := _tela([], Vector2(1280, 720))
+	await _arrumar()
+	_area(tela, Campanha.MEDIA).pressed.emit()
+	await _arrumar()
+	var aviso := (tela.find_child("Aviso", true, false) as Control).get_global_rect()
+	var regiao := _arte_na_tela(tela, TelaDificuldade.REGIAO_AVISO)
+	assert_almost_eq(aviso.position.x, regiao.position.x, 1.0, "mesma esquerda")
+	assert_almost_eq(aviso.end.x, regiao.end.x, 1.0, "mesma direita")
+	assert_almost_eq(aviso.end.y, regiao.end.y, 1.0, "preso ao pé da região")
+	assert_gt(aviso.size.y, regiao.size.y, "duas linhas: cresce para cima")
+
+
 func test_voltar_avisa_quem_abriu() -> void:
 	var tela := _tela([], Vector2(1672, 941))
 	await _arrumar()
