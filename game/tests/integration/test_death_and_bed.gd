@@ -41,6 +41,33 @@ func test_morte_dropa_itens_da_mochila_e_limpa_mochila() -> void:
 	assert_true(GameState.inventario_mochila.slot_vazio(0))
 
 
+## Auditoria QA-022: o item nascia sobre o corpo do jogador, que a física só
+## move no passo seguinte, e voltava pra mochila no respawn (nada ficava no
+## local da morte).
+func test_itens_da_morte_continuam_no_local_depois_dos_quadros_de_fisica() -> void:
+	var main_instance := MainScene.instantiate()
+	add_child_autofree(main_instance)
+	_drenar_fila(main_instance)
+	var player: Player = main_instance.get_node("Player")
+	player.global_position = Vector3(20.5, 60, 20.5)  ## longe do respawn (64, 45, 64)
+	await wait_physics_frames(5)
+	GameState.inventario_mochila.adicionar("pedra", 5)
+	var loot_spawner: Node3D = main_instance.get_node("LootSpawner")
+	var antes := loot_spawner.get_child_count()
+
+	main_instance._processar_morte()
+	await wait_physics_frames(30)
+
+	assert_eq(GameState.inventario_mochila.contar("pedra"), 0, "a pedra fica no local da morte")
+	assert_eq(loot_spawner.get_child_count(), antes + 1)
+
+	var drop := loot_spawner.get_child(antes) as ItemDrop
+	player.global_position = drop.global_position + Vector3(0, 1, 0)
+	await wait_physics_frames(60)
+
+	assert_eq(GameState.inventario_mochila.contar("pedra"), 5, "voltando ao local, recupera")
+
+
 func test_morte_preserva_hotbar() -> void:
 	var main_instance := MainScene.instantiate()
 	add_child_autofree(main_instance)

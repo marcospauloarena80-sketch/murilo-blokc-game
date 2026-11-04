@@ -15,6 +15,10 @@ const Y_MINIMO: float = -10.0
 
 var item_id: String = ""
 var quantidade: int = 1
+## Auditoria QA-022: o item da morte nasce sobre o corpo do jogador, que a
+## física só leva pro respawn no passo seguinte; com o contato ligado ele
+## voltava pra mochila na hora. Durante esse tempo o item não detecta contato.
+var atraso_coleta_seg: float = 0.0
 
 var _tempo_vivo: float = 0.0
 var _jogador: Node3D = null
@@ -24,6 +28,7 @@ var _chunk_manager: ChunkManager = null
 
 
 func _ready() -> void:
+	monitoring = atraso_coleta_seg <= 0.0
 	body_entered.connect(_ao_tocar_corpo)
 	_jogador = get_tree().get_first_node_in_group("player")
 	_chunk_manager = get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
@@ -39,6 +44,8 @@ func _process(delta: float) -> void:
 	if _tempo_vivo >= TEMPO_DE_VIDA:
 		queue_free()
 		return
+	if not monitoring and _tempo_vivo >= atraso_coleta_seg:
+		monitoring = true
 
 	rotation.y += delta * 1.5
 	_cair(delta)

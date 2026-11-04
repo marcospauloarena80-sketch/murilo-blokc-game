@@ -16,6 +16,9 @@ const REGENERACOES_POR_PONTO_DE_FOME: int = 2
 ## Dormir (Ciclo 6): fade preto 0 -> 1 -> 0 e cura ao acordar.
 const DURACAO_FADE_DORMIR_SEG: float = 1.2
 const CURA_AO_DORMIR: int = 4
+## Itens da morte só detectam contato depois que a física leva o jogador pro
+## respawn (auditoria QA-022, ver ItemDrop.atraso_coleta_seg).
+const ATRASO_COLETA_DROP_MORTE_SEG: float = 0.5
 
 var _tempo_desde_autosave: float = 0.0
 var _tempo_desde_fome: float = 0.0
@@ -197,6 +200,7 @@ func _processar_morte() -> void:
 		var drop: ItemDrop = ItemDropScene.instantiate()
 		drop.item_id = item_id
 		drop.quantidade = GameState.inventario_mochila.get_quantidade(i)
+		drop.atraso_coleta_seg = ATRASO_COLETA_DROP_MORTE_SEG
 		drop.position = pos + Vector3(randf_range(-0.5, 0.5), 0.2, randf_range(-0.5, 0.5))
 		_loot_spawner.add_child(drop)
 
