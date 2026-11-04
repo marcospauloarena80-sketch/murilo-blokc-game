@@ -20,6 +20,11 @@ const DURACAO_AVISO_IMPORTANTE_SEG: float = 5.0
 const FADE_AVISO_SEG: float = 0.3
 ## Dica de tecla mostrada ao lado do nome do alvo sob a mira (Ciclo 5, 5E).
 const DICA_POR_TIPO: Dictionary = {"npc": "E falar", "criatura": "E desafiar", "bloco": "Q quebrar"}
+## Blocos que se usam com E (cama, baú, porta, terra com enxada): a dica de
+## quebrar escondia o uso (auditoria QA, 03/nov/2026).
+const DICA_USAR_BLOCO: Dictionary = {
+	"dormir": "E dormir", "abrir": "E abrir", "porta": "E abrir ou fechar", "arar": "E arar"
+}
 ## Corações e maçãs: 16 x 16 desenhados por código e mostrados em 24 x 24.
 const LADO_ICONE: int = 16
 const TAMANHO_ICONE := Vector2(24, 24)
@@ -717,6 +722,8 @@ func _atualizar_label_alvo() -> void:
 			_label_alvo.visible = false
 			return
 		var dica: String = "" if toque else DICA_POR_TIPO.get(_jogador.alvo_tipo, "")
+		if dica != "" and _jogador.alvo_tipo == "bloco":
+			dica = DICA_USAR_BLOCO.get(_jogador.acao_contextual(), dica)
 		texto = _jogador.alvo_mirado if dica == "" else "%s  %s" % [_jogador.alvo_mirado, dica]
 	_label_alvo.text = texto
 	_label_alvo.visible = texto != ""

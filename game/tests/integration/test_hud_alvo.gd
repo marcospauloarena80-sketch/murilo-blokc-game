@@ -55,6 +55,30 @@ func test_dica_por_tipo_npc_e_bloco() -> void:
 	assert_eq(hud._label_alvo.text, "Pedra  Q quebrar")
 
 
+## Auditoria QA (03/nov/2026): na cama, no baú e na porta a dica dizia
+## "Q quebrar", e o jogador não descobria que o E dorme, abre ou fecha.
+func test_bloco_que_se_usa_com_e_mostra_a_tecla_e() -> void:
+	var casos := {
+		"dormir": "Cama  E dormir",
+		"abrir": "Cama  E abrir",
+		"porta": "Cama  E abrir ou fechar",
+		"arar": "Cama  E arar",
+		"quebrar": "Cama  Q quebrar",
+	}
+	for acao: String in casos:
+		_player = partial_double(PlayerScene).instantiate()
+		add_child_autofree(_player)
+		stub(_player, "acao_contextual").to_return(acao)
+		_player.alvo_mirado = "Cama"
+		_player.alvo_tipo = "bloco"
+		var hud: Hud = CENA_HUD.instantiate()
+		add_child_autofree(hud)
+		hud._process(0.0)
+		assert_eq(hud._label_alvo.text, casos[acao], acao)
+		hud.free()
+		_player.free()
+
+
 func test_sem_alvo_o_label_fica_invisivel() -> void:
 	var hud := _montar("Brotinho", "criatura")
 	hud._process(0.0)
