@@ -409,9 +409,16 @@ func _comecar_joystick(indice: int, posicao: Vector2) -> void:
 	## Auditoria QA-019: com o dedo perto da borda o flutuante nascia cortado.
 	## A base fica inteira na tela; a direção segue medida a partir do dedo,
 	## então encostar no canto não anda sozinho.
-	var folga := Vector2.ONE * (float(_layout["raio"]) + float(_layout["margem"]))
+	var raio: float = _layout["raio"]
+	var folga := Vector2.ONE * (raio + float(_layout["margem"]))
 	var tela := get_viewport().get_visible_rect().size
-	_joystick.position = _centro_joystick.clamp(folga, tela - folga)
+	var base := _centro_joystick.clamp(folga, tela - folga)
+	## Auditoria QA-030: no tablet em pé a base presa no canto cobria o 1º
+	## espaço da barra. Se ficaria em cima dela, sobe até a margem acima.
+	var barra := (_layout["hotbar"] as Rect2).grow(float(_layout["margem"]))
+	if absf(base.x - barra.get_center().x) < raio + barra.size.x / 2.0:
+		base.y = minf(base.y, barra.position.y - raio)
+	_joystick.position = base
 	_mover_joystick(posicao)
 
 

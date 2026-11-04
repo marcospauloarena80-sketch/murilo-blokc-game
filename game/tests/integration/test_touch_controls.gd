@@ -237,6 +237,41 @@ func test_joystick_flutuante_no_canto_do_tablet_fica_inteiro_na_tela() -> void:
 	controles._ao_tocar(_toque(0, canto + Vector2(0, -50), false))
 
 
+func test_joystick_flutuante_preso_na_tela_nao_cobre_a_barra() -> void:
+	## Auditoria QA-030: em 768x1024 a base presa no canto cobria o 1º espaço da
+	## barra enquanto o dedo estava no joystick. Em pé e deitado, no canto ou
+	## perto da barra, a base fica fora dela e o dedo no canto continua andando.
+	for tamanho: Vector2i in [
+		Vector2i(375, 812),
+		Vector2i(412, 839),
+		Vector2i(844, 390),
+		Vector2i(932, 430),
+		Vector2i(768, 1024),
+		Vector2i(1024, 768)
+	]:
+		_janela().size = tamanho
+		var controles := _controles()
+		var tela := Rect2(Vector2.ZERO, tamanho)
+		var zona: Rect2 = controles.layout()["zona_joystick"]
+		var barra: Rect2 = controles.layout()["hotbar"]
+		for dedo: Vector2 in [
+			Vector2(6, tela.end.y - 6),
+			Vector2(zona.end.x - 6, tela.end.y - 6),
+			Vector2(zona.end.x - 6, barra.position.y - 4),
+		]:
+			var onde := "dedo em %s, tela %s" % [dedo, tamanho]
+			controles._ao_tocar(_toque(0, dedo, true))
+			assert_true((controles.get_node("Controles/Joystick") as VisualJoystick).ativo, onde)
+			var base := _desenho_do_joystick(controles)
+			assert_false(base.intersects(barra), "joystick cobre a barra: " + onde)
+			assert_true(tela.encloses(base), "joystick inteiro na tela: " + onde)
+			assert_false(Input.is_action_pressed("mover_frente"), "parado ao encostar: " + onde)
+			controles._ao_arrastar(_arrasto(0, dedo + Vector2(0, -50), Vector2(0, -50)))
+			assert_true(Input.is_action_pressed("mover_frente"), "arrastar pra cima anda: " + onde)
+			controles._ao_tocar(_toque(0, dedo + Vector2(0, -50), false))
+		controles.free()
+
+
 ## ADR-051: com HUD e controles juntos, em celular em pé e deitado e tablet,
 ## nada sai da tela nem se cobre, e o botão mais largo cabe o texto inteiro.
 
