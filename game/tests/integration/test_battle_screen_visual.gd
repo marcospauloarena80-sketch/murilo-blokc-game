@@ -156,7 +156,9 @@ func _botoes_visiveis(tela: BattleScreen) -> Array[Button]:
 
 ## Painel e botões dentro da tela, a 4 px das bordas dos lados, e botões do
 ## tamanho do dedo.
-func _assert_cabe_na_tela(tela: BattleScreen, tamanho: Vector2i, caso: String) -> void:
+func _assert_cabe_na_tela(
+	tela: BattleScreen, tamanho: Vector2i, caso: String, altura_botao: float = 44.0
+) -> void:
 	await wait_frames(3)
 	var area := Rect2(Vector2.ZERO, tamanho).grow_individual(-4.0, 0.0, -4.0, 0.0)
 	var painel: Control = tela.get_node("Control/Painel")
@@ -166,44 +168,89 @@ func _assert_cabe_na_tela(tela: BattleScreen, tamanho: Vector2i, caso: String) -
 		assert_true(
 			area.encloses(botao.get_global_rect()), "%s: botão '%s' cabe" % [caso, botao.text]
 		)
-		assert_gte(botao.size.y, 44.0, "%s: botão '%s' tocável" % [caso, botao.text])
+		assert_gte(botao.size.y, altura_botao, "%s: botão '%s' tocável" % [caso, botao.text])
+
+
+## Todos os estados do painel numa tela do tamanho dado: batalha selvagem,
+## escolha de troca (equipe de 6), submenu de poções, Fechar depois da fuga,
+## Guardião e falha ao salvar — com os golpes de nome mais comprido.
+func _assert_estados_cabem(tamanho: Vector2i, altura_botao: float) -> BattleScreen:
+	GameState.inventario_hotbar = InventoryModel.new(8)
+	GameState.inventario_mochila = InventoryModel.new(24)
+	GameState.inventario_hotbar.adicionar("pocao_cura", 1)
+	GameState.inventario_mochila.adicionar("pocao_maior", 1)
+	GameState.inventario_hotbar.adicionar("poke_bola", 1)
+	var tela := _tela_na_janela(tamanho)
+	GameState.equipe_cubelins = [_pokemon_de_golpes_longos("geodude", 20)]
+	for especie: String in ["charmander", "bulbasaur", "buizel", "rookidee", "budew"]:
+		GameState.equipe_cubelins.append(CreatureInstance.new(especie, 12))
+	tela._abrir(_criatura_selvagem("budew"))
+	await _assert_cabe_na_tela(tela, tamanho, "%s selvagem" % tamanho, altura_botao)
+
+	tela._mostrar_troca(false)
+	await _assert_cabe_na_tela(tela, tamanho, "%s escolha de troca" % tamanho, altura_botao)
+	tela._esconder_escolhas()
+
+	tela._ao_usar_pocao()
+	await _assert_cabe_na_tela(tela, tamanho, "%s poções" % tamanho, altura_botao)
+	tela._esconder_escolhas()
+
+	tela._fugir_com_sorteio(0.0)
+	assert_true(tela._botao_fechar.is_visible_in_tree(), "%s: Fechar no fim" % tamanho)
+	await _assert_cabe_na_tela(tela, tamanho, "%s Fechar" % tamanho, altura_botao)
+
+	tela._abrir_arena("coracao_dourado")
+	await _assert_cabe_na_tela(tela, tamanho, "%s guardião" % tamanho, altura_botao)
+
+	tela._salvamento_pendente = true
+	tela._batalha.resultado = BattleService.Resultado.VITORIA
+	tela._atualizar()
+	await _assert_cabe_na_tela(tela, tamanho, "%s falha ao salvar" % tamanho, altura_botao)
+	return tela
 
 
 ## Auditoria QA-026: no celular em pé (375x812) o painel tinha 526 px de largura
 ## e passava da tela. Agora painel, golpes, ações, escolhas e o aviso de falha ao
 ## salvar cabem na largura, com os botões altos o bastante para o dedo.
 func test_no_celular_em_pe_o_painel_cabe_na_largura() -> void:
-	var tamanho := Vector2i(375, 812)
-	GameState.inventario_hotbar.adicionar("pocao_cura", 1)
-	GameState.inventario_hotbar.adicionar("poke_bola", 1)
-	var tela := _tela_na_janela(tamanho)
-	GameState.equipe_cubelins = [
-		_pokemon_de_golpes_longos("geodude", 20), CreatureInstance.new("charmander", 12)
-	]
-	tela._abrir(_criatura_selvagem("budew"))
-	await _assert_cabe_na_tela(tela, tamanho, "selvagem")
-
-	tela._mostrar_troca(false)
-	await _assert_cabe_na_tela(tela, tamanho, "escolha de troca")
-	tela._esconder_escolhas()
-
-	tela._abrir_arena("coracao_dourado")
-	await _assert_cabe_na_tela(tela, tamanho, "guardião")
-
-	tela._salvamento_pendente = true
-	tela._batalha.resultado = BattleService.Resultado.VITORIA
-	tela._atualizar()
-	await _assert_cabe_na_tela(tela, tamanho, "falha ao salvar")
+	await _assert_estados_cabem(Vector2i(375, 812), 44.0)
 
 
-## QA-026: no desktop nada muda — painel com as medidas da cena, textos sem
-## quebra de linha e as ações numa fileira só. Vale também para a tela que
-## começa estreita e depois alarga.
+## Auditoria QA-032: no celular deitado (812x375) o painel tinha 468 px de altura
+## e passava da tela. Agora o painel inteiro cabe nos celulares deitados, em
+## todos os estados, com botões de 44 px (40 px na tela de 320 px de altura), e a
+## arena 3D fica na faixa acima dele, sem criatura cortada atrás do painel.
+func test_no_celular_deitado_o_painel_cabe_na_tela() -> void:
+	for tamanho: Vector2i in [
+		Vector2i(812, 375), Vector2i(844, 390), Vector2i(667, 375), Vector2i(568, 320)
+	]:
+		var tela := await _assert_estados_cabem(tamanho, 44.0 if tamanho.y >= 375 else 40.0)
+		var arena: Control = tela.get_node("Control/ArenaContainer")
+		var painel: Control = tela.get_node("Control/Painel")
+		assert_lte(arena.get_global_rect().end.y, painel.get_global_rect().position.y)
+		assert_gt(arena.size.y, 0.0, "%s: a arena aparece" % tamanho)
+
+	## Celular que gira de em pé para deitado no meio da batalha.
+	var tela := _tela_na_janela(Vector2i(375, 812))
+	await wait_frames(3)
+	(tela.get_viewport() as SubViewport).size = Vector2i(812, 375)
+	await _assert_cabe_na_tela(tela, Vector2i(812, 375), "girou para deitado")
+
+
+## QA-026 e QA-032: no desktop e no tablet nada muda — painel com as medidas da
+## cena, textos sem quebra de linha e as ações numa fileira só. Vale também para
+## a tela que começa estreita e depois alarga.
 func test_no_desktop_o_painel_fica_como_antes() -> void:
-	for tamanho: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(375, 812)]:
+	for tamanho: Vector2i in [
+		Vector2i(1280, 720),
+		Vector2i(1920, 1080),
+		Vector2i(1024, 768),
+		Vector2i(768, 1024),
+		Vector2i(375, 812),
+	]:
 		var tela := _tela_na_janela(tamanho)
 		await wait_frames(3)
-		if tamanho.x < 1280:
+		if tamanho == Vector2i(375, 812):  ## celular em pé que alarga
 			(tela.get_viewport() as SubViewport).size = Vector2i(1280, 720)
 			await wait_frames(3)
 		var painel: Control = tela.get_node("Control/Painel")

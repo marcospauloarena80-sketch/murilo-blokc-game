@@ -53,59 +53,71 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="Control/Painel/Margem"]
+[node name="VBox" type="BoxContainer" parent="Control/Painel/Margem"]
 layout_mode = 2
 theme_override_constants/separation = 8
+vertical = true
 
-[node name="LabelSelvagem" type="Label" parent="Control/Painel/Margem/VBox"]
+[node name="Info" type="VBoxContainer" parent="Control/Painel/Margem/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="LabelSelvagem" type="Label" parent="Control/Painel/Margem/VBox/Info"]
 layout_mode = 2
 text = "Selvagem"
 
-[node name="BarraSelvagem" type="ProgressBar" parent="Control/Painel/Margem/VBox"]
+[node name="BarraSelvagem" type="ProgressBar" parent="Control/Painel/Margem/VBox/Info"]
 layout_mode = 2
 show_percentage = false
 
-[node name="LabelJogador" type="Label" parent="Control/Painel/Margem/VBox"]
+[node name="LabelJogador" type="Label" parent="Control/Painel/Margem/VBox/Info"]
 layout_mode = 2
 text = "Jogador"
 
-[node name="BarraJogador" type="ProgressBar" parent="Control/Painel/Margem/VBox"]
+[node name="BarraJogador" type="ProgressBar" parent="Control/Painel/Margem/VBox/Info"]
 layout_mode = 2
 show_percentage = false
 
-[node name="Log" type="RichTextLabel" parent="Control/Painel/Margem/VBox"]
+[node name="Log" type="RichTextLabel" parent="Control/Painel/Margem/VBox/Info"]
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
 bbcode_enabled = true
 scroll_following = true
 
-[node name="LabelStatus" type="Label" parent="Control/Painel/Margem/VBox"]
+[node name="Comandos" type="VBoxContainer" parent="Control/Painel/Margem/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 8
+
+[node name="LabelStatus" type="Label" parent="Control/Painel/Margem/VBox/Comandos"]
 layout_mode = 2
 text = ""
 
-[node name="GridAtaques" type="VBoxContainer" parent="Control/Painel/Margem/VBox"]
+[node name="GridAtaques" type="VBoxContainer" parent="Control/Painel/Margem/VBox/Comandos"]
 layout_mode = 2
 
-[node name="Acoes" type="GridContainer" parent="Control/Painel/Margem/VBox"]
+[node name="Acoes" type="GridContainer" parent="Control/Painel/Margem/VBox/Comandos"]
 layout_mode = 2
 columns = 4
 
-[node name="BotaoTrocar" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
+[node name="BotaoTrocar" type="Button" parent="Control/Painel/Margem/VBox/Comandos/Acoes"]
 layout_mode = 2
 text = "Trocar"
 
-[node name="BotaoPocao" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
+[node name="BotaoPocao" type="Button" parent="Control/Painel/Margem/VBox/Comandos/Acoes"]
 layout_mode = 2
 text = "Poção"
 
-[node name="BotaoCubo" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
+[node name="BotaoCubo" type="Button" parent="Control/Painel/Margem/VBox/Comandos/Acoes"]
 layout_mode = 2
 text = "Poké Bola"
 
-[node name="BotaoFugir" type="Button" parent="Control/Painel/Margem/VBox/Acoes"]
+[node name="BotaoFugir" type="Button" parent="Control/Painel/Margem/VBox/Comandos/Acoes"]
 layout_mode = 2
 text = "Fugir"
 
-[node name="BotaoFechar" type="Button" parent="Control/Painel/Margem/VBox"]
+[node name="BotaoFechar" type="Button" parent="Control/Painel/Margem/VBox/Comandos"]
 layout_mode = 2
 text = "Fechar"

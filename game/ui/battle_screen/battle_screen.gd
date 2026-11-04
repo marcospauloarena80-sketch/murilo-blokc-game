@@ -13,9 +13,17 @@ const LINHAS_LOG: int = 30  ## guardadas na rolagem do log
 const LINHAS_VISIVEIS_LOG: int = 3  ## altura da caixa do log
 ## Tela mais estreita que isto (celular em pé) ganha o painel compacto (QA-026).
 const LARGURA_TELA_ESTREITA: float = 600.0
+## Tela deitada mais baixa que isto (celular deitado) ganha o painel compacto em
+## duas colunas (QA-032).
+const ALTURA_TELA_BAIXA: float = 600.0
 const MARGEM_TELA: float = 8.0
 const ALTURA_BOTAO_TOQUE: float = 44.0
+## Na tela deitada mais baixa que ALTURA_TELA_BOTAO_TOQUE os botões ficam com
+## ALTURA_BOTAO_MINIMA e a fonte com FONTE_TELA_MUITO_BAIXA, senão não cabem.
+const ALTURA_TELA_BOTAO_TOQUE: float = 375.0
+const ALTURA_BOTAO_MINIMA: float = 40.0
 const FONTE_TELA_ESTREITA: int = 16  ## textos e botões do painel (o tema usa 18)
+const FONTE_TELA_MUITO_BAIXA: int = 14
 ## Ordem em que o botão de Poké Bola lista as bolas da mochila.
 const BOLAS_EM_ORDEM: Array[String] = ["poke_bola", "grande_bola", "ultra_bola", "bola_mestra"]
 const MENSAGEM_FALHA_AO_SALVAR: String = (
@@ -38,32 +46,38 @@ var _vitoria_tratada: bool = false
 var _salvamento_pendente: bool = false
 var _botao_tentar_salvar: Button
 var _botao_sair_sem_creditos: Button
-var _painel_escolha: VBoxContainer
+var _painel_escolha: GridContainer
 var _aberto: bool = false
 var _botoes_ataque: Array[Button] = []
 var _linhas_log: Array[String] = []
 var _inst_jogador_exibida: CreatureInstance
 var _especie_jogador_exibida: String = ""
 var _inst_selvagem_exibida: CreatureInstance
-var _tela_estreita: bool = false
+var _tela_pequena: bool = false  ## celular, em pé ou deitado
+var _tela_deitada: bool = false  ## celular deitado: painel em duas colunas
+var _altura_botao: float = 0.0
 var _meia_largura_da_cena: float
-var _tema_tela_estreita: Theme
+var _topo_da_cena: float
+var _fundo_arena_da_cena: float
+var _tema_tela_pequena: Theme
 
 @onready var _painel: PanelContainer = $Control/Painel
-@onready var _acoes: GridContainer = $Control/Painel/Margem/VBox/Acoes
-@onready var _label_jogador: Label = $Control/Painel/Margem/VBox/LabelJogador
-@onready var _label_selvagem: Label = $Control/Painel/Margem/VBox/LabelSelvagem
-@onready var _barra_jogador: ProgressBar = $Control/Painel/Margem/VBox/BarraJogador
-@onready var _barra_selvagem: ProgressBar = $Control/Painel/Margem/VBox/BarraSelvagem
-@onready var _log: RichTextLabel = $Control/Painel/Margem/VBox/Log
+@onready var _colunas: BoxContainer = $Control/Painel/Margem/VBox
+@onready var _acoes: GridContainer = $Control/Painel/Margem/VBox/Comandos/Acoes
+@onready var _label_jogador: Label = $Control/Painel/Margem/VBox/Info/LabelJogador
+@onready var _label_selvagem: Label = $Control/Painel/Margem/VBox/Info/LabelSelvagem
+@onready var _barra_jogador: ProgressBar = $Control/Painel/Margem/VBox/Info/BarraJogador
+@onready var _barra_selvagem: ProgressBar = $Control/Painel/Margem/VBox/Info/BarraSelvagem
+@onready var _log: RichTextLabel = $Control/Painel/Margem/VBox/Info/Log
+@onready var _arena_container: Control = $Control/ArenaContainer
 @onready var _arena_3d: Arena3D = $Control/ArenaContainer/SubViewport/Arena3D
-@onready var _label_status: Label = $Control/Painel/Margem/VBox/LabelStatus
-@onready var _grid_ataques: VBoxContainer = $Control/Painel/Margem/VBox/GridAtaques
-@onready var _botao_trocar: Button = $Control/Painel/Margem/VBox/Acoes/BotaoTrocar
-@onready var _botao_pocao: Button = $Control/Painel/Margem/VBox/Acoes/BotaoPocao
-@onready var _botao_cubo: Button = $Control/Painel/Margem/VBox/Acoes/BotaoCubo
-@onready var _botao_fugir: Button = $Control/Painel/Margem/VBox/Acoes/BotaoFugir
-@onready var _botao_fechar: Button = $Control/Painel/Margem/VBox/BotaoFechar
+@onready var _label_status: Label = $Control/Painel/Margem/VBox/Comandos/LabelStatus
+@onready var _grid_ataques: VBoxContainer = $Control/Painel/Margem/VBox/Comandos/GridAtaques
+@onready var _botao_trocar: Button = $Control/Painel/Margem/VBox/Comandos/Acoes/BotaoTrocar
+@onready var _botao_pocao: Button = $Control/Painel/Margem/VBox/Comandos/Acoes/BotaoPocao
+@onready var _botao_cubo: Button = $Control/Painel/Margem/VBox/Comandos/Acoes/BotaoCubo
+@onready var _botao_fugir: Button = $Control/Painel/Margem/VBox/Comandos/Acoes/BotaoFugir
+@onready var _botao_fechar: Button = $Control/Painel/Margem/VBox/Comandos/BotaoFechar
 
 
 func _ready() -> void:
@@ -73,7 +87,7 @@ func _ready() -> void:
 		botao.pressed.connect(_ao_atacar.bind(i))
 		_grid_ataques.add_child(botao)
 		_botoes_ataque.append(botao)
-	_painel_escolha = VBoxContainer.new()
+	_painel_escolha = GridContainer.new()
 	_painel_escolha.name = "PainelEscolha"
 	_painel_escolha.visible = false
 	_grid_ataques.get_parent().add_child(_painel_escolha)
@@ -93,11 +107,12 @@ func _ready() -> void:
 		"BotaoSairSemCreditos", "Sair sem créditos", _ao_sair_sem_creditos
 	)
 	_meia_largura_da_cena = _painel.offset_right
-	_tema_tela_estreita = Theme.new()
-	for tipo: String in ["Label", "Button"]:
-		_tema_tela_estreita.set_font_size("font_size", tipo, FONTE_TELA_ESTREITA)
+	_topo_da_cena = _painel.offset_top
+	_fundo_arena_da_cena = _arena_container.anchor_bottom
+	_tema_tela_pequena = Theme.new()
 	_caber_na_tela()
 	get_viewport().size_changed.connect(_caber_na_tela)
+	_painel.resized.connect(_encaixar_arena)
 
 	EventBus.battle_started.connect(_abrir)
 	EventBus.arena_challenge_started.connect(_abrir_arena)
@@ -387,31 +402,58 @@ func _ajustar_altura_do_log() -> void:
 ## dos textos (526 px) e passava da tela. Em tela estreita ele ocupa a largura
 ## menos MARGEM_TELA, os textos e os botões quebram linha com fonte um pouco
 ## menor (cabe também na altura), as ações viram 2x2 e os botões têm
-## ALTURA_BOTAO_TOQUE. Na tela larga (desktop) fica tudo como na cena.
+## ALTURA_BOTAO_TOQUE. Na tela larga (desktop e tablet) fica tudo como na cena.
+##
+## Auditoria QA-032: no celular deitado (812x375) o painel tinha 468 px de
+## altura. Deitado, ele ocupa a largura toda e só a altura do conteúdo, em duas
+## colunas: informações (1/3) e comandos (2/3, golpes inteiros numa linha e as
+## 4 ações numa fileira). As escolhas ficam 2 por fileira (equipe de 6), o
+## resultado vazio some durante a batalha e os golpes e ações apagados somem
+## quando ela acaba. Na tela de 320 px de altura, fonte e botões um pouco menores.
+## A arena 3D encolhe para a faixa acima do painel (_encaixar_arena).
 func _caber_na_tela() -> void:
-	var largura := get_viewport().get_visible_rect().size.x
-	_tela_estreita = largura < LARGURA_TELA_ESTREITA
-	var meia := largura / 2.0 - MARGEM_TELA if _tela_estreita else _meia_largura_da_cena
+	var tela := get_viewport().get_visible_rect().size
+	_tela_deitada = tela.y < ALTURA_TELA_BAIXA and tela.x > tela.y
+	_tela_pequena = _tela_deitada or tela.x < LARGURA_TELA_ESTREITA
+	var muito_baixa := _tela_deitada and tela.y < ALTURA_TELA_BOTAO_TOQUE
+	_altura_botao = 0.0
+	if _tela_pequena:
+		_altura_botao = ALTURA_BOTAO_MINIMA if muito_baixa else ALTURA_BOTAO_TOQUE
+	var fonte := FONTE_TELA_MUITO_BAIXA if muito_baixa else FONTE_TELA_ESTREITA
+	for tipo: String in ["Label", "Button"]:
+		_tema_tela_pequena.set_font_size("font_size", tipo, fonte)
+	var meia := tela.x / 2.0 - MARGEM_TELA if _tela_pequena else _meia_largura_da_cena
 	_painel.offset_left = -meia
 	_painel.offset_right = meia
-	_painel.theme = _tema_tela_estreita if _tela_estreita else null
+	_painel.offset_top = _painel.offset_bottom if _tela_deitada else _topo_da_cena
+	_painel.theme = _tema_tela_pequena if _tela_pequena else null
+	_colunas.vertical = not _tela_deitada
 	for rotulo: Label in [_label_selvagem, _label_jogador, _label_status]:
 		rotulo.autowrap_mode = (
-			TextServer.AUTOWRAP_WORD_SMART if _tela_estreita else TextServer.AUTOWRAP_OFF
+			TextServer.AUTOWRAP_WORD_SMART if _tela_pequena else TextServer.AUTOWRAP_OFF
 		)
-	_acoes.columns = 2 if _tela_estreita else 4
+	_acoes.columns = 2 if _tela_pequena and not _tela_deitada else 4
+	_painel_escolha.columns = 2 if _tela_deitada else 1
 	for botao: Node in _painel.find_children("*", "Button", true, false):
 		_ajustar_botao(botao as Button)
+	_encaixar_arena()
+
+
+## Deitado, a arena ocupa só a faixa acima do painel (as criaturas não ficam
+## cortadas atrás dele); nas outras telas fica com as medidas da cena.
+func _encaixar_arena() -> void:
+	_arena_container.anchor_bottom = 0.0 if _tela_deitada else _fundo_arena_da_cena
+	_arena_container.offset_bottom = maxf(_painel.position.y, 1.0) if _tela_deitada else 0.0
 
 
 func _ajustar_botao(botao: Button) -> void:
 	botao.autowrap_mode = (
-		TextServer.AUTOWRAP_WORD_SMART if _tela_estreita else TextServer.AUTOWRAP_OFF
+		TextServer.AUTOWRAP_WORD_SMART if _tela_pequena else TextServer.AUTOWRAP_OFF
 	)
-	botao.custom_minimum_size.y = ALTURA_BOTAO_TOQUE if _tela_estreita else 0.0
+	botao.custom_minimum_size.y = _altura_botao
 	if botao.get_parent() == _acoes:
 		botao.size_flags_horizontal = (
-			Control.SIZE_EXPAND_FILL if _tela_estreita else Control.SIZE_FILL
+			Control.SIZE_EXPAND_FILL if _tela_pequena else Control.SIZE_FILL
 		)
 
 
@@ -487,6 +529,7 @@ func _mostrar_escolhas(opcoes: Array[Dictionary], com_voltar: bool) -> void:
 		var botao := Button.new()
 		botao.text = String(opcao["texto"])
 		botao.pressed.connect(opcao["acao"] as Callable)
+		botao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_ajustar_botao(botao)
 		_painel_escolha.add_child(botao)
 	if com_voltar:
@@ -494,6 +537,7 @@ func _mostrar_escolhas(opcoes: Array[Dictionary], com_voltar: bool) -> void:
 		voltar.name = "BotaoVoltar"
 		voltar.text = "Voltar"
 		voltar.pressed.connect(_esconder_escolhas)
+		voltar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_ajustar_botao(voltar)
 		_painel_escolha.add_child(voltar)
 	_painel_escolha.visible = true
@@ -680,6 +724,10 @@ func _atualizar() -> void:
 
 	var em_andamento := _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO
 	var eh_arena := _arena != null
+	## QA-032: deitado não cabem, junto do Fechar, os golpes e ações já apagados.
+	var mostra_comandos := em_andamento or not _tela_deitada
+	_acoes.visible = mostra_comandos
+	_grid_ataques.visible = mostra_comandos and not _painel_escolha.visible
 	_botao_trocar.disabled = not em_andamento or _indices_para_troca().is_empty()
 	_botao_pocao.disabled = not pode_agir or _pocoes_disponiveis().is_empty()
 	_botao_cubo.visible = not eh_arena
@@ -691,6 +739,7 @@ func _atualizar() -> void:
 	_botao_tentar_salvar.visible = _salvamento_pendente
 	_botao_sair_sem_creditos.visible = _salvamento_pendente
 	_label_status.text = MENSAGEM_FALHA_AO_SALVAR if _salvamento_pendente else _texto_resultado()
+	_label_status.visible = _label_status.text != "" or not _tela_deitada
 
 	if _batalha.resultado == BattleService.Resultado.VITORIA and _criatura_mundo != null:
 		EventBus.creature_defeated.emit(oponente.especie_id)
