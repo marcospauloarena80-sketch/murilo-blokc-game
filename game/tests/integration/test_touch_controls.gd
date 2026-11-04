@@ -272,6 +272,55 @@ func test_joystick_flutuante_preso_na_tela_nao_cobre_a_barra() -> void:
 		controles.free()
 
 
+func test_joystick_flutuante_preso_na_tela_nao_cobre_vida_e_fome() -> void:
+	## Auditoria QA-035: no celular em pé (375x812) a base empurrada para cima
+	## da barra (QA-030) cobria parte dos corações e da fome, e logo acima deles
+	## ficam as barras de poder e energia. Os retângulos vêm do HUD de verdade.
+	for tamanho: Vector2i in [
+		Vector2i(375, 812),
+		Vector2i(412, 839),
+		Vector2i(844, 390),
+		Vector2i(932, 430),
+		Vector2i(768, 1024),
+		Vector2i(1024, 768)
+	]:
+		var janela := SubViewport.new()
+		janela.size = tamanho
+		add_child_autofree(janela)
+		var hud: Hud = HudScene.instantiate()
+		hud.forcar_toque = true
+		janela.add_child(hud)
+		var controles := TouchControlsScene.instantiate() as TouchControls
+		controles.forcar_toque = true
+		janela.add_child(controles)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var tela := Rect2(Vector2.ZERO, tamanho)
+		var pecas: Dictionary = {}
+		for nome: String in ["HotbarContainer", "Coracoes", "Fome", "Poder", "Energia"]:
+			pecas[nome] = (hud.find_child(nome, true, false) as Control).get_global_rect()
+		var zona: Rect2 = controles.layout()["zona_joystick"]
+		var barra: Rect2 = pecas["HotbarContainer"]
+		for dedo: Vector2 in [
+			Vector2(6, tela.end.y - 6),
+			Vector2(zona.end.x - 6, tela.end.y - 6),
+			Vector2(zona.end.x - 6, barra.position.y - 4),
+			(pecas["Coracoes"] as Rect2).get_center(),
+		]:
+			var onde := "dedo em %s, tela %s" % [dedo, tamanho]
+			controles._ao_tocar(_toque(0, dedo, true))
+			assert_true((controles.get_node("Controles/Joystick") as VisualJoystick).ativo, onde)
+			var base := _desenho_do_joystick(controles)
+			for nome: String in pecas:
+				assert_false(base.intersects(pecas[nome]), "joystick cobre %s: %s" % [nome, onde])
+			assert_true(tela.encloses(base), "joystick inteiro na tela: " + onde)
+			assert_false(Input.is_action_pressed("mover_frente"), "parado ao encostar: " + onde)
+			controles._ao_arrastar(_arrasto(0, dedo + Vector2(0, -50), Vector2(0, -50)))
+			assert_true(Input.is_action_pressed("mover_frente"), "arrastar pra cima anda: " + onde)
+			controles._ao_tocar(_toque(0, dedo + Vector2(0, -50), false))
+		janela.free()
+
+
 ## ADR-051: com HUD e controles juntos, em celular em pé e deitado e tablet,
 ## nada sai da tela nem se cobre, e o botão mais largo cabe o texto inteiro.
 

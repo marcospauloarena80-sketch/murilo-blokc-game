@@ -415,7 +415,10 @@ func _comecar_joystick(indice: int, posicao: Vector2) -> void:
 	var base := _centro_joystick.clamp(folga, tela - folga)
 	## Auditoria QA-030: no tablet em pé a base presa no canto cobria o 1º
 	## espaço da barra. Se ficaria em cima dela, sobe até a margem acima.
-	var barra := (_layout["hotbar"] as Rect2).grow(float(_layout["margem"]))
+	## QA-035: e acima da barra o HUD põe vida e fome (faixa) e as barras de
+	## poder e energia (barras), que a base também cobria no celular em pé.
+	var barra := (_layout["hotbar"] as Rect2).merge(_layout["faixa"]).merge(_layout["barras"])
+	barra = barra.grow(float(_layout["margem"]))
 	if absf(base.x - barra.get_center().x) < raio + barra.size.x / 2.0:
 		base.y = minf(base.y, barra.position.y - raio)
 	_joystick.position = base
