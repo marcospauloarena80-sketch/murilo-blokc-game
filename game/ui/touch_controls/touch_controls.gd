@@ -56,6 +56,7 @@ var _dedos_ignorados: Dictionary = {}  ## dedos que caíram no HUD ou sobraram
 var _seguradas: Dictionary = {}  ## ações apertadas por este nó
 var _pulsos: Dictionary = {}  ## ação -> quadros de física até soltar
 var _ultimo_pulo_seg: float = -100.0
+var _process_anterior_seg: float = 0.0  ## ver _process (QA-018)
 var _acao_atual: String = ""
 
 var _controles: Control
@@ -228,6 +229,12 @@ func _agora() -> float:
 
 
 func _process(_delta: float) -> void:
+	## Auditoria QA-018: os eventos do dedo só chegam no começo do quadro, então
+	## só se sabe o que o dedo fez até o _process anterior. Medir o segurar com
+	## a hora de agora quebrava blocos a ~20 fps: o quadro lento passava dos
+	## 0,3 s antes de o começo do arrasto (ainda na fila) chegar.
+	var dedo_conhecido_ate := _process_anterior_seg
+	_process_anterior_seg = _agora()
 	var jogando := _jogando()
 	_controles.visible = jogando
 	if not jogando:
@@ -238,7 +245,7 @@ func _process(_delta: float) -> void:
 		_arrumar()
 	_garantir_referencias()
 	var agora := _agora()
-	if _gesto.atualizar(agora):
+	if _gesto.atualizar(dedo_conhecido_ate):
 		_segurar("quebrar")
 	var correndo := _corrida.atualizar(_frente, agora)
 	if correndo != _seguradas.has("correr"):

@@ -147,6 +147,40 @@ func test_arrastar_para_olhar_nunca_quebra() -> void:
 	controles._ao_tocar(_toque(1, ponto, false))
 
 
+func test_arrastar_com_o_jogo_lento_nunca_quebra() -> void:
+	## Auditoria QA-018: a ~20 fps o quadro em que o dedo encosta demora; os
+	## primeiros movimentos do arrasto ficam na fila e só chegam no quadro
+	## seguinte, depois do _process que já via 0,3 s passados.
+	var controles := _controles()
+	controles.set_process(false)  ## os quadros são dados à mão
+	var ponto := _ponto_da_camera(controles)
+	controles._process(0.05)
+	controles._ao_tocar(_toque(1, ponto, true))
+	OS.delay_msec(int((GestoMundo.TEMPO_SEGURAR_SEG + 0.1) * 1000))  ## quadro lento
+	controles._process(GestoMundo.TEMPO_SEGURAR_SEG + 0.1)
+	assert_false(Input.is_action_pressed("quebrar"), "o arrasto ainda nem tinha chegado")
+	controles._ao_arrastar(_arrasto(1, ponto + Vector2(40, 0), Vector2(40, 0)))
+	for i in range(3):
+		OS.delay_msec(50)
+		controles._process(0.05)
+	assert_false(Input.is_action_pressed("quebrar"), "arrastou antes do tempo: só câmera")
+	controles._ao_tocar(_toque(1, ponto + Vector2(40, 0), false))
+
+
+func test_segurar_parado_com_o_jogo_lento_ainda_quebra() -> void:
+	var controles := _controles()
+	controles.set_process(false)
+	var ponto := _ponto_da_camera(controles)
+	controles._process(0.05)
+	controles._ao_tocar(_toque(1, ponto, true))
+	for i in range(10):  ## 0,5 s a 20 fps, dedo parado
+		OS.delay_msec(50)
+		controles._process(0.05)
+	assert_true(Input.is_action_pressed("quebrar"), "segurar parado quebra mesmo lento")
+	controles._ao_tocar(_toque(1, ponto, false))
+	assert_false(Input.is_action_pressed("quebrar"))
+
+
 func test_toque_curto_no_mundo_sem_alvo_coloca() -> void:
 	_jogador()
 	var controles := _controles()

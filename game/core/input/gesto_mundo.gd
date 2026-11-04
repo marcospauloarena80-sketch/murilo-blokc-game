@@ -30,9 +30,11 @@ func mover(posicao: Vector2) -> void:
 		_arrastou = true
 
 
-## Devolve true só no quadro em que o dedo parado vira "segurar".
-func atualizar(agora_seg: float) -> bool:
-	if _ativo and not segurando and not _arrastou and agora_seg - _inicio_seg >= TEMPO_SEGURAR_SEG:
+## Devolve true só no quadro em que o dedo parado vira "segurar". `ate_seg` é
+## até quando os movimentos do dedo já chegaram por mover(), não a hora de
+## agora: com o jogo lento o arrasto ainda pode estar na fila (QA-018).
+func atualizar(ate_seg: float) -> bool:
+	if _ativo and not segurando and not _arrastou and ate_seg - _inicio_seg >= TEMPO_SEGURAR_SEG:
 		segurando = true
 		return true
 	return false
