@@ -195,6 +195,11 @@ func _consumir_ate(item_id: String, quantidade: int) -> int:
 	return disponivel_hotbar + disponivel_mochila
 
 
+static func _nome_do_item(item_id: String) -> String:
+	var def := ItemRegistry.get_item(item_id)
+	return def.nome if def != null else item_id
+
+
 func _atualizar() -> void:
 	if _npc_def == null:
 		return
@@ -233,12 +238,12 @@ func _atualizar() -> void:
 			_label_texto.text += "\n(" + _texto_bloqueio() + ")"
 	elif mostra_troca:
 		_label_texto.text = (
-			"Troco %d %s por %d %s."
+			"Troco %s ×%d por %s ×%d."
 			% [
+				_nome_do_item(_npc_def.troca_pede_item),
 				_npc_def.troca_pede_quantidade,
-				_npc_def.troca_pede_item,
-				_npc_def.troca_oferece_quantidade,
-				_npc_def.troca_oferece_item
+				_nome_do_item(_npc_def.troca_oferece_item),
+				_npc_def.troca_oferece_quantidade
 			]
 		)
 	elif mostra_bloqueado:
