@@ -364,3 +364,22 @@ func test_protecao_do_piso_para_cima_so_dentro_do_predio() -> void:
 	assert_true(PlantaGinasio.protegido(Vector3i(o.x + 2, nivel, o.y + 2), nivel), "piso")
 	assert_false(PlantaGinasio.protegido(Vector3i(o.x + 2, nivel - 1, o.y + 2), nivel), "terra")
 	assert_false(PlantaGinasio.protegido(Vector3i(o.x - 1, nivel + 3, o.y + 2), nivel), "fora")
+
+
+## Auditoria QA-013: quem perde no ginásio volta para o lado da enfermeira, num
+## lugar onde dá para ficar e que se alcança da porta sem abrir portão.
+func test_lugar_da_enfermeira_fica_ao_lado_dela() -> void:
+	for tipo: String in PlantaGinasio.FISICOS:
+		var enfermeira: Dictionary = {}
+		for cfg: Dictionary in PlantaGinasio.config(tipo)["npcs"]:
+			if bool(cfg.get("cura", false)):
+				enfermeira = cfg
+		assert_false(enfermeira.is_empty(), "%s tem enfermeira" % tipo)
+		var p: Array = enfermeira["pos"]
+		var alvo := Vector3i(int(p[0]), int(enfermeira.get("altura", 0)), int(p[1]))
+
+		var lugar := PlantaGinasio.lugar_da_enfermeira(tipo)
+
+		assert_ne(lugar, alvo, "%s: não em cima dela" % tipo)
+		assert_lte(Vector3(lugar - alvo).length(), 1.5, "%s: ao lado dela" % tipo)
+		assert_true(PlantaGinasio.alcancaveis(tipo, []).has(lugar), "%s: alcançável" % tipo)

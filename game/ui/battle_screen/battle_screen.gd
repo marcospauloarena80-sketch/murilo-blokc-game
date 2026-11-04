@@ -231,12 +231,22 @@ func _salvar_progresso() -> bool:
 
 func _enviar_pro_refugio() -> void:
 	## Derrota manda o jogador pro Refúgio, que já cura tudo (F9, ADR-022) —
-	## sem perda de itens, só o trajeto de volta (docs/01-GDD.md §11).
+	## sem perda de itens, só o trajeto de volta (docs/01-GDD.md §11). Dentro de
+	## um ginásio com enfermeira, volta para o lado dela (auditoria QA-013).
 	GameState.curar_no_refugio()
 	var jogador := get_tree().get_first_node_in_group("player") as Player
 	if jogador != null:
-		jogador.global_position = GameState.PONTO_REFUGIO
+		jogador.global_position = _ponto_de_retorno(jogador.global_position)
 		jogador.velocity = Vector3.ZERO
+
+
+func _ponto_de_retorno(pos: Vector3) -> Vector3:
+	var ginasio := get_tree().get_first_node_in_group(GinasioFisico.GRUPO) as GinasioFisico
+	if ginasio != null:
+		var perto := ginasio.posicao_perto_da_enfermeira(pos)
+		if perto.is_finite():
+			return perto
+	return GameState.PONTO_REFUGIO
 
 
 func _pode_agir() -> bool:

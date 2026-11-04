@@ -10,6 +10,7 @@ const INTERVALO_FALAS_SEG: float = 0.5
 const ALTURA_PLACA_SALA: float = 3.2
 const PREFIXO_BAU: String = "bau_"
 const ABRE_GINASIO: String = "ginasio"
+const GRUPO: String = "ginasio_fisico"
 
 var _nivel_piso: int = 0
 ## chave de posição do baú -> {tipo, bau}
@@ -21,6 +22,7 @@ var _conferiu_jogador: bool = false
 
 
 func _ready() -> void:
+	add_to_group(GRUPO)
 	_nivel_piso = WorldGenerator.new(GameState.seed_atual).nivel_do_vilarejo()
 	for tipo: String in PlantaGinasio.FISICOS:
 		_montar(tipo)
@@ -320,6 +322,20 @@ func posicao_de_entrada(tipo: String) -> Vector3:
 	var porta: Array = PlantaGinasio.config(tipo)["porta"]
 	var x := (int(porta[0]) + int(porta[1])) / 2
 	return PlantaGinasio.no_mundo(tipo, [x, 1], 0, _nivel_piso) + Vector3(0, 0.95, 0)
+
+
+## Auditoria QA-013: derrota numa batalha começada dentro de um prédio de
+## ginásio com enfermeira volta para o lado dela (posição do corpo do jogador).
+## Vector3.INF = fora dos ginásios, ou ginásio sem enfermeira (vale o Refúgio).
+func posicao_perto_da_enfermeira(pos: Vector3) -> Vector3:
+	var tipo := PlantaGinasio.tipo_em(floori(pos.x), floori(pos.z))
+	if tipo == "" or pos.y < _nivel_piso:
+		return Vector3.INF
+	var lugar := PlantaGinasio.lugar_da_enfermeira(tipo)
+	if lugar.x < 0:
+		return Vector3.INF
+	var pes := PlantaGinasio.no_mundo(tipo, [lugar.x, lugar.z], lugar.y, _nivel_piso)
+	return pes + Vector3(0, 0.95, 0)
 
 
 func _ao_abrir_bau(chave: String) -> void:

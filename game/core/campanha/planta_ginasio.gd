@@ -24,6 +24,7 @@ const DIRECOES: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 
 static var _configs: Dictionary = {}
 static var _cache_blocos: Dictionary = {}  ## tipo -> Array[Dictionary]
 static var _cache_por_chunk: Dictionary = {}  ## tipo -> {Vector2i chunk: Array}
+static var _lugar_da_enfermeira: Dictionary = {}  ## tipo -> Vector3i
 
 
 static func config(tipo: String) -> Dictionary:
@@ -250,6 +251,30 @@ static func alcancaveis(tipo: String, abertos: Array, ate := Vector2i(-1, -1)) -
 					visitados[q] = true
 					fila.append(q)
 	return visitados
+
+
+## Auditoria QA-013: onde reaparece quem perde uma batalha no prédio — a posição
+## (x, y do bloco pisado, z) mais perto da enfermeira (NPC com "cura") entre as
+## alcançáveis da porta sem abrir portão. (-1, -1, -1) = ginásio sem enfermeira.
+## A busca roda uma vez por sessão.
+static func lugar_da_enfermeira(tipo: String) -> Vector3i:
+	if _lugar_da_enfermeira.has(tipo):
+		return _lugar_da_enfermeira[tipo]
+	var lugar := Vector3i(-1, -1, -1)
+	for npc: Dictionary in config(tipo).get("npcs", []):
+		if not bool(npc.get("cura", false)):
+			continue
+		var p: Array = npc["pos"]
+		var alvo := Vector3i(int(p[0]), int(npc.get("altura", 0)), int(p[1]))
+		var melhor := -1
+		for q: Vector3i in alcancaveis(tipo, [], Vector2i(alvo.x, alvo.z)):
+			var distancia := (q - alvo).length_squared()
+			if q != alvo and (melhor < 0 or distancia < melhor):
+				melhor = distancia
+				lugar = q
+		break
+	_lugar_da_enfermeira[tipo] = lugar
+	return lugar
 
 
 ## Pulos em linha reta por cima de um vão de 1 ou 2 colunas (o pulo do jogador
