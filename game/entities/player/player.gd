@@ -654,7 +654,11 @@ func _quebrar_bloco(bloco_mirado: Vector3i, delta: float) -> void:
 		return
 	if not Ferramentas.pode_quebrar(def, _ferramenta_atual()):
 		if not _avisou_tier:
-			EventBus.aviso.emit(Ferramentas.aviso_tier(def))
+			EventBus.aviso.emit(
+				Ferramentas.aviso_tier(
+					def, GameState.inventario_hotbar, GameState.inventario_mochila
+				)
+			)
 			_avisou_tier = true
 		return
 	_progresso_quebra += delta * _multiplicador_para(def)

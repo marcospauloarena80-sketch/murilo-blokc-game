@@ -62,3 +62,29 @@ func test_mao_nua_quebra_terra_sem_gastar_nada() -> void:
 	_cm.set_block(POS, 2)
 	_player._quebrar_bloco(POS, 100.0)
 	assert_eq(_cm.get_block(POS), BlockRegistry.AR_ID)
+
+
+## Auditoria QA-007: picareta na mochila (não na barra) e mão vazia — o aviso
+## pede para colocá-la na barra em vez de "picareta melhor".
+func test_pedra_com_picareta_so_na_mochila_avisa_para_colocar_na_barra() -> void:
+	GameState.inventario_mochila.adicionar("picareta_madeira", 1)
+	_cm.set_block(POS, 3)
+	watch_signals(EventBus)
+
+	_player._quebrar_bloco(POS, 100.0)
+
+	assert_eq(_cm.get_block(POS), 3, "mão vazia não quebra pedra")
+	assert_signal_emitted_with_parameters(EventBus, "aviso", ["Coloque a picareta na barra"])
+
+
+func test_ferrite_com_picareta_de_pedra_em_outro_slot_avisa_para_selecionar() -> void:
+	GameState.inventario_hotbar.adicionar("picareta_madeira", 1)
+	GameState.inventario_hotbar.adicionar("picareta_pedra", 1)
+	GameState.inventario_mochila.adicionar("picareta_madeira", 1)
+	_cm.set_block(POS, 11)
+	watch_signals(EventBus)
+
+	_player._quebrar_bloco(POS, 100.0)
+
+	assert_eq(_cm.get_block(POS), 11)
+	assert_signal_emitted_with_parameters(EventBus, "aviso", ["Selecione a picareta na barra"])

@@ -62,3 +62,28 @@ func test_bloco_sem_ferramenta_ideal_aceita_qualquer_ferramenta() -> void:
 
 func test_aviso_pede_picareta_melhor() -> void:
 	assert_eq(Ferramentas.aviso_tier(_bloco(11)), "Precisa de picareta melhor")
+
+
+## Auditoria QA-007: com picareta boa guardada, "Precisa de picareta melhor"
+## confundia — o aviso pede para usar a que o jogador já tem.
+func test_aviso_pede_colocar_na_barra_a_picareta_guardada_na_mochila() -> void:
+	var hotbar := InventoryModel.new(8)
+	var mochila := InventoryModel.new(24)
+	mochila.adicionar("picareta_madeira", 1)
+	assert_eq(Ferramentas.aviso_tier(_bloco(3), hotbar, mochila), "Coloque a picareta na barra")
+
+
+func test_aviso_pede_selecionar_a_picareta_que_ja_esta_na_barra() -> void:
+	var hotbar := InventoryModel.new(8)
+	hotbar.adicionar("tocha", 1)
+	hotbar.adicionar("picareta_pedra", 1)
+	var mochila := InventoryModel.new(24)
+	assert_eq(Ferramentas.aviso_tier(_bloco(11), hotbar, mochila), "Selecione a picareta na barra")
+
+
+func test_aviso_continua_pedindo_melhor_quando_nenhuma_guardada_serve() -> void:
+	var hotbar := InventoryModel.new(8)
+	hotbar.adicionar("picareta_madeira", 1)
+	var mochila := InventoryModel.new(24)
+	mochila.adicionar("machado_ferrite", 1)
+	assert_eq(Ferramentas.aviso_tier(_bloco(11), hotbar, mochila), "Precisa de picareta melhor")
