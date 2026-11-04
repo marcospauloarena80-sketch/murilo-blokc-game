@@ -141,6 +141,7 @@ func test_em_pe_o_painel_continua_inteiro_na_tela() -> void:
 ## Auditoria QA-027: em pé (celular) o painel segue no pé da tela, mas cobria
 ## o boneco do preview, que a câmera de ombro põe justo ali. Nos celulares
 ## baixos (375×667, 360×640) a cabeça saía por cima ou o boneco nem cabia.
+## QA-034: nem nas telas mais baixas ainda (320×568, 360×600, 375×600).
 func test_em_pe_o_painel_nao_cobre_o_boneco() -> void:
 	await _conferir_boneco_livre(
 		[
@@ -149,12 +150,22 @@ func test_em_pe_o_painel_nao_cobre_o_boneco() -> void:
 			Vector2i(430, 932),
 			Vector2i(375, 667),
 			Vector2i(360, 640),
+			Vector2i(375, 600),
+			Vector2i(360, 600),
+			Vector2i(320, 568),
 		]
 	)
 
 
 func test_em_pe_as_cores_seguem_tocaveis_e_o_jogar_inteiro() -> void:
-	for tamanho: Vector2i in [Vector2i(375, 812), Vector2i(375, 667), Vector2i(360, 640)]:
+	for tamanho: Vector2i in [
+		Vector2i(375, 812),
+		Vector2i(375, 667),
+		Vector2i(360, 640),
+		Vector2i(375, 600),
+		Vector2i(360, 600),
+		Vector2i(320, 568),
+	]:
 		var montagem := await _montar_na_tela(tamanho)
 		var criador := montagem[1]
 		var tela := Rect2(Vector2.ZERO, Vector2(tamanho))
@@ -185,7 +196,13 @@ func test_em_pe_so_a_tela_baixa_aperta_o_painel() -> void:
 		var alto := await _painel_em(Vector2i(tamanho.x, 2000))
 		var painel := await _painel_em(tamanho)
 		assert_almost_eq(painel.size, alto.size, Vector2.ONE, "painel cheio em %s" % tamanho)
-	for tamanho: Vector2i in [Vector2i(375, 667), Vector2i(360, 640)]:
+	for tamanho: Vector2i in [
+		Vector2i(375, 667),
+		Vector2i(360, 640),
+		Vector2i(375, 600),
+		Vector2i(360, 600),
+		Vector2i(320, 568),
+	]:
 		var alto := await _painel_em(Vector2i(tamanho.x, 2000))
 		var painel := await _painel_em(tamanho)
 		assert_lt(painel.size.y, alto.size.y, "painel apertado em %s" % tamanho)

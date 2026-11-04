@@ -24,16 +24,25 @@ const CORES_POR_LINHA: float = 8.0  ## a maior paleta (camisa e calça)
 ## O painel aperta os espaços entre as linhas e nas bordas de cima e de baixo;
 ## as cores seguem com LADO_COR.
 const ESPACO_APERTADO: int = 4
+## Auditoria QA-034: nas telas mais baixas ainda, um segundo aperto tira também
+## as bordas dos lados e quase toda a margem interna; cabem mais cores por
+## linha (seis a partir de 360 px de largura) e o painel encolhe mais.
+const ESPACO_BEM_APERTADO: int = 2
+const MARGEM_BEM_APERTADO: float = 4.0
+const APERTO_MAX: int = 2
 
 var _player: Player = null
 var _em_pe: bool = false
 ## Câmera cuja lente o criador deslocou (só em pé); volta ao normal ao sair.
 var _camera_enquadrada: Camera3D = null
-## Caixa do corpo do boneco no espaço do Player, para enquadrá-lo inteiro.
-var _caixa_boneco := AABB()
-var _painel_apertado: bool = false
-## Espaços do .tscn: entre as linhas e nas bordas de cima e de baixo.
-var _espacos_normais := Vector2i.ZERO
+## Caixa de cada parte do corpo do boneco no espaço do Player, para
+## enquadrá-lo inteiro.
+var _caixas_boneco: Array[AABB] = []
+## 0 = painel do .tscn; 1 e 2 = apertos (_apertar_painel).
+var _aperto: int = 0
+## Espaços do .tscn: entre as linhas, bordas de cima e de baixo, dos lados.
+var _espacos_normais := Vector3i.ZERO
+var _estilo_bem_apertado: StyleBox
 
 @onready var _painel: PanelContainer = $Control/Painel
 @onready var _margem: MarginContainer = $Control/Painel/Margem
@@ -55,10 +64,14 @@ func _ready() -> void:
 	GameState.mudar_estado(GameState.State.CHARACTER_CREATION)
 	_player = get_tree().get_first_node_in_group("player") as Player
 	if _player != null:
-		_caixa_boneco = _caixa_do_corpo()
-	_espacos_normais = Vector2i(
-		_vbox.get_theme_constant("separation"), _margem.get_theme_constant("margin_top")
+		_caixas_boneco = _caixas_do_corpo()
+	_espacos_normais = Vector3i(
+		_vbox.get_theme_constant("separation"),
+		_margem.get_theme_constant("margin_top"),
+		_margem.get_theme_constant("margin_left")
 	)
+	_estilo_bem_apertado = _painel.get_theme_stylebox("panel").duplicate() as StyleBox
+	_estilo_bem_apertado.set_content_margin_all(MARGEM_BEM_APERTADO)
 
 	_popular_linha(_linha_pele, CharacterAppearance.PALETA_PELE, _ao_escolher_pele)
 	_popular_linha(_linha_cabelo, CharacterAppearance.PALETA_CABELO, _ao_escolher_cabelo)
@@ -124,7 +137,7 @@ func _atualizar_destaque() -> void:
 func _ajustar_layout() -> void:
 	var tela := get_viewport().get_visible_rect().size
 	_em_pe = tela.x < tela.y
-	_apertar_painel(false)  ## _enquadrar_boneco aperta de novo se precisar
+	_apertar_painel(0)  ## _enquadrar_boneco aperta de novo se precisar
 	_painel.anchor_right = 1.0
 	_painel.offset_right = -MARGEM_TELA
 	if _em_pe:
@@ -167,11 +180,11 @@ func _ajustar_cores() -> void:
 ## ombro põe o boneco. A lente da câmera desce (a câmera não sai do lugar e o
 ## boneco fica igual ao do jogo) até o boneco, do alto ao pé, ficar no meio do
 ## espaço livre acima do painel. Se ele não cabe ali com MARGEM_TELA em cima e
-## embaixo, o painel aperta. Deitado, ou ao sair da tela, a lente volta ao
-## normal.
+## embaixo, o painel aperta; se nem apertado ele cabe, aperta mais. Deitado, ou
+## ao sair da tela, a lente volta ao normal.
 func _enquadrar_boneco() -> void:
 	var camera := get_viewport().get_camera_3d()
-	if not _em_pe or _player == null or camera == null:
+	if not _em_pe or _caixas_boneco.is_empty() or camera == null:
 		_soltar_camera()
 		return
 	var olho := camera.global_transform.affine_inverse() * _player.global_transform
@@ -179,17 +192,19 @@ func _enquadrar_boneco() -> void:
 	## Em fração da altura da tela (0 = topo), na lente normal.
 	var topo := INF
 	var pe := -INF
-	for i in 8:
-		var canto := olho * _caixa_boneco.get_endpoint(i)
-		if canto.z > -camera.near:
-			return  ## o braço da câmera ainda não esticou
-		var y := 0.5 + canto.y / (2.0 * canto.z * tangente)
-		topo = minf(topo, y)
-		pe = maxf(pe, y)
+	for caixa: AABB in _caixas_boneco:
+		for i in 8:
+			var canto := olho * caixa.get_endpoint(i)
+			if canto.z > -camera.near:
+				return  ## o braço da câmera ainda não esticou
+			var y := 0.5 + canto.y / (2.0 * canto.z * tangente)
+			topo = minf(topo, y)
+			pe = maxf(pe, y)
 	var altura_tela := get_viewport().get_visible_rect().size.y
 	var livre := _painel.get_global_rect().position.y / altura_tela
-	if not _painel_apertado and pe - topo + 2.0 * MARGEM_TELA / altura_tela > livre:
-		_apertar_painel(true)  ## o painel encolhe e o resized enquadra de novo
+	var margens := 2.0 * MARGEM_TELA / altura_tela if _aperto == 0 else 0.0
+	if _aperto < APERTO_MAX and pe - topo + margens > livre:
+		_apertar_painel(_aperto + 1)  ## o painel encolhe e o resized enquadra de novo
 		return
 	var lente := 2.0 * camera.near * tangente  ## altura da lente normal
 	camera.projection = Camera3D.PROJECTION_FRUSTUM
@@ -198,22 +213,34 @@ func _enquadrar_boneco() -> void:
 	_camera_enquadrada = camera
 
 
-## Junta as caixas de todas as partes do corpo (pose parada).
-func _caixa_do_corpo() -> AABB:
-	var caixa := AABB()
+## Caixa de cada parte do corpo (pose parada).
+func _caixas_do_corpo() -> Array[AABB]:
+	var caixas: Array[AABB] = []
 	var para_o_player := _player.global_transform.affine_inverse()
 	for no: Node in _player.get_node("Corpo").find_children("*", "MeshInstance3D"):
 		var malha := no as MeshInstance3D
-		caixa = caixa.merge(para_o_player * malha.global_transform * malha.get_aabb())
-	return caixa
+		caixas.append(para_o_player * malha.global_transform * malha.get_aabb())
+	return caixas
 
 
-func _apertar_painel(apertado: bool) -> void:
-	_painel_apertado = apertado
-	var espacos := Vector2i(ESPACO_APERTADO, ESPACO_APERTADO) if apertado else _espacos_normais
+## Espaços entre as linhas, nas bordas de cima e de baixo e nas dos lados, e a
+## margem interna do painel, conforme o aperto (0 = como no .tscn).
+func _apertar_painel(aperto: int) -> void:
+	_aperto = aperto
+	var espacos := _espacos_normais
+	if aperto == 1:
+		espacos = Vector3i(ESPACO_APERTADO, ESPACO_APERTADO, _espacos_normais.z)
+	elif aperto == APERTO_MAX:
+		espacos = Vector3i(ESPACO_BEM_APERTADO, 0, 0)
 	_vbox.add_theme_constant_override("separation", espacos.x)
 	_margem.add_theme_constant_override("margin_top", espacos.y)
 	_margem.add_theme_constant_override("margin_bottom", espacos.y)
+	_margem.add_theme_constant_override("margin_left", espacos.z)
+	_margem.add_theme_constant_override("margin_right", espacos.z)
+	if aperto == APERTO_MAX:
+		_painel.add_theme_stylebox_override("panel", _estilo_bem_apertado)
+	else:
+		_painel.remove_theme_stylebox_override("panel")
 
 
 func _soltar_camera() -> void:
