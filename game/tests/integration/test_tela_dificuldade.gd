@@ -127,20 +127,44 @@ func _arte_na_tela(tela: TelaDificuldade, regiao: Rect2) -> Rect2:
 	return Rect2(arte.global_position + regiao.position * escala, regiao.size * escala)
 
 
+## Caixa do cadeado (texto "Conclua toda a jornada...") do cartão na tela, na
+## arte deitada ou no recorte do cartão da coluna em pé.
+func _texto_do_cadeado(tela: TelaDificuldade, chave: String) -> Rect2:
+	var caixa: Rect2 = TelaDificuldade.CAIXA_CADEADO[chave]
+	var retrato := _retrato(tela)
+	if not retrato.visible:
+		return _arte_na_tela(tela, caixa)
+	var cartao: Control = retrato.find_child("Cartao_" + chave, true, false)
+	var regiao: Rect2 = TelaDificuldade.AREAS[chave]
+	var escala := cartao.size / regiao.size
+	return Rect2(
+		cartao.global_position + (caixa.position - regiao.position) * escala, caixa.size * escala
+	)
+
+
 ## Auditoria QA-028: no celular deitado (844×390) a letra fica no piso e o
 ## aviso, em duas linhas na região reservada, crescia para cima por cima da
-## caixa "Bloqueado" do próprio cartão tocado.
-func test_no_celular_deitado_o_aviso_nao_cobre_o_texto_do_cartao() -> void:
+## caixa "Bloqueado" do próprio cartão tocado; no tablet deitado (1024×768,
+## 1180×820) cobria o pé do texto.
+func test_aviso_nao_cobre_o_texto_do_cartao_tocado() -> void:
 	for tamanho: Vector2 in [
-		Vector2(844, 390), Vector2(932, 430), Vector2(740, 360), Vector2(667, 375)
+		Vector2(844, 390),
+		Vector2(932, 430),
+		Vector2(740, 360),
+		Vector2(667, 375),
+		Vector2(1024, 768),
+		Vector2(1180, 820),
+		Vector2(768, 1024),
+		Vector2(1920, 1080),
 	]:
 		var tela := _tela([], tamanho)
 		await _arrumar()
+		var prefixo := "AreaRetrato_" if tamanho.x < tamanho.y else "Area_"
 		for chave: String in [Campanha.MEDIA, Campanha.DIFICIL]:
-			_area(tela, chave).pressed.emit()
+			(tela.find_child(prefixo + chave, true, false) as Button).pressed.emit()
 			await _arrumar()
 			var aviso := (tela.find_child("Aviso", true, false) as Control).get_global_rect()
-			var texto := _arte_na_tela(tela, TelaDificuldade.CAIXA_CADEADO[chave])
+			var texto := _texto_do_cadeado(tela, chave)
 			assert_true(
 				Rect2(Vector2.ZERO, tamanho).encloses(aviso),
 				"aviso de %s inteiro em %s: %s" % [chave, tamanho, aviso]
