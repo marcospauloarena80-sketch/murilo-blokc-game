@@ -43,6 +43,12 @@ func _ready() -> void:
 	EventBus.dialogue_started.connect(_abrir)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if _aberto and event.is_action_pressed("pausar"):
+		_fechar()
+		get_viewport().set_input_as_handled()
+
+
 func _abrir(npc: Npc) -> void:
 	_npc_def = npc.def
 	_indice_linha = 0
@@ -248,6 +254,9 @@ func _atualizar() -> void:
 		)
 	elif mostra_bloqueado:
 		_label_texto.text = _texto_bloqueio()
+	elif not _npc_def.linhas_dialogo.is_empty():
+		## Auditoria QA-010: a última página ficava vazia, só com os botões.
+		_label_texto.text = _npc_def.linhas_dialogo[-1]
 	else:
 		_label_texto.text = ""
 
@@ -263,3 +272,19 @@ func _atualizar() -> void:
 	_botao_trocar.disabled = not _pode_trocar()
 	_botao_desafiar.visible = mostra_desafio
 	_botao_fechar.visible = fim_das_linhas and not mostra_oferta
+	_focar_botao_principal()
+
+
+## Auditoria QA-002: sem foco o Enter e o Espaço não faziam nada. Na
+## confirmação de substituir o foco fica no Cancelar, para Enter repetido não
+## descartar a missão atual; o Desafiar nunca recebe foco sozinho.
+func _focar_botao_principal() -> void:
+	var principal: Button = null
+	if _botao_avancar.visible:
+		principal = _botao_avancar
+	elif _botao_aceitar.visible:
+		principal = _botao_recusar if _confirmando_substituicao else _botao_aceitar
+	elif _botao_fechar.visible:
+		principal = _botao_fechar
+	if principal != null and principal.is_inside_tree():
+		principal.grab_focus()
