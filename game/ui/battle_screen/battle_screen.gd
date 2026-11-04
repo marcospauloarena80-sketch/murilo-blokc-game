@@ -9,7 +9,8 @@ extends CanvasLayer
 ## (o oponente age). Troca forçada (ativo desmaiado) é livre.
 
 const NIVEL_SELVAGEM_PADRAO: int = 5
-const LINHAS_LOG: int = 4
+const LINHAS_LOG: int = 30  ## guardadas na rolagem do log
+const LINHAS_VISIVEIS_LOG: int = 3  ## altura da caixa do log
 ## Ordem em que o botão de Poké Bola lista as bolas da mochila.
 const BOLAS_EM_ORDEM: Array[String] = ["poke_bola", "grande_bola", "ultra_bola", "bola_mestra"]
 const MENSAGEM_FALHA_AO_SALVAR: String = (
@@ -68,6 +69,7 @@ func _ready() -> void:
 	_grid_ataques.get_parent().add_child(_painel_escolha)
 	_grid_ataques.get_parent().move_child(_painel_escolha, _grid_ataques.get_index() + 1)
 	_botao_cubo.text = "Poké Bola"
+	_ajustar_altura_do_log()
 
 	_botao_trocar.pressed.connect(_ao_trocar)
 	_botao_pocao.pressed.connect(_ao_usar_pocao)
@@ -338,6 +340,20 @@ func _premiar_treinador() -> void:
 		return
 	for item_id: String in _arena.recompensa_itens:
 		LootSpawner.entregar_premio(item_id, int(_arena.recompensa_itens[item_id]))
+
+
+## Auditoria QA-009: a caixa do log mede LINHAS_VISIVEIS_LOG linhas exatas (a de
+## baixo não sai cortada ao meio) e rola sozinha até a mais nova; as anteriores
+## da batalha ficam na rolagem.
+func _ajustar_altura_do_log() -> void:
+	var fonte := _log.get_theme_font("normal_font")
+	var linha := (
+		fonte.get_height(_log.get_theme_font_size("normal_font_size"))
+		+ _log.get_theme_constant("line_separation")
+	)
+	_log.custom_minimum_size.y = (
+		LINHAS_VISIVEIS_LOG * linha + _log.get_theme_stylebox("normal").get_minimum_size().y
+	)
 
 
 func _limpar_log() -> void:

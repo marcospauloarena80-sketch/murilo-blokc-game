@@ -77,7 +77,7 @@ show_percentage = false
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
 bbcode_enabled = true
-scroll_active = false
+scroll_following = true
 
 [node name="LabelStatus" type="Label" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2

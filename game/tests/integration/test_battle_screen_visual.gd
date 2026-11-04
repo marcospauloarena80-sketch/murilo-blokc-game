@@ -83,6 +83,57 @@ func test_log_guarda_so_as_ultimas_linhas() -> void:
 	assert_eq(tela._log.text, "\n".join(PackedStringArray(ultimas)))
 
 
+## Tela de batalha numa janela do tamanho dado (a CanvasLayer usa o SubViewport).
+func _tela_na_janela(tamanho: Vector2i) -> BattleScreen:
+	var janela := SubViewport.new()
+	janela.size = tamanho
+	add_child_autofree(janela)
+	GameState.equipe_cubelins = [CreatureInstance.new("geodude", 20)]
+	var tela := BattleScreenScene.instantiate() as BattleScreen
+	janela.add_child(tela)
+	tela._abrir(_criatura_selvagem("budew"))
+	return tela
+
+
+## Linha inteira na caixa do log: começa e termina dentro da parte visível.
+func _linha_inteira(log: RichTextLabel, linha: int) -> bool:
+	var barra := log.get_v_scroll_bar()
+	var topo := log.get_line_offset(linha)
+	var fim := topo + log.get_line_height(linha)
+	return topo >= barra.value - 0.5 and fim <= barra.value + barra.page + 0.5
+
+
+## Auditoria QA-009: a caixa do log mostrava ~2,5 linhas (a última cortada ao
+## meio e a mais nova escondida). Em 1280x720 e no celular (375x812) as linhas
+## mais novas aparecem inteiras e nenhuma linha visível fica cortada.
+func test_log_mostra_as_linhas_mais_novas_inteiras() -> void:
+	for tamanho: Vector2i in [Vector2i(1280, 720), Vector2i(375, 812)]:
+		var tela := _tela_na_janela(tamanho)
+		for i in range(8):
+			tela._adicionar_log("Charmander perdeu %d de vida. É super efetivo!" % i)
+		await wait_frames(3)
+		var log := tela._log
+		var barra := log.get_v_scroll_bar()
+		var total := log.get_line_count()
+		assert_gt(
+			total, BattleScreen.LINHAS_VISIVEIS_LOG, "%s: há mais linhas que a caixa" % tamanho
+		)
+		for linha in range(total - BattleScreen.LINHAS_VISIVEIS_LOG, total):
+			assert_true(_linha_inteira(log, linha), "%s: linha %d inteira" % [tamanho, linha])
+		for linha in range(total):
+			var topo := log.get_line_offset(linha)
+			var fim := topo + log.get_line_height(linha)
+			var aparece := fim > barra.value + 0.5 and topo < barra.value + barra.page - 0.5
+			if aparece:
+				assert_true(_linha_inteira(log, linha), "%s: linha %d cortada" % [tamanho, linha])
+
+		## Mesmo depois de o jogador rolar para cima, a linha nova aparece.
+		barra.value = 0
+		tela._adicionar_log("Linha nova")
+		await wait_frames(3)
+		assert_true(_linha_inteira(log, log.get_line_count() - 1), "%s: linha nova" % tamanho)
+
+
 func test_ataque_super_efetivo_registra_no_log() -> void:
 	## Planta vence Água: Absorb do Budew contra um Buizel.
 	var tela := _tela("budew", 20, "buizel", ["absorb"])
