@@ -139,24 +139,56 @@ func test_em_pe_o_painel_continua_inteiro_na_tela() -> void:
 
 
 ## Auditoria QA-027: em pé (celular) o painel segue no pé da tela, mas cobria
-## o boneco do preview, que a câmera de ombro põe justo ali.
+## o boneco do preview, que a câmera de ombro põe justo ali. Nos celulares
+## baixos (375×667, 360×640) a cabeça saía por cima ou o boneco nem cabia.
 func test_em_pe_o_painel_nao_cobre_o_boneco() -> void:
-	await _conferir_boneco_livre([Vector2i(375, 812), Vector2i(390, 844), Vector2i(430, 932)])
+	await _conferir_boneco_livre(
+		[
+			Vector2i(375, 812),
+			Vector2i(390, 844),
+			Vector2i(430, 932),
+			Vector2i(375, 667),
+			Vector2i(360, 640),
+		]
+	)
 
 
 func test_em_pe_as_cores_seguem_tocaveis_e_o_jogar_inteiro() -> void:
-	var montagem := await _montar_na_tela(Vector2i(375, 812))
-	var criador := montagem[1]
-	var tela := Rect2(0, 0, 375, 812)
-	for linha: HFlowContainer in [
-		criador._linha_pele, criador._linha_cabelo, criador._linha_camisa, criador._linha_calca
-	]:
-		for botao: Control in linha.get_children():
-			var quadrado := botao.get_global_rect()
-			assert_gte(quadrado.size.x, criador.LADO_COR, "cor cheia em pé")
-			assert_true(tela.encloses(quadrado), "cor na tela: %s" % quadrado)
-	var jogar := (criador._botao_jogar as Control).get_global_rect()
-	assert_true(tela.encloses(jogar), "Jogar inteiro: %s" % jogar)
+	for tamanho: Vector2i in [Vector2i(375, 812), Vector2i(375, 667), Vector2i(360, 640)]:
+		var montagem := await _montar_na_tela(tamanho)
+		var criador := montagem[1]
+		var tela := Rect2(Vector2.ZERO, Vector2(tamanho))
+		for linha: HFlowContainer in [
+			criador._linha_pele, criador._linha_cabelo, criador._linha_camisa, criador._linha_calca
+		]:
+			for botao: Control in linha.get_children():
+				var quadrado := botao.get_global_rect()
+				assert_gte(quadrado.size.x, criador.LADO_COR, "cor cheia em %s" % tamanho)
+				assert_gte(quadrado.size.y, criador.LADO_COR, "cor cheia em %s" % tamanho)
+				assert_true(tela.encloses(quadrado), "cor na tela em %s: %s" % [tamanho, quadrado])
+		var jogar := (criador._botao_jogar as Control).get_global_rect()
+		assert_true(tela.encloses(jogar), "Jogar inteiro em %s: %s" % [tamanho, jogar])
+		criador.get_parent().free()
+
+
+func _painel_em(tamanho: Vector2i) -> Rect2:
+	var montagem := await _montar_na_tela(tamanho)
+	var painel := (montagem[1].get_node("Control/Painel") as Control).get_global_rect()
+	montagem[1].get_parent().free()
+	return painel
+
+
+## Só a tela baixa aperta o painel: de 375×812 para cima ele é o mesmo de uma
+## tela bem alta da mesma largura.
+func test_em_pe_so_a_tela_baixa_aperta_o_painel() -> void:
+	for tamanho: Vector2i in [Vector2i(375, 812), Vector2i(390, 844), Vector2i(430, 932)]:
+		var alto := await _painel_em(Vector2i(tamanho.x, 2000))
+		var painel := await _painel_em(tamanho)
+		assert_almost_eq(painel.size, alto.size, Vector2.ONE, "painel cheio em %s" % tamanho)
+	for tamanho: Vector2i in [Vector2i(375, 667), Vector2i(360, 640)]:
+		var alto := await _painel_em(Vector2i(tamanho.x, 2000))
+		var painel := await _painel_em(tamanho)
+		assert_lt(painel.size.y, alto.size.y, "painel apertado em %s" % tamanho)
 
 
 ## O criador só mexe no enquadramento em pé; deitado o boneco fica onde a
