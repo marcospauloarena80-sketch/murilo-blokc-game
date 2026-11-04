@@ -47,7 +47,8 @@ const FONTE_AVISO_MIN: int = 14
 ## Auditoria QA-028: na região acima o aviso cresce para cima conforme o texto
 ## quebra. Quando assim ele cobriria a caixa "Bloqueado" dos cartões (celular e
 ## tablet deitados), usa a faixa embaixo dos cartões à direita do Voltar, numa
-## linha só e com menos margem em cima e embaixo.
+## linha só e com menos margem interna. QA-033: a margem é menor também dos
+## lados, senão em 568×320 o texto quebrava em duas linhas até na faixa.
 const REGIAO_AVISO_FAIXA := Rect2(290, 855, 1360, 70)
 const MARGEM_AVISO_FAIXA: float = 4.0
 ## Encostar menos que isso (px) na borda da caixa do cadeado não cobre o texto:
@@ -164,8 +165,7 @@ func _criar_aviso() -> void:
 	_moldura.add_child(_aviso)
 	_estilo_aviso = _aviso.get_theme_stylebox("panel")
 	_estilo_aviso_faixa = _estilo_aviso.duplicate() as StyleBox
-	_estilo_aviso_faixa.content_margin_top = MARGEM_AVISO_FAIXA
-	_estilo_aviso_faixa.content_margin_bottom = MARGEM_AVISO_FAIXA
+	_estilo_aviso_faixa.set_content_margin_all(MARGEM_AVISO_FAIXA)
 	_moldura.resized.connect(_ajustar_fonte_aviso)
 
 

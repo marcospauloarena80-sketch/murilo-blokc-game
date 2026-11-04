@@ -145,13 +145,16 @@ func _texto_do_cadeado(tela: TelaDificuldade, chave: String) -> Rect2:
 ## Auditoria QA-028: no celular deitado (844×390) a letra fica no piso e o
 ## aviso, em duas linhas na região reservada, crescia para cima por cima da
 ## caixa "Bloqueado" do próprio cartão tocado; no tablet deitado (1024×768,
-## 1180×820) cobria o pé do texto.
+## 1180×820) cobria o pé do texto. QA-033: no celular deitado pequeno
+## (568×320) o texto quebrava em duas linhas até na faixa.
 func test_aviso_nao_cobre_o_texto_do_cartao_tocado() -> void:
 	for tamanho: Vector2 in [
 		Vector2(844, 390),
 		Vector2(932, 430),
 		Vector2(740, 360),
 		Vector2(667, 375),
+		Vector2(640, 360),
+		Vector2(568, 320),
 		Vector2(1024, 768),
 		Vector2(1180, 820),
 		Vector2(768, 1024),
