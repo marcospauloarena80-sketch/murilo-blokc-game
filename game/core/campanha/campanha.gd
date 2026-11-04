@@ -164,9 +164,12 @@ func motivo_bloqueio(tipo: String) -> String:
 		if not intermediarios_vencidos.has(String(treinador["id"])):
 			nomes.append(String(treinador.get("nome", treinador["id"])))
 	if nomes.size() == 1:
-		return "Falta vencer: %s." % nomes[0]
+		return "Vença antes os treinadores do ginásio. Falta: %s." % nomes[0]
 	if nomes.size() > 1:
-		return "Falta vencer: %s e %s." % [", ".join(nomes.slice(0, -1)), nomes[-1]]
+		return (
+			"Vença antes os treinadores do ginásio. Faltam: %s e %s."
+			% [", ".join(nomes.slice(0, -1)), nomes[-1]]
+		)
 	return ""
 
 

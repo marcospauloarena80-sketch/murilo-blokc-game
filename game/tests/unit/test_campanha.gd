@@ -105,11 +105,12 @@ func test_primeiro_lider_exige_os_4_intermediarios_em_ordem() -> void:
 ## "os treinadores do ginásio", sem dizer que só faltava a Helena.
 func test_motivo_do_lider_diz_quem_ainda_falta_vencer() -> void:
 	var campanha := _campanha()
-	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Theo, Marina, Rafael e Helena.")
+	var motivo := "Vença antes os treinadores do ginásio. "
+	assert_eq(campanha.motivo_bloqueio("normal"), motivo + "Faltam: Theo, Marina, Rafael e Helena.")
 	campanha.intermediarios_vencidos.assign(["theo", "marina"])
-	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Rafael e Helena.")
+	assert_eq(campanha.motivo_bloqueio("normal"), motivo + "Faltam: Rafael e Helena.")
 	campanha.intermediarios_vencidos.assign(["theo", "marina", "rafael_normal"])
-	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Helena.")
+	assert_eq(campanha.motivo_bloqueio("normal"), motivo + "Falta: Helena.")
 
 
 func test_cada_ginasio_exige_o_anterior_da_sequencia() -> void:
