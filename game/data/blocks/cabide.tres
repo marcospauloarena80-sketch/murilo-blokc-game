@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 56
+nome = "Arara de Roupas"
+dureza = 1.5
+drop_id = ""
+cor = Color(0.7, 0.3, 0.3, 1)
+solido = true
+textura_lado = "cabide"
+textura_topo = "tabuas_escuras"

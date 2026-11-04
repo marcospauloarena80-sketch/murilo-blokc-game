@@ -293,12 +293,20 @@ func _aplicar_ginasios(chunk: ChunkData, cx: int, cz: int) -> void:
 	for tipo: String in PlantaGinasio.FISICOS:
 		var o := PlantaGinasio.origem(tipo)
 		var t := PlantaGinasio.tamanho(tipo)
+		## Rampa de terreno nos lados e no fundo (ADR-053): o prédio grande fica
+		## longe do vilarejo, onde o chão natural pode estar até 16 blocos acima
+		## ou abaixo do piso; a frente (praça) continua como antes.
+		var margem := int(PlantaGinasio.config(tipo).get("margem_terreno", 0))
 		for lx in range(ChunkData.SIZE_H):
 			for lz in range(ChunkData.SIZE_H):
 				var x := origem_chunk.x + lx
 				var z := origem_chunk.y + lz
 				if x >= o.x and z >= o.y and x < o.x + t.x and z < o.y + t.y:
 					_aplainar_coluna(chunk, lx, lz, _altura_em(x, z), nivel)
+				elif margem > 0 and z >= o.y and not PlantaGinasio.dentro_de_algum(x, z):
+					var d := maxi(maxi(o.x - x, x - (o.x + t.x - 1)), z - (o.y + t.y - 1))
+					if d <= margem:
+						_rampa_coluna(chunk, lx, lz, _altura_em(x, z), nivel - 1, d, margem)
 		for bloco: Dictionary in PlantaGinasio.blocos_do_chunk(tipo, Vector2i(cx, cz)):
 			var mundo: Vector3i = bloco["pos"]
 			var local := Vector3i(
@@ -307,6 +315,22 @@ func _aplicar_ginasios(chunk: ChunkData, cx: int, cz: int) -> void:
 			chunk.set_block(local.x, local.y, local.z, bloco["id"])
 			if bloco["id"] == Vilarejo.TOCHA_ID:
 				_luzes_locais_ultima_chunk.append(local)
+
+
+## Coluna d (1..margem) blocos fora do ginásio: o topo vai do piso (alvo, na
+## borda) até a altura natural (longe), mantendo o bloco de superfície.
+func _rampa_coluna(
+	chunk: ChunkData, lx: int, lz: int, altura: int, alvo: int, d: int, margem: int
+) -> void:
+	var topo := int(round(lerpf(float(alvo), float(altura), float(d) / float(margem + 1))))
+	var superficie := chunk.get_block(lx, altura, lz)
+	if superficie == BlockRegistry.AGUA_ID or superficie == BlockRegistry.AR_ID:
+		superficie = 2
+	for y in range(mini(altura, topo), topo):
+		chunk.set_block(lx, y, lz, 2)
+	chunk.set_block(lx, topo, lz, superficie)
+	for y in range(topo + 1, ChunkData.SIZE_V):
+		chunk.set_block(lx, y, lz, BlockRegistry.AR_ID)
 
 
 func _aplainar_coluna(chunk: ChunkData, lx: int, lz: int, altura: int, nivel: int) -> void:

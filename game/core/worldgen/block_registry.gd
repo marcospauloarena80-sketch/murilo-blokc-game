@@ -72,6 +72,17 @@ static var _blocos: Dictionary = {
 	48: preload("res://data/blocks/corrente.tres"),
 	49: preload("res://data/blocks/placa_sinalizacao.tres"),
 	50: preload("res://data/blocks/medalhao_luminoso.tres"),
+	## Expansão do Ginásio Normal (ADR-053): mobiliário das salas, sem item.
+	51: preload("res://data/blocks/armario_emblema.tres"),
+	52: preload("res://data/blocks/espelho.tres"),
+	53: preload("res://data/blocks/pia.tres"),
+	54: preload("res://data/blocks/toalha.tres"),
+	55: preload("res://data/blocks/prateleira_bolas.tres"),
+	56: preload("res://data/blocks/cabide.tres"),
+	57: preload("res://data/blocks/maquina_cura.tres"),
+	58: preload("res://data/blocks/maquina_venda.tres"),
+	59: preload("res://data/blocks/cruz.tres"),
+	60: preload("res://data/blocks/seta.tres"),
 }
 
 static var _tabela_solidos: PackedByteArray = PackedByteArray()

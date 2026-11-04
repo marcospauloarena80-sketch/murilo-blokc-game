@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 51
+nome = "Armário do Vestiário"
+dureza = 1.5
+drop_id = ""
+cor = Color(0.75, 0.15, 0.15, 1)
+solido = true
+textura_lado = "armario_emblema"
+textura_topo = "pedra_escura"

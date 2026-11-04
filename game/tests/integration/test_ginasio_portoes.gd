@@ -151,7 +151,7 @@ func test_jogador_preso_atras_de_portao_volta_a_entrada() -> void:
 	var jogador := Node3D.new()
 	jogador.add_to_group("player")
 	add_child_autofree(jogador)
-	jogador.global_position = PlantaGinasio.no_mundo("normal", [26, 36], 2, ginasio.nivel_piso())
+	jogador.global_position = PlantaGinasio.no_mundo("normal", [20, 140], 2, ginasio.nivel_piso())
 	ginasio._sincronizar_blocos()
 	assert_almost_eq(
 		jogador.global_position, ginasio.posicao_de_entrada("normal"), Vector3.ONE * 0.01
@@ -165,7 +165,7 @@ func test_jogador_na_recepcao_nao_e_movido() -> void:
 	var jogador := Node3D.new()
 	jogador.add_to_group("player")
 	add_child_autofree(jogador)
-	var na_recepcao := PlantaGinasio.no_mundo("normal", [40, 10], 2, ginasio.nivel_piso())
+	var na_recepcao := PlantaGinasio.no_mundo("normal", [59, 60], 2, ginasio.nivel_piso())
 	jogador.global_position = na_recepcao
 	ginasio._sincronizar_blocos()
 	assert_eq(jogador.global_position, na_recepcao)

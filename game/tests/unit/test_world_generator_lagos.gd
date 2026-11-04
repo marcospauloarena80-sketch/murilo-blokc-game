@@ -43,8 +43,8 @@ func test_bioma_com_agua_enche_o_vale_com_agua_e_fundo_de_areia_sem_arvore() -> 
 					var altura: int = gerador._altura_em(coord.x * 16 + lx, coord.y * 16 + lz)
 					if altura > WorldGenerator.NIVEL_AGUA + 1:
 						continue
-					if PlantaGinasio.dentro_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
-						continue  ## prédio de ginásio (ADR-043): aplainado, com colunas de tronco
+					if PlantaGinasio.terreno_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
+						continue  ## prédio de ginásio (ADR-043) e rampa (ADR-053): chão mexido
 					var tem_tronco := false
 					for y in range(64):
 						if chunk.get_block(lx, y, lz) in TRONCOS:
@@ -81,8 +81,9 @@ func test_picos_gelados_lago_e_gelo_solido_sem_agua() -> void:
 		assert_false(_tem_bloco(chunk, BlockRegistry.AGUA_ID, coord), "Picos Gelados não têm água")
 		for lx in range(16):
 			for lz in range(16):
-				## O ginásio (ADR-046) tem espelhos d'água próprios e aplaina o terreno.
-				if PlantaGinasio.dentro_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
+				## O ginásio (ADR-046) tem espelhos d'água próprios e aplaina o terreno;
+				## a rampa em volta dele (ADR-053) também mexe no chão.
+				if PlantaGinasio.terreno_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
 					continue
 				var altura: int = gerador._altura_em(coord.x * 16 + lx, coord.y * 16 + lz)
 				if altura >= WorldGenerator.NIVEL_AGUA:

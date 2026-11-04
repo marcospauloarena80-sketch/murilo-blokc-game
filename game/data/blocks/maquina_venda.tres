@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 58
+nome = "Máquina de Venda"
+dureza = 1.5
+drop_id = ""
+cor = Color(0.78, 0.16, 0.18, 1)
+solido = true
+textura_lado = "maquina_venda"
+textura_topo = "la_vermelha"
+brilho = 0.3

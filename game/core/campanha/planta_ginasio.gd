@@ -19,6 +19,7 @@ const FISICOS: Array[String] = ["normal", "rock"]
 const BAU_ID: int = 8
 const PORTAO_PADRAO: int = 30  ## cerca: não se pula nem se atravessa
 const ALTURA_PORTAO: int = 3
+const DIRECOES: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 static var _configs: Dictionary = {}
 static var _cache_blocos: Dictionary = {}  ## tipo -> Array[Dictionary]
@@ -55,6 +56,18 @@ static func dentro(tipo: String, x: int, z: int) -> bool:
 static func dentro_de_algum(x: int, z: int) -> bool:
 	for tipo: String in FISICOS:
 		if dentro(tipo, x, z):
+			return true
+	return false
+
+
+## Coluna do prédio ou da rampa de terreno dos lados e do fundo (ADR-053): o
+## gerador mexe no chão das duas.
+static func terreno_de_algum(x: int, z: int) -> bool:
+	for tipo: String in FISICOS:
+		var o := origem(tipo)
+		var t := tamanho(tipo)
+		var m := int(config(tipo).get("margem_terreno", 0))
+		if x >= o.x - m and z >= o.y and x < o.x + t.x + m and z < o.y + t.y + m:
 			return true
 	return false
 
@@ -123,9 +136,11 @@ static func portoes(tipo: String) -> Array[Dictionary]:
 		var z1 := int(zs[1]) if zs is Array else int(zs)
 		var celulas: Array[Vector3i] = []
 		var piso := int(portao.get("y", 0))
+		## "altura" opcional: a grade do Portal da arena fecha o vão inteiro (ADR-053).
+		var altura := int(portao.get("altura", ALTURA_PORTAO))
 		for x in range(int(xs[0]), int(xs[1]) + 1):
 			for z in range(z0, z1 + 1):
-				for y in range(piso + 1, piso + ALTURA_PORTAO + 1):
+				for y in range(piso + 1, piso + altura + 1):
 					celulas.append(Vector3i(x, y, z))
 		lista.append({"abre": String(portao["abre"]), "z": z0, "celulas": celulas})
 	return lista
@@ -191,54 +206,154 @@ static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
 
 ## Posições (x, y do bloco pisado, z) alcançáveis a pé a partir da frente da
 ## porta, com os portões de "abertos" (condições) livres e os outros fechados:
-## pulo de 1 bloco com espaço para a cabeça, queda livre, 2 de altura livre e
-## cerca não se pisa. Serve para saber se o jogador ficou preso (ADR-045).
-static func alcancaveis(tipo: String, abertos: Array) -> Dictionary:
-	var mapa: Dictionary = {}
-	for bloco: Dictionary in blocos(tipo):
-		mapa[bloco["pos"]] = bloco["id"]
-	for portao: Dictionary in portoes(tipo):
-		for celula: Vector3i in portao["celulas"]:
-			if abertos.has(portao["abre"]):
-				mapa.erase(celula)
-			else:
-				mapa[celula] = id_portao(tipo)
+## pulo de 1 bloco com espaço para a cabeça, pulo por cima de vão (ADR-053),
+## queda livre, 2 de altura livre e cerca não se pisa. Serve para saber se o
+## jogador ficou preso (ADR-045); com "ate" (coluna x,z) a busca para ao chegar
+## nela, porque o resgate só quer saber daquela coluna.
+static func alcancaveis(tipo: String, abertos: Array, ate := Vector2i(-1, -1)) -> Dictionary:
+	var g := _grade(tipo, abertos)
 	var porta: Array = config(tipo)["porta"]
 	var inicio := Vector3i(int(porta[0]), 0, 0)
 	var t := tamanho(tipo)
 	var visitados := {inicio: true}
 	var fila: Array[Vector3i] = [inicio]
-	while not fila.is_empty():
-		var p: Vector3i = fila.pop_front()
-		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+	var i := 0
+	while i < fila.size():
+		var p: Vector3i = fila[i]
+		i += 1
+		if p.x == ate.x and p.z == ate.y:
+			break
+		for d: Vector2i in DIRECOES:
 			var nx := p.x + d.x
 			var nz := p.z + d.y
 			if nx < 0 or nz < 0 or nx >= t.x or nz >= t.y:
 				continue
+			var pisou := -1
 			for ns in range(p.y + 1, -1, -1):
-				if ns == p.y + 1 and _bloqueia(mapa, Vector3i(p.x, p.y + 3, p.z)):
+				if ns == p.y + 1 and g.bloqueia(p.x, p.y + 3, p.z):
 					continue
-				if ns < p.y - 1 and _bloqueia(mapa, Vector3i(nx, ns + 3, nz)):
+				if ns < p.y - 1 and g.bloqueia(nx, ns + 3, nz):
 					break
-				if _da_pra_ficar(mapa, nx, ns, nz):
+				if g.da_pra_ficar(nx, ns, nz):
+					pisou = ns
 					var q := Vector3i(nx, ns, nz)
 					if not visitados.has(q):
 						visitados[q] = true
 						fila.append(q)
 					break
+			## Vizinho no mesmo nível ou 1 acima: o que o pulo alcançaria dá para
+			## alcançar andando (ou pulando) a partir dele.
+			if pisou >= p.y:
+				continue
+			for q: Vector3i in pulos(g, p, d, t):
+				if not visitados.has(q):
+					visitados[q] = true
+					fila.append(q)
 	return visitados
 
 
-static func _bloqueia(mapa: Dictionary, pos: Vector3i) -> bool:
-	var id := int(mapa.get(pos, 0))
-	return id != 0 and BlockRegistry.e_solido(id)
+## Pulos em linha reta por cima de um vão de 1 ou 2 colunas (o pulo do jogador
+## sobe 1,28 e anda 5 blocos no ar): vão de 1 cai até 1 acima, vão de 2 só no
+## mesmo nível ou abaixo; o arco precisa de 3 livres sobre o ponto de partida
+## e sobre o vão. Destino = a primeira coluna onde dá para ficar ao descer.
+static func pulos(g: Grade, p: Vector3i, d: Vector2i, t: Vector2i) -> Array[Vector3i]:
+	var destinos: Array[Vector3i] = []
+	if g.bloqueia(p.x, p.y + 3, p.z):
+		return destinos
+	for k in range(2, 4):
+		var mx := p.x + d.x * (k - 1)
+		var mz := p.z + d.y * (k - 1)
+		for y in range(p.y + 1, p.y + 4):
+			if g.bloqueia(mx, y, mz):
+				return destinos
+		var nx := p.x + d.x * k
+		var nz := p.z + d.y * k
+		if nx < 0 or nz < 0 or nx >= t.x or nz >= t.y:
+			return destinos
+		if g.bloqueia(nx, p.y + 3, nz):
+			return destinos
+		if k == 2 and g.da_pra_ficar(nx, p.y + 1, nz):
+			destinos.append(Vector3i(nx, p.y + 1, nz))
+			continue
+		if g.bloqueia(nx, p.y + 1, nz) or g.bloqueia(nx, p.y + 2, nz):
+			continue
+		for ns in range(p.y, -1, -1):
+			if g.da_pra_ficar(nx, ns, nz):
+				destinos.append(Vector3i(nx, ns, nz))
+				break
+			if g.bloqueia(nx, ns, nz):
+				break
+	return destinos
 
 
-static func _da_pra_ficar(mapa: Dictionary, x: int, s: int, z: int) -> bool:
-	var chao := int(mapa.get(Vector3i(x, s, z), 0))
-	if chao == 0 or chao == PORTAO_PADRAO or not BlockRegistry.e_solido(chao):
-		return false
-	return not _bloqueia(mapa, Vector3i(x, s + 1, z)) and not _bloqueia(mapa, Vector3i(x, s + 2, z))
+## Planta com os portões do momento numa grade (x, y, z) só do que importa
+## para andar: a busca consulta cada célula muitas vezes e a grade é bem mais
+## rápida que o dicionário de blocos (ADR-053).
+static func _grade(tipo: String, abertos: Array) -> Grade:
+	var topo := 0
+	for bloco: Dictionary in blocos(tipo):
+		topo = maxi(topo, (bloco["pos"] as Vector3i).y)
+	var t := tamanho(tipo)
+	var g := Grade.new(Vector3i(t.x, topo + 1, t.y))
+	g.preencher(blocos(tipo))
+	for portao: Dictionary in portoes(tipo):
+		var id := 0 if abertos.has(portao["abre"]) else id_portao(tipo)
+		for celula: Vector3i in portao["celulas"]:
+			g.marcar(celula, id)
+	return g
+
+
+## Célula: 0 livre, 1 sólido que se pisa, 2 sólido que não se pisa (cerca).
+class Grade:
+	var tam: Vector3i
+	var celulas := PackedByteArray()
+
+	func _init(tamanho_grade: Vector3i) -> void:
+		tam = tamanho_grade
+		celulas.resize(tam.x * tam.y * tam.z)
+
+	func preencher(lista: Array[Dictionary]) -> void:
+		var valor_do_id: Dictionary = {}
+		for bloco: Dictionary in lista:
+			var pos: Vector3i = bloco["pos"]
+			var id: int = bloco["id"]
+			if not valor_do_id.has(id):
+				valor_do_id[id] = _valor(id)
+			if pos.x >= 0 and pos.y >= 0 and pos.z >= 0 and pos.x < tam.x and pos.z < tam.z:
+				celulas[(pos.y * tam.z + pos.z) * tam.x + pos.x] = valor_do_id[id]
+
+	func marcar(pos: Vector3i, id: int) -> void:
+		if (
+			pos.x < 0
+			or pos.y < 0
+			or pos.z < 0
+			or pos.x >= tam.x
+			or pos.y >= tam.y
+			or pos.z >= tam.z
+		):
+			return
+		celulas[(pos.y * tam.z + pos.z) * tam.x + pos.x] = _valor(id)
+
+	static func _valor(id: int) -> int:
+		if id == 0 or not BlockRegistry.e_solido(id):
+			return 0
+		return 2 if id == PORTAO_PADRAO else 1
+
+	func bloqueia(x: int, y: int, z: int) -> bool:
+		if x < 0 or y < 0 or z < 0 or x >= tam.x or y >= tam.y or z >= tam.z:
+			return false
+		return celulas[(y * tam.z + z) * tam.x + x] != 0
+
+	func da_pra_ficar(x: int, s: int, z: int) -> bool:
+		if x < 0 or s < 0 or z < 0 or x >= tam.x or s >= tam.y or z >= tam.z:
+			return false
+		var i := (s * tam.z + z) * tam.x + x
+		var andar := tam.x * tam.z
+		if celulas[i] != 1:
+			return false
+		if s + 1 < tam.y and celulas[i + andar] != 0:
+			return false
+		return s + 2 >= tam.y or celulas[i + 2 * andar] == 0
 
 
 # --- geradores de sala ------------------------------------------------------

@@ -1,7 +1,8 @@
 extends GutTest
-## Exterior do Ginásio Normal (Missão 4b, ADR-046): embasamento com escadas,
-## cascatas, telhados vermelhos com faixa de luz, janelas acesas, bandeiras,
-## jardins com flores e o mosaico da praça. Blocos 42 a 46 só existem aqui.
+## Exterior do Ginásio Normal (Missão 4b, ADR-046; expansão, ADR-053):
+## embasamento com escadas, cascatas, telhados vermelhos com faixa de luz,
+## janelas acesas, bandeiras, pátios-jardim com flores e o mosaico da praça.
+## Blocos 42 a 46 só existem aqui.
 
 var _c: Dictionary
 var _mapa: Dictionary = {}
@@ -47,28 +48,29 @@ func test_elementos_do_exterior_presentes() -> void:
 func test_escada_central_do_embasamento_sobe_um_bloco_por_vez() -> void:
 	var elevacao := int(_c.get("elevacao", 0))
 	assert_eq(elevacao, 2, "prédio sobre embasamento de 2")
-	## Praça (z 4) com topo 0, degrau (z 5) com topo 1, piso do prédio (z 6) com topo 2:
-	## cada passo sobe um bloco e tem dois blocos livres em cima.
-	for x in range(38, 43):
+	## Praça (z 8) com topo 0, degrau (z 9) com topo 1, porta do hall (z 10) com
+	## topo 2: cada passo sobe um bloco e tem dois blocos livres em cima.
+	var porta: Array = _c["porta"]
+	for x in range(int(porta[0]), int(porta[1]) + 1):
 		for passo in range(3):
-			var z := 4 + passo
+			var z := 8 + passo
 			assert_true(BlockRegistry.e_solido(_id(x, passo, z)), "chão em x %d z %d" % [x, z])
 			for dy in range(1, 3):
 				var livre := not BlockRegistry.e_solido(_id(x, passo + dy, z))
 				assert_true(livre, "livre acima em x %d z %d" % [x, z])
 
 
-func test_escadas_laterais_e_traseiras_existem() -> void:
+func test_escadas_da_frente_e_dos_patios_existem() -> void:
 	for a: Dictionary in _c["ambientes"]:
 		if a["tipo"] == "embasamento":
-			assert_gte((a["degraus"] as Array).size(), 5, "frente, dois lados e fundos")
-			assert_gte((a["cascatas"] as Array).size(), 7, "cascatas em volta")
+			assert_gte((a["degraus"] as Array).size(), 3, "hall e os dois pátios")
+			assert_gte((a["cascatas"] as Array).size(), 2, "cascatas dos dois lados")
 
 
 func test_mosaico_do_emblema_na_praca() -> void:
 	var cores := {}
-	for x in range(37, 44):
-		for z in range(0, 6):
+	for x in range(56, 63):
+		for z in range(0, 9):
 			cores[_id(x, 0, z)] = true
 	assert_true(cores.has(GinasioMonumental.VERMELHO), "mosaico vermelho")
 	assert_true(cores.has(GinasioMonumental.BRANCO), "mosaico branco")

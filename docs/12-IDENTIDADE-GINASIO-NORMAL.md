@@ -87,9 +87,9 @@ O interior é claro e quente: pedra clara domina, madeira marca a estrutura e o 
 7. Nada de decoração sólida na frente de uma placa, de uma porta ou de um balcão.
 8. Uma mudança no padrão vale para todas as salas: mudar a função em `PadraoNormal`, não copiar código para a sala.
 
-## 11. Exemplos por sala
+## 11. Exemplos por sala (planta da G1, substituída)
 
-Dimensões em blocos (largura × profundidade), relativas à planta de 80 × 43.
+Dimensões em blocos (largura × profundidade), relativas à planta antiga de 81 × 43. A planta atual está na seção 13.
 
 | Sala | Tamanho | Aplicação |
 |---|---|---|
@@ -105,7 +105,7 @@ Dimensões em blocos (largura × profundidade), relativas à planta de 80 × 43.
 
 ## 12. Regras para salas futuras
 
-Valem para a ampliação do Hall e da Recepção (aguardando aprovação do dono) e para qualquer sala nova deste ginásio.
+Valem para qualquer sala nova deste ginásio (a ampliação do Hall e da Recepção foi feita no ADR-053).
 
 - **Dimensões.** Em sala nova, largura e profundidade devem ser, de preferência, múltiplos de 4 mais 1 (por exemplo 9, 13, 17, 21, 25 ou 29). Assim as vigas fecham nas duas paredes sem vão estreito na última. As salas atuais mantêm suas medidas, e nelas o último vão é só mais curto. O pé-direito é fixo: forro em y 10 e vigas em y 9. Sala de circulação (corredor) tem no mínimo 4 de largura útil, e sala de estar tem no mínimo 7.
 - **Hall e Recepção ampliados.** O eixo central continua com tapete, emblema perto da porta e luz no piso dos dois lados. Colunas em pares a cada 4 blocos, com Medalhão só no par que ladeia o tapete. Um pendente grande por eixo de entrada. Bancos e floreiras nas laterais, fora do eixo. Balcões e atendentes continuam visíveis da porta.
@@ -115,3 +115,25 @@ Valem para a ampliação do Hall e da Recepção (aguardando aprovação do dono
 - **Arena.** Cobertura de vidro com vigas, emblema no piso, luz no piso fora do aro, trepadeiras nas paredes longas e nada no campo de batalha.
 - **Vestiários, Centro e Loja.** Teto de vigas, friso alternado sobre o mobiliário, pelo menos 3 luzes próprias, vegetação nos cantos e placa na entrada.
 - **Toda sala nova** entra em `SALAS` de `tests/unit/test_ginasio_normal_identidade.gd` e passa pelos testes de planta (alcance, teto, NPC, Tochas ≤ 11).
+
+## 13. Expansão monumental (ADR-053)
+
+A planta passou a 119 × 182, com as salas montadas por `game/core/campanha/salas_normal.gd` (`SalasNormal`) e o padrão das seções 1 a 10 aplicado em todas. As referências são as 5 imagens do dono de 03/nov/2026: Loja, Sala de Desafios, Hall até a Recepção, Vestiário e Centro Pokémon.
+
+| Sala | Interno | Pé-direito | Elementos da referência |
+|---|---|---|---|
+| Hall | 49 × 40 | 20 | Tapete vermelho com faixas, 10 colunas grandes com Medalhão, estandartes, sacadas laterais, sofás, pedestais de luz, arbustos, trepadeiras, claraboia longa e lustres de corrente |
+| Recepção | 43 × 34 | 16 | Emblema grande no piso, balcão da Lia com tela, emblema e estandartes na parede do fundo, colunas grandes, lustre grande, arbustos e trepadeiras |
+| Loja | 34 × 34 | 13 | Balcão com toldo listrado e placa LOJA DO GINÁSIO, estantes de Pokébolas, cabides, vitrines com cristal e âmbar, emblema no piso |
+| Centro Pokémon | 34 × 34 | 13 | Balcão da Dora com Cruz e tela, 8 Máquinas de Cura, 4 Máquinas de Venda, sofás, emblema no piso |
+| Corredor | 113 × 9 | 12 | Tapete, jardim central, bancos, lustre, placas das saídas |
+| Percurso | 64 × 50 | 18 | Plataformas vermelhas e brancas sobre piscinas, correntes, guarda-corpo de vidro, sacadas, tapete de Setas na largada |
+| Vestiário | 48 × 30 | 13 | Armários com emblema, bancos, pias com espelho, toalhas, tapete com emblema até a porta do Portal |
+| Portal | 29 × 24 | 18 | Moldura de 19 × 17 com grade fechada, emblema no topo, pedestais de luz, reserva da arena atrás |
+
+Regras novas:
+- **Casca.** Toda sala usa `SalasNormal.casca`: piso Pedra Clara, parede com rodapé, janelas e friso, telhado em anéis com beiral só onde o vizinho não cobre, e teto de vigas.
+- **Passagens.** Portas com batente de Madeira Escura. O arco do Hall para a Recepção tem batentes de Pedra Clara, Faixa e capitéis vermelhos.
+- **Mobiliário.** Blocos 51 a 60, sem item, só na construção. Ficam fora da linha de circulação e da frente dos balcões.
+- **Desafio.** Pulo de no máximo 2 blocos de vão ou subida de 1. Queda de mais de 3 sempre na água. Guarda-corpo de vidro com 2 de altura.
+- **Luz.** O limite de 11 Tochas continua valendo. Pedestais e lustres usam Lanterna, e os frisos usam Faixa.

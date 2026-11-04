@@ -68,6 +68,17 @@ const NOMES: Array[String] = [
 	"corrente",
 	"placa",
 	"medalhao",
+	## Expansão do Ginásio Normal (mobiliário, ADR-053)
+	"armario_emblema",
+	"espelho",
+	"pia",
+	"toalha",
+	"prateleira_bolas",
+	"cabide",
+	"maquina_cura",
+	"maquina_venda",
+	"cruz",
+	"seta",
 ]
 
 static var _textura: Texture2DArray

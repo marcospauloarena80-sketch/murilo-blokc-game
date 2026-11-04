@@ -308,7 +308,7 @@ func _resgatar_jogador_preso() -> void:
 	for portao: Dictionary in PlantaGinasio.portoes(tipo):
 		if portao_aberto(tipo, String(portao["abre"])):
 			abertos.append(portao["abre"])
-	for p: Vector3i in PlantaGinasio.alcancaveis(tipo, abertos):
+	for p: Vector3i in PlantaGinasio.alcancaveis(tipo, abertos, coluna):
 		if p.x == coluna.x and p.z == coluna.y:
 			return
 	jogador.global_position = posicao_de_entrada(tipo)

@@ -1,13 +1,13 @@
 class_name GinasioExterior
 extends RefCounted
-## Exterior do Ginásio Normal (Missão 4b, ADR-046), a partir das quatro
-## referências: praça com o emblema no chão e piscinas com cascata dos dois
-## lados da escadaria (fachada e vista superior), jardins laterais com caminho
-## de faixas vermelhas, canteiros, lanternas, árvores e canal com ponte
-## (lateral e superior), terraço dos fundos com lago, cascata e guarda-sóis
-## (traseira) e o embasamento: o prédio fica 2 blocos acima da praça, com
-## passarela de guarda-corpo de vidro e escadas. Tudo no chão (y 0 = praça);
-## GinasioMonumental sobe o prédio por cima.
+## Exterior do Ginásio Normal (Missão 4b, ADR-046): praça com o emblema no
+## chão e piscinas com cascata dos dois lados da escadaria e o embasamento — o
+## prédio fica 2 blocos acima da praça, com passarela de guarda-corpo de vidro
+## e escadas. Na expansão monumental (ADR-053) os jardins laterais e o terraço
+## dos fundos, que não cabem mais no mundo, viram os pátios-jardim dos dois
+## lados do hall (no piso do prédio) e os fundos viram a reserva da arena.
+## Praça e embasamento ficam no chão (y 0 = praça); GinasioMonumental sobe o
+## prédio, os pátios e a reserva por cima.
 
 
 ## Lanterna baixa sobre pedestal de pedra clara (luminárias do caminho).
@@ -23,20 +23,6 @@ static func _arvore_no_canteiro(m: Dictionary, x: int, z: int) -> void:
 			if dx != 0 or dz != 0:
 				m[Vector3i(x + dx, 1, z + dz)] = GinasioMonumental.FOLHAS
 	GinasioMonumental.arvore(m, x, z, 5)
-
-
-## Mesa com guarda-sol vermelho e branco e duas cadeiras (terraço).
-static func _guarda_sol(m: Dictionary, x: int, z: int) -> void:
-	m[Vector3i(x, 1, z)] = GinasioMonumental.MADEIRA
-	m[Vector3i(x, 2, z)] = GinasioMonumental.CERCA
-	m[Vector3i(x, 3, z)] = GinasioMonumental.CERCA
-	for dx in range(-1, 2):
-		for dz in range(-1, 2):
-			m[Vector3i(x + dx, 4, z + dz)] = (
-				GinasioMonumental.VERMELHO if (dx + dz) % 2 == 0 else GinasioMonumental.BRANCO
-			)
-	m[Vector3i(x - 1, 1, z)] = GinasioMonumental.LAJE
-	m[Vector3i(x + 1, 1, z)] = GinasioMonumental.LAJE
 
 
 ## Piscina rasa no chão: borda clara (menos no lado "aberto", encostado no
@@ -126,91 +112,6 @@ static func praca(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 	_arvore_no_canteiro(m, x1 - 3, z0 + 3)
 
 
-# --- jardins laterais -------------------------------------------------------------
-
-
-## Jardim de um lado do prédio. u é a distância do embasamento para fora: faixa
-## de canteiro com sebe e piscinas de cascata (u 0 a 2), caminho claro entre
-## faixas vermelhas (u 3 a 7), gramado com árvores e lanternas (u 8 a 12) e o
-## canal com ponte na borda (u 13 e 14); em "escada" o caminho atravessa tudo
-## até a ponte, vindo da escada do embasamento.
-static func jardim_lateral(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
-	var oeste := String(a.get("lado", "oeste")) == "oeste"
-	var perto := r.end.x - 1 if oeste else r.position.x
-	var passo := -1 if oeste else 1
-	var z0 := r.position.y
-	var z1 := r.end.y - 1
-	var escada: Array = a.get("escada", [z0, z0 - 1])
-	for u in range(r.size.x):
-		var x := perto + passo * u
-		for z in range(z0, z1 + 1):
-			var id := GinasioMonumental.GRAMA
-			if u == 3 or u == 7:
-				id = GinasioMonumental.VERMELHO
-			elif u >= 4 and u <= 6:
-				id = GinasioMonumental.CLARA
-			elif u >= 13:
-				id = GinasioMonumental.AGUA
-			m[Vector3i(x, 0, z)] = id
-			if u == 0 and z % 2 == 0:
-				m[Vector3i(x, 1, z)] = GinasioMonumental.FOLHAS
-			elif (u == 1 or u == 2 or (u >= 8 and u <= 12)) and (x * 3 + z * 5) % 5 == 0:
-				m[Vector3i(x, 1, z)] = GinasioMonumental.FLORES
-	## Travessa da escada até a ponte sobre o canal.
-	for u in range(r.size.x):
-		var x := perto + passo * u
-		for z in range(int(escada[0]) - 1, int(escada[1]) + 2):
-			var borda := z == int(escada[0]) - 1 or z == int(escada[1]) + 1
-			var id := GinasioMonumental.VERMELHO if borda else GinasioMonumental.CLARA
-			if u >= 13:
-				id = GinasioMonumental.MADEIRA if not borda else GinasioMonumental.AGUA
-			m[Vector3i(x, 0, z)] = id
-			m.erase(Vector3i(x, 1, z))
-	for piscina: Array in a.get("piscinas", []):
-		var xa := mini(perto, perto + passo * 3)
-		_piscina(
-			m,
-			Rect2i(xa, int(piscina[0]), 4, int(piscina[1]) - int(piscina[0]) + 1),
-			Vector2i(-passo, 0)
-		)
-	var x_arvore := perto + passo * 10
-	for z: int in [z0 + 4, z0 + 24]:
-		_arvore_no_canteiro(m, x_arvore, z)
-	for z: int in [z0 + 10, z0 + 19]:
-		GinasioMonumental.arvore_pequena(m, x_arvore, z)
-	for z in range(z0 + 2, z1 + 1, 4):
-		if z >= int(escada[0]) - 1 and z <= int(escada[1]) + 1:
-			continue
-		_luminaria(m, perto + passo * (7 if (z - z0) % 8 == 2 else 12), z)
-
-
-# --- terraço dos fundos -------------------------------------------------------------
-
-
-## Fundos: caminho claro com faixa vermelha, lago no meio (a cascata cai do
-## embasamento), pátios com guarda-sóis nos dois cantos e lanternas.
-static func terraco(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
-	var x0 := r.position.x
-	var x1 := r.end.x - 1
-	var z0 := r.position.y
-	var z1 := r.end.y - 1
-	for x in range(x0, x1 + 1):
-		for z in range(z0, z1 + 1):
-			m[Vector3i(x, 0, z)] = GinasioMonumental.CLARA
-		m[Vector3i(x, 0, z1 - 1)] = GinasioMonumental.VERMELHO
-	var lago: Array = a["lago"]
-	_piscina(m, Rect2i(int(lago[0]), z1 - 1, int(lago[1]) - int(lago[0]) + 1, 2), Vector2i(0, -1))
-	## Pátios dos cantos: grama com borda de flores, guarda-sóis e uma árvore.
-	for canto: int in [x0, x1 - 13]:
-		_canteiro(m, canto, canto + 13, z0, z0)
-		for gx: int in [canto + 4, canto + 9]:
-			_guarda_sol(m, gx, z0 + 2)
-		_luminaria(m, canto + 1 if canto == x0 else canto + 12, z1)
-	for x in range(x0 + 20, x1 - 19, 8):
-		if x < int(lago[0]) - 1 or x > int(lago[1]) + 1:
-			_luminaria(m, x, z1)
-
-
 # --- embasamento --------------------------------------------------------------------
 
 
@@ -280,3 +181,73 @@ static func embasamento(a: Dictionary, r: Rect2i, m: Dictionary, elevacao: int) 
 				z0,
 				GinasioMonumental.FOLHAS
 			)
+
+
+# --- pátios e reserva da arena (ADR-053) ---------------------------------------------
+
+
+## Pátio-jardim ao lado do hall, no piso do prédio: gramado com flores,
+## caminho claro entre faixas vermelhas da escada da praça até a ala do fundo,
+## travessa com a fonte no cruzamento, árvores em canteiro nos quatro
+## quadrantes, bancos e luminárias. "bau" [x, z]: canto com sebe alta de dois
+## lados e baixa do terceiro (o baú secreto aparece por cima da sebe baixa).
+static func patio(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
+	var x0 := r.position.x
+	var x1 := r.end.x - 1
+	var z0 := r.position.y
+	var z1 := r.end.y - 1
+	var cx := int(a.get("caminho", (x0 + x1) / 2))
+	var cz := (z0 + z1) / 2
+	for x in range(x0, x1 + 1):
+		for z in range(z0, z1 + 1):
+			var dx := absi(x - cx)
+			var dz := absi(z - cz)
+			var id := GinasioMonumental.GRAMA
+			if dx <= 1 or dz <= 1:
+				id = GinasioMonumental.CLARA
+			elif dx == 2 or dz == 2:
+				id = GinasioMonumental.VERMELHO
+			m[Vector3i(x, 0, z)] = id
+			if id == GinasioMonumental.GRAMA and (x * 3 + z * 5) % 4 == 0:
+				m[Vector3i(x, 1, z)] = GinasioMonumental.FLORES
+	PadraoNormal.fonte(m, cx, cz)
+	for q: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+		_arvore_no_canteiro(m, cx + q.x * 8, cz + q.y * 10)
+		PadraoNormal.banco(m, cx + q.x * 6 - (1 if q.x < 0 else 0), cz + q.y * 3, 2)
+	for z in range(z0 + 3, z1 - 1, 6):
+		if absi(z - cz) > 3:
+			_luminaria(m, cx - 3, z)
+			_luminaria(m, cx + 3, z)
+	if a.has("bau"):
+		var b: Array = a["bau"]
+		var bx := int(b[0])
+		var bz := int(b[1])
+		for y in range(1, 3):
+			m[Vector3i(bx - 1, y, bz)] = GinasioMonumental.FOLHAS
+			m[Vector3i(bx, y, bz + 1)] = GinasioMonumental.FOLHAS
+			m[Vector3i(bx - 1, y, bz + 1)] = GinasioMonumental.FOLHAS
+		m[Vector3i(bx, 1, bz - 1)] = GinasioMonumental.FOLHAS
+		m[Vector3i(bx - 1, 1, bz - 1)] = GinasioMonumental.FOLHAS
+
+
+## Reserva da arena: a área atrás do Portal fica pronta para a arena da
+## próxima missão — piso claro no nível do prédio, linhas vermelhas a cada 8,
+## borda escura com luminárias. Só onde nenhuma sala fez piso.
+static func reserva(_a: Dictionary, r: Rect2i, m: Dictionary) -> void:
+	var x0 := r.position.x
+	var x1 := r.end.x - 1
+	var z0 := r.position.y
+	var z1 := r.end.y - 1
+	for x in range(x0, x1 + 1):
+		for z in range(z0, z1 + 1):
+			if m.has(Vector3i(x, 0, z)):
+				continue
+			var borda := x == x0 or x == x1 or z == z0 or z == z1
+			var id := GinasioMonumental.CLARA
+			if borda:
+				id = GinasioMonumental.ESCURA
+			elif (x - x0) % 8 == 0 or (z - z0) % 8 == 0:
+				id = GinasioMonumental.VERMELHO
+			m[Vector3i(x, 0, z)] = id
+			if borda and (x + z) % 8 == 0:
+				_luminaria(m, x, z)

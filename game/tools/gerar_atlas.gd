@@ -6,6 +6,7 @@ extends SceneTree
 ## Uso: godot --headless -s res://tools/gerar_atlas.gd
 
 const L: int = AtlasBlocos.LADO
+const Moveis := preload("res://tools/atlas_moveis.gd")
 
 
 func _init() -> void:
@@ -146,6 +147,9 @@ func _desenhar(nome: String, semente: int) -> Image:
 			_placa(img, rng)
 		"medalhao":
 			_medalhao(img, rng)
+		_:
+			if Moveis.NOMES.has(nome):
+				Moveis.desenhar(self, nome, img, rng)
 	return img
 
 

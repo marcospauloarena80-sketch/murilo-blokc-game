@@ -1,7 +1,8 @@
 extends GutTest
 ## Plantas dos ginásios físicos (ADR-043, ADR-044): blocos dentro do terreno,
 ## NPCs e baús em lugar livre, tudo alcançável a pé da entrada com os portões
-## abertos (pulo de 1 bloco, 2 blocos de altura livre, cerca não se pula) e,
+## abertos (pulo de 1 bloco, pulo por cima de vão de 1 ou 2, 2 blocos de altura
+## livre, cerca não se pula) e,
 ## com os portões fechados, nada além do primeiro portão fechado.
 
 const CERCA_ID: int = 30
@@ -70,7 +71,41 @@ func _alcancaveis(tipo: String, mapa: Dictionary) -> Dictionary:
 						visitados[q] = true
 						fila.append(q)
 					break
+			for q: Vector3i in _pulos(mapa, p, d, tamanho):
+				if not visitados.has(q):
+					visitados[q] = true
+					fila.append(q)
 	return visitados
+
+
+## Pulo em linha reta por cima de vão de 1 coluna (até 1 acima) ou de 2 (no
+## mesmo nível ou abaixo), com 3 livres sobre a partida e sobre o vão.
+func _pulos(mapa: Dictionary, p: Vector3i, d: Vector2i, tamanho: Vector2i) -> Array[Vector3i]:
+	var destinos: Array[Vector3i] = []
+	if _bloqueia(mapa, p.x, p.y + 3, p.z):
+		return destinos
+	for k in range(2, 4):
+		for y in range(p.y + 1, p.y + 4):
+			if _bloqueia(mapa, p.x + d.x * (k - 1), y, p.z + d.y * (k - 1)):
+				return destinos
+		var nx := p.x + d.x * k
+		var nz := p.z + d.y * k
+		if nx < 0 or nz < 0 or nx >= tamanho.x or nz >= tamanho.y:
+			return destinos
+		if _bloqueia(mapa, nx, p.y + 3, nz):
+			return destinos
+		if k == 2 and _da_pra_ficar(mapa, nx, p.y + 1, nz):
+			destinos.append(Vector3i(nx, p.y + 1, nz))
+			continue
+		if _bloqueia(mapa, nx, p.y + 1, nz) or _bloqueia(mapa, nx, p.y + 2, nz):
+			continue
+		for ns in range(p.y, -1, -1):
+			if _da_pra_ficar(mapa, nx, ns, nz):
+				destinos.append(Vector3i(nx, ns, nz))
+				break
+			if _bloqueia(mapa, nx, ns, nz):
+				break
+	return destinos
 
 
 ## Alcance de interação de algum ponto pisável, com linha de visão livre
@@ -294,7 +329,14 @@ func test_fora_do_mundo_longe_do_vilarejo_e_um_do_outro() -> void:
 		var o := PlantaGinasio.origem(tipo)
 		var t := PlantaGinasio.tamanho(tipo)
 		assert_true(o.x >= 0 and o.y >= 0)
-		assert_true(o.x + t.x <= 128 and o.y + t.y <= 128, "%s cabe no mundo" % tipo)
+		var lado := ChunkData.SIZE_H
+		assert_true(
+			(
+				o.x + t.x <= ChunkManager.WORLD_CHUNKS_X * lado
+				and o.y + t.y <= ChunkManager.WORLD_CHUNKS_Z * lado
+			),
+			"%s cabe no mundo" % tipo
+		)
 		for npc_id: String in Vilarejo.POSICOES_NPCS:
 			var p: Vector2i = Vilarejo.POSICOES_NPCS[npc_id]
 			for dx in range(-Vilarejo.RAIO_ARENA, Vilarejo.RAIO_ARENA + 1):

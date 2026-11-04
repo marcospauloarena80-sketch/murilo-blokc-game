@@ -1,7 +1,7 @@
 class_name ChunkManager
 extends Node3D
-## Orquestra os chunks do mundo: geração, malha e colisão. Mundo finito 8x8 chunks
-## (ADR-005). API pública: get_block/set_block em coordenadas de mundo.
+## Orquestra os chunks do mundo: geração, malha e colisão. Mundo finito 8x17 chunks
+## (ADR-005, ADR-053). API pública: get_block/set_block em coordenadas de mundo.
 ##
 ## Carregamento em fluxo (ADR-026, achado jogando o build real): os chunks são
 ## gerados do chunk do jogador pra fora, dentro de um orçamento de tempo por frame,
@@ -23,7 +23,9 @@ const IDS_LUZ: Array[int] = [37, 9]
 const DecoracaoShader := preload("res://assets/shaders/decoracao.gdshader")
 const AguaShader := preload("res://assets/shaders/agua.gdshader")
 const WORLD_CHUNKS_X: int = 8
-const WORLD_CHUNKS_Z: int = 8
+## 17 em z (ADR-053): o Ginásio Normal monumental cresce para o sul do vale.
+## As coordenadas de 0 a 127 não mudam, então saves antigos seguem válidos.
+const WORLD_CHUNKS_Z: int = 17
 const RAIO_AREA_INICIAL: int = 1
 ## Orçamento de trabalho por frame. Antes da área inicial o jogador não se move,
 ## então dá pra gastar mais por frame; depois, o jogo precisa continuar fluido.
@@ -147,9 +149,8 @@ func _ordenar_fila_de_geracao() -> void:
 
 
 func _chunk_central() -> Vector2i:
-	var pos := Vector3(
-		WORLD_CHUNKS_X * ChunkData.SIZE_H / 2.0, 0.0, WORLD_CHUNKS_Z * ChunkData.SIZE_H / 2.0
-	)
+	## Sem jogador nem save, o centro é o do vale (o vilarejo), não o do mapa.
+	var pos := Vector3(WorldGenerator.CENTRO_MUNDO.x, 0.0, WorldGenerator.CENTRO_MUNDO.y)
 	var jogador := get_tree().get_first_node_in_group("player") as Node3D
 	if jogador != null:
 		pos = jogador.global_position
