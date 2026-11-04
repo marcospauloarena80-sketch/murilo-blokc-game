@@ -117,6 +117,24 @@ func test_vencer_o_guardiao_inteiro_concede_a_insignia() -> void:
 	assert_eq(tela._batalha.resultado, BattleService.Resultado.VITORIA)
 
 
+func test_lider_da_campanha_da_a_insignia_com_o_nome_do_ginasio() -> void:
+	## Auditoria QA-014: o log dizia "insígnia do André"; o diálogo e os dados
+	## do ginásio, "Insígnia Normal".
+	GameState.reiniciar_para_novo_jogo(Campanha.FACIL)
+	GameState.equipe_cubelins = [_pokemon("snorlax", 60, ["swift"])]
+	var tela := _tela()
+	tela._abrir_arena("ginasio_normal")
+
+	for i in range(tela._batalha.equipe_oponente.size()):
+		tela._batalha.selvagem.vida_atual = 1
+		tela._ao_atacar(0)
+
+	assert_eq(tela._batalha.resultado, BattleService.Resultado.VITORIA)
+	assert_true(GameState.tem_insignia("ginasio_normal"))
+	assert_has(tela._linhas_log, "Você conquistou a Insígnia Normal!")
+	GameState.reiniciar_para_novo_jogo()
+
+
 func _vencer_o_final(tela: BattleScreen) -> void:
 	tela._abrir_arena("coracao_dourado")
 	# Deixar cada adversário com 1 HP garante 1 golpe por membro, sem depender

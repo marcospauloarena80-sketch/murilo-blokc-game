@@ -329,7 +329,8 @@ func _premiar_campanha() -> void:
 	var premio := GameState.campanha.registrar_vitoria(id, revanche_paga)
 	if _arena.da_insignia and not GameState.tem_insignia(id):
 		GameState.conquistar_insignia(id)
-		_adicionar_log("Você conquistou a insígnia do %s!" % _arena.guardiao_nome)
+		var tipo := id.trim_prefix(Campanha.PREFIXO_GINASIO)
+		_adicionar_log("Você conquistou a %s!" % CatalogoGinasios.nome_da_insignia(tipo))
 	var moedas := int(premio["moedas"])
 	if moedas > 0:
 		GameState.moedas += moedas

@@ -38,6 +38,12 @@ static func nome_do_lider(tipo: String) -> String:
 	return "Líder do tipo %s" % TabelaTipos.nome(tipo)
 
 
+## Auditoria QA-014: o mesmo nome da insígnia no log, nas falas e nos dados
+## ("Insígnia Normal", "Insígnia Pedra"), também para os ginásios sem prédio.
+static func nome_da_insignia(tipo: String) -> String:
+	return "Insígnia %s" % TabelaTipos.nome(tipo)
+
+
 static func lider_confirmado(tipo: String) -> bool:
 	return String(ginasio(tipo).get("lider", "")) != ""
 

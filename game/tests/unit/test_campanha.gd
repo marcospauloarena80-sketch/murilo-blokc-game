@@ -29,6 +29,21 @@ func test_lideres_confirmados_e_pendentes() -> void:
 	assert_eq(CatalogoGinasios.nome_do_lider("psychic"), "Líder do tipo Psíquico")
 
 
+func test_insignia_tem_um_nome_so_o_do_ginasio() -> void:
+	## Auditoria QA-014: o log dizia "insígnia do André" e o diálogo, "Insígnia
+	## Normal". O nome vem do ginásio, inclusive nos que não têm prédio.
+	assert_eq(CatalogoGinasios.nome_da_insignia("normal"), "Insígnia Normal")
+	assert_eq(CatalogoGinasios.nome_da_insignia("rock"), "Insígnia Pedra")
+	assert_eq(CatalogoGinasios.nome_da_insignia("psychic"), "Insígnia Psíquico")
+	for tipo: String in PlantaGinasio.FISICOS:
+		var nome := CatalogoGinasios.nome_da_insignia(tipo)
+		for npc: Dictionary in PlantaGinasio.config(tipo)["npcs"]:
+			for chave: String in ["falas", "falas_vencido", "falas_bloqueado"]:
+				for fala: Variant in npc.get(chave, []):
+					if String(fala).contains("Insígnia "):
+						assert_string_contains(String(fala), nome, "%s/%s" % [npc["id"], chave])
+
+
 func test_intermediarios_do_normal_tem_especies_validas() -> void:
 	var treinadores := CatalogoGinasios.intermediarios("normal")
 	assert_eq(treinadores.size(), 4)
