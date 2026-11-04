@@ -111,12 +111,27 @@ func _conferir_boneco_livre(tamanhos: Array[Vector2i]) -> void:
 			"painel %s cobre o boneco %s em %s" % [painel, boneco, tamanho]
 		)
 		assert_true(tela.encloses(painel), "painel inteiro na tela em %s: %s" % [tamanho, painel])
+		## A mesma margem de 20 px do painel em pé: no celular deitado a barra do
+		## navegador ainda come parte da altura.
+		var com_margem := tela.grow(-20.0).encloses(painel)
+		assert_true(com_margem, "painel com margem em %s: %s" % [tamanho, painel])
 
 
 ## Auditoria QA-004: o painel ocupava a faixa de baixo inteira e o boneco do
 ## preview ficava atrás dele.
 func test_em_paisagem_o_painel_nao_cobre_o_boneco() -> void:
 	await _conferir_boneco_livre([Vector2i(1280, 720), Vector2i(1920, 1080)])
+
+
+## Auditoria QA-020: tablet e celular deitados.
+func test_tablet_e_celular_deitados_o_painel_nao_cobre_o_boneco() -> void:
+	await _conferir_boneco_livre([Vector2i(1024, 768), Vector2i(844, 390)])
+
+
+func test_em_pe_o_painel_continua_inteiro_na_tela() -> void:
+	var montagem := await _montar_na_tela(Vector2i(375, 812))
+	var painel := (montagem[1].get_node("Control/Painel") as Control).get_global_rect()
+	assert_true(Rect2(0, 0, 375, 812).encloses(painel), "painel inteiro: %s" % painel)
 
 
 func test_movimento_do_player_fica_mudo_fora_do_estado_playing() -> void:

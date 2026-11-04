@@ -27,6 +27,7 @@ var _tempo_desde_regeneracao: float = 0.0
 var _regeneracoes_sem_custo: int = 0
 var _era_noite: bool = false
 var _fade_dormir: ColorRect
+var _ginasio_fisico: GinasioFisico
 
 @onready var _chunk_manager: ChunkManager = $ChunkManager
 @onready var _player: Player = $Player
@@ -51,18 +52,33 @@ func _ready() -> void:
 	var loja := LojaScreen.new()
 	loja.name = "LojaScreen"
 	add_child(loja)
-	var ginasio_fisico := GinasioFisico.new()
-	ginasio_fisico.name = "GinasioFisico"
-	add_child(ginasio_fisico)
+	_ginasio_fisico = GinasioFisico.new()
+	_ginasio_fisico.name = "GinasioFisico"
+	add_child(_ginasio_fisico)
+	_esconder_ate_ter_chao()
+
+
+## Auditoria QA-020: antes do chunk ficar pronto, NPCs (no Y aproximado do
+## .tscn) e placas dos ginásios flutuavam no céu atrás da tela de criação. Só
+## aparecem quando o chunk deles fica pronto (_posicionar_npcs_no_chunk).
+func _esconder_ate_ter_chao() -> void:
+	for no: Node in get_tree().get_nodes_in_group("npc") + _ginasio_fisico.get_children():
+		if no is Node3D:
+			(no as Node3D).visible = false
 
 
 func _posicionar_npcs_no_chunk(coord: Vector2i) -> void:
+	## Ginásio físico: a planta já sabe a altura (ADR-043); NPCs e placas só
+	## esperam o chunk embaixo deles.
+	for no: Node in _ginasio_fisico.get_children():
+		if no is Node3D and _chunk_manager.chunk_pronto_em((no as Node3D).global_position):
+			(no as Node3D).visible = true
 	## NPCs (F9) ficam no .tscn com Y aproximado; aqui são reajustados pelo plano do
 	## Vilarejo (Ciclo 8, 8D): dentro da casa, sobre o piso, ou no centro da arena.
 	for no: Node in get_tree().get_nodes_in_group("npc"):
 		var npc := no as Node3D
 		if npc.has_meta("posicao_fixa"):
-			continue  ## ginásio físico: a planta já sabe a altura (ADR-043)
+			continue
 		var npc_id: String = str(npc.get("npc_id_inicial"))
 		var x: int = floori(npc.global_position.x)
 		var z: int = floori(npc.global_position.z)
@@ -88,6 +104,7 @@ func _posicionar_npcs_no_chunk(coord: Vector2i) -> void:
 			npc.global_position = Vilarejo.posicao_do_npc(npc_id, y)
 		else:
 			npc.global_position.y = float(y) + 1.0
+		npc.visible = true
 
 
 func _nivel_do_piso(npc_id: String, x: int, z: int) -> int:

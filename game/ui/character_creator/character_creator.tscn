@@ -48,7 +48,7 @@ layout_mode = 2
 
 [node name="RotuloPele" type="Label" parent="Control/Painel/Margem/VBox/LinhaPele"]
 layout_mode = 2
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(72, 0)
 text = "Pele:"
 
 [node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaPele"]
@@ -60,7 +60,7 @@ layout_mode = 2
 
 [node name="RotuloCabelo" type="Label" parent="Control/Painel/Margem/VBox/LinhaCabelo"]
 layout_mode = 2
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(72, 0)
 text = "Cabelo:"
 
 [node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCabelo"]
@@ -72,7 +72,7 @@ layout_mode = 2
 
 [node name="RotuloCamisa" type="Label" parent="Control/Painel/Margem/VBox/LinhaCamisa"]
 layout_mode = 2
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(72, 0)
 text = "Camisa:"
 
 [node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCamisa"]
@@ -84,7 +84,7 @@ layout_mode = 2
 
 [node name="RotuloCalca" type="Label" parent="Control/Painel/Margem/VBox/LinhaCalca"]
 layout_mode = 2
-custom_minimum_size = Vector2(90, 0)
+custom_minimum_size = Vector2(72, 0)
 text = "Calça:"
 
 [node name="Swatches" type="HFlowContainer" parent="Control/Painel/Margem/VBox/LinhaCalca"]

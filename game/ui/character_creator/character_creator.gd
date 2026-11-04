@@ -14,8 +14,15 @@ const ALTURA_FAIXA_EM_PE: float = 280.0
 ## campo de visão da câmera é vertical.
 const FOLGA_DO_CENTRO: float = 0.02
 const LARGURA_MAX_PAINEL: float = 520.0
+const LADO_COR: float = 36.0
+## Auditoria QA-020: no celular deitado a metade da tela é estreita; em
+## paisagem os quadrados encolhem até aqui para cada paleta caber numa linha
+## só e o painel caber na altura.
+const LADO_COR_MIN: float = 28.0
+const CORES_POR_LINHA: float = 8.0  ## a maior paleta (camisa e calça)
 
 var _player: Player = null
+var _em_pe: bool = false
 
 @onready var _painel: PanelContainer = $Control/Painel
 @onready var _linha_pele: HFlowContainer = $Control/Painel/Margem/VBox/LinhaPele/Swatches
@@ -42,6 +49,7 @@ func _ready() -> void:
 	_atualizar_destaque()
 	_botao_jogar.pressed.connect(_ao_confirmar)
 	get_viewport().size_changed.connect(_ajustar_layout)
+	_linha_pele.resized.connect(_ajustar_cores)
 	_ajustar_layout()
 
 
@@ -49,7 +57,7 @@ func _ready() -> void:
 func _popular_linha(linha: HFlowContainer, paleta: Array[Color], callback: Callable) -> void:
 	for cor: Color in paleta:
 		var botao := Button.new()
-		botao.custom_minimum_size = Vector2(36, 36)
+		botao.custom_minimum_size = Vector2(LADO_COR, LADO_COR)
 		botao.toggle_mode = true
 		botao.set_meta("cor", cor)
 		var estilo := StyleBoxFlat.new()
@@ -86,9 +94,10 @@ func _atualizar_destaque() -> void:
 ## preview. Em paisagem o painel vai para a direita dele; em pé segue no pé.
 func _ajustar_layout() -> void:
 	var tela := get_viewport().get_visible_rect().size
+	_em_pe = tela.x < tela.y
 	_painel.anchor_right = 1.0
 	_painel.offset_right = -MARGEM_TELA
-	if tela.x < tela.y:
+	if _em_pe:
 		_painel.anchor_left = 0.0
 		_painel.anchor_top = 1.0
 		_painel.anchor_bottom = 1.0
@@ -96,15 +105,32 @@ func _ajustar_layout() -> void:
 		_painel.offset_top = -MARGEM_TELA - ALTURA_FAIXA_EM_PE
 		_painel.offset_bottom = -MARGEM_TELA
 		_painel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		return
-	var largura := minf(LARGURA_MAX_PAINEL, tela.x / 2.0 - FOLGA_DO_CENTRO * tela.y - MARGEM_TELA)
-	_painel.anchor_left = 1.0
-	_painel.anchor_top = 0.5
-	_painel.anchor_bottom = 0.5
-	_painel.offset_left = -MARGEM_TELA - largura
-	_painel.offset_top = 0.0
-	_painel.offset_bottom = 0.0
-	_painel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	else:
+		var largura := minf(
+			LARGURA_MAX_PAINEL, tela.x / 2.0 - FOLGA_DO_CENTRO * tela.y - MARGEM_TELA
+		)
+		_painel.anchor_left = 1.0
+		_painel.anchor_top = 0.5
+		_painel.anchor_bottom = 0.5
+		_painel.offset_left = -MARGEM_TELA - largura
+		_painel.offset_top = 0.0
+		_painel.offset_bottom = 0.0
+		_painel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_ajustar_cores()
+
+
+## Em paisagem, o maior quadrado (entre LADO_COR_MIN e LADO_COR) que deixa as
+## oito cores numa linha; em pé as linhas quebram e o quadrado fica cheio.
+## Refeito quando a linha muda de largura.
+func _ajustar_cores() -> void:
+	var lado := LADO_COR
+	if not _em_pe:
+		var separacao := float(_linha_pele.get_theme_constant("h_separation"))
+		var cabe := floorf((_linha_pele.size.x + separacao) / CORES_POR_LINHA) - separacao
+		lado = clampf(cabe, LADO_COR_MIN, LADO_COR)
+	for linha: HFlowContainer in [_linha_pele, _linha_cabelo, _linha_camisa, _linha_calca]:
+		for botao: Node in linha.get_children():
+			(botao as Control).custom_minimum_size = Vector2(lado, lado)
 
 
 func _ao_escolher_pele(cor: Color) -> void:
