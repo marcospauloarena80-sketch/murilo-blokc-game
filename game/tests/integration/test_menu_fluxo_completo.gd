@@ -77,7 +77,16 @@ func test_ciclo_completo_novo_jogo_salvar_sair_continuar() -> void:
 	var cm1: ChunkManager = main1.get_node("ChunkManager")
 	cm1.set_block(Vector3i(7, 40, 7), 3)
 	GameState.inventario_mochila.adicionar("tronco", 5)
-	var posicao_jogador := Vector3(70.0, 35.0, 70.0)
+	## A semente é sorteada: em ~19% delas (70, 35, 70) fica dentro do terreno e
+	## o Player.desencalhar() do carregamento (QA-021) sobe o jogador. A posição
+	## salva é a primeira livre (pés e cabeça no ar) a partir de y 35.
+	var pes := 34
+	while (
+		BlockRegistry.e_solido(cm1.get_block(Vector3i(70, pes, 70)))
+		or BlockRegistry.e_solido(cm1.get_block(Vector3i(70, pes + 1, 70)))
+	):
+		pes += 1
+	var posicao_jogador := Vector3(70.0, float(pes) + 1.0, 70.0)
 	main1.get_node("Player").global_position = posicao_jogador
 
 	# 3) Salva de verdade (SaveManager real)
