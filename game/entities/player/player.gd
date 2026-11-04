@@ -53,6 +53,10 @@ const FATOR_VELOCIDADE_AGACHADO: float = 0.4
 const DESCIDA_CAMERA_AGACHADO: float = 0.3
 const VELOCIDADE_CAMERA_AGACHAR: float = 12.0  ## fração por segundo do lerp
 const ALCANCE_CHAO_AGACHADO: float = 0.6  ## sem chão até aqui abaixo = borda
+## Origem do braço da câmera: parte do centro da semiesfera de cima da cápsula
+## (sempre no ar) e só vai até o ombro se houver essa folga dos blocos.
+const ALTURA_BASE_BRACO: float = 0.6
+const FOLGA_BRACO: float = 0.2
 
 ## O que está sob a mira neste quadro, pro HUD e pra sonda (Ciclo 5, 5E): nome
 ## do NPC, da criatura ou do bloco e o tipo ("npc" | "criatura" | "bloco");
@@ -73,6 +77,8 @@ var _estava_no_ar: bool = false
 var _y_inicio_queda: float = 0.0
 var _tempo_desde_ataque: float = INTERVALO_ATAQUE_SEG
 var _altura_base_camera: float = 0.0
+var _posicao_braco_padrao: Vector3 = Vector3.ZERO
+var _consulta_braco := PhysicsShapeQueryParameters3D.new()
 var _avisou_tier: bool = false  ## evita repetir o aviso de tier a cada quadro
 ## Alvo da mira guardado para o botão contextual do toque (acao_contextual).
 var _bloco_alvo: Vector3i = Vector3i(0, -999, 0)
@@ -107,6 +113,12 @@ func _ready() -> void:
 	## Sem isso, ao olhar pra cima o braço da câmera colide com a própria
 	## cápsula e a câmera entra na cabeça do personagem.
 	_braco_camera.add_excluded_object(get_rid())
+	_posicao_braco_padrao = _braco_camera.position
+	var esfera := SphereShape3D.new()
+	esfera.radius = FOLGA_BRACO
+	_consulta_braco.shape = esfera
+	_consulta_braco.exclude = [get_rid()]
+	_consulta_braco.collision_mask = _braco_camera.collision_mask
 	## Começa olhando um pouco pra baixo: o chão à frente fica ao alcance da mira.
 	camera_pivot.rotation.x = PITCH_INICIAL_CAMERA
 
@@ -334,6 +346,7 @@ func _physics_process(delta: float) -> void:
 		_travar_bordas(delta)
 	_atualizar_camera_agachada(delta)
 	move_and_slide()
+	_posicionar_braco_camera()
 	_animar_membros(delta)
 	_atualizar_fov(delta, esta_correndo)
 
@@ -378,6 +391,27 @@ func _atualizar_camera_agachada(delta: float) -> void:
 	camera_pivot.position.y = lerpf(
 		camera_pivot.position.y, alvo, minf(1.0, VELOCIDADE_CAMERA_AGACHAR * delta)
 	)
+
+
+func _posicionar_braco_camera() -> void:
+	## Auditoria QA-008: o braço sai do ombro (0,55 pro lado, acima da cabeça).
+	## Num buraco de 1 bloco ou agachado, esse ponto cai dentro de um bloco, e
+	## a colisão do chunk (só as faces, oca por dentro) não segura um raio que
+	## começa lá: a câmera ia parar dentro do terreno. Leva a origem da cabeça
+	## até o pivô (sobe) e dele até o ombro (de lado) só enquanto houver espaço
+	## livre. Roda antes do SpringArm3D (o pai processa a física antes dos filhos).
+	var pivo := camera_pivot.global_position
+	var ponto := _varrer_braco(global_position + Vector3(0.0, ALTURA_BASE_BRACO, 0.0), pivo)
+	var ombro := camera_pivot.global_transform * _posicao_braco_padrao
+	_braco_camera.global_position = _varrer_braco(ponto, ponto + ombro - pivo)
+
+
+func _varrer_braco(de: Vector3, ate: Vector3) -> Vector3:
+	## Até onde a esfera de folga vai de `de` a `ate` sem encostar em nada.
+	_consulta_braco.transform = Transform3D(Basis(), de)
+	_consulta_braco.motion = ate - de
+	var fracao := get_world_3d().direct_space_state.cast_motion(_consulta_braco)
+	return de + (ate - de) * fracao[0]
 
 
 func _animar_membros(delta: float) -> void:
