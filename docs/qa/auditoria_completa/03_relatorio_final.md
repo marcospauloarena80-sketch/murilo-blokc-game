@@ -4,7 +4,7 @@ Datas: 03 e 04/nov/2026. Godot 4.7.1, export Web de depuração (Compatibility/W
 
 Documentos desta pasta:
 - `01_mapa_estrutural.md`: sistemas, ginásios e dados.
-- `02_matriz_cobertura.md`: 93 cenários com as 13 colunas pedidas.
+- `02_matriz_cobertura.md`: 93 cenários com as 13 colunas pedidas, mais 6 do reteste das correções P3.
 - `03_relatorio_final.md`: este relatório.
 - `evidencias/`: 148 arquivos entre capturas e JSONs da sonda.
 
@@ -30,7 +30,9 @@ Ao todo, 10 cenários foram corrigidos e retestados. Seguem abertos 14 achados P
 
 **Suíte completa no fim:** 1.222 de 1.223 testes passaram. Um falhou de forma intermitente (QA-024; passa sozinho e não foi causado pela auditoria) e um não verificou nada (QA-025). O lint está limpo.
 
-**Cobertura real:**
+**Atualização de 04/nov (seção K):** os 14 P3, a parte (b) do QA-007 e os dois testes aleatórios foram corrigidos. Depois disso, a suíte passou 1.270 de 1.270 testes, nenhum REPROVADO segue aberto entre os 93 cenários, e o reteste abriu 6 achados P3 novos (QA-026 a QA-031). O jogo continua sem poder ser declarado 100% funcional, pelas pendências da seção H.
+
+**Cobertura real (antes das correções P3; números novos na seção K):**
 
 | Medida | Valor |
 |---|---|
@@ -154,24 +156,24 @@ Medido com a função `muriloMedir` da sonda ao longo de 240 quadros, com a outr
 | QA-010 | P3 | Última página do diálogo vazia; Esc não fechava | CORRIGIDO |
 | QA-011 | P3 | Tranca do André listava os 4 treinadores mesmo com 3 vencidos | CORRIGIDO |
 | QA-016 | P3 | Troca mostrava ids ("5 pedra por 1 ferrite") | CORRIGIDO |
-| QA-001 | P3 | Aviso de tranca cortado em 1280x720 | aberto |
-| QA-004 | P3 | Criador sem destaque da cor; boneco atrás do painel | aberto |
-| QA-006 | P3 | Receita cinza sem dizer o motivo | aberto |
-| QA-007 | P3 | Ferramenta na mochila não vai pra barra; aviso "picareta melhor" confunde | aberto |
-| QA-008 | P3 | Câmera atravessa o terreno em buraco estreito | aberto |
-| QA-009 | P3 | Log da batalha corta a última linha | aberto |
-| QA-012 | P3 | Golpe novo substitui o mais antigo sem perguntar; botões mudam de ordem (decisão de design documentada) | dono |
-| QA-013 | P3 | Derrota no ginásio manda pro Refúgio do vilarejo, longe | aberto |
-| QA-014 | P3 | Nome da insígnia inconsistente | aberto |
-| QA-015 | P3 | Poção Maior não pode ser usada em batalha | aberto |
-| QA-018 | P3 | Toque: arrasto de câmera quebrou blocos com o jogo lento | aberto (risco) |
-| QA-019 | P3 | Tablet: botões pequenos; joystick cortado em 1024x768 | aberto |
-| QA-020 | P3 | Criador: NPCs flutuando antes do mundo gerar | aberto |
-| QA-023 | P3 | Pokédex não fecha com Esc | aberto |
+| QA-001 | P3 | Aviso de tranca cortado em 1280x720 | CORRIGIDO em 04/nov (seção K) |
+| QA-004 | P3 | Criador sem destaque da cor; boneco atrás do painel | CORRIGIDO em 04/nov (seção K) |
+| QA-006 | P3 | Receita cinza sem dizer o motivo | CORRIGIDO em 04/nov (seção K) |
+| QA-007 | P3 | Ferramenta na mochila não vai pra barra; aviso "picareta melhor" confunde | CORRIGIDO em 04/nov (seção K) |
+| QA-008 | P3 | Câmera atravessa o terreno em buraco estreito | CORRIGIDO em 04/nov (seção K) |
+| QA-009 | P3 | Log da batalha corta a última linha | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-012 | P3 | Golpe novo substitui o mais antigo sem perguntar; botões mudam de ordem (decisão de design documentada) | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-013 | P3 | Derrota no ginásio manda pro Refúgio do vilarejo, longe | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-014 | P3 | Nome da insígnia inconsistente | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-015 | P3 | Poção Maior não pode ser usada em batalha | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-018 | P3 | Toque: arrasto de câmera quebrou blocos com o jogo lento | CORRIGIDO em 04/nov (seção K); só teste automatizado |
+| QA-019 | P3 | Tablet: botões pequenos; joystick cortado em 1024x768 | CORRIGIDO em 04/nov (seção K) |
+| QA-020 | P3 | Criador: NPCs flutuando antes do mundo gerar | CORRIGIDO em 04/nov (seção K) |
+| QA-023 | P3 | Pokédex não fecha com Esc | CORRIGIDO em 04/nov (seção K) |
 | OBS-IP | — | Logo "COBBLEMON", Pikachu, Charizard e Mewtwo nos cartões e nomes de Pokémon: risco de marca em jogo publicado | dono |
 | OBS-CRI | P3 | HUD do Criativo mostra "fale com a Professora Lina" | aberto |
-| QA-024 | P3 | Teste do Coração Dourado (`test_pilha_de_telas`) falha de vez em quando na suíte completa e passa sozinho | aberto (tarefa separada) |
-| QA-025 | P3 | `test_spawn_de_noite/dia_so_gera_especies_*` só verificam algo se o sorteio criar uma criatura; na suíte final um deles não verificou nada | aberto (tarefa separada) |
+| QA-024 | P3 | Teste do Coração Dourado (`test_pilha_de_telas`) falha de vez em quando na suíte completa e passa sozinho | CORRIGIDO em 04/nov (seção K) |
+| QA-025 | P3 | `test_spawn_de_noite/dia_so_gera_especies_*` só verificam algo se o sorteio criar uma criatura; na suíte final um deles não verificou nada | CORRIGIDO em 04/nov (seção K) |
 
 ## G. Correções feitas (commits locais, TDD, suíte e lint)
 
@@ -207,8 +209,7 @@ Medido com a função `muriloMedir` da sonda ao longo de 240 quadros, com a outr
    - Revanche paga no dia seguinte (GN-11).
    - Baús.
 6. **Correções de usabilidade e balanceamento:**
-   - 14 achados P3 abertos e a observação OBS-CRI (seção F).
-   - Dois testes aleatórios (QA-024 e QA-025) a tornar determinísticos, sem afrouxar as asserções.
+   - Os 14 achados P3 e os dois testes aleatórios foram corrigidos em 04/nov (seção K). Seguem abertos OBS-CRI e os achados novos QA-026 a QA-031 (seção K).
    - Observações de balanceamento (seção D).
    - QA-012 e o risco de marca (OBS-IP) dependem de decisão do dono.
 7. **Incidentes de teste, nos perfis isolados de teste:**
@@ -248,3 +249,63 @@ Medido com a função `muriloMedir` da sonda ao longo de 240 quadros, com a outr
 | Sem commit (por regra) | `relatorio.md`, `game/tests/integration/test_premio_bolsa_cheia.gd.uid`, `game/tools/bench/test_bench_minimapa.gd.uid` |
 
 **Sobre a falha da suíte.** O teste `test_pilha_de_telas::test_vencer_o_coracao_dourado_abre_os_creditos_com_o_jogo_pausado` falhou na suíte completa e passou 6 de 6 rodando sozinho. Nenhum commit da auditoria toca batalha nem esse teste, e o comentário do próprio teste já cita oscilação. Por isso foi registrado como intermitente (QA-024), não como regressão. A suíte **não está 100% verde**. A investigação ficou numa tarefa separada.
+
+## K. Correções P3 (04/nov/2026)
+
+O dono pediu para corrigir os 14 achados P3 abertos e a parte (b) do QA-007: a ferramenta craftada vai direto para a barra. Cada correção foi feita com TDD por um agente em worktree e depois aplicada na branch por cherry-pick. QA-024 e QA-025 foram corrigidos por outra sessão, numa tarefa separada aberta pelo dono.
+
+O reteste no navegador usou um build de depuração com tudo até `ff63da6`. Foram dois perfis de teste novos: p3 (desktop 1280x720, desde o Novo Jogo) e t1 (toque emulado, 1024x768 e 768x1024). Nenhum save real foi usado. O único atalho foi um teleporte (ACELERADO) para cima de um trecho plano no QA-008. O buraco foi cavado jogando, com a picareta.
+
+| Commit | Achado | O que mudou | Teste | Reteste no navegador |
+|---|---|---|---|---|
+| e7a9512 | QA-001 | O aviso do cartão trancado cresce para cima e fica inteiro na janela | test_tela_dificuldade | sim: p3_02, p3_03 (1280x720) |
+| d84cc3a | QA-004 | Anel branco na cor escolhida; em paisagem o painel fica à direita do boneco | test_character_creator | sim: p3_05, p3_06_cor_azul, t1_03 |
+| 2e48797 | QA-020 | NPCs e placas só aparecem quando o chunk deles está pronto; amostras de cor menores em paisagem | test_npcs_esperam_o_chao, test_character_creator | sim: p3_04_criador_cedo, p3_05 |
+| fe5a543 | QA-006 | A receita cinza mostra o motivo (o que falta) numa linha acima do Fechar | test_craft_motivo, test_inventory_screen_motivo | sim: p3_07, p3_08_motivo |
+| 286956e | QA-007 (a) | Aviso "Selecione a picareta na barra" ou "Coloque a picareta na barra", em vez de "Precisa de picareta melhor" | test_ferramentas_tier, test_ferramentas_quebrar | sim: p3_11, p3_12 |
+| 99e00c3 | QA-007 (b) | A ferramenta craftada vai para o primeiro espaço livre da barra | test_craft_duas_mochilas, test_inventory_screen_insignia_gate | sim: p3_10 (picareta na barra logo após o craft) |
+| 87e49a7 | QA-008 | O braço da câmera começa num ponto traçado da cabeça ao ombro, com esfera de 0,2 | test_player_camera_buraco | sim: poço de 1 bloco de largura e 3 de fundo; câmera girada em 4 direções e para cima, só paredes e céu (p3_21 a p3_25) |
+| 2b0b53e | QA-009 | O log da batalha tem exatamente 3 linhas inteiras, rola sozinho e guarda as últimas 30 | test_battle_screen_visual | não: o perfil p3 não tem criatura nem poção |
+| 85cbe0b | QA-012 | No level-up ou na evolução, o golpe novo entra no lugar do mais fraco (sem efeito de status; no empate, o mais antigo). Os botões não mudam de ordem. Log "X esqueceu A e aprendeu B!" | test_creature_instance, test_creature_xp_evolucao | não |
+| 7dd08c3 | QA-013 | Quem perde dentro do prédio dos ginásios Normal e Pedra volta para a enfermeira do prédio | test_battle_screen_derrota, test_planta_ginasio | não |
+| a61feb0 | QA-014 | A insígnia tem um nome só, o do ginásio ("Insígnia Normal") | test_campanha, test_battle_screen_guardiao | não |
+| 254f97b | QA-015 | O botão Poção lista as curas da mochila, com os pontos de cada uma | test_battle_screen_pocao, test_battle_screen | não: sem poção no perfil p3 |
+| 99e6d1b | QA-018 | O toque segurado é medido pelo tempo do quadro anterior, então não depende do fps | test_touch_gestos | não: 20 fps não dá para reproduzir de forma controlada |
+| ff63da6 | QA-019 | No tablet os botões têm 12% do lado menor (80 a 112 px), e o joystick flutuante fica sempre inteiro na tela | test_layout_toque, test_touch_controls | sim: botões com cerca de 92 px; joystick tocado no canto inteiro e andando, em 1024x768 e 768x1024 (t1_04, t1_05, t1_0x) |
+| 1c13129 | QA-023 | Esc fecha a Pokédex e é consumido, então não abre a pausa junto | test_caderno | sim: estado da sonda `caderno` → `[]` → `pausa` |
+| 5622063 | QA-024 | Semente fixa no teste da vitória do Coração Dourado | test_pilha_de_telas | suíte |
+| ae7b9d8 | QA-025 | Os testes de spawn de dia e de noite sempre verificam a criatura nascida | test_creature_spawner | suíte |
+
+**Decisão de design no QA-012.** O QA-012 estava marcado "dono". O pedido de corrigir os 14 incluiu esse achado, então a correção escolheu uma regra: substituir o golpe mais fraco, no mesmo lugar. Ela está registrada no ADR-040 (`docs/07-DECISOES.md`), e o dono pode trocá-la.
+
+**Achados novos (abertos, P3).** Todos estão na matriz, seção "Reteste das correções P3":
+- **QA-026.** Em 375 px, o painel de batalha (526 px) passa da largura da tela. O problema já existia antes.
+- **QA-027.** No criador em retrato, o painel ainda cobre o boneco. A paisagem foi corrigida.
+- **QA-028.** Em 844x390, o aviso do cartão trancado cobre a caixa "Bloqueado" por 3 s.
+- **QA-029.** As arenas antigas de guardião ainda dizem "insígnia de <guardião>".
+- **QA-030.** Em retrato, o joystick cobre o 1º espaço da barra enquanto o dedo está nele.
+- **QA-031.** `test_creditos_unicos` e `test_menu_fluxo_completo` falham quando duas checkouts rodam testes ao mesmo tempo, porque a pasta `user://` é compartilhada.
+
+QA-026 a QA-029 e QA-031 foram relatados pelos agentes e não foram repetidos por mim no navegador. QA-030 foi visto por mim (t1_07_retrato_joy).
+
+**Incidente de teste.** Os perfis d1 e d2 do navegador foram perdidos: a página fechou e o perfil se foi junto. Eram perfis de teste; nenhum save real foi tocado.
+
+**Suíte completa (HEAD `ff63da6`, 2.755 s):** 181 arquivos e 1.270 testes, todos passaram. Nenhum ficou sem asserção (risky) nem pendente. Antes das correções eram 1.223. A suíte rodou sozinha, sem outra sessão rodando testes ao mesmo tempo.
+
+**Lint (mesmo comando do CI, sem `addons/`):** gdformat e gdlint não acham nenhum problema no código versionado. Os únicos avisos são de 3 scripts locais em `game/.perfil/`, que estão no `.gitignore` e não entram no CI.
+
+**Status dos 93 cenários depois das correções:**
+- 56 APROVADO (incluindo "com ressalva").
+- 26 CORRIGIDO: 20 retestados no navegador e 6 só por teste automatizado.
+- 0 REPROVADO.
+- 1 PARCIAL, 3 NÃO TESTADO, 3 BLOQUEADO, 3 MEDIDO e 1 diagnóstico.
+
+Aprovados, ou corrigidos e retestados no navegador: 76 de 93 (82%). Contando os corrigidos só por teste, 82 de 93 (88%). Os 6 cenários novos do reteste (RT-01 a RT-06) estão REPROVADO, todos P3.
+
+| Item | Valor |
+|---|---|
+| HEAD antes das correções | `703ce37` |
+| Commits de código e teste | fe5a543, 286956e, 5622063, ae7b9d8, e7a9512, d84cc3a, 2e48797, 1c13129, 99e00c3, 2b0b53e, 85cbe0b, 7dd08c3, a61feb0, 254f97b, 87e49a7, 99e6d1b, ff63da6 (17) |
+| Diferença `703ce37..ff63da6` | 52 arquivos, +1.523 e −57 linhas |
+| HEAD final | o commit de documentos `docs(qa)` logo depois de `ff63da6` |
+| Push, merge na main, produção | não |
