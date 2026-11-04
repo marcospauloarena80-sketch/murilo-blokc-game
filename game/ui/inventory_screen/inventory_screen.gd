@@ -4,7 +4,7 @@ extends CanvasLayer
 ## (reaproveita GameState.PAUSED) enquanto aberta. Ver docs/02-ARQUITETURA.md §4.5.
 
 const LADO_ICONE_RECEITA: int = 20
-const MARGEM_TOQUE: float = 8.0
+const MARGEM_TELA: float = 8.0
 
 ## Só testes: finge tela de toque no ambiente headless.
 var forcar_toque: bool = false
@@ -35,6 +35,7 @@ func _ready() -> void:
 
 	_botao_fechar.pressed.connect(_fechar)
 	_criar_organizacao()
+	_preparar_rolagem()
 	if _toque():
 		_preparar_toque()
 
@@ -51,8 +52,7 @@ func _abrir() -> void:
 	_aberto = true
 	visible = true
 	GameState.abrir_tela("inventario")
-	if _toque():
-		_caber_na_tela()
+	_caber_na_tela()
 	_atualizar()
 
 
@@ -86,10 +86,11 @@ func _toque() -> bool:
 	return forcar_toque or DisplayServer.is_touchscreen_available()
 
 
-## Celular (ADR-051): a lista de receitas passava da tela e escondia o Fechar.
-## No toque a mochila e as receitas rolam juntas dentro do painel, que se
-## ajusta à tela, e o Fechar fica sempre embaixo; o desktop não muda.
-func _preparar_toque() -> void:
+## Celular (ADR-051) e desktop (auditoria QA, 03/nov/2026): a lista de receitas
+## passava da tela e escondia a mochila e o Fechar. A mochila e as receitas
+## rolam juntas dentro do painel, que se ajusta à tela, e o Fechar fica sempre
+## embaixo.
+func _preparar_rolagem() -> void:
 	var vbox := _botao_fechar.get_parent()
 	var rolagem := ScrollContainer.new()
 	rolagem.name = "RolagemReceitas"
@@ -104,6 +105,13 @@ func _preparar_toque() -> void:
 			filho.reparent(conteudo)
 	vbox.add_child(rolagem)
 	vbox.move_child(rolagem, 0)
+	get_viewport().size_changed.connect(_caber_na_tela)
+
+
+## No toque os textos falam de tocar, as receitas quebram linha e o Fechar
+## cresce para o dedo.
+func _preparar_toque() -> void:
+	var conteudo: Node = find_child("RolagemReceitas", true, false).get_child(0)
 	for linha: Node in _lista_receitas.get_children():
 		var rotulo: Label = linha.get_child(1)
 		rotulo.custom_minimum_size = Vector2.ZERO
@@ -114,20 +122,20 @@ func _preparar_toque() -> void:
 	(conteudo.get_node("BotaoOrganizar") as Button).text = "Organizar mochila"
 	_info.text = "Toque num item para levar para a barra."
 	_botao_fechar.custom_minimum_size = Vector2(0, 48)
-	get_viewport().size_changed.connect(_caber_na_tela)
 
 
 func _caber_na_tela() -> void:
 	var tela := get_viewport().get_visible_rect().size
 	var painel: Control = $Control/Painel
-	var largura := minf(440.0, tela.x - 2.0 * MARGEM_TOQUE)
-	var altura := tela.y - 2.0 * MARGEM_TOQUE
+	var largura := minf(440.0, tela.x - 2.0 * MARGEM_TELA)
+	var altura := tela.y - 2.0 * MARGEM_TELA
 	painel.offset_left = -largura / 2.0
 	painel.offset_right = largura / 2.0
 	painel.offset_top = -altura / 2.0
 	painel.offset_bottom = altura / 2.0
-	## Bordas do painel e barra de rolagem ~72; cada coluna 56 + 4 de separação.
-	_grid_mochila.columns = clampi(int((largura - 72.0 + 4.0) / 60.0), 3, 6)
+	if _toque():
+		## Bordas do painel e barra de rolagem ~72; cada coluna 56 + 4 de separação.
+		_grid_mochila.columns = clampi(int((largura - 72.0 + 4.0) / 60.0), 3, 6)
 
 
 func organizar_mochila() -> void:
