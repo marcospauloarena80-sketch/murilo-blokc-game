@@ -37,6 +37,88 @@ func test_confirmar_muda_estado_para_playing_e_remove_a_tela() -> void:
 	assert_eq(GameState.current_state, GameState.State.PLAYING)
 
 
+func _cores_destacadas(linha: HFlowContainer) -> Array[int]:
+	var destacadas: Array[int] = []
+	for i in linha.get_child_count():
+		if (linha.get_child(i) as Button).button_pressed:
+			destacadas.append(i)
+	return destacadas
+
+
+## Auditoria QA-004: nada mostrava qual cor estava escolhida.
+func test_so_a_cor_escolhida_de_cada_paleta_fica_destacada() -> void:
+	GameState.aparencia_atual = CharacterAppearance.new()
+	var criador := CharacterCreatorScene.instantiate()
+	add_child_autofree(criador)
+	var linhas: Array[HFlowContainer] = [
+		criador._linha_pele, criador._linha_cabelo, criador._linha_camisa, criador._linha_calca
+	]
+	for linha: HFlowContainer in linhas:
+		assert_eq(
+			_cores_destacadas(linha),
+			[0] as Array[int],
+			"começa na cor padrão " + linha.get_parent().name
+		)
+	(criador._linha_camisa.get_child(3) as Button).pressed.emit()
+	assert_eq(GameState.aparencia_atual.cor_camisa, CharacterAppearance.PALETA_CAMISA[3])
+	assert_eq(_cores_destacadas(criador._linha_camisa), [3] as Array[int], "só a escolhida")
+	assert_eq(_cores_destacadas(criador._linha_pele), [0] as Array[int], "outras paletas não mudam")
+	var botao := criador._linha_camisa.get_child(3) as Button
+	var marcado := botao.get_theme_stylebox("pressed") as StyleBoxFlat
+	var solto := botao.get_theme_stylebox("normal") as StyleBoxFlat
+	assert_gt(marcado.border_width_top, 0, "contorno na escolhida")
+	assert_eq(solto.border_width_top, 0, "sem contorno nas outras")
+	assert_eq(marcado.bg_color, solto.bg_color, "a cor continua a mesma")
+
+
+## Tela do tamanho dado com o Murilo e a câmera de verdade (sem mundo): o
+## boneco aparece onde a câmera de ombro o põe no jogo.
+func _montar_na_tela(tamanho: Vector2i) -> Array[Node]:
+	var tela := SubViewport.new()
+	tela.size = tamanho
+	add_child_autofree(tela)
+	var player := PlayerScene.instantiate() as Player
+	tela.add_child(player)
+	var criador := CharacterCreatorScene.instantiate()
+	tela.add_child(criador)
+	await wait_physics_frames(3)
+	return [player, criador]
+
+
+func _retangulo_do_boneco(player: Player) -> Rect2:
+	var camera := player.get_viewport().get_camera_3d()
+	var pontos := PackedVector2Array()
+	for no: Node in player.get_node("Corpo").find_children("*", "MeshInstance3D"):
+		var malha := no as MeshInstance3D
+		var caixa := malha.get_aabb()
+		for i in 8:
+			pontos.append(camera.unproject_position(malha.global_transform * caixa.get_endpoint(i)))
+	var retangulo := Rect2(pontos[0], Vector2.ZERO)
+	for ponto: Vector2 in pontos:
+		retangulo = retangulo.expand(ponto)
+	return retangulo
+
+
+func _conferir_boneco_livre(tamanhos: Array[Vector2i]) -> void:
+	for tamanho: Vector2i in tamanhos:
+		var montagem := await _montar_na_tela(tamanho)
+		var boneco := _retangulo_do_boneco(montagem[0] as Player)
+		var painel := (montagem[1].get_node("Control/Painel") as Control).get_global_rect()
+		var tela := Rect2(Vector2.ZERO, Vector2(tamanho))
+		assert_true(tela.encloses(boneco), "boneco na tela em %s" % tamanho)
+		assert_false(
+			painel.intersects(boneco),
+			"painel %s cobre o boneco %s em %s" % [painel, boneco, tamanho]
+		)
+		assert_true(tela.encloses(painel), "painel inteiro na tela em %s: %s" % [tamanho, painel])
+
+
+## Auditoria QA-004: o painel ocupava a faixa de baixo inteira e o boneco do
+## preview ficava atrás dele.
+func test_em_paisagem_o_painel_nao_cobre_o_boneco() -> void:
+	await _conferir_boneco_livre([Vector2i(1280, 720), Vector2i(1920, 1080)])
+
+
 func test_movimento_do_player_fica_mudo_fora_do_estado_playing() -> void:
 	GameState.mudar_estado(GameState.State.CHARACTER_CREATION)
 	var cm := ChunkManager.new()

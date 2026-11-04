@@ -2,8 +2,22 @@ extends CanvasLayer
 ## Tela de criação de personagem (ADR-015): escolha de cor por categoria,
 ## preview ao vivo no próprio Murilo já no mundo. Ver docs/01-GDD.md.
 
+## Auditoria QA-004: a cor escolhida ganha um contorno claro por fora do
+## quadrado, que aparece sobre o painel escuro qualquer que seja a cor.
+const COR_CONTORNO := Color(1, 1, 1)
+const LARGURA_CONTORNO: int = 3
+const MARGEM_TELA: float = 20.0
+## Em pé o painel é a faixa de baixo (altura mínima; cresce com o conteúdo).
+const ALTURA_FAIXA_EM_PE: float = 280.0
+## Em paisagem o painel fica à direita do boneco. A câmera de ombro do Player
+## põe o boneco logo à esquerda do centro; a folga é fração da altura porque o
+## campo de visão da câmera é vertical.
+const FOLGA_DO_CENTRO: float = 0.02
+const LARGURA_MAX_PAINEL: float = 520.0
+
 var _player: Player = null
 
+@onready var _painel: PanelContainer = $Control/Painel
 @onready var _linha_pele: HFlowContainer = $Control/Painel/Margem/VBox/LinhaPele/Swatches
 @onready var _linha_cabelo: HFlowContainer = $Control/Painel/Margem/VBox/LinhaCabelo/Swatches
 @onready var _linha_camisa: HFlowContainer = $Control/Painel/Margem/VBox/LinhaCamisa/Swatches
@@ -25,7 +39,10 @@ func _ready() -> void:
 	_popular_linha(_linha_cabelo, CharacterAppearance.PALETA_CABELO, _ao_escolher_cabelo)
 	_popular_linha(_linha_camisa, CharacterAppearance.PALETA_CAMISA, _ao_escolher_camisa)
 	_popular_linha(_linha_calca, CharacterAppearance.PALETA_CALCA, _ao_escolher_calca)
+	_atualizar_destaque()
 	_botao_jogar.pressed.connect(_ao_confirmar)
+	get_viewport().size_changed.connect(_ajustar_layout)
+	_ajustar_layout()
 
 
 ## Linhas que quebram: em celular em pé as cores descem para a linha de baixo.
@@ -33,14 +50,61 @@ func _popular_linha(linha: HFlowContainer, paleta: Array[Color], callback: Calla
 	for cor: Color in paleta:
 		var botao := Button.new()
 		botao.custom_minimum_size = Vector2(36, 36)
+		botao.toggle_mode = true
+		botao.set_meta("cor", cor)
 		var estilo := StyleBoxFlat.new()
 		estilo.bg_color = cor
 		estilo.set_corner_radius_all(6)
+		var marcado := estilo.duplicate() as StyleBoxFlat
+		marcado.border_color = COR_CONTORNO
+		marcado.set_border_width_all(LARGURA_CONTORNO)
+		marcado.set_expand_margin_all(LARGURA_CONTORNO)
 		botao.add_theme_stylebox_override("normal", estilo)
 		botao.add_theme_stylebox_override("hover", estilo)
-		botao.add_theme_stylebox_override("pressed", estilo)
+		botao.add_theme_stylebox_override("pressed", marcado)
+		botao.add_theme_stylebox_override("hover_pressed", marcado)
 		botao.pressed.connect(callback.bind(cor))
 		linha.add_child(botao)
+
+
+## Marca em cada paleta só a cor que o Murilo está usando.
+func _atualizar_destaque() -> void:
+	var aparencia := GameState.aparencia_atual
+	var escolhidas: Dictionary[HFlowContainer, Color] = {
+		_linha_pele: aparencia.cor_pele,
+		_linha_cabelo: aparencia.cor_cabelo,
+		_linha_camisa: aparencia.cor_camisa,
+		_linha_calca: aparencia.cor_calca,
+	}
+	for linha: HFlowContainer in escolhidas:
+		for no: Node in linha.get_children():
+			var cor: Color = no.get_meta("cor")
+			(no as Button).set_pressed_no_signal(cor.is_equal_approx(escolhidas[linha]))
+
+
+## Auditoria QA-004: a faixa de baixo de ponta a ponta cobria o boneco do
+## preview. Em paisagem o painel vai para a direita dele; em pé segue no pé.
+func _ajustar_layout() -> void:
+	var tela := get_viewport().get_visible_rect().size
+	_painel.anchor_right = 1.0
+	_painel.offset_right = -MARGEM_TELA
+	if tela.x < tela.y:
+		_painel.anchor_left = 0.0
+		_painel.anchor_top = 1.0
+		_painel.anchor_bottom = 1.0
+		_painel.offset_left = MARGEM_TELA
+		_painel.offset_top = -MARGEM_TELA - ALTURA_FAIXA_EM_PE
+		_painel.offset_bottom = -MARGEM_TELA
+		_painel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		return
+	var largura := minf(LARGURA_MAX_PAINEL, tela.x / 2.0 - FOLGA_DO_CENTRO * tela.y - MARGEM_TELA)
+	_painel.anchor_left = 1.0
+	_painel.anchor_top = 0.5
+	_painel.anchor_bottom = 0.5
+	_painel.offset_left = -MARGEM_TELA - largura
+	_painel.offset_top = 0.0
+	_painel.offset_bottom = 0.0
+	_painel.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
 func _ao_escolher_pele(cor: Color) -> void:
@@ -64,6 +128,7 @@ func _ao_escolher_calca(cor: Color) -> void:
 
 
 func _atualizar_preview() -> void:
+	_atualizar_destaque()
 	if _player != null:
 		_player.aplicar_aparencia(GameState.aparencia_atual)
 
