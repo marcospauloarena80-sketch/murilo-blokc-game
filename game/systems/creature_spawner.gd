@@ -103,22 +103,46 @@ func _lugar_proibido(x: int, y: int, z: int) -> String:
 func _spawnar_cubelin(
 	x: int, y: int, z: int, periodo: String, bioma_id: String, cheio_de_cubelins: bool
 ) -> void:
-	if cheio_de_cubelins:
-		ultimo_motivo_sem_spawn = "limite de criaturas"
-		return
 	var perto: bool = Vector2(x, z).distance_to(WorldGenerator.CENTRO_MUNDO) <= RAIO_VILAREJO_SEGURO
 	var candidatas: Array[CreatureDef] = _especies_do_periodo_e_bioma(periodo, bioma_id, perto)
-	if candidatas.is_empty():
-		ultimo_motivo_sem_spawn = "nenhuma espécie pra %s/%s" % [periodo, bioma_id]
-		return
+	var def: CreatureDef = _alvo_de_captura_faltando(candidatas)
+	if def == null:
+		if cheio_de_cubelins:
+			ultimo_motivo_sem_spawn = "limite de criaturas"
+			return
+		if candidatas.is_empty():
+			ultimo_motivo_sem_spawn = "nenhuma espécie pra %s/%s" % [periodo, bioma_id]
+			return
+		def = candidatas[randi() % candidatas.size()]
 	ultimo_motivo_sem_spawn = ""
 
-	var def: CreatureDef = candidatas[randi() % candidatas.size()]
 	var criatura := CreatureScene.instantiate() as Creature
 	criatura.configurar(def)
 	criatura.definir_nivel(NivelPorRegiao.sortear(bioma_id, _rng))
 	add_child(criatura)
 	criatura.global_position = Vector3(x + 0.5, y + 1.0 + ALTURA_ACIMA_DO_CHAO, z + 0.5)
+
+
+## Auditoria QA-017: a missão 6 pede um Budew (4 de 61 no sorteio da floresta
+## de dia) e o limite enchia com outras espécies. Sem nenhum alvo vivo da
+## missão de captura, ele nasce na próxima posição do habitat dele, mesmo com
+## o limite cheio (no máximo um a mais). null = sorteio normal.
+func _alvo_de_captura_faltando(candidatas: Array[CreatureDef]) -> CreatureDef:
+	var quest := GameState.quest_atual()
+	if quest == null or quest.tipo != "capturar":
+		return null
+	var alvo: CreatureDef = null
+	for def: CreatureDef in candidatas:
+		if def.especie_id == quest.alvo_id:
+			alvo = def
+			break
+	if alvo == null:
+		return null
+	for criatura: Node in get_tree().get_nodes_in_group("creature"):
+		var especie: Variant = criatura.get("especie")
+		if especie is CreatureDef and (especie as CreatureDef).especie_id == quest.alvo_id:
+			return null
+	return alvo
 
 
 ## Animais nascem de dia, só em grama, no bioma da espécie. true = nasceu.
