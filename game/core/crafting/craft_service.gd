@@ -58,8 +58,11 @@ func craftar_em(
 	receita: RecipeDef,
 	tem_bancada: bool,
 	tem_fornalha: bool = false,
-	receita_desbloqueada: bool = true
+	receita_desbloqueada: bool = true,
+	resultado_no_extra: bool = false
 ) -> bool:
+	## resultado_no_extra (auditoria QA-007): o resultado entra primeiro no
+	## extra e a sobra no principal; o consumo não muda.
 	if not pode_craftar_em(
 		principal, extra, receita, tem_bancada, tem_fornalha, receita_desbloqueada
 	):
@@ -71,9 +74,14 @@ func craftar_em(
 			principal.remover(item_id, do_principal)
 		if necessario > do_principal:
 			extra.remover(item_id, necessario - do_principal)
-	var sobra: int = principal.adicionar(receita.resultado_id, receita.resultado_quantidade)
-	if sobra > 0 and extra != null:
-		extra.adicionar(receita.resultado_id, sobra)
+	var destino: InventoryModel = principal
+	var reserva: InventoryModel = extra
+	if resultado_no_extra and extra != null:
+		destino = extra
+		reserva = principal
+	var sobra: int = destino.adicionar(receita.resultado_id, receita.resultado_quantidade)
+	if sobra > 0 and reserva != null:
+		reserva.adicionar(receita.resultado_id, sobra)
 	return true
 
 

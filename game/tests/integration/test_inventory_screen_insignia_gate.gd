@@ -21,6 +21,8 @@ func test_receita_com_insignia_nao_crafta_sem_a_insignia() -> void:
 	tela._ao_craftar(RecipeRegistry.get_receita("picareta_cristal_dourado"))
 
 	assert_eq(GameState.inventario_mochila.contar("picareta_cristal_dourado"), 0)
+	## Ferramenta craftada iria pra barra (auditoria QA-007): conferir lá também.
+	assert_eq(GameState.inventario_hotbar.contar("picareta_cristal_dourado"), 0)
 
 
 func test_receita_com_insignia_crafta_depois_de_conquistada() -> void:
@@ -33,4 +35,5 @@ func test_receita_com_insignia_crafta_depois_de_conquistada() -> void:
 
 	tela._ao_craftar(RecipeRegistry.get_receita("picareta_cristal_dourado"))
 
-	assert_eq(GameState.inventario_mochila.contar("picareta_cristal_dourado"), 1)
+	## Ferramenta craftada vai pra barra (auditoria QA-007).
+	assert_eq(GameState.inventario_hotbar.contar("picareta_cristal_dourado"), 1)

@@ -171,14 +171,18 @@ func pode_craftar(receita: RecipeDef) -> bool:
 
 func craftar(receita: RecipeDef) -> bool:
 	## Consome da mochila primeiro e depois da hotbar; o resultado vai pra
-	## mochila e a sobra cai na hotbar.
+	## mochila e a sobra cai na hotbar. Auditoria QA-007: ferramenta ou arma
+	## craftada vai pro 1º espaço vazio da barra (barra cheia: mochila).
+	var resultado := ItemRegistry.get_item(receita.resultado_id)
+	var eh_ferramenta := resultado != null and resultado.categoria() == "Ferramentas"
 	return _craft_service.craftar_em(
 		inventario_mochila,
 		inventario_hotbar,
 		receita,
 		tem_bancada(),
 		tem_fornalha(),
-		_receita_desbloqueada(receita)
+		_receita_desbloqueada(receita),
+		eh_ferramenta
 	)
 
 

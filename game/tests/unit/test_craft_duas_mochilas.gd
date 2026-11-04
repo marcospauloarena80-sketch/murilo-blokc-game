@@ -97,7 +97,8 @@ func test_game_state_aceita_bancada_na_hotbar() -> void:
 
 	assert_true(GameState.craftar(receita))
 
-	assert_eq(GameState.inventario_mochila.contar("picareta_madeira"), 1)
+	## Ferramenta craftada vai pra barra (auditoria QA-007).
+	assert_eq(GameState.inventario_hotbar.contar("picareta_madeira"), 1)
 	assert_eq(GameState.inventario_hotbar.contar("bancada"), 1, "a bancada não é consumida")
 
 
@@ -122,3 +123,52 @@ func test_game_state_sobra_do_resultado_vai_pra_hotbar_com_mochila_cheia() -> vo
 
 	assert_eq(GameState.inventario_mochila.contar("tabua"), 0, "mochila cheia")
 	assert_eq(GameState.inventario_hotbar.contar("tabua"), 4, "sobra cai na hotbar")
+
+
+## Auditoria QA-007: a picareta craftada ia pra mochila e o jogador tentava
+## minerar de mão vazia. Ferramenta (e arma) craftada vai pro 1º espaço vazio
+## da barra; barra cheia, mochila. O resto do craft e a coleta não mudam.
+func test_game_state_ferramenta_craftada_vai_pro_primeiro_espaco_vazio_da_barra() -> void:
+	GameState.inventario_hotbar.adicionar("bancada", 1)
+	GameState.inventario_mochila.adicionar("tabua", 3)
+	GameState.inventario_mochila.adicionar("graveto", 2)
+
+	assert_true(GameState.craftar(RecipeRegistry.get_receita("picareta_madeira")))
+
+	assert_eq(GameState.inventario_hotbar.get_item_id(1), "picareta_madeira", "1º slot vazio")
+	assert_eq(GameState.inventario_hotbar.get_durabilidade(1), 60, "nova, inteira")
+	assert_eq(GameState.inventario_mochila.contar("picareta_madeira"), 0)
+
+
+func test_game_state_arma_craftada_tambem_vai_pra_barra() -> void:
+	GameState.inventario_mochila.adicionar("bancada", 1)
+	GameState.inventario_mochila.adicionar("pedra", 2)
+	GameState.inventario_mochila.adicionar("graveto", 1)
+
+	assert_true(GameState.craftar(RecipeRegistry.get_receita("espada_pedra")))
+
+	assert_eq(GameState.inventario_hotbar.get_item_id(0), "espada_pedra")
+	assert_eq(GameState.inventario_mochila.contar("espada_pedra"), 0)
+
+
+func test_game_state_ferramenta_craftada_vai_pra_mochila_com_a_barra_cheia() -> void:
+	GameState.inventario_hotbar.adicionar("picareta_pedra", 8)
+	GameState.inventario_mochila.adicionar("bancada", 1)
+	GameState.inventario_mochila.adicionar("tabua", 3)
+	GameState.inventario_mochila.adicionar("graveto", 2)
+
+	assert_true(GameState.craftar(RecipeRegistry.get_receita("picareta_madeira")))
+
+	assert_eq(GameState.inventario_mochila.contar("picareta_madeira"), 1, "barra cheia")
+	assert_eq(GameState.inventario_hotbar.contar("picareta_madeira"), 0)
+
+
+func test_game_state_item_comum_craftado_e_ferramenta_coletada_continuam_na_mochila() -> void:
+	GameState.inventario_mochila.adicionar("tronco", 1)
+
+	assert_true(GameState.craftar(RecipeRegistry.get_receita("tabua")))
+	GameState.adicionar_item("picareta_pedra", 1)
+
+	assert_eq(GameState.inventario_mochila.contar("tabua"), 4)
+	assert_eq(GameState.inventario_mochila.contar("picareta_pedra"), 1, "coleta não muda")
+	assert_true(GameState.inventario_hotbar.slot_vazio(0), "barra continua vazia")
