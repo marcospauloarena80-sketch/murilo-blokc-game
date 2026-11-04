@@ -23,6 +23,8 @@ const CORES_POR_LINHA: float = 8.0  ## a maior paleta (camisa e calça)
 
 var _player: Player = null
 var _em_pe: bool = false
+## Câmera cuja lente o criador deslocou (só em pé); volta ao normal ao sair.
+var _camera_enquadrada: Camera3D = null
 
 @onready var _painel: PanelContainer = $Control/Painel
 @onready var _linha_pele: HFlowContainer = $Control/Painel/Margem/VBox/LinhaPele/Swatches
@@ -51,6 +53,16 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_ajustar_layout)
 	_linha_pele.resized.connect(_ajustar_cores)
 	_ajustar_layout()
+
+
+## Na física, logo depois do Player (vem antes no main.tscn), que mexe o braço
+## da câmera.
+func _physics_process(_delta: float) -> void:
+	_enquadrar_boneco()
+
+
+func _exit_tree() -> void:
+	_soltar_camera()
 
 
 ## Linhas que quebram: em celular em pé as cores descem para a linha de baixo.
@@ -131,6 +143,37 @@ func _ajustar_cores() -> void:
 	for linha: HFlowContainer in [_linha_pele, _linha_cabelo, _linha_camisa, _linha_calca]:
 		for botao: Node in linha.get_children():
 			(botao as Control).custom_minimum_size = Vector2(lado, lado)
+
+
+## Auditoria QA-027: em pé o painel toma o pé da tela, justo onde a câmera de
+## ombro põe o boneco. A lente da câmera desce (a câmera não sai do lugar e o
+## boneco fica igual ao do jogo) até o meio dele cair no meio do espaço livre
+## acima do painel. Deitado, ou ao sair da tela, a lente volta ao normal.
+func _enquadrar_boneco() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if not _em_pe or _player == null or camera == null:
+		_soltar_camera()
+		return
+	var meio := camera.global_transform.affine_inverse() * _player.global_position
+	if meio.z > -camera.near:
+		return  ## o braço da câmera ainda não esticou
+	var tangente := tan(deg_to_rad(camera.fov) / 2.0)
+	## Em fração da altura da tela (0 = topo): onde o boneco está na lente
+	## normal e onde deve ficar.
+	var agora := 0.5 + meio.y / (2.0 * meio.z * tangente)
+	var altura_tela := get_viewport().get_visible_rect().size.y
+	var alvo := _painel.get_global_rect().position.y / 2.0 / altura_tela
+	var lente := 2.0 * camera.near * tangente  ## altura da lente normal
+	camera.projection = Camera3D.PROJECTION_FRUSTUM
+	camera.size = lente
+	camera.frustum_offset = Vector2(0.0, (alvo - agora) * lente)
+	_camera_enquadrada = camera
+
+
+func _soltar_camera() -> void:
+	if is_instance_valid(_camera_enquadrada):
+		_camera_enquadrada.projection = Camera3D.PROJECTION_PERSPECTIVE
+	_camera_enquadrada = null
 
 
 func _ao_escolher_pele(cor: Color) -> void:

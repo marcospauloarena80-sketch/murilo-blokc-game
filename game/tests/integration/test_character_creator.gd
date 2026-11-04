@@ -72,17 +72,21 @@ func test_so_a_cor_escolhida_de_cada_paleta_fica_destacada() -> void:
 
 
 ## Tela do tamanho dado com o Murilo e a câmera de verdade (sem mundo): o
-## boneco aparece onde a câmera de ombro o põe no jogo.
-func _montar_na_tela(tamanho: Vector2i) -> Array[Node]:
+## boneco aparece onde a câmera de ombro o põe no jogo. Sem `com_criador`, só o
+## Murilo, como a câmera o mostra durante o jogo.
+func _montar_na_tela(tamanho: Vector2i, com_criador: bool = true) -> Array[Node]:
 	var tela := SubViewport.new()
 	tela.size = tamanho
 	add_child_autofree(tela)
 	var player := PlayerScene.instantiate() as Player
 	tela.add_child(player)
-	var criador := CharacterCreatorScene.instantiate()
-	tela.add_child(criador)
+	var montagem: Array[Node] = [player]
+	if com_criador:
+		var criador := CharacterCreatorScene.instantiate()
+		tela.add_child(criador)
+		montagem.append(criador)
 	await wait_physics_frames(3)
-	return [player, criador]
+	return montagem
 
 
 func _retangulo_do_boneco(player: Player) -> Rect2:
@@ -132,6 +136,49 @@ func test_em_pe_o_painel_continua_inteiro_na_tela() -> void:
 	var montagem := await _montar_na_tela(Vector2i(375, 812))
 	var painel := (montagem[1].get_node("Control/Painel") as Control).get_global_rect()
 	assert_true(Rect2(0, 0, 375, 812).encloses(painel), "painel inteiro: %s" % painel)
+
+
+## Auditoria QA-027: em pé (celular) o painel segue no pé da tela, mas cobria
+## o boneco do preview, que a câmera de ombro põe justo ali.
+func test_em_pe_o_painel_nao_cobre_o_boneco() -> void:
+	await _conferir_boneco_livre([Vector2i(375, 812), Vector2i(390, 844), Vector2i(430, 932)])
+
+
+func test_em_pe_as_cores_seguem_tocaveis_e_o_jogar_inteiro() -> void:
+	var montagem := await _montar_na_tela(Vector2i(375, 812))
+	var criador := montagem[1]
+	var tela := Rect2(0, 0, 375, 812)
+	for linha: HFlowContainer in [
+		criador._linha_pele, criador._linha_cabelo, criador._linha_camisa, criador._linha_calca
+	]:
+		for botao: Control in linha.get_children():
+			var quadrado := botao.get_global_rect()
+			assert_gte(quadrado.size.x, criador.LADO_COR, "cor cheia em pé")
+			assert_true(tela.encloses(quadrado), "cor na tela: %s" % quadrado)
+	var jogar := (criador._botao_jogar as Control).get_global_rect()
+	assert_true(tela.encloses(jogar), "Jogar inteiro: %s" % jogar)
+
+
+## O criador só mexe no enquadramento em pé; deitado o boneco fica onde a
+## câmera de ombro o põe no jogo, e ao jogar tudo volta a ser assim.
+func test_ao_jogar_o_boneco_volta_ao_enquadramento_do_jogo() -> void:
+	for tamanho: Vector2i in [Vector2i(375, 812), Vector2i(1280, 720), Vector2i(844, 390)]:
+		var sozinho := await _montar_na_tela(tamanho, false)
+		var no_jogo := _retangulo_do_boneco(sozinho[0] as Player)
+		sozinho[0].get_parent().free()  ## um Murilo só no mundo por vez
+		var montagem := await _montar_na_tela(tamanho)
+		var player := montagem[0] as Player
+		var no_criador := _retangulo_do_boneco(player)
+		if tamanho.x > tamanho.y:
+			assert_almost_eq(no_criador.position, no_jogo.position, Vector2.ONE, "deitado")
+		else:
+			assert_lt(no_criador.position.y, no_jogo.position.y, "em pé o boneco sobe")
+		montagem[1]._ao_confirmar()
+		await wait_physics_frames(2)
+		var depois := _retangulo_do_boneco(player)
+		assert_almost_eq(depois.position, no_jogo.position, Vector2.ONE, "ao jogar em %s" % tamanho)
+		assert_almost_eq(depois.size, no_jogo.size, Vector2.ONE, "mesmo tamanho em %s" % tamanho)
+		player.get_parent().free()
 
 
 func test_movimento_do_player_fica_mudo_fora_do_estado_playing() -> void:
