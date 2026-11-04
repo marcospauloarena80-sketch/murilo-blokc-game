@@ -9,8 +9,8 @@ extends RefCounted
 ## para o personagem; objetivo em cima à esquerda, minimapa em cima à direita e
 ## Menu + Pausa logo abaixo dele. Deitado: joystick e botões nos cantos de baixo,
 ## hotbar e faixa centralizadas entre eles, Menu + Pausa ao lado do minimapa.
-## Tablet (lado menor >= 600): botões proporcionalmente menores e margens
-## maiores, deixando mais tela para a câmera em vez de ampliar o celular.
+## Tablet (lado menor >= 600): botões crescem com o lado menor, mas numa
+## proporção um pouco menor que a do celular, e margens maiores.
 
 const ESPACO: float = 8.0
 const SEPARACAO_SLOT: float = 4.0
@@ -30,7 +30,12 @@ static func calcular(tela: Vector2, tamanho: float = 1.0, mao_esquerda: bool = f
 	var tablet := curto >= LADO_MIN_TABLET
 	var em_pe := tela.y > tela.x
 	var m := 16.0 if tablet else 12.0
-	var lado := roundf(clampf(roundf(curto * (0.095 if tablet else 0.15)), 52.0, 80.0) * tamanho)
+	## Auditoria QA-019: no tablet eram 9,5% do lado menor (73 px em 768) e os
+	## botões pareciam pequenos. Agora 12%, começando no teto do celular (80).
+	var lado := clampf(roundf(curto * 0.15), 52.0, 80.0)
+	if tablet:
+		lado = clampf(roundf(curto * 0.12), 80.0, 112.0)
+	lado = roundf(lado * tamanho)
 	lado = maxf(48.0, lado)  ## área de toque mínima mesmo com botões pequenos
 	var secundario := maxf(44.0, roundf(lado * 0.75))
 	var raio := roundf(lado * 1.05)

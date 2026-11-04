@@ -211,6 +211,32 @@ func test_remover_mouse_das_acoes_tira_so_o_clique() -> void:
 		InputMap.action_add_event("colocar", evento)
 
 
+func _desenho_do_joystick(controles: TouchControls) -> Rect2:
+	## A base é desenhada em volta da posição do nó, com o raio do layout.
+	var joystick: VisualJoystick = controles.get_node("Controles/Joystick")
+	var canto := joystick.global_position - Vector2.ONE * joystick.raio
+	return Rect2(canto, Vector2.ONE * 2.0 * joystick.raio)
+
+
+func test_joystick_flutuante_no_canto_do_tablet_fica_inteiro_na_tela() -> void:
+	## Auditoria QA-019: em 1024x768 o joystick nascia centrado no dedo e, com
+	## o dedo perto da borda, saía cortado. A base fica inteira na tela e
+	## encostar o dedo no canto não anda sozinho.
+	_janela().size = Vector2i(1024, 768)
+	var controles := _controles()
+	var canto := Vector2(6, 762)
+	controles._ao_tocar(_toque(0, canto, true))
+	assert_true((controles.get_node("Controles/Joystick") as VisualJoystick).ativo)
+	var tela := Rect2(Vector2.ZERO, Vector2(1024, 768))
+	assert_true(tela.encloses(_desenho_do_joystick(controles)), "joystick inteiro na tela")
+	for acao: String in ["mover_frente", "mover_tras", "mover_esquerda", "mover_direita"]:
+		assert_false(Input.is_action_pressed(acao), "%s parado ao encostar" % acao)
+	controles._ao_arrastar(_arrasto(0, canto + Vector2(0, -50), Vector2(0, -50)))
+	assert_true(Input.is_action_pressed("mover_frente"), "arrastar pra cima anda")
+	assert_true(tela.encloses(_desenho_do_joystick(controles)), "continua inteiro mexendo")
+	controles._ao_tocar(_toque(0, canto + Vector2(0, -50), false))
+
+
 ## ADR-051: com HUD e controles juntos, em celular em pé e deitado e tablet,
 ## nada sai da tela nem se cobre, e o botão mais largo cabe o texto inteiro.
 
@@ -219,9 +245,11 @@ func test_hud_e_controles_juntos_cabem_sem_se_cobrir() -> void:
 	for tamanho: Vector2i in [
 		Vector2i(375, 812),
 		Vector2i(390, 844),
+		Vector2i(412, 839),
 		Vector2i(430, 932),
 		Vector2i(844, 390),
 		Vector2i(863, 360),
+		Vector2i(932, 430),
 		Vector2i(768, 1024),
 		Vector2i(1024, 768)
 	]:
@@ -243,6 +271,7 @@ func test_hud_e_controles_juntos_cabem_sem_se_cobrir() -> void:
 		for botao: Button in controles.botoes():
 			if botao.name != "BotaoDescer":
 				pecas[botao.name] = botao.get_global_rect()
+		pecas["Joystick"] = _desenho_do_joystick(controles)
 		var nomes := pecas.keys()
 		for i in range(nomes.size()):
 			var a: Rect2 = pecas[nomes[i]]

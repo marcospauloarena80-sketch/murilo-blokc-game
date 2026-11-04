@@ -12,6 +12,7 @@ const TAMANHOS: Array[Vector2] = [
 	Vector2(667, 375),
 	Vector2(844, 390),
 	Vector2(863, 360),
+	Vector2(932, 430),
 	Vector2(768, 1024),
 	Vector2(1024, 768),
 	Vector2(1280, 720),
@@ -80,6 +81,25 @@ func test_tablet_tem_botoes_proporcionalmente_menores_que_o_celular() -> void:
 	var celular := LayoutToque.calcular(Vector2(390, 844))
 	var tablet := LayoutToque.calcular(Vector2(768, 1024))
 	assert_lt(float(tablet["lado"]) / 768.0, float(celular["lado"]) / 390.0)
+
+
+func test_tablet_tem_botoes_maiores_que_o_lado_menor_pedia_antes() -> void:
+	## Auditoria QA-019: em 768x1024 e 1024x768 os botões tinham 73 px (9,5% do
+	## lado menor) e pareciam pequenos; agora crescem com o lado menor da tela.
+	for tela: Vector2 in [Vector2(768, 1024), Vector2(1024, 768)]:
+		var r := LayoutToque.calcular(tela)
+		var curto := minf(tela.x, tela.y)
+		assert_gte(float(r["lado"]) / curto, 0.115, "botão do tablet em %s" % tela)
+		assert_gt(float(r["raio"]), 77.0, "joystick do tablet em %s" % tela)
+
+
+func test_celular_continua_com_o_mesmo_tamanho_de_botao() -> void:
+	## Os celulares já estavam bons: 15% do lado menor (56 px em 375x812).
+	for tela: Vector2 in TAMANHOS:
+		var curto := minf(tela.x, tela.y)
+		if curto < LayoutToque.LADO_MIN_TABLET:
+			var r := LayoutToque.calcular(tela)
+			assert_eq(float(r["lado"]), roundf(curto * 0.15), "celular %s" % tela)
 
 
 func test_em_pe_hotbar_fica_embaixo_e_joystick_acima_dela() -> void:

@@ -406,7 +406,12 @@ func _comecar_joystick(indice: int, posicao: Vector2) -> void:
 	if ControlesToque.modo != "flutuante":
 		_centro_joystick = (_layout["joystick"] as Rect2).get_center()
 	_joystick.ativo = true
-	_joystick.position = _centro_joystick
+	## Auditoria QA-019: com o dedo perto da borda o flutuante nascia cortado.
+	## A base fica inteira na tela; a direção segue medida a partir do dedo,
+	## então encostar no canto não anda sozinho.
+	var folga := Vector2.ONE * (float(_layout["raio"]) + float(_layout["margem"]))
+	var tela := get_viewport().get_visible_rect().size
+	_joystick.position = _centro_joystick.clamp(folga, tela - folga)
 	_mover_joystick(posicao)
 
 
