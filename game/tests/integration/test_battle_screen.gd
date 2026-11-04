@@ -130,6 +130,8 @@ func test_usar_pocao_cura_o_ativo_e_consome_o_item() -> void:
 	tela._batalha.jogador_ativo().vida_atual = 1
 
 	tela._ao_usar_pocao()
+	## O botão abre a escolha das poções (auditoria QA-015); a 1ª é a de Cura.
+	(tela._painel_escolha.get_child(0) as Button).pressed.emit()
 
 	assert_gt(tela._batalha.jogador_ativo().vida_atual, 1)
 	assert_eq(GameState.inventario_hotbar.contar("pocao_cura"), 0)

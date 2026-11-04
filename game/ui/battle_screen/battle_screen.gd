@@ -472,13 +472,32 @@ func _consumir_item(item_id: String) -> bool:
 	return GameState.inventario_mochila.remover(item_id, 1)
 
 
+## Auditoria QA-015: todas as poções da mochila (não só a Poção de Cura), na
+## ordem do ItemRegistry; cada uma cura o próprio cura_pontos.
+func _pocoes_disponiveis() -> Array[String]:
+	var lista: Array[String] = []
+	for item_id: String in ItemRegistry.todos_os_ids():
+		var def := ItemRegistry.get_item(item_id)
+		if def.eh_pocao and def.cura_pontos > 0 and _contar_item(item_id) > 0:
+			lista.append(item_id)
+	return lista
+
+
 func _ao_usar_pocao() -> void:
 	if not _pode_agir():
 		return
-	if not _consumir_item("pocao_cura"):
+	var opcoes: Array[Dictionary] = []
+	for pocao: String in _pocoes_disponiveis():
+		var texto := "%s (%d)" % [ItemRegistry.get_item(pocao).nome, _contar_item(pocao)]
+		opcoes.append({"texto": texto, "acao": _usar_pocao.bind(pocao)})
+	_mostrar_escolhas(opcoes, true)
+
+
+func _usar_pocao(pocao: String) -> void:
+	_esconder_escolhas()
+	if not _pode_agir() or not _consumir_item(pocao):
 		return
-	var def := ItemRegistry.get_item("pocao_cura")
-	_jogar_turno({"tipo": "item", "cura": def.cura_pontos})
+	_jogar_turno({"tipo": "item", "cura": ItemRegistry.get_item(pocao).cura_pontos})
 
 
 func _bolas_disponiveis() -> Array[String]:
@@ -612,7 +631,7 @@ func _atualizar() -> void:
 	var em_andamento := _batalha.resultado == BattleService.Resultado.EM_ANDAMENTO
 	var eh_arena := _arena != null
 	_botao_trocar.disabled = not em_andamento or _indices_para_troca().is_empty()
-	_botao_pocao.disabled = not pode_agir or _contar_item("pocao_cura") <= 0
+	_botao_pocao.disabled = not pode_agir or _pocoes_disponiveis().is_empty()
 	_botao_cubo.visible = not eh_arena
 	_botao_cubo.disabled = not pode_agir or _bolas_disponiveis().is_empty()
 	_botao_fugir.visible = not eh_arena
