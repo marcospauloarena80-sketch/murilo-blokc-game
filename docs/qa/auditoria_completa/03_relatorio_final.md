@@ -30,7 +30,7 @@ Ao todo, 10 cenários foram corrigidos e retestados. Seguem abertos 14 achados P
 
 **Suíte completa no fim:** 1.222 de 1.223 testes passaram. Um falhou de forma intermitente (QA-024; passa sozinho e não foi causado pela auditoria) e um não verificou nada (QA-025). O lint está limpo.
 
-**Atualização de 04/nov (seção K):** os 14 P3, a parte (b) do QA-007 e os dois testes aleatórios foram corrigidos. Depois disso, a suíte passou 1.270 de 1.270 testes, nenhum REPROVADO segue aberto entre os 93 cenários, e o reteste abriu 6 achados P3 novos (QA-026 a QA-031). O jogo continua sem poder ser declarado 100% funcional, pelas pendências da seção H.
+**Atualização de 04/nov (seção K):** os 14 P3, a parte (b) do QA-007 e os dois testes aleatórios foram corrigidos. Depois disso, a suíte passou 1.270 de 1.270 testes, nenhum REPROVADO segue aberto entre os 93 cenários, e o reteste abriu 6 achados P3 novos (QA-026 a QA-031). Depois, QA-026 a QA-031 também foram corrigidos (seção L), com a suíte em 1.283 de 1.283; seguem abertos QA-032 a QA-035, todos P3. O jogo continua sem poder ser declarado 100% funcional, pelas pendências da seção H.
 
 **Cobertura real (antes das correções P3; números novos na seção K):**
 
@@ -209,7 +209,7 @@ Medido com a função `muriloMedir` da sonda ao longo de 240 quadros, com a outr
    - Revanche paga no dia seguinte (GN-11).
    - Baús.
 6. **Correções de usabilidade e balanceamento:**
-   - Os 14 achados P3 e os dois testes aleatórios foram corrigidos em 04/nov (seção K). Seguem abertos OBS-CRI e os achados novos QA-026 a QA-031 (seção K).
+   - Os 14 achados P3 e os dois testes aleatórios foram corrigidos em 04/nov (seção K). QA-026 a QA-031 foram corrigidos em seguida (seção L). Seguem abertos OBS-CRI e QA-032 a QA-035.
    - Observações de balanceamento (seção D).
    - QA-012 e o risco de marca (OBS-IP) dependem de decisão do dono.
 7. **Incidentes de teste, nos perfis isolados de teste:**
@@ -278,7 +278,7 @@ O reteste no navegador usou um build de depuração com tudo até `ff63da6`. For
 
 **Decisão de design no QA-012.** O QA-012 estava marcado "dono". O pedido de corrigir os 14 incluiu esse achado, então a correção escolheu uma regra: substituir o golpe mais fraco, no mesmo lugar. Ela está registrada no ADR-040 (`docs/07-DECISOES.md`), e o dono pode trocá-la.
 
-**Achados novos (abertos, P3).** Todos estão na matriz, seção "Reteste das correções P3":
+**Achados novos (P3; corrigidos depois, na seção L).** Todos estão na matriz, seção "Reteste das correções P3":
 - **QA-026.** Em 375 px, o painel de batalha (526 px) passa da largura da tela. O problema já existia antes.
 - **QA-027.** No criador em retrato, o painel ainda cobre o boneco. A paisagem foi corrigida.
 - **QA-028.** Em 844x390, o aviso do cartão trancado cobre a caixa "Bloqueado" por 3 s.
@@ -308,4 +308,50 @@ Aprovados, ou corrigidos e retestados no navegador: 76 de 93 (82%). Contando os 
 | Commits de código e teste | fe5a543, 286956e, 5622063, ae7b9d8, e7a9512, d84cc3a, 2e48797, 1c13129, 99e00c3, 2b0b53e, 85cbe0b, 7dd08c3, a61feb0, 254f97b, 87e49a7, 99e6d1b, ff63da6 (17) |
 | Diferença `703ce37..ff63da6` | 52 arquivos, +1.523 e −57 linhas |
 | HEAD final | o commit de documentos `docs(qa)` logo depois de `ff63da6` |
+| Push, merge na main, produção | não |
+
+## L. Correções QA-026 a QA-031 (04/nov/2026)
+
+O dono pediu para corrigir os 6 achados P3 abertos no reteste da seção K. Foram 4 agentes em worktree, com TDD. Os commits foram aplicados na branch por cherry-pick. Um agente voltou ao QA-027 e ao QA-028 para cobrir tamanhos que a primeira correção não pegava: tablet deitado e celulares baixos.
+
+O reteste usou o build de depuração com tudo até `6c1974a` e dois perfis de teste novos:
+- **v4:** toque, desde o Novo Jogo, em 375x812 e depois em 375x667, 360x640, 768x1024, 1024x768 e 1280x720.
+- **w1:** toque em 844x390 e 1024x768.
+
+O único atalho, marcado ACELERADO, foi na v4: a sonda deu um Charmander Nv.12, 3 Poções de Cura, 2 Poções Maiores e 5 Poké Bolas, gerou criaturas e teleportou o jogador para ter linha de visão até uma delas. A batalha em si foi jogada pelos botões. Nada foi declarado vencido. Nenhum save real foi usado.
+
+| Commit | Achado | O que mudou | Teste | Reteste no navegador |
+|---|---|---|---|---|
+| 8940685 | QA-026 | Em telas com menos de 600 px de largura, o painel de batalha ocupa a largura menos 8 px de cada lado. Os textos quebram linha, a fonte cai para 16, as 4 ações viram uma grade 2x2 e todo botão tem 44 px ou mais. O desktop fica idêntico. | test_battle_screen_visual | sim: 375x812, painel inteiro (v4_13) |
+| f8c0e21, 7ab0b29 | QA-027 | No criador em pé, a imagem da câmera desce, sem mover a câmera, e o boneco inteiro fica no meio do espaço livre acima do painel. Em telas baixas o painel fica compacto: 424 px em vez de 460, com amostras de 36 px. A paisagem e o desktop não mudam. | test_character_creator | sim: 375x812, 375x667 e 360x640 (v4_03, v4_04, v4_05) |
+| f759f74, b41d4d3 | QA-028 | Quando o aviso, no lugar normal, encostaria no texto da tranca do cartão tocado (por mais de 1 px), ele passa para uma faixa sob os cartões, à direita do Voltar. Em 1280x720 o lugar é o mesmo do e7a9512. | test_tela_dificuldade | sim: 844x390 e 1024x768 (w1_03, w1_05) |
+| 7a05454 | QA-029 | Nova função `ArenaRegistry.nome_da_insignia`. As arenas antigas passam a dizer "Insígnia da Arena de Pedra/Brasa/Gota/Faísca", no log de vitória e na dica da receita. "Insígnia Pedra" não serve porque já é o nome da insígnia do ginásio Pedra. Ids e chaves de save não mudam. | test_arena_registry, test_battle_screen_guardiao, test_craft_motivo | sim, pela dica: "Poção Maior: Precisa da Insígnia da Arena de Gota" (v4_20, v4_21). O log de vitória foi conferido só por teste |
+| 41d21bd | QA-030 | Depois de ser mantida inteira na tela (QA-019), a base do joystick sobe para cima da barra se fosse ficar sobre ela. A direção continua medida a partir do dedo. | test_touch_controls (6 tamanhos) | sim: 768x1024, 375x812 e 1024x768 (v4_16, v4_06, v4_17) |
+| 92966ac | QA-031 | Cada execução do GUT grava em `user://testes/<pid>/`, configurado pelos ganchos `pre_run_script` e `post_run_script` do `.gutconfig.json`, que o CI também lê. Os caminhos viraram propriedades sobre `PastaUsuario.raiz`, que no jogo é sempre `user://`, então as strings ficam idênticas. | test_pasta_usuario (2 testes) | não se aplica (só testes). Reprodução do agente: `test_creditos_unicos` falhava 6 de 8 vezes rodando ao lado de `test_menu_fluxo_completo`; depois, 0 de 11 |
+| 6c1974a | QA-031 (b) | `test_ciclo_completo_novo_jogo_salvar_sair_continuar` salvava o jogador em (70, 35, 70) fixo. Em cerca de 19% das sementes o ponto fica dentro do terreno, e o `desencalhar()` do QA-021 sobe o jogador. Agora o teste salva na primeira posição livre, pela mesma regra do `desencalhar()`, e a asserção exata não mudou. | test_menu_fluxo_completo | 8 de 8 execuções verdes |
+
+**Validados também no navegador, nesta rodada, e antes só por teste:**
+- **QA-009:** o log da batalha mostra 3 linhas inteiras e a barra de rolagem (v4_15).
+- **QA-015:** o botão Poção lista "Poção de Cura (3)", "Poção Maior (2)" e Voltar (v4_14).
+
+**Decisão para o dono (QA-029).** O nome escolhido foi "Insígnia da Arena de Pedra", porque o próprio guardião se apresenta como "Guardião da Arena de Pedra". Ele é definido num lugar só, em `game/core/arenas/arena_registry.gd`, e pode ser trocado ali.
+
+**Achados novos (abertos, P3).** Estão na matriz, de RT-07 a RT-10:
+- **QA-032:** no celular deitado (812x375), o painel de batalha, com 468 px, passa da altura da tela. Isso já acontecia antes.
+- **QA-033:** em 568x320, o aviso na faixa quebra em 2 linhas e cobre cerca de 13 px do texto da tranca.
+- **QA-034:** no criador em pé, em telas com menos de 640 px de altura, pode não caber o boneco inteiro. Não foi testado.
+- **QA-035:** no celular em pé (375x812), a base erguida do joystick cobre parte da faixa de corações e fome enquanto o dedo está nela. É cosmético.
+
+QA-032, QA-033 e QA-034 foram relatados pelos agentes. QA-035 também foi visto por mim (v4_06).
+
+**Suíte completa (HEAD `6c1974a`, 2.114 s):** 182 arquivos e 1.283 testes, todos verdes. Nenhum teste ficou sem asserção nem pendente. A pasta `user://testes/` ficou vazia no fim.
+
+**Lint (comando do CI, sem `addons/` e sem a pasta local `.perfil/`):** gdformat e gdlint passam nos 311 arquivos, sem nenhum problema.
+
+| Item | Valor |
+|---|---|
+| HEAD antes | `662fe21` |
+| Commits | 7a05454, 41d21bd, 8940685, f8c0e21, f759f74, b41d4d3, 7ab0b29, 92966ac, 6c1974a (9) |
+| Diferença `662fe21..6c1974a` | 42 arquivos, +746 e −77 linhas |
+| HEAD final | o commit de documentos `docs(qa)` logo depois de `6c1974a` |
 | Push, merge na main, produção | não |
