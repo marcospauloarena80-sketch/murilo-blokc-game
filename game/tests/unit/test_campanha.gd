@@ -101,6 +101,17 @@ func test_primeiro_lider_exige_os_4_intermediarios_em_ordem() -> void:
 	assert_true(campanha.disponivel("normal"))
 
 
+## Auditoria QA-011 (04/nov/2026): com 3 vencidos o motivo ainda falava de
+## "os treinadores do ginásio", sem dizer que só faltava a Helena.
+func test_motivo_do_lider_diz_quem_ainda_falta_vencer() -> void:
+	var campanha := _campanha()
+	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Theo, Marina, Rafael e Helena.")
+	campanha.intermediarios_vencidos.assign(["theo", "marina"])
+	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Rafael e Helena.")
+	campanha.intermediarios_vencidos.assign(["theo", "marina", "rafael_normal"])
+	assert_eq(campanha.motivo_bloqueio("normal"), "Falta vencer: Helena.")
+
+
 func test_cada_ginasio_exige_o_anterior_da_sequencia() -> void:
 	var campanha := _campanha()
 	campanha.intermediarios_vencidos.assign(["theo", "marina", "rafael_normal", "helena"])

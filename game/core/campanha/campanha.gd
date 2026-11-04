@@ -159,8 +159,14 @@ func motivo_bloqueio(tipo: String) -> String:
 		return "Ginásio fora da campanha."
 	if pos > 0 and not ginasios_vencidos.has(sequencia[pos - 1]):
 		return "Vença antes o ginásio %s." % TabelaTipos.nome(sequencia[pos - 1])
-	if not intermediarios_pendentes(tipo).is_empty():
-		return "Vença antes os treinadores do ginásio."
+	var nomes: Array[String] = []
+	for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
+		if not intermediarios_vencidos.has(String(treinador["id"])):
+			nomes.append(String(treinador.get("nome", treinador["id"])))
+	if nomes.size() == 1:
+		return "Falta vencer: %s." % nomes[0]
+	if nomes.size() > 1:
+		return "Falta vencer: %s e %s." % [", ".join(nomes.slice(0, -1)), nomes[-1]]
 	return ""
 
 
