@@ -164,6 +164,12 @@ func test_vencer_o_coracao_dourado_abre_os_creditos_com_o_jogo_pausado() -> void
 	var batalha := BattleScreenScene.instantiate() as BattleScreen
 	add_child_autofree(batalha)
 	batalha.salvador = func() -> bool: return true
+	# Semente fixa, como em test_battle_screen_guardiao: com sorteio livre ~4%
+	# das partidas perdiam um dos 3 golpes (Sleep Powder do Ivysaur adormece o
+	# ativo; Double Team do Staravia faz o Smack Down errar).
+	var gerador := RandomNumberGenerator.new()
+	gerador.seed = 7
+	batalha.gerador = gerador
 	var creditos := CreditsScreenScene.instantiate() as CreditsScreen
 	add_child_autofree(creditos)
 	GameState.treinadores_vencidos.erase("coracao_dourado")  ## 1ª vitória nesta partida (E0-3)
