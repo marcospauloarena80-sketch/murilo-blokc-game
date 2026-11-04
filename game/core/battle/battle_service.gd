@@ -720,7 +720,18 @@ func _dar_experiencia(derrotado: CreatureInstance) -> void:
 	if ativo.nivel > nivel_antes:
 		mensagens.append("%s subiu para o nível %d!" % [nome_antes, ativo.nivel])
 	for golpe_id: String in ativo.golpes_novos:
-		mensagens.append("%s aprendeu %s!" % [nome_antes, AttackRegistry.get_ataque(golpe_id).nome])
+		var aprendido := AttackRegistry.get_ataque(golpe_id).nome
+		var esquecido := String(ativo.golpes_esquecidos.get(golpe_id, ""))
+		if esquecido == "":
+			mensagens.append("%s aprendeu %s!" % [nome_antes, aprendido])
+		else:
+			## Auditoria QA-012: o jogador vê qual golpe saiu do lugar do novo.
+			mensagens.append(
+				(
+					"%s esqueceu %s e aprendeu %s!"
+					% [nome_antes, AttackRegistry.get_ataque(esquecido).nome, aprendido]
+				)
+			)
 	if ativo.especie_id != especie_antes:
 		mensagens.append("%s evoluiu para %s!" % [nome_antes, ativo.especie_def().nome])
 

@@ -37,6 +37,8 @@ var bloquear_evolucao: bool = false
 var historico: Array[String] = []
 ## Golpes aprendidos ou trocados na última subida de nível (para o log da batalha).
 var golpes_novos: Array[String] = []
+## Golpe novo -> golpe que ele substituiu, na mesma subida de nível (para o log).
+var golpes_esquecidos: Dictionary = {}
 
 
 func _init(especie: String, nivel_inicial: int = 1) -> void:
@@ -45,6 +47,7 @@ func _init(especie: String, nivel_inicial: int = 1) -> void:
 	vida_atual = vida_maxima_efetiva()
 	_aprender_golpes_ate_o_nivel()
 	golpes_novos.clear()
+	golpes_esquecidos.clear()
 
 
 static func especie_def_eh_pokemon(especie: String) -> bool:
@@ -109,6 +112,7 @@ func xp_para_proximo_nivel() -> int:
 
 func ganhar_xp(quantidade: int) -> void:
 	golpes_novos.clear()
+	golpes_esquecidos.clear()
 	if nivel >= NIVEL_MAXIMO or quantidade <= 0:
 		return
 	xp += quantidade
@@ -210,7 +214,7 @@ func registrar(evento: String) -> void:
 func _aprender_golpes_ate_o_nivel() -> void:
 	for par: Array in especie_def().golpes_por_nivel:
 		if int(par[0]) <= nivel:
-			_aprender(String(par[1]))
+			_aprender(String(par[1]), false)
 
 
 func _aprender_golpes_do_nivel(n: int) -> void:
@@ -219,17 +223,46 @@ func _aprender_golpes_do_nivel(n: int) -> void:
 			_aprender(String(par[1]))
 
 
-## Aprende um golpe; com 4 golpes, esquece o mais antigo (adaptação: sem tela
-## de escolha durante a batalha — ADR-040).
-func _aprender(golpe_id: String) -> void:
+## Aprende um golpe sem tela de escolha (adaptação do ADR-040). Com 4 golpes,
+## quem já nasce com nível esquece o mais antigo (fica com os 4 mais recentes,
+## como os selvagens dos jogos). Auditoria QA-012: ao subir de nível ou evoluir,
+## o novo entra no lugar do mais fraco, no mesmo índice — os melhores ficam e
+## os outros botões da batalha não mudam de lugar.
+func _aprender(golpe_id: String, no_lugar_do_mais_fraco: bool = true) -> void:
 	if ataques_conhecidos.has(golpe_id) or AttackRegistry.get_ataque(golpe_id) == null:
 		return
-	if ataques_conhecidos.size() >= MAX_GOLPES:
+	if ataques_conhecidos.size() < MAX_GOLPES:
+		ataques_conhecidos.append(golpe_id)
+	elif no_lugar_do_mais_fraco:
+		var indice := _indice_do_mais_fraco()
+		golpes_esquecidos[golpe_id] = ataques_conhecidos[indice]
+		pp.erase(ataques_conhecidos[indice])
+		ataques_conhecidos[indice] = golpe_id
+	else:
 		pp.erase(ataques_conhecidos[0])
 		ataques_conhecidos.remove_at(0)
-	ataques_conhecidos.append(golpe_id)
+		ataques_conhecidos.append(golpe_id)
 	pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
 	golpes_novos.append(golpe_id)
+
+
+func _indice_do_mais_fraco() -> int:
+	var escolhido := 0
+	for i in range(1, ataques_conhecidos.size()):
+		if _peso_do_golpe(ataques_conhecidos[i]) < _peso_do_golpe(ataques_conhecidos[escolhido]):
+			escolhido = i
+	return escolhido
+
+
+## (poder-base, nível em que a espécie aprende): status vale poder 0 e, no
+## empate, o aprendido mais cedo tem peso menor e sai primeiro.
+func _peso_do_golpe(golpe_id: String) -> Vector2i:
+	var def := AttackRegistry.get_ataque(golpe_id)
+	var poder := def.poder if def != null and def.eh_dano() else 0
+	for par: Array in especie_def().golpes_por_nivel:
+		if String(par[1]) == golpe_id:
+			return Vector2i(poder, int(par[0]))
+	return Vector2i(poder, 0)
 
 
 func pp_de(golpe_id: String) -> int:
@@ -325,4 +358,5 @@ static func carregar_serializado(dados: Dictionary) -> CreatureInstance:
 		for evento: Variant in historico_salvo:
 			instancia.registrar(String(evento))
 	instancia.golpes_novos.clear()
+	instancia.golpes_esquecidos.clear()
 	return instancia

@@ -120,6 +120,28 @@ func test_batalha_vencida_da_xp_pro_ativo() -> void:
 	assert_eq(batalha.xp_ganho, ganho)
 
 
+func test_log_da_batalha_diz_qual_golpe_saiu_e_qual_entrou() -> void:
+	## Auditoria QA-012: com 4 golpes, o log conta o esquecido e o aprendido.
+	var lucario := CreatureInstance.new("lucario", 23)
+	var golpes: Array[String] = ["aura_sphere", "force_palm", "swords_dance", "bullet_punch"]
+	lucario.ataques_conhecidos.assign(golpes)
+	lucario.pp.clear()
+	for golpe_id: String in golpes:
+		lucario.pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
+	lucario.xp = lucario.xp_para_proximo_nivel() - 1
+	var equipe: Array[CreatureInstance] = [lucario]
+	var selvagem := CreatureInstance.new("budew", 1)
+	selvagem.vida_atual = 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var batalha := BattleService.new(equipe, selvagem, rng)
+
+	batalha.executar_turno({"tipo": "golpe", "golpe": "aura_sphere"}, {"tipo": "nada"})
+
+	assert_eq(batalha.resultado, BattleService.Resultado.VITORIA)
+	assert_has(batalha.mensagens, "Lucario esqueceu Swords Dance e aprendeu Brick Break!")
+
+
 func test_amizade_de_dia_e_de_noite_decide_a_evolucao_do_eevee() -> void:
 	var antes := GameState.ciclo_dia_noite_seg
 	for caso: Array in [[0.1, "espeon"], [0.9, "umbreon"]]:

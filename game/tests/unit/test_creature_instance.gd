@@ -65,6 +65,47 @@ func test_no_maximo_4_golpes_esquecendo_o_mais_antigo() -> void:
 	assert_eq(instancia.pp.size(), CreatureInstance.MAX_GOLPES, "PP só dos golpes conhecidos")
 
 
+## Lucario nv23 com os golpes da partida do QA (g36).
+func _lucario_23(golpes: Array[String]) -> CreatureInstance:
+	var lucario := CreatureInstance.new("lucario", 23)
+	lucario.ataques_conhecidos.assign(golpes)
+	lucario.pp.clear()
+	for golpe_id: String in golpes:
+		lucario.pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
+	return lucario
+
+
+func test_golpe_novo_substitui_o_mais_fraco_no_mesmo_lugar() -> void:
+	## Auditoria QA-012: no Nv24 o Lucario aprende Brick Break. Antes perdia
+	## Aura Sphere (o mais antigo, e o melhor) e os botões mudavam de ordem.
+	var lucario := _lucario_23(["aura_sphere", "force_palm", "swords_dance", "bullet_punch"])
+
+	lucario.ganhar_xp(lucario.xp_para_proximo_nivel())
+
+	assert_eq(lucario.nivel, 24)
+	assert_eq(
+		lucario.ataques_conhecidos,
+		["aura_sphere", "force_palm", "brick_break", "bullet_punch"] as Array[String]
+	)
+	assert_false(lucario.pp.has("swords_dance"), "PP do esquecido sai")
+	assert_eq(lucario.pp_de("brick_break"), AttackRegistry.get_ataque("brick_break").pp)
+	assert_eq(lucario.golpes_novos, ["brick_break"] as Array[String])
+	assert_eq(lucario.golpes_esquecidos, {"brick_break": "swords_dance"})
+
+
+func test_empate_de_poder_esquece_o_aprendido_mais_cedo() -> void:
+	## Bullet Punch (Nv20) e Quick Attack (Nv1) têm poder 40: sai o Quick Attack,
+	## mesmo estando depois na lista.
+	var lucario := _lucario_23(["bullet_punch", "quick_attack", "force_palm", "aura_sphere"])
+
+	lucario.ganhar_xp(lucario.xp_para_proximo_nivel())
+
+	assert_eq(
+		lucario.ataques_conhecidos,
+		["bullet_punch", "brick_break", "force_palm", "aura_sphere"] as Array[String]
+	)
+
+
 func test_serializar_e_carregar_ida_e_volta() -> void:
 	var original := CreatureInstance.new("rookidee", 7)
 	original.xp = 123
