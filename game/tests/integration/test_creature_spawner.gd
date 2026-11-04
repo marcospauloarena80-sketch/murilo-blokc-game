@@ -11,6 +11,15 @@ func _jogador_falso(pos: Vector3) -> Node3D:
 	return jogador
 
 
+## Uma tentativa pode sortear um lugar proibido (lago, ginásio) e não gerar
+## nada; repete até nascer, com limite pra não travar.
+func _tentar_ate_nascer(spawner: CreatureSpawner) -> void:
+	for _i in range(20):
+		spawner._tentar_spawnar()
+		if spawner.get_child_count() > 0:
+			return
+
+
 func test_altura_da_superficie_encontra_chao_dentro_do_mundo() -> void:
 	var cm := ChunkManager.new()
 	cm.world_seed = 50
@@ -67,11 +76,11 @@ func test_spawn_de_dia_so_gera_especies_do_dia() -> void:
 
 	GameState.ciclo_dia_noite_seg = GameState.DURACAO_CICLO_SEG * 0.1  # meio do dia
 
-	spawner._tentar_spawnar()
+	_tentar_ate_nascer(spawner)
 
-	if spawner.get_child_count() > 0:
-		var criatura: Creature = spawner.get_child(0)
-		assert_eq(criatura.especie.periodo_spawn, "dia")
+	assert_gt(spawner.get_child_count(), 0, "deveria nascer ao menos uma criatura")
+	for filho: Node in spawner.get_children():
+		assert_eq((filho as Creature).especie.periodo_spawn, "dia")
 
 
 func test_spawn_de_noite_so_gera_especies_da_noite() -> void:
@@ -86,11 +95,11 @@ func test_spawn_de_noite_so_gera_especies_da_noite() -> void:
 
 	GameState.ciclo_dia_noite_seg = GameState.DURACAO_CICLO_SEG * 0.9  # meio da noite
 
-	spawner._tentar_spawnar()
+	_tentar_ate_nascer(spawner)
 
-	if spawner.get_child_count() > 0:
-		var criatura: Creature = spawner.get_child(0)
-		assert_eq(criatura.especie.periodo_spawn, "noite")
+	assert_gt(spawner.get_child_count(), 0, "deveria nascer ao menos uma criatura")
+	for filho: Node in spawner.get_children():
+		assert_eq((filho as Creature).especie.periodo_spawn, "noite")
 
 
 func _ids(candidatas: Array[CreatureDef]) -> Array[String]:
