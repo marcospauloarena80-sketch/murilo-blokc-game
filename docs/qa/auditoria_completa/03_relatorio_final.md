@@ -30,7 +30,7 @@ Ao todo, 10 cenários foram corrigidos e retestados. Seguem abertos 14 achados P
 
 **Suíte completa no fim:** 1.222 de 1.223 testes passaram. Um falhou de forma intermitente (QA-024; passa sozinho e não foi causado pela auditoria) e um não verificou nada (QA-025). O lint está limpo.
 
-**Atualização de 04/nov (seção K):** os 14 P3, a parte (b) do QA-007 e os dois testes aleatórios foram corrigidos. Depois disso, a suíte passou 1.270 de 1.270 testes, nenhum REPROVADO segue aberto entre os 93 cenários, e o reteste abriu 6 achados P3 novos (QA-026 a QA-031). Depois, QA-026 a QA-031 também foram corrigidos (seção L), com a suíte em 1.283 de 1.283; seguem abertos QA-032 a QA-035, todos P3. O jogo continua sem poder ser declarado 100% funcional, pelas pendências da seção H.
+**Atualização de 04/nov (seção K):** os 14 P3, a parte (b) do QA-007 e os dois testes aleatórios foram corrigidos. Depois disso, a suíte passou 1.270 de 1.270 testes, nenhum REPROVADO segue aberto entre os 93 cenários, e o reteste abriu 6 achados P3 novos (QA-026 a QA-031). Depois, QA-026 a QA-031 também foram corrigidos (seção L), com a suíte em 1.283 de 1.283; QA-032 a QA-035 foram corrigidos em 15/nov (seção M), com a suíte em 1.285 de 1.285; seguem abertos QA-036 e QA-037, todos P3 e de celular e tablet. O jogo continua sem poder ser declarado 100% funcional, pelas pendências da seção H.
 
 **Cobertura real (antes das correções P3; números novos na seção K):**
 
@@ -336,7 +336,7 @@ O único atalho, marcado ACELERADO, foi na v4: a sonda deu um Charmander Nv.12, 
 
 **Decisão para o dono (QA-029).** O nome escolhido foi "Insígnia da Arena de Pedra", porque o próprio guardião se apresenta como "Guardião da Arena de Pedra". Ele é definido num lugar só, em `game/core/arenas/arena_registry.gd`, e pode ser trocado ali.
 
-**Achados novos (abertos, P3).** Estão na matriz, de RT-07 a RT-10:
+**Achados novos (P3; corrigidos depois, na seção M).** Estão na matriz, de RT-07 a RT-10:
 - **QA-032:** no celular deitado (812x375), o painel de batalha, com 468 px, passa da altura da tela. Isso já acontecia antes.
 - **QA-033:** em 568x320, o aviso na faixa quebra em 2 linhas e cobre cerca de 13 px do texto da tranca.
 - **QA-034:** no criador em pé, em telas com menos de 640 px de altura, pode não caber o boneco inteiro. Não foi testado.
@@ -354,4 +354,42 @@ QA-032, QA-033 e QA-034 foram relatados pelos agentes. QA-035 também foi visto 
 | Commits | 7a05454, 41d21bd, 8940685, f8c0e21, f759f74, b41d4d3, 7ab0b29, 92966ac, 6c1974a (9) |
 | Diferença `662fe21..6c1974a` | 42 arquivos, +746 e −77 linhas |
 | HEAD final | o commit de documentos `docs(qa)` logo depois de `6c1974a` |
+| Push, merge na main, produção | não |
+
+## M. Correções QA-032 a QA-035 (15/nov/2026)
+
+O dono pediu para corrigir os 4 achados P3 da seção L. Ele também lembrou que o **teste em celular e tablet está suspenso**: dá para montar a estrutura, mas a validação no navegador é só no desktop. Por isso, nesta rodada, as quatro correções foram validadas **só por teste automatizado** (com sonda de retângulos e tamanhos de tela simulados dentro do GUT) e o navegador foi usado **apenas no desktop**. Não abri nenhuma sessão de toque, celular ou tablet.
+
+Três agentes em worktree fizeram as correções com TDD, e os commits foram aplicados na branch por cherry-pick. Um retomou o QA-032, outro o QA-033 e o QA-034, e outro o QA-035.
+
+Antes de pedir o lembrete, eu ainda tinha retestado QA-026 a QA-031 em 375x812, 1024x768 e tamanhos parecidos (seção L). Essas evidências ficam como estão, mas não serão ampliadas.
+
+O build de depuração foi exportado de um worktree limpo do `01dacfc`, porque o checkout principal tem mudanças sem commit de outra sessão (Consolidação 2), que não toquei.
+
+| Commit | Achado | O que mudou | Teste | Navegador |
+|---|---|---|---|---|
+| 01dacfc | QA-032 | Em tela deitada com menos de 600 px de altura, o painel de batalha ocupa a largura toda e se divide em duas colunas: informações (1/3) e comandos (2/3). A arena encolhe para a faixa acima do painel. Golpes um por linha, as 4 ações numa linha, escolhas de troca e de poção em duas por linha, e botões de 44 px (40 px em 568x320). Depois da batalha, só Fechar (ou os botões de falha de save) aparece. A estrutura virou um `BoxContainer` com `Info` e `Comandos`; empilhado na vertical, dá a ordem antiga. | test_battle_screen_visual: painel e botões dentro da tela em 812x375, 844x390, 667x375 e 568x320, nos 6 estados, mais a rotação no meio da batalha. A sonda de retângulos, antes e depois, é idêntica em 1280x720, 1920x1080, 1024x768, 768x1024 e 375x812 (482 linhas, 0 diferenças) | desktop 1280x720: painel, Poção, Fugir e Fechar (p5_06 a p5_08) |
+| 1ddcbcb | QA-033 | Na faixa sob os cartões o aviso usa 4 px de margem nos quatro lados e cabe numa linha em 568x320 (10,4 px abaixo do texto da tranca). Os outros tamanhos ficam iguais. | test_tela_dificuldade: 568x320 e 640x360 entram em `test_aviso_nao_cobre_o_texto_do_cartao_tocado` | desktop: aviso no lugar de sempre (p5_02) |
+| 657736c | QA-034 | Segundo passo de compactação do painel do criador em pé, que só entra quando o boneco ainda não cabe: tira o recuo lateral, usa 4 px de recuo interno e 2 px entre linhas (6 amostras por linha a partir de 360 px). O enquadramento passou a centrar cada parte do corpo, em vez de uma caixa única que subia o boneco uns 7 px. As amostras ficam com 36 px. | test_character_creator: 375x600, 360x600 e 320x568 (boneco inteiro, Jogar na tela, amostras de 36 px ou mais); todos os retângulos de painel já testados continuam iguais | desktop: painel à direita e boneco visível (p5_03) |
+| 7af4efb | QA-035 | A base do joystick passa a evitar também a faixa de corações e fome e as barras de poder e energia, além da barra de itens. Os retângulos vêm do layout real (`LayoutToque.calcular`), sem valor fixo. A direção continua medida a partir do dedo. | test_touch_controls: 6 tamanhos, 4 posições do dedo, sem sobreposição, inteiro na tela, não anda ao tocar no canto e anda ao arrastar. Antes da correção falhava em 75 de 1.171 asserções | desktop: sem controles de toque, HUD normal (p5_09) |
+
+**Compromisso do QA-035.** No celular em pé a base do joystick fica uns 2,5 raios acima do dedo (168 px em 375x812). Isso foi medido pelo agente, não visto por mim, e a direção continua certa porque é medida pelo dedo.
+
+**Achados novos (P3, abertos, sem reteste por causa da suspensão).** Estão na matriz, linhas RT-11 e RT-12:
+- **QA-036:** em 768x1024, o painel de batalha com Guardião ou falha de save mede 795 px e passa dos 768 px. O retângulo do tablet foi mantido idêntico de propósito.
+- **QA-037:** limites conhecidos do layout de celular.
+  - Telas deitadas com arte abaixo de ~559 px (ex.: 480x320) voltam a quebrar o aviso em duas linhas.
+  - Não há passo extra abaixo de 320x568.
+  - Em 568x320 a arena fica com 16 a 39 px de altura.
+
+**Suíte completa (HEAD `01dacfc`, worktree limpo, 9.644 s):** 182 arquivos e 1.285 testes, todos verdes, sem teste sem asserção nem pendente. Foi lenta porque outras sessões usavam a máquina ao mesmo tempo. Como cada execução do GUT grava em `user://testes/<pid>/`, elas não se atrapalharam.
+
+**Lint (comando do CI, sem `addons/`):** gdformat e gdlint passam nos 311 arquivos, sem nenhum problema.
+
+| Item | Valor |
+|---|---|
+| HEAD antes | `f094542` |
+| Commits | 7af4efb, 1ddcbcb, 657736c, 01dacfc (4) |
+| Diferença `f094542..01dacfc` | 9 arquivos, +308 e −101 linhas |
+| HEAD final | o commit de documentos `docs(qa)` logo depois de `01dacfc` |
 | Push, merge na main, produção | não |
