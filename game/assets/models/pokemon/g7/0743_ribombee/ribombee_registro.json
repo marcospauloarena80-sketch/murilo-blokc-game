@@ -1,0 +1,111 @@
+{
+ "nome": "ribombee",
+ "especie": "ribombee",
+ "numero": 743,
+ "data": "2026-11-08T03:50:08.586Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0743_ribombee/ribombee.geo.json",
+  "textura": "textures/pokemon/0743_ribombee/ribombee.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0743_ribombee/ribombee.animation.json"
+  ],
+  "grupo_animacao": "ribombee",
+  "cobblemon_id": "cobblemon:ribombee"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.81,
+ "tamanho_glb": 202084,
+ "ossos": 86,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 18,
+   "canais_molang": 22,
+   "canais_molang_animados": 18,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 20,
+   "canais_molang": 26,
+   "canais_molang_animados": 20,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 9,
+   "canais_molang": 13,
+   "canais_molang_animados": 9,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.917,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 34,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.083,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_walk=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=61 grupos=86 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.019,
+  "max_y": 1.376,
+  "largura": 2.165,
+  "profundidade": 0.661
+ }
+}

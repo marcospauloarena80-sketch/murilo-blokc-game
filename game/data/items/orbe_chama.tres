@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "orbe_chama"
+nome = "Orbe da Chama"
+stack_maximo = 1
+cor = Color(0.941, 0.353, 0.165, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: queima o próprio dono."
+raridade = "raro"
+efeito_segurado = "status_proprio:queimado"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:flame_orb"
+efeito_implementado = true

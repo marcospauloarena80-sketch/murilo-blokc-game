@@ -12,8 +12,9 @@ func test_paletas_tem_pelo_menos_uma_cor() -> void:
 func test_aparencia_padrao_usa_primeira_cor_de_cada_paleta() -> void:
 	var aparencia := CharacterAppearance.new()
 	assert_eq(aparencia.cor_pele, CharacterAppearance.PALETA_PELE[0])
-	assert_eq(aparencia.cor_cabelo, CharacterAppearance.PALETA_CABELO[0])
-	assert_eq(aparencia.cor_camisa, CharacterAppearance.PALETA_CAMISA[0])
+	## Padrões da capa (ADR-056): cabelo castanho, camisa branca, jeans.
+	assert_eq(aparencia.cor_cabelo, CharacterAppearance.PALETA_CABELO[1])
+	assert_eq(aparencia.cor_camisa, CharacterAppearance.PALETA_CAMISA[5])
 	assert_eq(aparencia.cor_calca, CharacterAppearance.PALETA_CALCA[0])
 
 

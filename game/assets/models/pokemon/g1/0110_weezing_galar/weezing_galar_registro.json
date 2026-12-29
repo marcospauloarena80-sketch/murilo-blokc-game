@@ -1,0 +1,77 @@
+{
+ "nome": "weezing_galar",
+ "especie": "weezing_galar",
+ "numero": 110,
+ "data": "2026-11-08T03:44:13.690Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0110_weezing/weezing_galar.geo.json",
+  "textura": "textures/pokemon/0110_weezing/weezing_galar.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0110_weezing/weezing_galar.animation.json"
+  ],
+  "grupo_animacao": "weezing_galar",
+  "cobblemon_id": "cobblemon:weezing galarian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.2,
+ "hitbox": {
+  "width": 1.3,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.17,
+ "tamanho_glb": 284316,
+ "ossos": 109,
+ "vertices": 4248,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=177 grupos=109 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.074,
+  "max_y": 3.111,
+  "largura": 2.665,
+  "profundidade": 1.64
+ }
+}

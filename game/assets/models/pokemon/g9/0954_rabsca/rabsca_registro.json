@@ -1,0 +1,132 @@
+{
+ "nome": "rabsca",
+ "especie": "rabsca",
+ "numero": 954,
+ "data": "2026-11-08T03:51:42.214Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0954_rabsca/rabsca.geo.json",
+  "textura": "textures/pokemon/0954_rabsca/rabsca.png",
+  "emissiva": "textures/pokemon/0954_rabsca/rabsca_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0954_rabsca/rabsca.animation.json"
+  ],
+  "grupo_animacao": "rabsca",
+  "cobblemon_id": "cobblemon:rabsca"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.4,
+ "hitbox": {
+  "width": 1.35,
+  "height": 3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.29,
+ "tamanho_glb": 428120,
+ "ossos": 56,
+ "vertices": 1632,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 18,
+   "trilhas_que_variam": 18,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 50,
+   "trilhas_que_variam": 41,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 44,
+   "trilhas_que_variam": 26,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_walk=2",
+   "duracao estimada ground_run=2",
+   "cubos=68 grupos=56 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.018,
+  "max_y": 3.407,
+  "largura": 2.396,
+  "profundidade": 1.251
+ }
+}

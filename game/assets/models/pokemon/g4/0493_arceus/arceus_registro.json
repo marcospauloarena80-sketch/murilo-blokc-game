@@ -1,0 +1,66 @@
+{
+ "nome": "arceus",
+ "especie": "arceus",
+ "numero": 493,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-14T12:03:14.603Z",
+ "glb": "res://assets/models/pokemon/g4/0493_arceus/arceus.glb",
+ "altura_oficial_m": 3.2,
+ "base_scale": 1.4371,
+ "altura_m": 3.84,
+ "chao_y": -0.016,
+ "largura_m": 2.082,
+ "caixa_unidades": {
+  "min": [
+   -11.589,
+   -0.259,
+   -18.006
+  ],
+  "max": [
+   11.589,
+   42.493,
+   25.814
+  ]
+ },
+ "cubos": 283,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 482708,
+ "tempo_s": 15.7,
+ "blockbench": {
+  "log": [
+   "cubos=283 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 482708,
+  "erros": []
+ }
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "leite_moomoo"
+nome = "Leite Moomoo"
+stack_maximo = 16
+cor = Color(0.973, 0.973, 0.973, 1)
+bloco_id = 0
+descricao = "Leite fresco e nutritivo: recupera 100 de vida de um Pokémon."
+raridade = "comum"
+eh_remedio = true
+cura_pontos = 100
+categoria_fixa = "Remédios"
+nivel_liberacao = 2
+valor_venda = 30
+origem_cobblemon = "cobblemon:moomoo_milk"
+efeito_implementado = true

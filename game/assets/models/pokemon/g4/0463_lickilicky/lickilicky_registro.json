@@ -1,0 +1,141 @@
+{
+ "nome": "lickilicky",
+ "especie": "lickilicky",
+ "numero": 463,
+ "data": "2026-11-08T03:54:00.751Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0463_lickilicky/lickilicky.geo.json",
+  "textura": "textures/pokemon/0463_lickilicky/lickilicky.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0463_lickilicky/lickilicky.animation.json"
+  ],
+  "grupo_animacao": "lickilicky",
+  "cobblemon_id": "cobblemon:lickilicky"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1.1,
+ "hitbox": {
+  "height": 2.6,
+  "fixed": false,
+  "width": 1.4
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 251888,
+ "ossos": 51,
+ "vertices": 840,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.792,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 12,
+   "canais_molang": 24,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=8",
+   "duracao estimada ride_jump=1 (pose)",
+   "cubos=35 grupos=51 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ride_jump",
+  "nado": "ground_walk",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 2.902,
+  "largura": 2.637,
+  "profundidade": 3.164
+ }
+}

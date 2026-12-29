@@ -1,0 +1,91 @@
+{
+ "nome": "simisage",
+ "especie": "simisage",
+ "numero": 512,
+ "data": "2026-11-08T03:48:01.520Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0512_simisage/simisage.geo.json",
+  "textura": "textures/pokemon/0512_simisage/simisage.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0512_simisage/simisage.animation.json"
+  ],
+  "grupo_animacao": "simisage",
+  "cobblemon_id": "cobblemon:simisage"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.94,
+  "height": 2.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.41,
+ "tamanho_glb": 246428,
+ "ossos": 124,
+ "vertices": 2736,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 61,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=114 grupos=124 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 2.59,
+  "largura": 1.827,
+  "profundidade": 1.775
+ }
+}

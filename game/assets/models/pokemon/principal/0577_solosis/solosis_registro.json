@@ -1,0 +1,77 @@
+{
+ "nome": "solosis",
+ "especie": "solosis",
+ "numero": 577,
+ "data": "2026-11-08T03:48:42.394Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0577_solosis/solosis.geo.json",
+  "textura": "textures/pokemon/0577_solosis/solosis.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0577_solosis/solosis.animation.json"
+  ],
+  "grupo_animacao": "solosis",
+  "cobblemon_id": "cobblemon:solosis"
+ },
+ "geracao": 5,
+ "pacote": "principal",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.95,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 42792,
+ "ossos": 32,
+ "vertices": 432,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=18 grupos=32 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.231,
+  "max_y": 1.144,
+  "largura": 0.875,
+  "profundidade": 0.912
+ }
+}

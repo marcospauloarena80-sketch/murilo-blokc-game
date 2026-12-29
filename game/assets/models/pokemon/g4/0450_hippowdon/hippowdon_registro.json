@@ -1,0 +1,121 @@
+{
+ "nome": "hippowdon",
+ "especie": "hippowdon",
+ "numero": 450,
+ "data": "2026-11-08T03:47:28.961Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0450_hippowdon/hippowdon.geo.json",
+  "textura": "textures/pokemon/0450_hippowdon/hippowdon_male.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0450_hippowdon/hippowdon.animation.json"
+  ],
+  "grupo_animacao": "hippowdon",
+  "cobblemon_id": "cobblemon:hippowdon"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2.2,
+  "height": 1.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.29,
+ "tamanho_glb": 256656,
+ "ossos": 45,
+ "vertices": 1560,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 35,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.417,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=4",
+   "duracao estimada pose=1 (pose)",
+   "cubos=65 grupos=45 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.143,
+  "largura": 4,
+  "profundidade": 4.997
+ }
+}

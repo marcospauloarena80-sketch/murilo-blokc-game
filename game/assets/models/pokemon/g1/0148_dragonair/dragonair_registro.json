@@ -1,0 +1,141 @@
+{
+ "nome": "dragonair",
+ "especie": "dragonair",
+ "numero": 148,
+ "data": "2026-11-08T03:44:38.104Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0148_dragonair/dragonair.geo.json",
+  "textura": "textures/pokemon/0148_dragonair/dragonair.png",
+  "emissiva": "textures/pokemon/0148_dragonair/dragonair_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0148_dragonair/dragonair.animation.json"
+  ],
+  "grupo_animacao": "dragonair",
+  "cobblemon_id": "cobblemon:dragonair"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.1,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.22,
+ "tamanho_glb": 412284,
+ "ossos": 74,
+ "vertices": 1272,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.708,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=53 grupos=74 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.09,
+  "max_y": 2.7,
+  "largura": 2.104,
+  "profundidade": 2.378
+ }
+}

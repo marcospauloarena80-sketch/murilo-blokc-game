@@ -5,6 +5,7 @@ extends GutTest
 const BattleScreenScene := preload("res://ui/battle_screen/battle_screen.tscn")
 const DialogueScreenScene := preload("res://ui/dialogue_screen/dialogue_screen.tscn")
 const NpcScene := preload("res://entities/npcs/npc.tscn")
+const MAX_TURNOS_VITORIA: int = 40
 
 
 func before_each() -> void:
@@ -33,10 +34,14 @@ func after_each() -> void:
 
 func _vencer(tela: BattleScreen, arena_id: String) -> void:
 	tela._abrir_arena(arena_id)
-	var total := ArenaRegistry.get_arena(arena_id).equipe.size()
-	for i in range(total):
+	## I-001: o golpe pode errar (precisão sorteada); repete até a vitória em vez
+	## de assumir um acerto por criatura, senão a recompensa some ao acaso.
+	for i in range(MAX_TURNOS_VITORIA):
+		if tela._batalha.resultado != BattleService.Resultado.EM_ANDAMENTO:
+			break
 		tela._batalha.selvagem.vida_atual = 1
 		tela._ao_atacar(0)
+	assert_eq(tela._batalha.resultado, BattleService.Resultado.VITORIA, "venceu %s" % arena_id)
 
 
 func _dialogo(npc_id: String) -> DialogueScreen:

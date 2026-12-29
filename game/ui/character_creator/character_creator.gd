@@ -1,6 +1,11 @@
 extends CanvasLayer
 ## Tela de criação de personagem (ADR-015): escolha de cor por categoria,
 ## preview ao vivo no próprio Murilo já no mundo. Ver docs/01-GDD.md.
+## D16/W15: botão "Guarda-roupa" abre o PainelGuardaRoupa no próprio painel
+## (peças possuídas; no Criativo, todas) e o boneco veste na hora.
+## UI-DETALHE (08/nov): título com a hierarquia do tema, rótulos dourados,
+## amostras de cor em bloco (contorno escuro e brilho no canto) e "Jogar" em
+## verde. Alturas mantidas: o enquadramento do boneco (QA-027/034) depende delas.
 
 ## Auditoria QA-004: a cor escolhida ganha um contorno claro por fora do
 ## quadrado, que aparece sobre o painel escuro qualquer que seja a cor.
@@ -30,6 +35,13 @@ const ESPACO_APERTADO: int = 4
 const ESPACO_BEM_APERTADO: int = 2
 const MARGEM_BEM_APERTADO: float = 4.0
 const APERTO_MAX: int = 2
+## ADR-056: durante a criação o corpo vira de frente pra câmera de ombro, pra
+## o rosto, o boné e o colete aparecerem; ao jogar volta a olhar pra frente.
+const GIRO_DE_FRENTE: float = PI
+## Folga na altura do boneco: na tela mais baixa (320 × 568) o retângulo
+## projetado sai uns 5 px acima da conta por canto; 10 % de folga sobram em
+## cima e embaixo e o boneco continua inteiro na tela.
+const FOLGA_LENTE: float = 1.1
 
 var _player: Player = null
 var _em_pe: bool = false
@@ -43,6 +55,7 @@ var _aperto: int = 0
 ## Espaços do .tscn: entre as linhas, bordas de cima e de baixo, dos lados.
 var _espacos_normais := Vector3i.ZERO
 var _estilo_bem_apertado: StyleBox
+var _guarda_roupa: PainelGuardaRoupa
 
 @onready var _painel: PanelContainer = $Control/Painel
 @onready var _margem: MarginContainer = $Control/Painel/Margem
@@ -64,6 +77,7 @@ func _ready() -> void:
 	GameState.mudar_estado(GameState.State.CHARACTER_CREATION)
 	_player = get_tree().get_first_node_in_group("player") as Player
 	if _player != null:
+		_virar_boneco(GIRO_DE_FRENTE)
 		_caixas_boneco = _caixas_do_corpo()
 	_espacos_normais = Vector3i(
 		_vbox.get_theme_constant("separation"),
@@ -78,6 +92,8 @@ func _ready() -> void:
 	_popular_linha(_linha_camisa, CharacterAppearance.PALETA_CAMISA, _ao_escolher_camisa)
 	_popular_linha(_linha_calca, CharacterAppearance.PALETA_CALCA, _ao_escolher_calca)
 	_atualizar_destaque()
+	_montar_guarda_roupa()
+	_vestir()
 	_botao_jogar.pressed.connect(_ao_confirmar)
 	get_viewport().size_changed.connect(_ajustar_layout)
 	_linha_pele.resized.connect(_ajustar_cores)
@@ -93,6 +109,12 @@ func _physics_process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	_soltar_camera()
+	_virar_boneco(0.0)
+
+
+func _virar_boneco(giro: float) -> void:
+	if is_instance_valid(_player):
+		(_player.get_node("Corpo") as Node3D).rotation.y = giro
 
 
 ## Linhas que quebram: em celular em pé as cores descem para a linha de baixo.
@@ -102,15 +124,21 @@ func _popular_linha(linha: HFlowContainer, paleta: Array[Color], callback: Calla
 		botao.custom_minimum_size = Vector2(LADO_COR, LADO_COR)
 		botao.toggle_mode = true
 		botao.set_meta("cor", cor)
+		## Bloco de cor com sombra projetada (degrau); só a escolhida tem contorno.
 		var estilo := StyleBoxFlat.new()
 		estilo.bg_color = cor
-		estilo.set_corner_radius_all(6)
+		estilo.shadow_color = Color(0, 0, 0, 0.55)
+		estilo.shadow_offset = Vector2(2, 3)
+		estilo.shadow_size = 1
+		var passando := estilo.duplicate() as StyleBoxFlat
+		passando.border_color = EstiloMurilo.OURO
+		passando.set_border_width_all(2)
 		var marcado := estilo.duplicate() as StyleBoxFlat
 		marcado.border_color = COR_CONTORNO
 		marcado.set_border_width_all(LARGURA_CONTORNO)
 		marcado.set_expand_margin_all(LARGURA_CONTORNO)
 		botao.add_theme_stylebox_override("normal", estilo)
-		botao.add_theme_stylebox_override("hover", estilo)
+		botao.add_theme_stylebox_override("hover", passando)
 		botao.add_theme_stylebox_override("pressed", marcado)
 		botao.add_theme_stylebox_override("hover_pressed", marcado)
 		botao.pressed.connect(callback.bind(cor))
@@ -203,13 +231,20 @@ func _enquadrar_boneco() -> void:
 	var altura_tela := get_viewport().get_visible_rect().size.y
 	var livre := _painel.get_global_rect().position.y / altura_tela
 	var margens := 2.0 * MARGEM_TELA / altura_tela if _aperto == 0 else 0.0
-	if _aperto < APERTO_MAX and pe - topo + margens > livre:
+	## ADR-056: o boné e a aba deixaram o Murilo mais alto; a altura dele leva
+	## FOLGA_LENTE pra conta não fechar no pixel.
+	var altura_boneco := (pe - topo) * FOLGA_LENTE
+	if _aperto < APERTO_MAX and altura_boneco + margens > livre:
 		_apertar_painel(_aperto + 1)  ## o painel encolhe e o resized enquadra de novo
 		return
 	var lente := 2.0 * camera.near * tangente  ## altura da lente normal
+	## Se nem com o painel bem apertado ele cabe, a lente recua só o necessário.
+	var fator: float = maxf(1.0, altura_boneco / livre)
+	topo = 0.5 + (topo - 0.5) / fator
+	pe = 0.5 + (pe - 0.5) / fator
 	camera.projection = Camera3D.PROJECTION_FRUSTUM
-	camera.size = lente
-	camera.frustum_offset = Vector2(0.0, (livre - topo - pe) / 2.0 * lente)
+	camera.size = lente * fator
+	camera.frustum_offset = Vector2(0.0, (livre - topo - pe) / 2.0 * lente * fator)
 	_camera_enquadrada = camera
 
 
@@ -275,6 +310,46 @@ func _atualizar_preview() -> void:
 		_player.aplicar_aparencia(GameState.aparencia_atual)
 
 
+## Botão que mostra/esconde o guarda-roupa, na mesma linha do Jogar (o
+## painel não cresce: QA-027/034 continuam valendo com ele fechado).
+func _montar_guarda_roupa() -> void:
+	var linha := HBoxContainer.new()
+	linha.name = "LinhaBotoes"
+	_vbox.add_child(linha)
+	_vbox.move_child(linha, _botao_jogar.get_index())
+	var botao := Button.new()
+	botao.name = "BotaoGuardaRoupa"
+	botao.text = "Guarda-roupa"
+	botao.toggle_mode = true
+	linha.add_child(botao)
+	_botao_jogar.reparent(linha)
+	_botao_jogar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_guarda_roupa = PainelGuardaRoupa.new()
+	_guarda_roupa.visible = false
+	_vbox.add_child(_guarda_roupa)
+	_vbox.move_child(_guarda_roupa, linha.get_index())
+	_guarda_roupa.mudou.connect(_atualizar_preview)
+	botao.toggled.connect(func(ligado: bool) -> void: _guarda_roupa.visible = ligado)
+
+
 func _ao_confirmar() -> void:
+	_virar_boneco(0.0)
 	GameState.mudar_estado(GameState.State.PLAYING)
 	queue_free()
+
+
+## Hierarquia do tema: título maior e creme, rótulos das linhas dourados,
+## "Jogar" em verde. Só cor/fonte: as alturas do painel quase não mudam.
+func _vestir() -> void:
+	var titulo := _vbox.get_node("Titulo") as Label
+	titulo.theme_type_variation = &"Titulo"
+	titulo.add_theme_font_size_override("font_size", 22)
+	for nome: String in [
+		"LinhaPele/RotuloPele",
+		"LinhaCabelo/RotuloCabelo",
+		"LinhaCamisa/RotuloCamisa",
+		"LinhaCalca/RotuloCalca"
+	]:
+		var rotulo := _vbox.get_node(nome) as Label
+		rotulo.add_theme_color_override("font_color", EstiloMurilo.OURO)
+	_botao_jogar.theme_type_variation = &"BotaoPrimario"

@@ -1,0 +1,66 @@
+{
+ "nome": "brute_bonnet",
+ "especie": "brute_bonnet",
+ "numero": 986,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:20:53.400Z",
+ "glb": "res://assets/models/pokemon/g9/0986_brute_bonnet/brute_bonnet.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 1.061,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 1.538,
+ "caixa_unidades": {
+  "min": [
+   -11.6,
+   0,
+   -10.6
+  ],
+  "max": [
+   11.6,
+   25.229,
+   11
+  ]
+ },
+ "cubos": 197,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 353716,
+ "tempo_s": 120.9,
+ "blockbench": {
+  "log": [
+   "cubos=197 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 353716,
+  "erros": []
+ }
+}

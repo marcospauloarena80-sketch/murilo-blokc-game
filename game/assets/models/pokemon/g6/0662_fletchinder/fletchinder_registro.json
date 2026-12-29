@@ -1,0 +1,133 @@
+{
+ "nome": "fletchinder",
+ "especie": "fletchinder",
+ "numero": 662,
+ "data": "2026-11-08T03:49:26.479Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0662_fletchinder/fletchinder.geo.json",
+  "textura": "textures/pokemon/0662_fletchinder/fletchinder.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0662_fletchinder/fletchinder.animation.json"
+  ],
+  "grupo_animacao": "fletchinder",
+  "cobblemon_id": "cobblemon:fletchinder"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.15,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 370824,
+ "ossos": 116,
+ "vertices": 2376,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 63,
+   "trilhas_que_variam": 37,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 58,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 63,
+   "trilhas_que_variam": 22,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 62,
+   "trilhas_que_variam": 23,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada sleep=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=99 grupos=116 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.002,
+  "max_y": 1.312,
+  "largura": 0.773,
+  "profundidade": 2.194
+ }
+}

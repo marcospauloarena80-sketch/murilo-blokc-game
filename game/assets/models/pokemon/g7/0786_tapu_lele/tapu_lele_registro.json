@@ -1,0 +1,66 @@
+{
+ "nome": "tapu_lele",
+ "especie": "tapu_lele",
+ "numero": 786,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T12:13:15.508Z",
+ "glb": "res://assets/models/pokemon/g7/0786_tapu_lele/tapu_lele.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.6211,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 0.75,
+ "caixa_unidades": {
+  "min": [
+   -9.655,
+   0,
+   -6.4
+  ],
+  "max": [
+   9.655,
+   43.1,
+   9.5
+  ]
+ },
+ "cubos": 260,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 472284,
+ "tempo_s": 52.7,
+ "blockbench": {
+  "log": [
+   "cubos=260 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 472284,
+  "erros": []
+ }
+}

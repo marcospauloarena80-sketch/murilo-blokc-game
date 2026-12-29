@@ -1,0 +1,112 @@
+{
+ "nome": "quilladin",
+ "especie": "quilladin",
+ "numero": 651,
+ "data": "2026-11-08T03:49:22.081Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0651_quilladin/quilladin.geo.json",
+  "textura": "textures/pokemon/0651_quilladin/quilladin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0651_quilladin/quilladin.animation.json"
+  ],
+  "grupo_animacao": "quilladin",
+  "cobblemon_id": "cobblemon:quilladin"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 4.92,
+ "tamanho_glb": 186416,
+ "ossos": 85,
+ "vertices": 1608,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 1.417,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 11,
+   "canais_molang": 12,
+   "canais_molang_animados": 11,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=4",
+   "duracao estimada ground_walk=0.8",
+   "duracao estimada sleep=4",
+   "cubos=67 grupos=85 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.034,
+  "max_y": 1.839,
+  "largura": 2.076,
+  "profundidade": 1.751
+ }
+}

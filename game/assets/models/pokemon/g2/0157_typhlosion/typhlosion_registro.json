@@ -1,0 +1,111 @@
+{
+ "nome": "typhlosion",
+ "especie": "typhlosion",
+ "numero": 157,
+ "data": "2026-11-08T03:44:42.295Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0157_typhlosion/typhlosion.geo.json",
+  "textura": "textures/pokemon/0157_typhlosion/typhlosion.png",
+  "emissiva": "textures/pokemon/0157_typhlosion/typhlosion_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0157_typhlosion/typhlosion.animation.json"
+  ],
+  "grupo_animacao": "typhlosion",
+  "cobblemon_id": "cobblemon:typhlosion"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.35,
+  "height": 2.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.78,
+ "tamanho_glb": 276132,
+ "ossos": 62,
+ "vertices": 1152,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 32,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 25,
+   "trilhas_que_variam": 25,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=2",
+   "cubos=48 grupos=62 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.984,
+  "largura": 1.561,
+  "profundidade": 2.462
+ }
+}

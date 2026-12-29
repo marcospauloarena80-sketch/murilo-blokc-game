@@ -1,0 +1,131 @@
+{
+ "nome": "rampardos",
+ "especie": "rampardos",
+ "numero": 409,
+ "data": "2026-11-08T03:47:03.825Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0409_rampardos/rampardos.geo.json",
+  "textura": "textures/pokemon/0409_rampardos/rampardos.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0409_rampardos/rampardos.animation.json"
+  ],
+  "grupo_animacao": "rampardos",
+  "cobblemon_id": "cobblemon:rampardos"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.9,
+ "hitbox": {
+  "height": 2.5,
+  "fixed": false,
+  "width": 1.6
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.09,
+ "tamanho_glb": 465924,
+ "ossos": 65,
+ "vertices": 2160,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 30,
+   "canais_molang": 41,
+   "canais_molang_animados": 30,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2.583,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 34,
+   "canais_molang": 23,
+   "canais_molang_animados": 20,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 27,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 40,
+   "trilhas_que_variam": 28,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.417,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 14,
+   "trilhas_que_variam": 14,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "cubos=90 grupos=65 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 2.63,
+  "largura": 1.829,
+  "profundidade": 3.555
+ }
+}

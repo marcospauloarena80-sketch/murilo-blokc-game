@@ -1,0 +1,71 @@
+{
+ "nome": "necrozma_dawn_wings",
+ "especie": "necrozma_dawn_wings",
+ "numero": 800,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-28T18:20:40.706Z",
+ "glb": "res://assets/models/pokemon/g7/0800_necrozma_dawn_wings/necrozma_dawn_wings.glb",
+ "altura_oficial_m": 4.2,
+ "base_scale": 1.6458,
+ "altura_m": 5.04,
+ "chao_y": -0.004,
+ "largura_m": 6.244,
+ "caixa_unidades": {
+  "min": [
+   -30.349,
+   -0.063,
+   -12.689
+  ],
+  "max": [
+   30.349,
+   48.935,
+   9.708
+  ]
+ },
+ "cubos": 252,
+ "grupos": 6,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 507256,
+ "tempo_s": 17.5,
+ "blockbench": {
+  "log": [
+   "cubos=252 grupos=6 texturas=1 animacoes=6"
+  ],
+  "bytes": 507256,
+  "erros": []
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "nome": "pheromosa",
+ "especie": "pheromosa",
+ "numero": 795,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T12:04:30.509Z",
+ "glb": "res://assets/models/pokemon/g7/0795_pheromosa/pheromosa.glb",
+ "altura_oficial_m": 1.8,
+ "base_scale": 0.9578,
+ "altura_m": 2.231,
+ "chao_y": -0.006,
+ "largura_m": 1.714,
+ "caixa_unidades": {
+  "min": [
+   -14.32,
+   -0.103,
+   -2.496
+  ],
+  "max": [
+   14.32,
+   37.166,
+   5.498
+  ]
+ },
+ "cubos": 213,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 339156,
+ "tempo_s": 38,
+ "blockbench": {
+  "log": [
+   "cubos=213 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 339156,
+  "erros": []
+ }
+}

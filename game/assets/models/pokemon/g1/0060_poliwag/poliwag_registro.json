@@ -1,0 +1,119 @@
+{
+ "nome": "poliwag",
+ "especie": "poliwag",
+ "numero": 60,
+ "data": "2026-11-08T03:53:25.399Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0060_poliwag/poliwag.geo.json",
+  "textura": "textures/pokemon/0060_poliwag/poliwag.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0060_poliwag/poliwag.animation.json"
+  ],
+  "grupo_animacao": "poliwag",
+  "cobblemon_id": "cobblemon:poliwag"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.84,
+ "tamanho_glb": 66908,
+ "ossos": 42,
+ "vertices": 552,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 6,
+   "canais_molang": 9,
+   "canais_molang_animados": 6,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle_placeholder",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_swim_placeholder",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep_placeholder",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=1 (pose)",
+   "duracao estimada ground_walk_placeholder=1 (pose)",
+   "duracao estimada water_swim_placeholder=1 (pose)",
+   "duracao estimada sleep_placeholder=1 (pose)",
+   "cubos=23 grupos=42 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "dormir": "sleep_placeholder",
+  "idle": "ground_idle_placeholder",
+  "walk": "ground_walk_placeholder",
+  "boiar": "water_idle_placeholder",
+  "nado": "water_swim_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 0.89,
+  "largura": 0.625,
+  "profundidade": 1.305
+ }
+}

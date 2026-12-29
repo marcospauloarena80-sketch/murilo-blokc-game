@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "raiz_energetica"
+nome = "Raiz Energética"
+stack_maximo = 16
+cor = Color(0.847, 0.690, 0.439, 1)
+bloco_id = 0
+descricao = "Raiz amarga que recupera 120 de vida (amizade -10)."
+raridade = "incomum"
+eh_remedio = true
+cura_pontos = 120
+amizade_delta = -10
+categoria_fixa = "Remédios"
+nivel_liberacao = 5
+valor_venda = 75
+origem_cobblemon = "cobblemon:energy_root"
+efeito_implementado = true

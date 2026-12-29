@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mega_pocao_evolucao"
+nome = "Mega Poção de Evolução"
+stack_maximo = 16
+cor = Color(0.95, 0.7, 0.15, 1)
+bloco_id = 0
+descricao = "Completa de uma vez as 10 batalhas selvagens do contador de evolução. Prêmio dos líderes de ginásio. A espécie ainda precisa do seu requisito natural (nível, pedra ou troca)."
+raridade = "lendario"
+eh_evolutivo = true
+eh_pocao_evolucao = true
+batalhas_concedidas = 10

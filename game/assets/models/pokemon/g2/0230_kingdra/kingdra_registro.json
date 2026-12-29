@@ -1,0 +1,89 @@
+{
+ "nome": "kingdra",
+ "especie": "kingdra",
+ "numero": 230,
+ "data": "2026-11-08T03:45:26.291Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0230_kingdra/kingdra.geo.json",
+  "textura": "textures/pokemon/0230_kingdra/kingdra.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0230_kingdra/kingdra.animation.json"
+  ],
+  "grupo_animacao": "kingdra",
+  "cobblemon_id": "cobblemon:kingdra"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.9,
+  "height": 3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.07,
+ "tamanho_glb": 133880,
+ "ossos": 74,
+ "vertices": 1392,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada water_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=58 grupos=74 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.116,
+  "max_y": 2.736,
+  "largura": 1.711,
+  "profundidade": 2.961
+ }
+}

@@ -1,0 +1,164 @@
+{
+	"_leia": "Tema do Ginásio Venenoso (F-024). A chave 'tema' vai para monumentais/ginasio_poison.json (python3 tools/campanha/gerar_ginasios_monumentais.py poison); as outras são referência. Cenografia (caveira, tanques, chaminés, percurso M1 sobre tanques tóxicos): core/campanha/temas/tema_poison.gd ('cenografia': 'auto').",
+	"tipo": "poison",
+	"nome": "Venenoso",
+	"referencia": "Guia Visual do Ginásio Venenoso.png",
+	"sem_referencia": false,
+	"conceito": "Laboratório industrial preto/roxo, tanques verdes, caveiras, chaminés; percurso de passarelas sobre tanques de líquido tóxico (M1: pisou no líquido, volta à largada)",
+	"mecanica": "M1",
+	"paleta_prancha": [
+		[
+			"#593947",
+			0.083
+		],
+		[
+			"#323420",
+			0.077
+		],
+		[
+			"#5d605e",
+			0.076
+		],
+		[
+			"#3e1b37",
+			0.069
+		],
+		[
+			"#a96497",
+			0.069
+		],
+		[
+			"#261f2b",
+			0.065
+		],
+		[
+			"#b28b94",
+			0.062
+		],
+		[
+			"#c3d88d",
+			0.061
+		]
+	],
+	"blocos_sugeridos": [
+		71,
+		33,
+		82,
+		3,
+		36,
+		83
+	],
+	"tema": {
+		"tipo": "poison",
+		"materiais": {
+			"1": 74,
+			"16": 104,
+			"23": 82,
+			"24": 106,
+			"31": 33,
+			"32": 82,
+			"34": 75,
+			"35": 82,
+			"37": 81,
+			"38": 82,
+			"42": 88,
+			"43": 104,
+			"44": 113,
+			"45": 89,
+			"46": 81,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 90,
+			"67": 82,
+			"68": 82,
+			"72": 104,
+			"107": 88
+		},
+		"emblema": {
+			"vermelho": 75,
+			"branco": 80,
+			"preto": 36,
+			"aro": 102,
+			"estandarte": [
+				"RRR",
+				"BBB",
+				"BPB",
+				"BBB",
+				"RBR",
+				"RPR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRBBBRR",
+				"RBBBBBR",
+				"RBBBBBR",
+				"RBPBPBR",
+				"RBPBPBR",
+				"RBBPBBR",
+				"RRBBBRR",
+				"RRBPBRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "chamine",
+			"torre_monumental": "agulha"
+		},
+		"muro": 33,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1 do Venenoso (F-024): o percurso perde móveis e piscinas e ganha o piso de retorno (líquido tóxico 104/75 devolve à largada), em duas etapas; 'novos' insere a 2ª etapa antes do percurso.",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					104,
+					75
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Líquido tóxico! Você voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							104,
+							75
+						],
+						"largada": [
+							37,
+							102
+						],
+						"altura": 0,
+						"aviso": "Líquido tóxico! Você voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	}
+}

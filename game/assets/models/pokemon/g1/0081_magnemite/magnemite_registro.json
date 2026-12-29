@@ -1,0 +1,99 @@
+{
+ "nome": "magnemite",
+ "especie": "magnemite",
+ "numero": 81,
+ "data": "2026-11-08T03:43:55.966Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0081_magnemite/magnemite.geo.json",
+  "textura": "textures/pokemon/0081_magnemite/magnemite.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0081_magnemite/magnemite.animation.json"
+  ],
+  "grupo_animacao": "magnemite",
+  "cobblemon_id": "cobblemon:magnemite"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.9,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.1,
+ "tamanho_glb": 187284,
+ "ossos": 27,
+ "vertices": 504,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 37.75,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 7,
+   "canais_molang": 8,
+   "canais_molang_animados": 7,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 7,
+   "canais_molang": 8,
+   "canais_molang_animados": 7,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 6,
+   "canais_molang": 8,
+   "canais_molang_animados": 6,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada air_fly=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=21 grupos=27 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.11,
+  "max_y": 0.85,
+  "largura": 1.394,
+  "profundidade": 0.678
+ }
+}

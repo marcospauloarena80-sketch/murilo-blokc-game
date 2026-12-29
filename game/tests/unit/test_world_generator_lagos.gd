@@ -45,6 +45,8 @@ func test_bioma_com_agua_enche_o_vale_com_agua_e_fundo_de_areia_sem_arvore() -> 
 						continue
 					if PlantaGinasio.terreno_de_algum(coord.x * 16 + lx, coord.y * 16 + lz):
 						continue  ## prédio de ginásio (ADR-043) e rampa (ADR-053): chão mexido
+					if Zonas.terreno_da_divisa(coord.x * 16 + lx, coord.y * 16 + lz):
+						continue  ## muro e caminho da divisa (ADR-060)
 					var tem_tronco := false
 					for y in range(64):
 						if chunk.get_block(lx, y, lz) in TRONCOS:

@@ -1,0 +1,164 @@
+{
+ "nome": "corsola",
+ "especie": "corsola",
+ "numero": 222,
+ "data": "2026-11-08T03:45:21.796Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0222_corsola/corsola.geo.json",
+  "textura": "textures/pokemon/0222_corsola/corsola.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0222_corsola/corsola.animation.json"
+  ],
+  "grupo_animacao": "corsola",
+  "cobblemon_id": "cobblemon:corsola"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.65,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 125212,
+ "ossos": 58,
+ "vertices": 1128,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 10,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2.708,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=4",
+   "cubos=47 grupos=58 texturas=1 animacoes=10"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.023,
+  "max_y": 1.142,
+  "largura": 1.16,
+  "profundidade": 1.118
+ }
+}

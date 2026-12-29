@@ -1,0 +1,66 @@
+{
+ "nome": "enamorus",
+ "especie": "enamorus",
+ "numero": 905,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T11:51:03.877Z",
+ "glb": "res://assets/models/pokemon/g8/0905_enamorus/enamorus.glb",
+ "altura_oficial_m": 1.6,
+ "base_scale": 0.9655,
+ "altura_m": 2.052,
+ "chao_y": -0.003,
+ "largura_m": 1.313,
+ "caixa_unidades": {
+  "min": [
+   -11,
+   -0.05,
+   -9.762
+  ],
+  "max": [
+   10.761,
+   33.956,
+   9.961
+  ]
+ },
+ "cubos": 362,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 609556,
+ "tempo_s": 20.2,
+ "blockbench": {
+  "log": [
+   "cubos=362 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 609556,
+  "erros": []
+ }
+}

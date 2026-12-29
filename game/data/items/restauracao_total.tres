@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "restauracao_total"
+nome = "Restauração Total"
+stack_maximo = 16
+cor = Color(0.949, 0.816, 0.180, 1)
+bloco_id = 0
+descricao = "Recupera toda a vida e cura qualquer status de um Pokémon."
+raridade = "raro"
+eh_remedio = true
+cura_fracao = 1.0
+cura_status = "todos"
+categoria_fixa = "Cura"
+nivel_liberacao = 10
+valor_venda = 300
+origem_cobblemon = "cobblemon:full_restore"
+efeito_implementado = true

@@ -1,0 +1,98 @@
+{
+ "nome": "cradily",
+ "especie": "cradily",
+ "numero": 346,
+ "data": "2026-11-08T03:46:24.618Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0346_cradily/cradily.geo.json",
+  "textura": "textures/pokemon/0346_cradily/cradily.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0346_cradily/cradily.animation.json"
+  ],
+  "grupo_animacao": "cradily",
+  "cobblemon_id": "cobblemon:cradily"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.9,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.47,
+ "tamanho_glb": 648144,
+ "ossos": 59,
+ "vertices": 1368,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 43,
+   "canais_molang": 43,
+   "canais_molang_animados": 43,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 53,
+   "canais_molang": 53,
+   "canais_molang_animados": 53,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 15.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 83,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.375,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 52,
+   "trilhas_que_variam": 52,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "cubos=57 grupos=59 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.013,
+  "max_y": 2.688,
+  "largura": 2.129,
+  "profundidade": 1.735
+ }
+}

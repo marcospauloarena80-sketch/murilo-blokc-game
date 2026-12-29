@@ -1,0 +1,98 @@
+{
+ "nome": "beedrill",
+ "especie": "beedrill",
+ "numero": 15,
+ "data": "2026-11-08T03:43:10.023Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0015_beedrill/beedrill.geo.json",
+  "textura": "textures/pokemon/0015_beedrill/beedrill.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0015_beedrill/beedrill.animation.json"
+  ],
+  "grupo_animacao": "beedrill",
+  "cobblemon_id": "cobblemon:beedrill"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.93,
+ "tamanho_glb": 133736,
+ "ossos": 45,
+ "vertices": 816,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=4",
+   "cubos=34 grupos=45 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.039,
+  "max_y": 1.739,
+  "largura": 1.358,
+  "profundidade": 1.684
+ }
+}

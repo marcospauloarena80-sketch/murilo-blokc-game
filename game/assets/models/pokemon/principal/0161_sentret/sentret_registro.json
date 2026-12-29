@@ -1,0 +1,88 @@
+{
+ "nome": "sentret",
+ "especie": "sentret",
+ "numero": 161,
+ "data": "2026-11-08T03:44:45.610Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0161_sentret/sentret.geo.json",
+  "textura": "textures/pokemon/0161_sentret/sentret.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0161_sentret/sentret.animation.json"
+  ],
+  "grupo_animacao": "sentret",
+  "cobblemon_id": "cobblemon:sentret"
+ },
+ "geracao": 2,
+ "pacote": "principal",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 66948,
+ "ossos": 43,
+ "vertices": 552,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=23 grupos=43 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.341,
+  "largura": 1.218,
+  "profundidade": 1.631
+ }
+}

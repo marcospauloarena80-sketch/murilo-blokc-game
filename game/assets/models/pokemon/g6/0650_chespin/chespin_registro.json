@@ -1,0 +1,112 @@
+{
+ "nome": "chespin",
+ "especie": "chespin",
+ "numero": 650,
+ "data": "2026-11-08T03:49:17.157Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0650_chespin/chespin.geo.json",
+  "textura": "textures/pokemon/0650_chespin/chespin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0650_chespin/chespin.animation.json"
+  ],
+  "grupo_animacao": "chespin",
+  "cobblemon_id": "cobblemon:chespin"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 0.8,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.14,
+ "tamanho_glb": 177144,
+ "ossos": 89,
+ "vertices": 1512,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 17,
+   "canais_molang": 19,
+   "canais_molang_animados": 17,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=0.8",
+   "duracao estimada sleep=4",
+   "cubos=63 grupos=89 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.577,
+  "largura": 1.313,
+  "profundidade": 1
+ }
+}

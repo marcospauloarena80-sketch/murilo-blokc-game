@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 74
+nome = "Grama Escura"
+dureza = 0.6
+drop_id = "terra"
+cor = Color(0.18, 0.33, 0.21, 1)
+solido = true
+textura_lado = "grama_escura_lado"
+textura_topo = "grama_escura_topo"
+textura_base = "terra"

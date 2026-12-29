@@ -1,0 +1,78 @@
+{
+ "nome": "bramblin",
+ "especie": "bramblin",
+ "numero": 946,
+ "data": "2026-11-08T03:54:31.381Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0946_bramblin/bramblin.geo.json",
+  "textura": "textures/pokemon/0946_bramblin/bramblin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0946_bramblin/bramblin.animation.json"
+  ],
+  "grupo_animacao": "bramblin",
+  "cobblemon_id": "cobblemon:bramblin"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1,
+ "hitbox": null,
+ "filtro_animacoes": true,
+ "tempo_s": 1.41,
+ "tamanho_glb": 193660,
+ "ossos": 68,
+ "vertices": 1056,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep_pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep_pose=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=44 grupos=68 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "boiar": "ground_idle",
+  "dormir": "sleep_pose"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.256,
+  "largura": 1.539,
+  "profundidade": 1.264
+ }
+}

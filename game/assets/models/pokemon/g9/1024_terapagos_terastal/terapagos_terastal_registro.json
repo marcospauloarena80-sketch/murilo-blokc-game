@@ -1,0 +1,66 @@
+{
+ "nome": "terapagos_terastal",
+ "especie": "terapagos_terastal",
+ "numero": 1024,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-28T18:12:58.319Z",
+ "glb": "res://assets/models/pokemon/g9/1024_terapagos_terastal/terapagos_terastal.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.5525,
+ "altura_m": 0.625,
+ "chao_y": 0,
+ "largura_m": 0.931,
+ "caixa_unidades": {
+  "min": [
+   -13.435,
+   0,
+   -14.253
+  ],
+  "max": [
+   13.526,
+   18.1,
+   23.08
+  ]
+ },
+ "cubos": 396,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 851316,
+ "tempo_s": 10.4,
+ "blockbench": {
+  "log": [
+   "cubos=396 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 851316,
+  "erros": []
+ }
+}

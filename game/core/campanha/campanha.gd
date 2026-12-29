@@ -36,6 +36,7 @@ const BONUS_XP_TROFEU: Dictionary = {
 	"Cristal do Mestre": 1.2,
 }
 const FRACAO_REVANCHE: float = 0.1
+const POSICAO_ITENS_DOBRADOS: int = 12
 const PREFIXO_GINASIO: String = "ginasio_"
 const PREFIXO_INTERMEDIARIO: String = "intermediario_"
 const PERFIL_IA: Dictionary = {
@@ -52,6 +53,10 @@ var recompensas_recebidas: Array[String] = []
 var trofeus: Array[String] = []
 ## Quantidade comprada de cada produto com limite na loja (ADR-043).
 var compras: Dictionary = {}
+## Lendários conquistados neste save (Lendarios): espécie -> ficha de usos.
+var lendarios: Dictionary = {}
+## Doces por linha evolutiva e registro (Doces): {"saldo": {linha: n}, "registro": []}.
+var doces: Dictionary = {}
 
 
 func iniciar(nova_dificuldade: String, nova_semente: int) -> void:
@@ -63,6 +68,7 @@ func iniciar(nova_dificuldade: String, nova_semente: int) -> void:
 	recompensas_recebidas.clear()
 	trofeus.clear()
 	compras.clear()
+	lendarios.clear()
 
 
 func ativa() -> bool:
@@ -75,16 +81,21 @@ func ativa() -> bool:
 static func gerar_sequencia(nova_semente: int) -> Array[String]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = nova_semente
+	## Jornada linear (ADR-060): o 2º ginásio é o Pedra, o outro prédio
+	## construído, atrás do Muro das Colinas (Zonas); o resto é sorteado.
+	var segundo := String(Zonas.dados().get("segundo_ginasio", ""))
 	var outros: Array[String] = []
 	for tipo: String in CatalogoGinasios.tipos():
-		if tipo != CatalogoGinasios.PRIMEIRO:
+		if tipo != CatalogoGinasios.PRIMEIRO and tipo != segundo:
 			outros.append(tipo)
 	outros.sort_custom(
 		func(a: String, b: String) -> bool:
 			return CatalogoGinasios.forca(a) < CatalogoGinasios.forca(b)
 	)
 	var resultado: Array[String] = [CatalogoGinasios.PRIMEIRO]
-	var faixas: Array = [outros.slice(0, 6), outros.slice(6, 12), outros.slice(12)]
+	if CatalogoGinasios.tipos().has(segundo):
+		resultado.append(segundo)
+	var faixas: Array = [outros.slice(0, 5), outros.slice(5, 11), outros.slice(11)]
 	for faixa: Array in faixas:
 		var embaralhada: Array[String] = []
 		embaralhada.assign(faixa)
@@ -157,7 +168,7 @@ func motivo_bloqueio(tipo: String) -> String:
 	var pos := posicao(tipo)
 	if pos < 0:
 		return "Ginásio fora da campanha."
-	if pos > 0 and not ginasios_vencidos.has(sequencia[pos - 1]):
+	if _anterior_pendente(tipo, pos):
 		return "Vença antes o ginásio %s." % TabelaTipos.nome(sequencia[pos - 1])
 	var nomes: Array[String] = []
 	for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
@@ -171,6 +182,14 @@ func motivo_bloqueio(tipo: String) -> String:
 			% [", ".join(nomes.slice(0, -1)), nomes[-1]]
 		)
 	return ""
+
+
+## O ginásio anterior da ordem ainda não foi vencido. O kit do mundo de teste
+## (MundoTeste.libera_ordem, só em depuração) libera o tipo testado.
+func _anterior_pendente(tipo: String, pos: int) -> bool:
+	if pos <= 0 or ginasios_vencidos.has(sequencia[pos - 1]):
+		return false
+	return not MundoTeste.libera_ordem(tipo)
 
 
 func disponivel(tipo: String) -> bool:
@@ -190,7 +209,7 @@ func motivo_intermediario(id: String) -> String:
 	var pos := posicao(tipo)
 	if pos < 0:
 		return "Ginásio fora da campanha."
-	if pos > 0 and not ginasios_vencidos.has(sequencia[pos - 1]):
+	if _anterior_pendente(tipo, pos):
 		return "Vença antes o ginásio %s." % TabelaTipos.nome(sequencia[pos - 1])
 	var ids: Array[String] = []
 	for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
@@ -296,6 +315,10 @@ func _premio_completo(arena_id: String) -> Dictionary:
 		premio["moedas"] = roundi(base * (1.0 + 0.25 * pos))
 		if tipo == CatalogoGinasios.PRIMEIRO:
 			premio["trofeu"] = String(TROFEU_ANDRE.get(dificuldade, ""))
+		## Mega Poção de Evolução do líder (D8): dobra da posição 12 em diante.
+		var quantidade := 2 if pos >= POSICAO_ITENS_DOBRADOS else 1
+		for item_id: String in CatalogoGinasios.itens_do_lider(tipo):
+			premio["itens"][item_id] = int(premio["itens"].get(item_id, 0)) + quantidade
 	elif arena_id.begins_with(PREFIXO_INTERMEDIARIO):
 		var treinador := CatalogoGinasios.intermediario(arena_id.trim_prefix(PREFIXO_INTERMEDIARIO))
 		premio["moedas"] = int(treinador.get("moedas", 0))
@@ -320,7 +343,25 @@ func serializar() -> Dictionary:
 		"recompensas_recebidas": recompensas_recebidas.duplicate(),
 		"trofeus": trofeus.duplicate(),
 		"compras": compras.duplicate(),
+		"lendarios": lendarios.duplicate(true),
+		"doces": doces.duplicate(true),
 	}
+
+
+## Save de antes das 18 zonas físicas (ADR-061): a campanha tinha semente
+## própria, e a ordem das zonas no mapa sai da semente do mundo. Se os ginásios
+## já vencidos são exatamente os primeiros da ordem do mundo, troca para ela
+## (nada vencido se perde); senão mantém a sequência salva. Devolve se trocou.
+func alinhar_ao_mundo(semente_mundo: int) -> bool:
+	if semente == semente_mundo or sequencia.is_empty():
+		return false
+	var nova := gerar_sequencia(semente_mundo)
+	for tipo: String in ginasios_vencidos:
+		if nova.find(tipo) < 0 or nova.find(tipo) >= ginasios_vencidos.size():
+			return false
+	semente = semente_mundo
+	sequencia = nova
+	return true
 
 
 ## A sequência salva é sempre a usada (D11): só é gerada de novo se o save
@@ -341,6 +382,9 @@ static func carregar_serializado(dados: Dictionary) -> Campanha:
 	if compras_salvas is Dictionary:
 		for item_id: Variant in compras_salvas:
 			campanha.compras[String(item_id)] = maxi(0, int(compras_salvas[item_id]))
+	## Save antigo sem a chave: nenhum lendário conquistado.
+	campanha.lendarios = Lendarios.carregar_registro(dados.get("lendarios", {}))
+	campanha.doces = Doces.carregar(dados.get("doces", {}))  ## save antigo: sem doces
 	return campanha
 
 

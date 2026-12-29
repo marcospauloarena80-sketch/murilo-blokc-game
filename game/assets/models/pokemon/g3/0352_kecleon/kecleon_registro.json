@@ -1,0 +1,101 @@
+{
+ "nome": "kecleon",
+ "especie": "kecleon",
+ "numero": 352,
+ "data": "2026-11-08T03:46:26.336Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0352_kecleon/kecleon.geo.json",
+  "textura": "textures/pokemon/0352_kecleon/kecleon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0352_kecleon/kecleon.animation.json"
+  ],
+  "grupo_animacao": "kecleon",
+  "cobblemon_id": "cobblemon:kecleon"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.75,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.69,
+ "tamanho_glb": 280084,
+ "ossos": 63,
+ "vertices": 2040,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 30,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=85 grupos=63 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.041,
+  "max_y": 1.671,
+  "largura": 0.905,
+  "profundidade": 1.5
+ }
+}

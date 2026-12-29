@@ -1,0 +1,94 @@
+{
+ "nome": "spheal",
+ "especie": "spheal",
+ "numero": 363,
+ "data": "2026-11-08T03:53:54.440Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0363_spheal/spheal.geo.json",
+  "textura": "textures/pokemon/0363_spheal/spheal.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0363_spheal/spheal.animation.json"
+  ],
+  "grupo_animacao": "spheal",
+  "cobblemon_id": "cobblemon:spheal"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.9,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.71,
+ "tamanho_glb": 83156,
+ "ossos": 59,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 1,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 3,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=43 grupos=59 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "nado": "ground_idle",
+  "boiar": "ground_idle",
+  "walk": "ground_walk_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": -0.012,
+  "max_y": 1.03,
+  "largura": 1.201,
+  "profundidade": 1.397
+ }
+}

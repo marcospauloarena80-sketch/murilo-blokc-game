@@ -1,0 +1,88 @@
+{
+ "nome": "aggron",
+ "especie": "aggron",
+ "numero": 306,
+ "data": "2026-11-08T03:46:05.077Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0306_aggron/aggron.geo.json",
+  "textura": "textures/pokemon/0306_aggron/aggron.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0306_aggron/aggron.animation.json"
+  ],
+  "grupo_animacao": "aggron",
+  "cobblemon_id": "cobblemon:aggron"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.4,
+  "height": 3.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 152372,
+ "ossos": 49,
+ "vertices": 1872,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=78 grupos=49 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.21,
+  "max_y": 3.15,
+  "largura": 3.436,
+  "profundidade": 4.461
+ }
+}

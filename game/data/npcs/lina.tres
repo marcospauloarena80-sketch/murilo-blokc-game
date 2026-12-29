@@ -15,3 +15,4 @@ cor_calca = Color(0.204, 0.286, 0.369, 1)
 linhas_dialogo = PackedStringArray("Bem-vindo ao Vale Dourado!", "Eu cuido dos Pokémon que você não leva com você — deixa comigo no Laboratório.", "Se precisar de ajuda pra começar, tenho uma tarefa pra você.")
 oferece_quest_id = "quest_01_boas_vindas"
 abre_laboratorio = true
+modelo = "res://entities/characters/corpo_lina.tscn"

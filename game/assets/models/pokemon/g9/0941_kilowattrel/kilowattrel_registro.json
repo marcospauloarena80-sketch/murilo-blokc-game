@@ -1,0 +1,177 @@
+{
+ "nome": "kilowattrel",
+ "especie": "kilowattrel",
+ "numero": 941,
+ "data": "2026-11-08T03:51:35.142Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0941_kilowattrel/kilowattrel.geo.json",
+  "textura": "textures/pokemon/0941_kilowattrel/kilowattrel.png",
+  "emissiva": "textures/pokemon/0941_kilowattrel/kilowattrel_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0941_kilowattrel/kilowattrel.animation.json"
+  ],
+  "grupo_animacao": "kilowattrel",
+  "cobblemon_id": "cobblemon:kilowattrel"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1.1,
+ "hitbox": {
+  "height": 1.72,
+  "fixed": false,
+  "width": 1
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.26,
+ "tamanho_glb": 620864,
+ "ossos": 71,
+ "vertices": 1872,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 11,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 79,
+   "trilhas_que_variam": 55,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 83,
+   "trilhas_que_variam": 60,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 32,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 32,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 35,
+   "canais_molang": 35,
+   "canais_molang_animados": 35,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.833,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 62,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=1",
+   "duracao estimada sleep=4",
+   "duracao estimada pose=1 (pose)",
+   "cubos=78 grupos=71 texturas=1 animacoes=11"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.033,
+  "max_y": 1.739,
+  "largura": 1.057,
+  "profundidade": 3.027
+ }
+}

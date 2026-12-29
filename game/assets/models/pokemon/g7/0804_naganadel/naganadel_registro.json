@@ -1,0 +1,77 @@
+{
+ "nome": "naganadel",
+ "especie": "naganadel",
+ "numero": 804,
+ "data": "2026-11-08T03:50:30.350Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0804_naganadel/naganadel.geo.json",
+  "textura": "textures/pokemon/0804_naganadel/naganadel.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0804_naganadel/naganadel.animation.json"
+  ],
+  "grupo_animacao": "naganadel",
+  "cobblemon_id": "cobblemon:naganadel"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.2,
+  "height": 4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.8,
+ "tamanho_glb": 149244,
+ "ossos": 47,
+ "vertices": 2016,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_walk=1 (pose)",
+   "cubos=84 grupos=47 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.02,
+  "max_y": 4.32,
+  "largura": 4.348,
+  "profundidade": 2.394
+ }
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "remedio_refinado"
+nome = "Remédio Refinado"
+stack_maximo = 16
+cor = Color(0.416, 0.690, 0.627, 1)
+bloco_id = 0
+descricao = "Trouxinha de ervas escolhidas: recupera 60 de vida."
+raridade = "comum"
+eh_remedio = true
+cura_pontos = 60
+categoria_fixa = "Cura"
+nivel_liberacao = 3
+valor_venda = 60
+origem_cobblemon = "cobblemon:fine_remedy"
+efeito_implementado = true

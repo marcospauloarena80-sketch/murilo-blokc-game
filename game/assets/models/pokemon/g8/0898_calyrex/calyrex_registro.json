@@ -1,0 +1,66 @@
+{
+ "nome": "calyrex",
+ "especie": "calyrex",
+ "numero": 898,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T11:41:16.164Z",
+ "glb": "res://assets/models/pokemon/g8/0898_calyrex/calyrex.glb",
+ "altura_oficial_m": 1.1,
+ "base_scale": 0.7485,
+ "altura_m": 1.573,
+ "chao_y": -0.008,
+ "largura_m": 1.332,
+ "caixa_unidades": {
+  "min": [
+   -14.239,
+   -0.124,
+   -7.264
+  ],
+  "max": [
+   14.239,
+   33.5,
+   8.2
+  ]
+ },
+ "cubos": 298,
+ "grupos": 5,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 498968,
+ "tempo_s": 32.9,
+ "blockbench": {
+  "log": [
+   "cubos=298 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 498968,
+  "erros": []
+ }
+}

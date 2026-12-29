@@ -1,0 +1,350 @@
+{
+	"_leia": "Planta do Ginásio Sombrio (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "dark",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 38,
+		"parede": 36,
+		"coluna": 33,
+		"telhado": 36,
+		"janela": 42,
+		"jardim": 74,
+		"sebe": 74,
+		"flor": 18,
+		"tocha": 37,
+		"agua": 16,
+		"campo": 74,
+		"minerio": 10,
+		"cristal": 81,
+		"chao_caverna": 2,
+		"mural_escuro": 36,
+		"mural_claro": 33,
+		"mural_prata": 81,
+		"tronco": 38,
+		"folhas": 74,
+		"enfeite": 33
+	},
+	"mural": [
+		"..###",
+		".#o..",
+		"#oP..",
+		".#o..",
+		"..###"
+	],
+	"salas": [
+		{
+			"tipo": "patio",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "bosque",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Mata Escura"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "salao_colunas",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Salão da Lua",
+			"estilo": "colunas"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de do líder",
+			"batalha": {
+				"arena": "ginasio_dark",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_dark_raul"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_dark_paula"
+		}
+	],
+	"npcs": [
+		{
+			"id": "dark_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#4a3b33",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Sombrio! Aqui se vence com esperteza.",
+				"Para chegar à arena, vença Raul e Paula, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Sombrio! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "dark_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Sombrio!"
+			]
+		},
+		{
+			"id": "dark_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#4a3b33",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "dark_raul",
+			"nome": "Raul",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_dark_raul",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#4a3b33",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Mata Escura é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Paula te espera na próxima sala."
+			]
+		},
+		{
+			"id": "dark_paula",
+			"nome": "Paula",
+			"pos": [
+				22,
+				35
+			],
+			"arena": "intermediario_dark_paula",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#4a3b33",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. O líder já sabe que você chegou."
+			]
+		},
+		{
+			"id": "dark_lider",
+			"nome": "Líder do Ginásio Sombrio",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_dark",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#4a3b33",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou o líder do Ginásio Sombrio.",
+				"Pokémon do tipo Sombrio têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Raul e Paula. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Sombrio. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "dark_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"bola_crepusculo": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "dark_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"grande_bola": 3,
+				"moedas": 250
+			}
+		},
+		{
+			"id": "dark_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"pedra_crepusculo": 1
+				},
+				{
+					"ultra_bola": 2
+				},
+				{
+					"pocao_maior": 3
+				}
+			]
+		},
+		{
+			"id": "dark_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maior": 2,
+				"moedas": 450,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

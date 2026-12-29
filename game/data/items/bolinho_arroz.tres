@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bolinho_arroz"
+nome = "Bolinho de Arroz Poké"
+stack_maximo = 16
+cor = Color(0.973, 0.973, 0.941, 1)
+bloco_id = 0
+descricao = "Bolinho de arroz com alga: recupera 4 de fome."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 4
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 12
+origem_cobblemon = "cobblemon:ponigiri"
+efeito_implementado = true

@@ -1,0 +1,77 @@
+{
+ "nome": "dragalge",
+ "especie": "dragalge",
+ "numero": 691,
+ "data": "2026-11-08T03:55:10.407Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0691_dragalge/dragalge.geo.json",
+  "textura": "textures/pokemon/0691_dragalge/dragalge.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0691_dragalge/dragalge.animation.json"
+  ],
+  "grupo_animacao": "dragalge",
+  "cobblemon_id": "cobblemon:dragalge"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 128708,
+ "ossos": 55,
+ "vertices": 1704,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=1 (pose)",
+   "cubos=71 grupos=55 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": 0.018,
+  "max_y": 2.256,
+  "largura": 3.708,
+  "profundidade": 2.733
+ }
+}

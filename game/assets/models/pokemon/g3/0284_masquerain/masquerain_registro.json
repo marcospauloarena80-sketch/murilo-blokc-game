@@ -1,0 +1,88 @@
+{
+ "nome": "masquerain",
+ "especie": "masquerain",
+ "numero": 284,
+ "data": "2026-11-08T03:45:50.824Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0284_masquerain/masquerain.geo.json",
+  "textura": "textures/pokemon/0284_masquerain/masquerain.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0284_masquerain/masquerain.animation.json"
+  ],
+  "grupo_animacao": "masquerain",
+  "cobblemon_id": "cobblemon:masquerain"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.63,
+ "tamanho_glb": 72820,
+ "ossos": 18,
+ "vertices": 528,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.083,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "cubos=22 grupos=18 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.196,
+  "max_y": 1.987,
+  "largura": 3.401,
+  "profundidade": 0.791
+ }
+}

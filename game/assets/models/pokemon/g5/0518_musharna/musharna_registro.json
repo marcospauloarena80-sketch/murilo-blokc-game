@@ -1,0 +1,90 @@
+{
+ "nome": "musharna",
+ "especie": "musharna",
+ "numero": 518,
+ "data": "2026-11-08T03:48:04.265Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0518_musharna/musharna.geo.json",
+  "textura": "textures/pokemon/0518_musharna/musharna.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0518_musharna/musharna.animation.json"
+  ],
+  "grupo_animacao": "musharna",
+  "cobblemon_id": "cobblemon:musharna"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.8,
+  "height": 1.74,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.69,
+ "tamanho_glb": 134296,
+ "ossos": 64,
+ "vertices": 1344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=4",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=56 grupos=64 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.248,
+  "max_y": 2.428,
+  "largura": 2.036,
+  "profundidade": 2.375
+ }
+}

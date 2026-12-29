@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bule_lascado"
+nome = "Bule Lascado"
+stack_maximo = 16
+cor = Color(0.784, 0.722, 0.878, 1)
+bloco_id = 0
+descricao = "Bule autêntico que evolui o Sinistea antigo em Polteageist. Ainda não está ligado a nenhuma evolução do jogo. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:chipped_pot"
+efeito_implementado = false

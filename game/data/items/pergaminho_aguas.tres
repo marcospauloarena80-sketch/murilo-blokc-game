@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pergaminho_aguas"
+nome = "Pergaminho das Águas"
+stack_maximo = 16
+cor = Color(0.910, 0.847, 0.690, 1)
+bloco_id = 0
+descricao = "Pergaminho que evolui Kubfu em Urshifu (Golpes Rápidos)."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:scroll_of_waters"
+efeito_implementado = true

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gema_lutador"
+nome = "Gema de Lutador"
+stack_maximo = 64
+cor = Color(0.753, 0.188, 0.157, 1)
+bloco_id = 0
+descricao = "Gema do tipo Lutador encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Lutador sai 30% mais forte e a gema se gasta."
+raridade = "incomum"
+efeito_segurado = "gema:fighting"
+categoria_fixa = "Coleção"
+nivel_liberacao = 7
+valor_venda = 40
+origem_cobblemon = "cobblemon:fighting_gem"
+efeito_implementado = true

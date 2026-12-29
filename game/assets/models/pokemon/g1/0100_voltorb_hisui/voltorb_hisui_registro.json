@@ -1,0 +1,77 @@
+{
+ "nome": "voltorb_hisui",
+ "especie": "voltorb_hisui",
+ "numero": 100,
+ "data": "2026-11-08T03:44:06.744Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0100_voltorb/voltorb_hisuian.geo.json",
+  "textura": "textures/pokemon/0100_voltorb/voltorb_hisuian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0100_voltorb/voltorb_hisuian.animation.json"
+  ],
+  "grupo_animacao": "voltorb_hisuian",
+  "cobblemon_id": "cobblemon:voltorb hisuian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.7,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 30532,
+ "ossos": 22,
+ "vertices": 288,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.583,
+   "duracao_estimada": "1.6",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=1.6",
+   "cubos=12 grupos=22 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.015,
+  "max_y": 0.704,
+  "largura": 0.658,
+  "profundidade": 0.693
+ }
+}

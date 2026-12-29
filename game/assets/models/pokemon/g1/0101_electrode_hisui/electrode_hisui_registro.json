@@ -1,0 +1,77 @@
+{
+ "nome": "electrode_hisui",
+ "especie": "electrode_hisui",
+ "numero": 101,
+ "data": "2026-11-08T03:44:07.604Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0101_electrode/electrode_hisuian.geo.json",
+  "textura": "textures/pokemon/0101_electrode/electrode_hisuian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0101_electrode/electrode_hisuian.animation.json"
+  ],
+  "grupo_animacao": "electrode_hisuian",
+  "cobblemon_id": "cobblemon:electrode hisuian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.15,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 26140,
+ "ossos": 19,
+ "vertices": 168,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.583,
+   "duracao_estimada": "1.6",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=1.6",
+   "cubos=7 grupos=19 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.059,
+  "max_y": 1.247,
+  "largura": 1.156,
+  "profundidade": 1.306
+ }
+}

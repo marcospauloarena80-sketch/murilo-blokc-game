@@ -1,0 +1,65 @@
+{
+ "nome": "salandit",
+ "especie": "salandit",
+ "numero": 757,
+ "data": "2026-11-08T03:50:16.922Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0757_salandit/salandit.geo.json",
+  "textura": "textures/pokemon/0757_salandit/salandit.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0757_salandit/salandit.animation.json"
+  ],
+  "grupo_animacao": "salandit",
+  "cobblemon_id": "cobblemon:salandit"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.1,
+  "height": 0.85,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 146712,
+ "ossos": 74,
+ "vertices": 1872,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=78 grupos=74 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.057,
+  "max_y": 0.926,
+  "largura": 1.385,
+  "profundidade": 2.513
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "hariyama",
+ "especie": "hariyama",
+ "numero": 297,
+ "data": "2026-11-08T03:46:00.279Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0297_hariyama/hariyama.geo.json",
+  "textura": "textures/pokemon/0297_hariyama/hariyama.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0297_hariyama/hariyama.animation.json"
+  ],
+  "grupo_animacao": "hariyama",
+  "cobblemon_id": "cobblemon:hariyama"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1.3,
+ "hitbox": {
+  "width": 2.2,
+  "height": 2.05,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 111496,
+ "ossos": 45,
+ "vertices": 1200,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=50 grupos=45 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.14,
+  "largura": 3.637,
+  "profundidade": 2.305
+ }
+}

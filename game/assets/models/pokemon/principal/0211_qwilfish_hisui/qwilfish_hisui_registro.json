@@ -1,0 +1,65 @@
+{
+ "nome": "qwilfish_hisui",
+ "especie": "qwilfish_hisui",
+ "numero": 211,
+ "data": "2026-11-08T03:45:15.419Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0211_qwilfish/qwilfish_hisuian.geo.json",
+  "textura": "textures/pokemon/0211_qwilfish/qwilfish_hisuian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0211_qwilfish/qwilfish_hisuian.animation.json"
+  ],
+  "grupo_animacao": "qwilfish_hisuian",
+  "cobblemon_id": "cobblemon:qwilfish hisuian"
+ },
+ "geracao": 2,
+ "pacote": "principal",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.69,
+ "tamanho_glb": 82560,
+ "ossos": 40,
+ "vertices": 1176,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=49 grupos=40 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.078,
+  "max_y": 0.922,
+  "largura": 0.969,
+  "profundidade": 1.23
+ }
+}

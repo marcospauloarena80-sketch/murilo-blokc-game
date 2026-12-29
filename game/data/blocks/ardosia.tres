@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 82
+nome = "Ardósia"
+dureza = 1.5
+drop_id = "pedra"
+cor = Color(0.27, 0.29, 0.36, 1)
+solido = true
+textura_lado = "ardosia"
+ferramenta_ideal = "picareta"
+tier_minimo = 1

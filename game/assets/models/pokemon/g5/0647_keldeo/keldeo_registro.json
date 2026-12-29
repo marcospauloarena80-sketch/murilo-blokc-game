@@ -1,0 +1,66 @@
+{
+ "nome": "keldeo",
+ "especie": "keldeo",
+ "numero": 647,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:13:13.762Z",
+ "glb": "res://assets/models/pokemon/g5/0647_keldeo/keldeo.glb",
+ "altura_oficial_m": 1.4,
+ "base_scale": 0.9628,
+ "altura_m": 1.867,
+ "chao_y": 0,
+ "largura_m": 0.745,
+ "caixa_unidades": {
+  "min": [
+   -6.187,
+   0,
+   -14.787
+  ],
+  "max": [
+   6.187,
+   31.026,
+   23.484
+  ]
+ },
+ "cubos": 247,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 411220,
+ "tempo_s": 94.3,
+ "blockbench": {
+  "log": [
+   "cubos=247 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 411220,
+  "erros": []
+ }
+}

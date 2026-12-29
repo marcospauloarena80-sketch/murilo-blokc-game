@@ -1,0 +1,77 @@
+{
+ "nome": "skorupi",
+ "especie": "skorupi",
+ "numero": 451,
+ "data": "2026-11-08T03:47:28.933Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0451_skorupi/skorupi.geo.json",
+  "textura": "textures/pokemon/0451_skorupi/skorupi.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0451_skorupi/skorupi.animation.json"
+  ],
+  "grupo_animacao": "skorupi",
+  "cobblemon_id": "cobblemon:skorupi"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 99268,
+ "ossos": 45,
+ "vertices": 1248,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=52 grupos=45 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 1.372,
+  "largura": 1.386,
+  "profundidade": 1.854
+ }
+}

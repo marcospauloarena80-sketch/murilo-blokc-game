@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_preciosa"
+nome = "Bola Preciosa"
+stack_maximo = 64
+cor = Color(0.784, 0.063, 0.180, 1)
+bloco_id = 0
+descricao = "Bola de eventos (1x). No Cobblemon só existe no modo criativo; aqui também."
+raridade = "lendario"
+eh_bola = true

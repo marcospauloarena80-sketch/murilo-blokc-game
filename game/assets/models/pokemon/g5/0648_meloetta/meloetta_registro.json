@@ -1,0 +1,66 @@
+{
+ "nome": "meloetta",
+ "especie": "meloetta",
+ "numero": 648,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-14T11:50:49.280Z",
+ "glb": "res://assets/models/pokemon/g5/0648_meloetta/meloetta.glb",
+ "altura_oficial_m": 0.6,
+ "base_scale": 0.5605,
+ "altura_m": 1.023,
+ "chao_y": 0.002,
+ "largura_m": 0.574,
+ "caixa_unidades": {
+  "min": [
+   -8.438,
+   0.027,
+   -4.014
+  ],
+  "max": [
+   7.939,
+   29.202,
+   4.514
+  ]
+ },
+ "cubos": 159,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 274432,
+ "tempo_s": 17,
+ "blockbench": {
+  "log": [
+   "cubos=159 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 274432,
+  "erros": []
+ }
+}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_nomel"
+nome = "Fruta Nomel"
+stack_maximo = 32
+cor = Color(0.973, 0.878, 0.290, 1)
+bloco_id = 0
+descricao = "Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome). Efeito ainda não implementado nesta versão."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+categoria_fixa = "Berries"
+nivel_liberacao = 2
+valor_venda = 10
+origem_cobblemon = "cobblemon:nomel_berry"
+efeito_implementado = false

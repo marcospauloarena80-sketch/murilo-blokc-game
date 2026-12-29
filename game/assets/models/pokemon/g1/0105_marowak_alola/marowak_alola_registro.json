@@ -1,0 +1,77 @@
+{
+ "nome": "marowak_alola",
+ "especie": "marowak_alola",
+ "numero": 105,
+ "data": "2026-11-08T03:44:10.500Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0105_marowak/marowak_alolan.geo.json",
+  "textura": "textures/pokemon/0105_marowak/marowak_alolan.png",
+  "emissiva": "textures/pokemon/0105_marowak/marowak_alolan_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0105_marowak/marowak_alolan.animation.json"
+  ],
+  "grupo_animacao": "marowak_alolan",
+  "cobblemon_id": "cobblemon:marowak alolan"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.75,
+ "tamanho_glb": 133712,
+ "ossos": 63,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "cubos=59 grupos=63 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.006,
+  "max_y": 1.704,
+  "largura": 1.396,
+  "profundidade": 1.604
+ }
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pedra_flutuante"
+nome = "Pedra Flutuante"
+stack_maximo = 1
+cor = Color(0.847, 0.816, 0.753, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: deixa o dono com metade do peso. Sem efeito no jogo: o motor não usa o peso dos Pokémon. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:float_stone"
+efeito_implementado = false

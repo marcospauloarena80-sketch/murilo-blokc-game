@@ -1,0 +1,112 @@
+{
+ "nome": "scyther",
+ "especie": "scyther",
+ "numero": 123,
+ "data": "2026-11-08T03:44:20.922Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0123_scyther/scyther_male.geo.json",
+  "textura": "textures/pokemon/0123_scyther/scyther.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0123_scyther/scyther.animation.json"
+  ],
+  "grupo_animacao": "scyther",
+  "cobblemon_id": "cobblemon:scyther"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.72,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 241216,
+ "ossos": 78,
+ "vertices": 2280,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada air_idle=4",
+   "cubos=95 grupos=78 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 3.32,
+  "largura": 1.791,
+  "profundidade": 3.409
+ }
+}

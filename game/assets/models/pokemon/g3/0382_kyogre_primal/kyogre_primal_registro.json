@@ -1,0 +1,66 @@
+{
+ "nome": "kyogre_primal",
+ "especie": "kyogre_primal",
+ "numero": 382,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T12:34:50.425Z",
+ "glb": "res://assets/models/pokemon/g3/0382_kyogre_primal/kyogre_primal.glb",
+ "altura_oficial_m": 9.8,
+ "base_scale": 7.2509,
+ "altura_m": 11.76,
+ "chao_y": 0.361,
+ "largura_m": 21.481,
+ "caixa_unidades": {
+  "min": [
+   -23.7,
+   5.769,
+   -12.6
+  ],
+  "max": [
+   23.7,
+   25.95,
+   27.858
+  ]
+ },
+ "cubos": 121,
+ "grupos": 6,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 234188,
+ "tempo_s": 18.1,
+ "blockbench": {
+  "log": [
+   "cubos=121 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 234188,
+  "erros": []
+ }
+}

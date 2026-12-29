@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "musgo_luminoso"
+nome = "Musgo Luminoso"
+stack_maximo = 1
+cor = Color(0.353, 0.847, 0.541, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: sobe a Defesa Especial ao levar um golpe de Água."
+raridade = "raro"
+efeito_segurado = "absorve:water:spd"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:luminous_moss"
+efeito_implementado = true

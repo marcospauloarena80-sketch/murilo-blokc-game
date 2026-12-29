@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_rowap"
+nome = "Fruta Rowap"
+stack_maximo = 32
+cor = Color(0.353, 0.604, 0.910, 1)
+bloco_id = 0
+descricao = "Segurada: fere em 1/8 da vida quem acertar o dono com golpe especial. Pode ser comida (recupera 2 de fome)."
+raridade = "incomum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+efeito_segurado = "fruta_revida:especial"
+categoria_fixa = "Berries"
+nivel_liberacao = 8
+valor_venda = 40
+origem_cobblemon = "cobblemon:rowap_berry"
+efeito_implementado = true

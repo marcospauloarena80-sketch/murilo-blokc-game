@@ -1,0 +1,131 @@
+{
+ "nome": "vileplume",
+ "especie": "vileplume",
+ "numero": 45,
+ "data": "2026-11-08T03:43:27.637Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0045_vileplume/vileplume_male.geo.json",
+  "textura": "textures/pokemon/0045_vileplume/vileplume.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0045_vileplume/vileplume.animation.json"
+  ],
+  "grupo_animacao": "vileplume",
+  "cobblemon_id": "cobblemon:vileplume"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.8,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.02,
+ "tamanho_glb": 235584,
+ "ossos": 78,
+ "vertices": 1680,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 21,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 14,
+   "canais_molang": 23,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.625,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 14,
+   "trilhas_que_variam": 13,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.458,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 16,
+   "trilhas_que_variam": 16,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada happy=1 (pose)",
+   "cubos=70 grupos=78 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.418,
+  "largura": 2.371,
+  "profundidade": 2.447
+ }
+}

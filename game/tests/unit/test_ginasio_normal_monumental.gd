@@ -4,8 +4,8 @@ extends GutTest
 ## sequência hall -> recepção -> corredor -> percurso -> vestiário -> Portal,
 ## o Centro Pokémon à esquerda e a Loja à direita de quem entra, cada NPC no
 ## seu ambiente, o mobiliário das referências, o percurso sobre piscinas onde
-## a queda seria alta, o Portal com a grade fechada e a reserva da arena atrás,
-## e o número de luzes reais (tochas) dentro do orçamento da Web.
+## a queda seria alta, o Portal com a grade erguida e a arena monumental atrás
+## (ADR-055), e o número de luzes reais (tochas) dentro do orçamento da Web.
 
 const AMBIENTES_OBRIGATORIOS: Array[String] = [
 	"praca",
@@ -20,6 +20,7 @@ const AMBIENTES_OBRIGATORIOS: Array[String] = [
 	"percurso",
 	"vestiario",
 	"portal",
+	"arena_monumental",
 	"reserva",
 	"passagem",
 ]
@@ -31,7 +32,7 @@ const AMBIENTE_DO_NPC: Dictionary = {
 	"normal_marina": "percurso",
 	"normal_rafael": "percurso",
 	"normal_helena": "vestiario",
-	"normal_andre": "portal",
+	"normal_andre": "arena_monumental",
 }
 ## Interior mínimo (largura e profundidade, sem as paredes) e faixa de
 ## pé-direito pedidos na missão de expansão.
@@ -43,6 +44,8 @@ const PEDIDO: Dictionary = {
 	"percurso": [64, 48, 14, 20],
 	"vestiario": [38, 30, 12, 15],
 	"portal": [28, 24, 16, 20],
+	## ADR-055: o fundo livre atrás do Portal (26 de interior) define o tamanho.
+	"arena_monumental": [48, 26, 26, 30],
 }
 ## Cada tocha vira OmniLight3D e, no renderizador Compatibility, um passe a
 ## mais por malha iluminada: 17 tochas derrubavam a Web para ~50 fps.
@@ -99,7 +102,7 @@ func test_todos_os_ambientes_existem() -> void:
 		assert_false(_rects_do_tipo(tipo).is_empty(), "ambiente %s" % tipo)
 	assert_eq(_rects_do_tipo("torre").size(), 4, "quatro torres")
 	assert_eq(_rects_do_tipo("patio").size(), 2, "pátio-jardim dos dois lados do hall")
-	assert_true(_rects_do_tipo("arena_monumental").is_empty(), "a arena é a próxima missão")
+	assert_eq(_rects_do_tipo("arena_monumental").size(), 1, "arena monumental atrás do Portal")
 
 
 func test_ambientes_com_tamanho_e_pe_direito_pedidos() -> void:
@@ -116,8 +119,12 @@ func test_ambientes_com_tamanho_e_pe_direito_pedidos() -> void:
 		var x := interior.position.x - 1
 		for y in range(0, altura + 2):
 			assert_ne(_no_piso(x, y, z), 0, "%s: parede em y %d" % [tipo, y])
+		## O forro fecha (ou, na arena, o lanternim de vidro logo acima dele).
 		var centro := interior.get_center()
-		assert_ne(_no_piso(centro.x, altura + 1, centro.y), 0, "%s: forro" % tipo)
+		var fecha := false
+		for y in range(altura + 1, altura + 6):
+			fecha = fecha or _no_piso(centro.x, y, centro.y) != 0
+		assert_true(fecha, "%s: forro" % tipo)
 
 
 func test_corredor_largo_e_complexo_maior_que_o_antigo() -> void:
@@ -180,6 +187,16 @@ func test_cura_e_loja_continuam_com_dora_e_bento() -> void:
 		assert_eq(
 			bool(cfg.get("loja", false)), cfg["id"] == "normal_vendedor", "%s loja" % cfg["id"]
 		)
+	## ADR-054: a tela da loja do Bento se chama "Loja do Ginásio".
+	var fisico := GinasioFisico.new()
+	add_child_autofree(fisico)
+	for cfg: Dictionary in _c["npcs"]:
+		if cfg["id"] == "normal_vendedor":
+			fisico._criar_npc("normal", cfg)
+	var bento := fisico.get_node_or_null("normal_vendedor") as Npc
+	assert_not_null(bento, "Bento criado")
+	if bento != null:
+		assert_eq(bento.def.nome_da_loja, "Loja do Ginásio", "título da loja do Bento")
 
 
 func test_emblema_na_fachada_e_no_piso_da_recepcao() -> void:
@@ -205,8 +222,10 @@ func test_mobiliario_das_referencias() -> void:
 	assert_gte(_conta([GinasioMonumental.CABIDE], loja), 9, "loja: roupas")
 	assert_gte(_conta([GinasioMonumental.CRISTAL, GinasioMonumental.AMBAR], loja), 4, "vitrines")
 	var centro := _rects_do_tipo("centro_pokemon")[0]
-	assert_eq(_conta([GinasioMonumental.MAQUINA_CURA], centro), 8, "máquina de cura 2x2x2")
-	assert_eq(_conta([GinasioMonumental.CRUZ], centro), 1, "cruz na marquise")
+	## ADR-054: máquina 2x2x2 mais a estação de cura de 5 atrás da Dora, com a
+	## cruz no meio dela (e a da marquise).
+	assert_eq(_conta([GinasioMonumental.MAQUINA_CURA], centro), 8 + 5, "máquinas de cura")
+	assert_eq(_conta([GinasioMonumental.CRUZ], centro), 2, "cruz na marquise e na estação")
 	assert_gte(_conta([GinasioMonumental.MAQUINA_VENDA], centro), 4, "máquinas de venda")
 	var vestiario := _rects_do_tipo("vestiario")[0]
 	assert_gte(_conta([GinasioMonumental.ARMARIO_EMBLEMA], vestiario), 80, "armários")
@@ -248,7 +267,7 @@ func test_queda_das_plataformas_altas_cai_na_agua() -> void:
 	assert_eq(secas, [] as Array[String], "beiradas altas sobre piso seco")
 
 
-func test_portal_monumental_com_a_grade_fechada() -> void:
+func test_portal_monumental_com_a_grade_erguida() -> void:
 	var p: Dictionary = _ambientes("portal")[0]["portal"]
 	var px: Array = p["x"]
 	var pz: Array = p["z"]
@@ -260,29 +279,45 @@ func test_portal_monumental_com_a_grade_fechada() -> void:
 	assert_between(fundo, 4, 6, "profundidade do Portal")
 	assert_gte(int(vao[1]) - int(vao[0]) + 1, 9, "vão largo")
 	assert_gte(int(p["altura_vao"]), 10, "vão alto")
-	## A grade fecha o vão: nenhum buraco de 1 de largura e 2 de altura.
+	## ADR-055: a grade fica recolhida nas 3 linhas de cima do vão (barras de
+	## cerca a cada 2, sem buraco de 2 de altura entre elas) e a passagem embaixo
+	## fica livre em toda a largura.
+	assert_eq(String(p.get("grade", "")), "erguida", "grade erguida na planta")
 	var zg := (int(pz[0]) + int(pz[1])) / 2
+	var hv := int(p["altura_vao"])
 	var buracos := 0
+	var obstaculos := 0
 	for x in range(int(vao[0]), int(vao[1]) + 1):
-		for y in range(1, int(p["altura_vao"])):
+		for y in range(1, hv - 2):
+			if BlockRegistry.e_solido(_no_piso(x, y, zg)):
+				obstaculos += 1
+		for y in range(hv - 2, hv):
 			var livre := not BlockRegistry.e_solido(_no_piso(x, y, zg))
 			if livre and not BlockRegistry.e_solido(_no_piso(x, y + 1, zg)):
 				buracos += 1
-	assert_eq(buracos, 0, "grade sem passagem")
-	## Atrás da grade, o túnel atravessa a parede até a reserva da arena.
+		if (x - int(vao[0])) % 2 == 0:
+			assert_eq(_no_piso(x, hv, zg), GinasioMonumental.CERCA, "barra da grade em x %d" % x)
+	assert_eq(obstaculos, 0, "passagem livre embaixo da grade")
+	assert_eq(buracos, 0, "grade recolhida sem buraco")
+	## Atrás da grade, o túnel atravessa a parede até a arena.
 	var meio := (int(vao[0]) + int(vao[1])) / 2
 	var parede := GinasioMonumental.ret(_ambientes("portal")[0]).end.y - 1
 	assert_false(BlockRegistry.e_solido(_no_piso(meio, 2, parede)), "túnel aberto na parede")
 
 
-func test_reserva_da_arena_atras_do_portal() -> void:
-	var reserva := _rects_do_tipo("reserva")[0]
+## ADR-055: a arena ocupa o fundo atrás do Portal; o terraço a oeste dela
+## continua reserva (piso pronto, nada construído em cima).
+func test_arena_atras_do_portal_e_reserva_no_terraco() -> void:
 	var portal := _rects_do_tipo("portal")[0]
+	var arena := _rects_do_tipo("arena_monumental")[0]
 	var atras := Vector2i(portal.get_center().x, portal.end.y + 8)
-	assert_true(reserva.has_point(atras), "reserva atrás do Portal")
-	assert_gte(reserva.end.y - portal.end.y, 20, "espaço para a arena")
-	assert_ne(_no_piso(atras.x, 0, atras.y), 0, "piso preparado")
-	assert_eq(_no_piso(atras.x, 1, atras.y), 0, "sem construção por cima")
+	assert_true(arena.has_point(atras), "arena atrás do Portal")
+	assert_ne(_no_piso(atras.x, 0, atras.y), 0, "piso do campo")
+	assert_eq(_no_piso(atras.x, 1, atras.y), 0, "campo livre")
+	var terraco := Vector2i(arena.position.x - 20, arena.get_center().y)
+	assert_true(_rects_do_tipo("reserva")[0].has_point(terraco), "terraço na reserva")
+	assert_ne(_no_piso(terraco.x, 0, terraco.y), 0, "piso do terraço")
+	assert_eq(_no_piso(terraco.x, 1, terraco.y), 0, "terraço sem construção")
 
 
 func test_luzes_reais_dentro_do_orcamento() -> void:

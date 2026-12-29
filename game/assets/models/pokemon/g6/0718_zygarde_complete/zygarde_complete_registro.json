@@ -1,0 +1,66 @@
+{
+ "nome": "zygarde_complete",
+ "especie": "zygarde_complete",
+ "numero": 718,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-08T12:26:59.429Z",
+ "glb": "res://assets/models/pokemon/g6/0718_zygarde_complete/zygarde_complete.glb",
+ "altura_oficial_m": 4.5,
+ "base_scale": 1.9499,
+ "altura_m": 5.4,
+ "chao_y": 0,
+ "largura_m": 4.888,
+ "caixa_unidades": {
+  "min": [
+   -22.626,
+   0,
+   -4.804
+  ],
+  "max": [
+   17.483,
+   44.31,
+   13.447
+  ]
+ },
+ "cubos": 222,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 397788,
+ "tempo_s": 11.1,
+ "blockbench": {
+  "log": [
+   "cubos=222 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 397788,
+  "erros": []
+ }
+}

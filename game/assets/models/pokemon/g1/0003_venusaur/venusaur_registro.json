@@ -1,0 +1,152 @@
+{
+ "nome": "venusaur",
+ "especie": "venusaur",
+ "numero": 3,
+ "data": "2026-11-08T03:53:21.288Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0003_venusaur/venusaur_male.geo.json",
+  "textura": "textures/pokemon/0003_venusaur/venusaur.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0003_venusaur/venusaur.animation.json"
+  ],
+  "grupo_animacao": "venusaur",
+  "cobblemon_id": "cobblemon:venusaur"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.2,
+ "hitbox": {
+  "height": 2,
+  "fixed": false,
+  "width": 2.2
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 8.46,
+ "tamanho_glb": 1054432,
+ "ossos": 160,
+ "vertices": 3720,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 107,
+   "trilhas_que_variam": 68,
+   "canais_molang": 68,
+   "canais_molang_animados": 68,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 110,
+   "trilhas_que_variam": 94,
+   "canais_molang": 94,
+   "canais_molang_animados": 94,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 119,
+   "trilhas_que_variam": 87,
+   "canais_molang": 41,
+   "canais_molang_animados": 41,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 114,
+   "trilhas_que_variam": 81,
+   "canais_molang": 68,
+   "canais_molang_animados": 68,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 112,
+   "trilhas_que_variam": 55,
+   "canais_molang": 55,
+   "canais_molang_animados": 55,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 18,
+   "trilhas_que_variam": 17,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 119,
+   "trilhas_que_variam": 64,
+   "canais_molang": 74,
+   "canais_molang_animados": 64,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada sleep=4",
+   "cubos=155 grupos=160 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "walk": "ride_jump",
+  "idle": "ride_jump",
+  "boiar": "ride_jump",
+  "battle_idle": "battle_idle",
+  "nado": "ground_walk",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.035,
+  "max_y": 2.395,
+  "largura": 3.286,
+  "profundidade": 3.422
+ }
+}

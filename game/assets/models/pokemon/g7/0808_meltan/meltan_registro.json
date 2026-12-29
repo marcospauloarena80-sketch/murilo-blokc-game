@@ -1,0 +1,66 @@
+{
+ "nome": "meltan",
+ "especie": "meltan",
+ "numero": 808,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T12:44:01.769Z",
+ "glb": "res://assets/models/pokemon/g7/0808_meltan/meltan.glb",
+ "altura_oficial_m": 0.2,
+ "base_scale": 0.3956,
+ "altura_m": 0.469,
+ "chao_y": 0,
+ "largura_m": 0.383,
+ "caixa_unidades": {
+  "min": [
+   -6.871,
+   0,
+   -3.8
+  ],
+  "max": [
+   8.603,
+   18.968,
+   4.981
+  ]
+ },
+ "cubos": 94,
+ "grupos": 4,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 194456,
+ "tempo_s": 12.4,
+ "blockbench": {
+  "log": [
+   "cubos=94 grupos=4 texturas=1 animacoes=5"
+  ],
+  "bytes": 194456,
+  "erros": []
+ }
+}

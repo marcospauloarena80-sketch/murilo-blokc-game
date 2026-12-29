@@ -1,0 +1,111 @@
+{
+ "nome": "fennekin",
+ "especie": "fennekin",
+ "numero": 653,
+ "data": "2026-11-08T03:49:18.865Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0653_fennekin/fennekin.geo.json",
+  "textura": "textures/pokemon/0653_fennekin/fennekin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0653_fennekin/fennekin.animation.json"
+  ],
+  "grupo_animacao": "fennekin",
+  "cobblemon_id": "cobblemon:fennekin"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.45,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.74,
+ "tamanho_glb": 188708,
+ "ossos": 97,
+ "vertices": 1824,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 3.167,
+   "duracao_estimada": "3.2",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.542,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.583,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=3.2",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "cubos=76 grupos=97 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.974,
+  "largura": 1.816,
+  "profundidade": 2.118
+ }
+}

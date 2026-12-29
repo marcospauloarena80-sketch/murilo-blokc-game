@@ -1,0 +1,132 @@
+{
+ "nome": "mantine",
+ "especie": "mantine",
+ "numero": 226,
+ "data": "2026-11-08T03:45:23.767Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0226_mantine/mantine.geo.json",
+  "textura": "textures/pokemon/0226_mantine/mantine.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0226_mantine/mantine.animation.json"
+  ],
+  "grupo_animacao": "mantine",
+  "cobblemon_id": "cobblemon:mantine"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 2.2,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 193932,
+ "ossos": 57,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "cubos=38 grupos=57 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.093,
+  "max_y": 1.544,
+  "largura": 5.127,
+  "profundidade": 4.202
+ }
+}

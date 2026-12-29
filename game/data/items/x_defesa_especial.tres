@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "x_defesa_especial"
+nome = "X Defesa Especial"
+stack_maximo = 16
+cor = Color(0.941, 0.478, 0.706, 1)
+bloco_id = 0
+descricao = "Em batalha, sobe um nível de Defesa Especial do Pokémon até ele sair de campo."
+raridade = "incomum"
+efeito_batalha = "estagio:spd:1"
+categoria_fixa = "Remédios"
+nivel_liberacao = 5
+valor_venda = 60
+origem_cobblemon = "cobblemon:x_special_defence"
+efeito_implementado = true

@@ -1,0 +1,36 @@
+{
+	"normal": {
+		"lider": "André",
+		"equipe": ["sentret", "eevee", "porygon2", "ursaring", "kangaskhan", "snorlax"],
+		"intermediarios": [
+			{"id": "theo", "nome": "Theo", "equipe": [["sentret", 3], ["hoothoot", 4]], "moedas": 100, "itens": {"poke_bola": 3}},
+			{"id": "marina", "nome": "Marina", "equipe": [["meowth", 5], ["eevee", 6], ["furret", 7]], "moedas": 200, "itens": {"pocao_cura": 2}},
+			{"id": "rafael_normal", "nome": "Rafael", "equipe": [["porygon", 8], ["lickitung", 9], ["tauros", 10]], "moedas": 300, "itens": {"pocao_maior": 1}},
+			{"id": "helena", "nome": "Helena", "equipe": [["porygon2", 10], ["kangaskhan", 11], ["snorlax", 12]], "moedas": 400, "itens": {}}
+		]
+	},
+	"water": {"lider": "Lívia", "equipe": ["milotic", "gyarados", "floatzel", "garchomp", "lapras", "bastiodon"], "pendencias": ["'Flutzee' interpretado como Floatzel"]},
+	"electric": {"lider": "Caio", "equipe": ["luxio", "zeraora", "manectric_mega", "electivire", "raichu", "zapdos"]},
+	"fire": {"lider": "Enzo", "equipe": ["charizard", "arcanine", "blaziken", "infernape", "ceruledge", "talonflame"]},
+	"grass": {"lider": "Bianca", "equipe": ["floette", "florges", "audino", "lurantis", "roserade", "venusaur"], "pendencias": ["Fomantis ou evolução: usado Lurantis até confirmação"]},
+	"flying": {"lider": "Sofia", "equipe": ["dragonite", "corviknight", "noivern", "staraptor", "salamence", "talonflame"]},
+	"rock": {
+		"lider": "Romeu",
+		"equipe": ["rockruff", "onix", "geodude", "larvitar", "rhyhorn", "aron"],
+		"intermediarios": [
+			{"id": "rock_mineira", "nome": "Mineira", "nivel_relativo": true, "equipe": [["geodude", -3], ["shieldon", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "rock_alpinista", "nome": "Alpinista", "nivel_relativo": true, "equipe": [["rockruff", -2], ["aron", -1], ["rhyhorn", 0]], "moedas": 250, "itens": {"pocao_cura": 2}}
+		]
+	},
+	"ice": {"lider": "Yuki", "equipe": ["froslass", "mamoswine", "lapras", "weavile", "glaceon", "baxcalibur"]},
+	"bug": {"lider": "Davi", "equipe": ["scizor", "volcarona", "heracross", "galvantula", "scolipede", "lokix"]},
+	"ground": {"lider": "Maya", "equipe": ["garchomp", "excadrill", "krookodile", "mamoswine", "flygon", "clodsire"]},
+	"psychic": {"lider": "", "equipe": ["alakazam", "gardevoir", "metagross", "gallade", "reuniclus", "espeon"]},
+	"ghost": {"lider": "", "equipe": ["gengar", "chandelure", "mimikyu", "dragapult", "ceruledge", "aegislash"]},
+	"dragon": {"lider": "", "equipe": ["garchomp", "hydreigon", "haxorus", "goodra", "kingdra", "salamence"]},
+	"dark": {"lider": "", "equipe": ["umbreon", "tyranitar", "absol", "bisharp", "zoroark", "grimmsnarl"]},
+	"fairy": {"lider": "", "equipe": ["sylveon", "mimikyu", "tinkaton", "hatterene", "primarina", "mawile"]},
+	"fighting": {"lider": "", "equipe": ["lucario", "machamp", "annihilape", "hawlucha", "blaziken", "pangoro"]},
+	"poison": {"lider": "", "equipe": ["toxtricity", "gengar", "overqwil", "nidoking", "nidoqueen", "roserade"]},
+	"steel": {"lider": "", "equipe": ["corviknight", "scizor", "kingambit", "lucario", "aggron", "tinkaton"]}
+}

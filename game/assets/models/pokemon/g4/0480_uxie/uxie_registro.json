@@ -1,0 +1,66 @@
+{
+ "nome": "uxie",
+ "especie": "uxie",
+ "numero": 480,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:26:09.171Z",
+ "glb": "res://assets/models/pokemon/g4/0480_uxie/uxie.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.4587,
+ "altura_m": 0.625,
+ "chao_y": 0.114,
+ "largura_m": 0.357,
+ "caixa_unidades": {
+  "min": [
+   -6.219,
+   1.823,
+   -4.3
+  ],
+  "max": [
+   6.219,
+   21.8,
+   13.065
+  ]
+ },
+ "cubos": 181,
+ "grupos": 6,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 314984,
+ "tempo_s": 35.6,
+ "blockbench": {
+  "log": [
+   "cubos=181 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 314984,
+  "erros": []
+ }
+}

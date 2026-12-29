@@ -1,0 +1,134 @@
+{
+ "nome": "emboar",
+ "especie": "emboar",
+ "numero": 500,
+ "data": "2026-11-08T03:47:53.692Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0500_emboar/emboar.geo.json",
+  "textura": "textures/pokemon/0500_emboar/emboar.png",
+  "emissiva": "textures/pokemon/0500_emboar/emboar_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0500_emboar/emboar.animation.json"
+  ],
+  "grupo_animacao": "emboar",
+  "cobblemon_id": "cobblemon:emboar"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1.15,
+ "hitbox": {
+  "width": 1.35,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.36,
+ "tamanho_glb": 625080,
+ "ossos": 104,
+ "vertices": 2544,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 70,
+   "trilhas_que_variam": 60,
+   "canais_molang": 60,
+   "canais_molang_animados": 60,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 76,
+   "trilhas_que_variam": 60,
+   "canais_molang": 60,
+   "canais_molang_animados": 60,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 74,
+   "trilhas_que_variam": 63,
+   "canais_molang": 54,
+   "canais_molang_animados": 54,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 34,
+   "trilhas_que_variam": 34,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 74,
+   "trilhas_que_variam": 37,
+   "canais_molang": 37,
+   "canais_molang_animados": 37,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 23,
+   "trilhas_que_variam": 23,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=106 grupos=104 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.008,
+  "max_y": 2.624,
+  "largura": 2.875,
+  "profundidade": 2.64
+ }
+}

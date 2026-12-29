@@ -1,0 +1,66 @@
+{
+ "nome": "ogerpon",
+ "especie": "ogerpon",
+ "numero": 1017,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:30:04.967Z",
+ "glb": "res://assets/models/pokemon/g9/1017_ogerpon/ogerpon.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.7909,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 1.648,
+ "caixa_unidades": {
+  "min": [
+   -15.2,
+   0,
+   -5.586
+  ],
+  "max": [
+   18.141,
+   33.844,
+   5
+  ]
+ },
+ "cubos": 263,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 439684,
+ "tempo_s": 11.6,
+ "blockbench": {
+  "log": [
+   "cubos=263 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 439684,
+  "erros": []
+ }
+}

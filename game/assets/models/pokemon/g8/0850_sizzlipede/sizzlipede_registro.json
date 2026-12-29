@@ -1,0 +1,110 @@
+{
+ "nome": "sizzlipede",
+ "especie": "sizzlipede",
+ "numero": 850,
+ "data": "2026-11-08T03:50:50.206Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0850_sizzlipede/sizzlipede.geo.json",
+  "textura": "textures/pokemon/0850_sizzlipede/sizzlipede.png",
+  "emissiva": "textures/pokemon/0850_sizzlipede/sizzlipede_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0850_sizzlipede/sizzlipede.animation.json"
+  ],
+  "grupo_animacao": "sizzlipede",
+  "cobblemon_id": "cobblemon:sizzlipede"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.45,
+ "hitbox": {
+  "width": 1,
+  "height": 0.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.21,
+ "tamanho_glb": 291676,
+ "ossos": 30,
+ "vertices": 600,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada battle_idle=4",
+   "cubos=25 grupos=30 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.02,
+  "max_y": 0.297,
+  "largura": 0.496,
+  "profundidade": 2.559
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "remoraid",
+ "especie": "remoraid",
+ "numero": 223,
+ "data": "2026-11-08T03:45:22.705Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0223_remoraid/remoraid.geo.json",
+  "textura": "textures/pokemon/0223_remoraid/remoraid.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0223_remoraid/remoraid.animation.json"
+  ],
+  "grupo_animacao": "remoraid",
+  "cobblemon_id": "cobblemon:remoraid"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.8,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 47544,
+ "ossos": 41,
+ "vertices": 576,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 1,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=24 grupos=41 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.688,
+  "max_y": 0.907,
+  "largura": 0.813,
+  "profundidade": 1.688
+ }
+}

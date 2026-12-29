@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "alho_poro_medicinal"
+nome = "Alho-Poró Medicinal"
+stack_maximo = 1
+cor = Color(0.941, 0.941, 0.878, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: aumenta muito a chance de crítico de Farfetch'd e Sirfetch'd."
+raridade = "raro"
+efeito_segurado = "critico_especie:farfetchd,sirfetchd"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:medicinal_leek"
+efeito_implementado = true

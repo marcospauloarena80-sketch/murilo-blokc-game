@@ -1,0 +1,1680 @@
+{
+	"_leia": "Ginásio Dragão monumental GERADO por tools/campanha/gerar_ginasios_monumentais.py (traçado do Ginásio Normal + data/campanha/temas/dragon.json; nomes, falas, arenas e baús de data/campanha/ginasio_dragon.json). Não editar à mão: edite o tema e rode o gerador. Não entra no mundo enquanto a migração estiver bloqueada (R2.3).",
+	"tipo": "dragon",
+	"largura": 119,
+	"profundidade": 182,
+	"altura_parede": 9,
+	"elevacao": 2,
+	"margem_terreno": 8,
+	"porta": [
+		54,
+		64
+	],
+	"paleta": {
+		"portao": 30
+	},
+	"placas": [
+		{
+			"texto": "Ginásio Dragão",
+			"pos": [
+				59.5,
+				27.6,
+				7.0
+			],
+			"tamanho": 110
+		},
+		{
+			"texto": "Líder: do Ginásio Dragão",
+			"pos": [
+				59.5,
+				26.0,
+				7.0
+			],
+			"tamanho": 60
+		}
+	],
+	"sinalizacao": [
+		{
+			"texto": "RECEPÇÃO",
+			"x": [
+				56,
+				62
+			],
+			"z": [
+				51,
+				51
+			],
+			"y": 15,
+			"face": "-z"
+		},
+		{
+			"texto": "LOJA",
+			"x": [
+				37,
+				37
+			],
+			"z": [
+				67,
+				69
+			],
+			"y": 8,
+			"face": "+x"
+		},
+		{
+			"texto": "CENTRO POKÉMON",
+			"x": [
+				81,
+				81
+			],
+			"z": [
+				66,
+				70
+			],
+			"y": 8,
+			"face": "-x"
+		},
+		{
+			"texto": "PERCURSO",
+			"x": [
+				42,
+				44
+			],
+			"z": [
+				86,
+				86
+			],
+			"y": 8,
+			"face": "-z"
+		},
+		{
+			"texto": "CORREDOR",
+			"x": [
+				74,
+				76
+			],
+			"z": [
+				86,
+				86
+			],
+			"y": 8,
+			"face": "-z"
+		},
+		{
+			"texto": "LOJA DO GINÁSIO",
+			"x": [
+				2,
+				2
+			],
+			"z": [
+				65,
+				71
+			],
+			"y": 8,
+			"face": "+x"
+		},
+		{
+			"texto": "PERCURSO DE DESAFIOS",
+			"x": [
+				6,
+				10
+			],
+			"z": [
+				96,
+				96
+			],
+			"y": 6,
+			"face": "-z"
+		},
+		{
+			"texto": "2ª ETAPA",
+			"x": [
+				34,
+				34
+			],
+			"z": [
+				101,
+				104
+			],
+			"y": 7,
+			"face": "-x"
+		},
+		{
+			"texto": "VESTIÁRIO",
+			"x": [
+				67,
+				67
+			],
+			"z": [
+				112,
+				115
+			],
+			"y": 7,
+			"face": "-x"
+		},
+		{
+			"texto": "PORTAL DA ARENA",
+			"x": [
+				88,
+				94
+			],
+			"z": [
+				127,
+				127
+			],
+			"y": 8,
+			"face": "-z"
+		}
+	],
+	"ambientes": [
+		{
+			"tipo": "praca",
+			"x": [
+				0,
+				118
+			],
+			"z": [
+				0,
+				9
+			],
+			"nome": "Praça",
+			"mosaico": [
+				59,
+				4
+			],
+			"piscinas": [
+				[
+					45,
+					52
+				],
+				[
+					66,
+					73
+				]
+			]
+		},
+		{
+			"tipo": "embasamento",
+			"x": [
+				0,
+				118
+			],
+			"z": [
+				9,
+				181
+			],
+			"predio": {
+				"x": [
+					2,
+					116
+				],
+				"z": [
+					10,
+					179
+				]
+			},
+			"degraus": [
+				{
+					"x": [
+						54,
+						64
+					],
+					"z": [
+						9,
+						9
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						16,
+						18
+					],
+					"z": [
+						9,
+						9
+					],
+					"topo": 1
+				},
+				{
+					"x": [
+						99,
+						101
+					],
+					"z": [
+						9,
+						9
+					],
+					"topo": 1
+				}
+			],
+			"cascatas": [
+				{
+					"x": [
+						46,
+						51
+					],
+					"z": [
+						9,
+						9
+					]
+				},
+				{
+					"x": [
+						67,
+						72
+					],
+					"z": [
+						9,
+						9
+					]
+				}
+			]
+		},
+		{
+			"tipo": "patio",
+			"x": [
+				2,
+				33
+			],
+			"z": [
+				10,
+				50
+			],
+			"caminho": 17,
+			"bau": [
+				33,
+				49
+			],
+			"ala": {
+				"x": [
+					9,
+					25
+				],
+				"z": [
+					10,
+					13
+				],
+				"portao": [
+					15,
+					19
+				],
+				"escada": [
+					12,
+					19
+				]
+			},
+			"espelho": {
+				"x": [
+					20,
+					23
+				],
+				"z": [
+					15,
+					26
+				],
+				"cascata": [
+					21,
+					22
+				]
+			}
+		},
+		{
+			"tipo": "patio",
+			"x": [
+				85,
+				116
+			],
+			"z": [
+				10,
+				50
+			],
+			"caminho": 100,
+			"ala": {
+				"x": [
+					93,
+					109
+				],
+				"z": [
+					10,
+					13
+				],
+				"portao": [
+					98,
+					102
+				],
+				"escada": [
+					104,
+					19
+				]
+			},
+			"espelho": {
+				"x": [
+					94,
+					97
+				],
+				"z": [
+					15,
+					26
+				],
+				"cascata": [
+					95,
+					96
+				]
+			}
+		},
+		{
+			"tipo": "hall",
+			"x": [
+				34,
+				84
+			],
+			"z": [
+				10,
+				51
+			],
+			"nome": "Hall",
+			"placa": [
+				59,
+				15
+			],
+			"altura": 20,
+			"porta": [
+				54,
+				64
+			],
+			"altura_porta": 7,
+			"colunas": {
+				"x": [
+					41,
+					77
+				],
+				"z": [
+					15,
+					23,
+					31,
+					39,
+					47
+				]
+			},
+			"estandartes": [
+				38,
+				74
+			],
+			"estandartes_laterais": [
+				19,
+				27,
+				35,
+				43
+			],
+			"arandelas": [
+				48,
+				70
+			],
+			"lustres": [
+				19,
+				35
+			],
+			"claraboias": [
+				{
+					"x": [
+						55,
+						63
+					],
+					"z": [
+						14,
+						47
+					]
+				}
+			]
+		},
+		{
+			"tipo": "recepcao",
+			"x": [
+				37,
+				81
+			],
+			"z": [
+				51,
+				86
+			],
+			"nome": "Recepção",
+			"placa": [
+				59,
+				72
+			],
+			"altura": 16,
+			"balcao": 77,
+			"claraboias": [
+				{
+					"x": [
+						53,
+						65
+					],
+					"z": [
+						58,
+						70
+					]
+				}
+			]
+		},
+		{
+			"tipo": "loja",
+			"x": [
+				2,
+				37
+			],
+			"z": [
+				51,
+				86
+			],
+			"nome": "Loja do Ginásio",
+			"placa": [
+				23,
+				68
+			],
+			"altura": 13,
+			"balcao": 8,
+			"claraboias": [
+				{
+					"x": [
+						17,
+						29
+					],
+					"z": [
+						63,
+						73
+					]
+				}
+			]
+		},
+		{
+			"tipo": "centro_pokemon",
+			"x": [
+				81,
+				116
+			],
+			"z": [
+				51,
+				86
+			],
+			"nome": "Centro Pokémon",
+			"placa": [
+				94,
+				68
+			],
+			"altura": 13,
+			"balcao": 110,
+			"claraboias": [
+				{
+					"x": [
+						88,
+						100
+					],
+					"z": [
+						63,
+						73
+					]
+				}
+			]
+		},
+		{
+			"tipo": "corredor",
+			"x": [
+				2,
+				116
+			],
+			"z": [
+				86,
+				96
+			],
+			"nome": "Corredor",
+			"placa": [
+				59,
+				91
+			],
+			"altura": 12,
+			"jardim": [
+				12,
+				24
+			],
+			"lustre": 59
+		},
+		{
+			"tipo": "retorno_percurso",
+			"nome": "2ª etapa do percurso",
+			"x": [
+				35,
+				66
+			],
+			"z": [
+				97,
+				146
+			],
+			"piso_de_retorno": {
+				"perigo": [
+					16
+				],
+				"largada": [
+					37,
+					102
+				],
+				"altura": 0,
+				"aviso": "Você caiu no rio! Voltou para a largada do percurso."
+			}
+		},
+		{
+			"tipo": "percurso",
+			"x": [
+				2,
+				67
+			],
+			"z": [
+				96,
+				147
+			],
+			"nome": "Percurso de Desafios",
+			"placa": [
+				8,
+				102
+			],
+			"altura": 18,
+			"divisoria": 34,
+			"moveis": [
+				{
+					"de": [
+						11,
+						120
+					],
+					"ate": [
+						11,
+						120
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12
+				},
+				{
+					"de": [
+						47,
+						138
+					],
+					"ate": [
+						47,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12
+				},
+				{
+					"de": [
+						59,
+						138
+					],
+					"ate": [
+						59,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 10
+				}
+			],
+			"claraboias": [
+				{
+					"x": [
+						8,
+						28
+					],
+					"z": [
+						102,
+						140
+					]
+				},
+				{
+					"x": [
+						40,
+						61
+					],
+					"z": [
+						102,
+						140
+					]
+				}
+			],
+			"largadas": [
+				[
+					4,
+					142,
+					12,
+					146
+				],
+				[
+					36,
+					137,
+					42,
+					144
+				]
+			],
+			"plataformas": [
+				[
+					7,
+					138,
+					9,
+					140,
+					1
+				],
+				[
+					7,
+					134,
+					9,
+					136,
+					2
+				],
+				[
+					12,
+					134,
+					14,
+					136,
+					2
+				],
+				[
+					16,
+					134,
+					18,
+					136,
+					3
+				],
+				[
+					21,
+					134,
+					23,
+					136,
+					3
+				],
+				[
+					25,
+					134,
+					27,
+					136,
+					4
+				],
+				[
+					25,
+					129,
+					27,
+					131,
+					4
+				],
+				[
+					25,
+					125,
+					27,
+					127,
+					5
+				],
+				[
+					20,
+					125,
+					22,
+					127,
+					5,
+					"suspensa"
+				],
+				[
+					15,
+					125,
+					17,
+					127,
+					5
+				],
+				[
+					11,
+					125,
+					13,
+					127,
+					6
+				],
+				[
+					11,
+					120,
+					13,
+					122,
+					6,
+					"suspensa"
+				],
+				[
+					8,
+					109,
+					16,
+					117,
+					6,
+					"ilha"
+				],
+				[
+					37,
+					133,
+					39,
+					135,
+					1
+				],
+				[
+					37,
+					129,
+					39,
+					131,
+					2
+				],
+				[
+					42,
+					129,
+					44,
+					131,
+					2
+				],
+				[
+					46,
+					129,
+					48,
+					131,
+					3
+				],
+				[
+					46,
+					124,
+					48,
+					126,
+					3,
+					"suspensa"
+				],
+				[
+					46,
+					120,
+					48,
+					122,
+					4
+				],
+				[
+					51,
+					120,
+					53,
+					122,
+					4,
+					"suspensa"
+				],
+				[
+					55,
+					120,
+					57,
+					122,
+					5
+				],
+				[
+					55,
+					115,
+					57,
+					117,
+					5
+				],
+				[
+					55,
+					111,
+					57,
+					113,
+					6
+				],
+				[
+					50,
+					111,
+					52,
+					113,
+					6,
+					"suspensa"
+				],
+				[
+					50,
+					107,
+					52,
+					109,
+					7
+				],
+				[
+					50,
+					102,
+					52,
+					104,
+					7
+				],
+				[
+					54,
+					102,
+					56,
+					104,
+					8
+				],
+				[
+					58,
+					99,
+					65,
+					106,
+					8,
+					"ilha"
+				]
+			],
+			"guarda_corpo": [
+				[
+					8,
+					109,
+					8,
+					117,
+					7,
+					8
+				],
+				[
+					8,
+					109,
+					16,
+					109,
+					7,
+					8
+				],
+				[
+					8,
+					117,
+					10,
+					117,
+					7,
+					8
+				],
+				[
+					14,
+					117,
+					16,
+					117,
+					7,
+					8
+				],
+				[
+					65,
+					99,
+					65,
+					106,
+					9,
+					10
+				],
+				[
+					58,
+					99,
+					65,
+					99,
+					9,
+					10
+				]
+			],
+			"sacadas": [
+				[
+					3,
+					99,
+					4,
+					140,
+					1,
+					0
+				],
+				[
+					65,
+					108,
+					66,
+					144,
+					-1,
+					0
+				]
+			],
+			"estandartes": [
+				[
+					20,
+					97,
+					false
+				],
+				[
+					46,
+					97,
+					false
+				],
+				[
+					16,
+					146,
+					false
+				],
+				[
+					46,
+					146,
+					false
+				]
+			],
+			"emblemas": [
+				[
+					12,
+					12
+				],
+				[
+					40,
+					12
+				]
+			],
+			"lustres": [
+				[
+					20,
+					128
+				],
+				[
+					50,
+					116
+				]
+			],
+			"piso_de_retorno": {
+				"perigo": [
+					16
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Você caiu no rio! Voltou para a largada do percurso."
+			}
+		},
+		{
+			"tipo": "vestiario",
+			"x": [
+				67,
+				116
+			],
+			"z": [
+				96,
+				127
+			],
+			"nome": "Vestiário",
+			"placa": [
+				91,
+				104
+			],
+			"altura": 13,
+			"eixo": 91,
+			"claraboias": [
+				{
+					"x": [
+						85,
+						97
+					],
+					"z": [
+						104,
+						118
+					]
+				}
+			]
+		},
+		{
+			"tipo": "portal",
+			"x": [
+				76,
+				106
+			],
+			"z": [
+				127,
+				152
+			],
+			"nome": "Portal da Arena",
+			"placa": [
+				91,
+				136
+			],
+			"altura": 18,
+			"portal": {
+				"x": [
+					82,
+					100
+				],
+				"z": [
+					147,
+					151
+				],
+				"vao": [
+					85,
+					97
+				],
+				"altura_vao": 12,
+				"topo": 17,
+				"grade": "erguida"
+			},
+			"claraboias": [
+				{
+					"x": [
+						85,
+						97
+					],
+					"z": [
+						131,
+						143
+					]
+				}
+			]
+		},
+		{
+			"tipo": "arena_monumental",
+			"x": [
+				66,
+				116
+			],
+			"z": [
+				152,
+				179
+			],
+			"nome": "Arena",
+			"altura": 28,
+			"eixo": 91,
+			"campo": {
+				"x": [
+					79,
+					103
+				],
+				"z": [
+					155,
+					175
+				]
+			},
+			"vao": [
+				85,
+				97,
+				12
+			],
+			"corredores": [
+				153,
+				154,
+				159,
+				165,
+				166,
+				172,
+				177,
+				178
+			],
+			"teloes": [
+				{
+					"x": 67,
+					"z": 165,
+					"face": "+x"
+				},
+				{
+					"x": 115,
+					"z": 165,
+					"face": "-x"
+				}
+			],
+			"batalha": {
+				"arena": "ginasio_dragon",
+				"centro": [
+					91,
+					165
+				],
+				"desafiante": [
+					91,
+					154
+				]
+			}
+		},
+		{
+			"tipo": "reserva",
+			"x": [
+				2,
+				116
+			],
+			"z": [
+				128,
+				179
+			]
+		},
+		{
+			"tipo": "torre",
+			"x": [
+				2,
+				8
+			],
+			"z": [
+				10,
+				16
+			],
+			"base": 1,
+			"topo": 17
+		},
+		{
+			"tipo": "torre",
+			"x": [
+				110,
+				116
+			],
+			"z": [
+				10,
+				16
+			],
+			"base": 1,
+			"topo": 17
+		},
+		{
+			"tipo": "torre",
+			"x": [
+				2,
+				8
+			],
+			"z": [
+				44,
+				50
+			],
+			"base": 1,
+			"topo": 17
+		},
+		{
+			"tipo": "torre",
+			"x": [
+				110,
+				116
+			],
+			"z": [
+				44,
+				50
+			],
+			"base": 1,
+			"topo": 17
+		},
+		{
+			"tipo": "torre_monumental",
+			"x": [
+				26,
+				32
+			],
+			"z": [
+				10,
+				16
+			]
+		},
+		{
+			"tipo": "torre_monumental",
+			"x": [
+				86,
+				92
+			],
+			"z": [
+				10,
+				16
+			]
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				34,
+				34
+			],
+			"z": [
+				29,
+				31
+			],
+			"altura": 4
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				84,
+				84
+			],
+			"z": [
+				29,
+				31
+			],
+			"altura": 4
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				52,
+				66
+			],
+			"z": [
+				51,
+				51
+			],
+			"altura": 12,
+			"estilo": "arco"
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				37,
+				37
+			],
+			"z": [
+				66,
+				70
+			],
+			"altura": 6
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				81,
+				81
+			],
+			"z": [
+				66,
+				70
+			],
+			"altura": 6
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				41,
+				45
+			],
+			"z": [
+				86,
+				86
+			],
+			"altura": 6
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				73,
+				77
+			],
+			"z": [
+				86,
+				86
+			],
+			"altura": 6
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				6,
+				10
+			],
+			"z": [
+				96,
+				96
+			],
+			"altura": 4
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				34,
+				34
+			],
+			"z": [
+				101,
+				104
+			],
+			"altura": 4
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				67,
+				67
+			],
+			"z": [
+				112,
+				115
+			],
+			"altura": 4
+		},
+		{
+			"tipo": "passagem",
+			"x": [
+				88,
+				94
+			],
+			"z": [
+				127,
+				127
+			],
+			"altura": 5
+		}
+	],
+	"portoes": [
+		{
+			"abre": "intermediario_dragon_tomas",
+			"x": [
+				6,
+				10
+			],
+			"z": [
+				96,
+				96
+			],
+			"y": 2,
+			"altura": 4
+		},
+		{
+			"abre": "intermediario_dragon_renata",
+			"x": [
+				34,
+				34
+			],
+			"z": [
+				101,
+				104
+			],
+			"y": 2,
+			"altura": 4
+		},
+		{
+			"abre": "intermediario_dragon_renata",
+			"x": [
+				67,
+				67
+			],
+			"z": [
+				112,
+				115
+			],
+			"y": 2,
+			"altura": 4
+		},
+		{
+			"abre": "intermediario_dragon_renata",
+			"x": [
+				88,
+				94
+			],
+			"z": [
+				127,
+				127
+			],
+			"y": 2,
+			"altura": 5
+		}
+	],
+	"npcs": [
+		{
+			"id": "dragon_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				59,
+				80
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Dragão! Aqui se vence com força e respeito.",
+				"Para chegar à arena, vença Tomás e Renata, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Dragão! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			],
+			"altura": 2,
+			"modelo": "res://entities/characters/corpo_lia.tscn"
+		},
+		{
+			"id": "dragon_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				113,
+				68
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Dragão!"
+			],
+			"altura": 2,
+			"modelo": "res://entities/characters/corpo_dora.tscn"
+		},
+		{
+			"id": "dragon_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				5,
+				68
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			],
+			"altura": 2,
+			"modelo": "res://entities/characters/corpo_bento.tscn"
+		},
+		{
+			"id": "dragon_tomas",
+			"nome": "Tomás",
+			"pos": [
+				14,
+				91
+			],
+			"arena": "intermediario_dragon_tomas",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Caverna de Cristal é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Renata te espera na próxima sala."
+			],
+			"altura": 2,
+			"modelo": "res://entities/characters/corpo_rafael.tscn"
+		},
+		{
+			"id": "dragon_renata",
+			"nome": "Renata",
+			"pos": [
+				12,
+				113
+			],
+			"arena": "intermediario_dragon_renata",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. O líder já sabe que você chegou."
+			],
+			"altura": 8,
+			"modelo": "res://entities/characters/corpo_marina.tscn"
+		},
+		{
+			"id": "dragon_lider",
+			"nome": "Líder do Ginásio Dragão",
+			"pos": [
+				91,
+				177
+			],
+			"arena": "ginasio_dragon",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou o líder do Ginásio Dragão.",
+				"Pokémon do tipo Dragão têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Tomás e Renata. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Dragão. Quando quiser treinar, aceito uma revanche."
+			],
+			"altura": 3
+		}
+	],
+	"baus": [
+		{
+			"id": "dragon_recepcao",
+			"itens": {
+				"ultra_bola": 2,
+				"pocao_cura": 2
+			},
+			"pos": [
+				40,
+				54
+			],
+			"altura": 2
+		},
+		{
+			"id": "dragon_sala",
+			"itens": {
+				"bola_preciosa": 1,
+				"moedas": 300
+			},
+			"pos": [
+				33,
+				49
+			],
+			"altura": 2
+		},
+		{
+			"id": "dragon_vestiario",
+			"sorteio": [
+				{
+					"pedra_rei": 1
+				},
+				{
+					"ultra_bola": 3
+				},
+				{
+					"pocao_maxima": 2
+				}
+			],
+			"pos": [
+				57,
+				111
+			],
+			"altura": 8
+		},
+		{
+			"id": "dragon_arena",
+			"itens": {
+				"pocao_maxima": 2,
+				"moedas": 500,
+				"pocao_evolucao": 2
+			},
+			"pos": [
+				101,
+				143
+			],
+			"altura": 2
+		}
+	],
+	"espelhar_z": true,
+	"laboratorio": {
+		"pos": [
+			85,
+			83
+		],
+		"altura": 2,
+		"bancada": [
+			[
+				84,
+				85
+			],
+			[
+				85,
+				85
+			],
+			[
+				86,
+				85
+			]
+		],
+		"modelo": "res://entities/characters/corpo_lina.tscn"
+	},
+	"tema": {
+		"tipo": "dragon",
+		"materiais": {
+			"31": 34,
+			"32": 33,
+			"23": 38,
+			"66": 82,
+			"68": 82,
+			"35": 77,
+			"5": 111,
+			"44": 113
+		},
+		"emblema": {
+			"vermelho": 34,
+			"branco": 77,
+			"preto": 36,
+			"aro": 43,
+			"estandarte": [
+				"BBB",
+				"BPB",
+				"RBR",
+				"BBR",
+				"RBB",
+				"BBR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RBRRRBR",
+				"RBBBBBR",
+				"RBPBPBR",
+				"RRBBBRR",
+				"RRBRBRR",
+				"RRRBRRR",
+				"RRBBRRR",
+				"RRRBBRR",
+				"RRBBBRR",
+				"RRRBRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "pagode",
+			"torre_monumental": "agulha"
+		},
+		"muro": 71,
+		"cenografia": "auto"
+	}
+}

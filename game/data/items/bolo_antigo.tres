@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bolo_antigo"
+nome = "Bolo Antigo"
+stack_maximo = 16
+cor = Color(0.416, 0.227, 0.165, 1)
+bloco_id = 0
+descricao = "Bolo de receita secreta muito antiga: recupera 9 de fome. Dado a um Pokémon, cura qualquer status."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 9
+cura_status = "todos"
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 40
+origem_cobblemon = "cobblemon:old_gateau"
+efeito_implementado = true

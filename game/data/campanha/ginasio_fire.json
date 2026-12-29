@@ -1,0 +1,349 @@
+{
+	"_leia": "Planta do Ginásio Fogo (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "fire",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 71,
+		"parede": 33,
+		"coluna": 71,
+		"telhado": 45,
+		"janela": 42,
+		"jardim": 6,
+		"sebe": 71,
+		"flor": 44,
+		"tocha": 37,
+		"agua": 72,
+		"campo": 6,
+		"minerio": 72,
+		"cristal": 15,
+		"chao_caverna": 71,
+		"mural_escuro": 34,
+		"mural_claro": 72,
+		"mural_prata": 15,
+		"tronco": 38,
+		"folhas": 71,
+		"enfeite": 72
+	},
+	"mural": [
+		"#.#.#",
+		"#o#o#",
+		"#oPo#",
+		".#P#.",
+		"..#.."
+	],
+	"salas": [
+		{
+			"tipo": "patio_rochoso",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada_arco",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "caverna",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Câmara de Magma"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "lago",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Ponte da Lava"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de Enzo",
+			"batalha": {
+				"arena": "ginasio_fire",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_fire_tiago"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_fire_lara"
+		}
+	],
+	"npcs": [
+		{
+			"id": "fire_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#e2552d",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Fogo! Aqui se vence com coragem e calor.",
+				"Para chegar à arena, vença Tiago e Lara, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Fogo! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "fire_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Fogo!"
+			]
+		},
+		{
+			"id": "fire_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#e2552d",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "fire_tiago",
+			"nome": "Tiago",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_fire_tiago",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#e2552d",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Câmara de Magma é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Lara te espera na próxima sala."
+			]
+		},
+		{
+			"id": "fire_lara",
+			"nome": "Lara",
+			"pos": [
+				22,
+				35
+			],
+			"arena": "intermediario_fire_lara",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#e2552d",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. Enzo já sabe que você chegou."
+			]
+		},
+		{
+			"id": "fire_lider",
+			"nome": "Líder Enzo",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_fire",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#e2552d",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou Enzo, líder do Ginásio Fogo.",
+				"Pokémon do tipo Fogo têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Tiago e Lara. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Fogo. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "fire_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"grande_bola": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "fire_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"bola_pesada": 2,
+				"moedas": 250
+			}
+		},
+		{
+			"id": "fire_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"pedra_fogo": 1
+				},
+				{
+					"ultra_bola": 2
+				},
+				{
+					"pocao_maior": 3
+				}
+			]
+		},
+		{
+			"id": "fire_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maior": 2,
+				"moedas": 450,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

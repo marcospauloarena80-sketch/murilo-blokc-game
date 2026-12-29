@@ -1,0 +1,65 @@
+{
+ "nome": "bisharp",
+ "especie": "bisharp",
+ "numero": 625,
+ "data": "2026-11-08T03:49:09.920Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0625_bisharp/bisharp.geo.json",
+  "textura": "textures/pokemon/0625_bisharp/bisharp.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0625_bisharp/bisharp.animation.json"
+  ],
+  "grupo_animacao": "bisharp",
+  "cobblemon_id": "cobblemon:bisharp"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1,
+  "height": 2.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.2,
+ "tamanho_glb": 134116,
+ "ossos": 78,
+ "vertices": 1776,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=74 grupos=78 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.657,
+  "largura": 1.79,
+  "profundidade": 0.989
+ }
+}

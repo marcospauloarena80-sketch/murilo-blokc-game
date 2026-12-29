@@ -1,0 +1,77 @@
+{
+ "nome": "sylveon",
+ "especie": "sylveon",
+ "numero": 700,
+ "data": "2026-11-08T03:49:46.358Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0700_sylveon/sylveon.geo.json",
+  "textura": "textures/pokemon/0700_sylveon/sylveon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0700_sylveon/sylveon.animation.json"
+  ],
+  "grupo_animacao": "sylveon",
+  "cobblemon_id": "cobblemon:sylveon"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.68,
+ "tamanho_glb": 195300,
+ "ossos": 115,
+ "vertices": 2184,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=91 grupos=115 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.046,
+  "largura": 1.174,
+  "profundidade": 1.595
+ }
+}

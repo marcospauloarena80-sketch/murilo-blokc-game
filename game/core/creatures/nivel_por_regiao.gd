@@ -11,12 +11,18 @@ const FAIXAS: Dictionary = {
 	"picos_gelados": Vector2i(16, 20),
 }
 const FAIXA_PADRAO: Vector2i = Vector2i(3, 5)
+## Perto do vilarejo (raio seguro do spawner) o inicial (Nv.4) tem chance.
+const NIVEL_MAX_PERTO_DO_VILAREJO: int = 5
 
 
 static func faixa(bioma_id: String) -> Vector2i:
 	return FAIXAS.get(bioma_id, FAIXA_PADRAO)
 
 
-static func sortear(bioma_id: String, rng: RandomNumberGenerator) -> int:
+static func sortear(
+	bioma_id: String, rng: RandomNumberGenerator, perto_do_vilarejo: bool = false
+) -> int:
 	var limites: Vector2i = faixa(bioma_id)
+	if perto_do_vilarejo:
+		limites = Vector2i(mini(limites.x, 2), mini(limites.y, NIVEL_MAX_PERTO_DO_VILAREJO))
 	return rng.randi_range(limites.x, limites.y)

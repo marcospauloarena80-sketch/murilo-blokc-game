@@ -1,0 +1,71 @@
+{
+ "nome": "oricorio",
+ "especie": "oricorio",
+ "numero": 741,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T05:03:29.489Z",
+ "glb": "res://assets/models/pokemon/g7/0741_oricorio/oricorio.glb",
+ "altura_oficial_m": 0.6,
+ "base_scale": 0.388,
+ "altura_m": 1.023,
+ "chao_y": 0,
+ "largura_m": 0.581,
+ "caixa_unidades": {
+  "min": [
+   -8.249,
+   0,
+   -11.472
+  ],
+  "max": [
+   15.694,
+   42.182,
+   11.51
+  ]
+ },
+ "cubos": 143,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 274008,
+ "tempo_s": 10.8,
+ "blockbench": {
+  "log": [
+   "cubos=143 grupos=8 texturas=1 animacoes=6"
+  ],
+  "bytes": 274008,
+  "erros": []
+ }
+}

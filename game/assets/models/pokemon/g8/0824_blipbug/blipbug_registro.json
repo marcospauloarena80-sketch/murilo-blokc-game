@@ -1,0 +1,66 @@
+{
+ "nome": "blipbug",
+ "especie": "blipbug",
+ "numero": 824,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T05:04:42.199Z",
+ "glb": "res://assets/models/pokemon/g8/0824_blipbug/blipbug.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.3735,
+ "altura_m": 0.767,
+ "chao_y": 0,
+ "largura_m": 0.476,
+ "caixa_unidades": {
+  "min": [
+   -10.194,
+   0,
+   -8.034
+  ],
+  "max": [
+   10.194,
+   32.858,
+   12.552
+  ]
+ },
+ "cubos": 203,
+ "grupos": 5,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 339752,
+ "tempo_s": 9.5,
+ "blockbench": {
+  "log": [
+   "cubos=203 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 339752,
+  "erros": []
+ }
+}

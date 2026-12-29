@@ -1,0 +1,65 @@
+{
+ "nome": "chewtle",
+ "especie": "chewtle",
+ "numero": 833,
+ "data": "2026-11-08T03:50:40.977Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0833_chewtle/chewtle.geo.json",
+  "textura": "textures/pokemon/0833_chewtle/chewtle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0833_chewtle/chewtle.animation.json"
+  ],
+  "grupo_animacao": "chewtle",
+  "cobblemon_id": "cobblemon:chewtle"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.45,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 72364,
+ "ossos": 53,
+ "vertices": 864,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=36 grupos=53 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 1.281,
+  "largura": 0.75,
+  "profundidade": 1.111
+ }
+}

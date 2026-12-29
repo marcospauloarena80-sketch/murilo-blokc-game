@@ -1,0 +1,112 @@
+{
+ "nome": "crocalor",
+ "especie": "crocalor",
+ "numero": 910,
+ "data": "2026-11-08T03:51:19.372Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0910_crocalor/crocalor.geo.json",
+  "textura": "textures/pokemon/0910_crocalor/crocalor.png",
+  "emissiva": "textures/pokemon/0910_crocalor/crocalor_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0910_crocalor/crocalor.animation.json"
+  ],
+  "grupo_animacao": "crocalor",
+  "cobblemon_id": "cobblemon:crocalor"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 279124,
+ "ossos": 34,
+ "vertices": 1248,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=52 grupos=34 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.003,
+  "max_y": 2.044,
+  "largura": 1.184,
+  "profundidade": 2.345
+ }
+}

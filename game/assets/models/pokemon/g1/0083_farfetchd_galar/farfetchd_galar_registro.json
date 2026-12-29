@@ -1,0 +1,76 @@
+{
+ "nome": "farfetchd_galar",
+ "especie": "farfetchd_galar",
+ "numero": 83,
+ "data": "2026-11-08T03:43:56.596Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0083_farfetchd/farfetchd_galar.geo.json",
+  "textura": "textures/pokemon/0083_farfetchd/farfetchd_galar.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0083_farfetchd/farfetchd_galar.animation.json"
+  ],
+  "grupo_animacao": "farfetchd_galar",
+  "cobblemon_id": "cobblemon:farfetchd galarian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.63,
+ "tamanho_glb": 104868,
+ "ossos": 71,
+ "vertices": 1344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 0.583,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=56 grupos=71 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.033,
+  "max_y": 1.276,
+  "largura": 1.31,
+  "profundidade": 1.712
+ }
+}

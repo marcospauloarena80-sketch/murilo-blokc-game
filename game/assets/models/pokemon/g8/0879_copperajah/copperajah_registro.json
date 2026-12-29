@@ -1,0 +1,178 @@
+{
+ "nome": "copperajah",
+ "especie": "copperajah",
+ "numero": 879,
+ "data": "2026-11-08T03:51:07.133Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0879_copperajah/copperajah.geo.json",
+  "textura": "textures/pokemon/0879_copperajah/copperajah.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0879_copperajah/copperajah.animation.json"
+  ],
+  "grupo_animacao": "copperajah",
+  "cobblemon_id": "cobblemon:copperajah"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 3.5,
+  "height": 4.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.07,
+ "tamanho_glb": 513960,
+ "ossos": 35,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 11,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 8,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 28,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 27,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.958,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 16,
+   "trilhas_que_variam": 16,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 27,
+   "trilhas_que_variam": 27,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "physical",
+   "duracao": 2.958,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 33,
+   "trilhas_que_variam": 24,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 32,
+   "trilhas_que_variam": 24,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada battle_idle=8",
+   "duracao estimada sleep=8",
+   "duracao estimada pose=1 (pose)",
+   "cubos=46 grupos=35 texturas=1 animacoes=11"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 4.522,
+  "largura": 3.554,
+  "profundidade": 6.249
+ }
+}

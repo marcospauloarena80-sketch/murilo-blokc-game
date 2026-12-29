@@ -1,0 +1,66 @@
+{
+ "nome": "ogerpon_hearthflame_tera",
+ "especie": "ogerpon_hearthflame_tera",
+ "numero": 1017,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T12:16:13.271Z",
+ "glb": "res://assets/models/pokemon/g9/1017_ogerpon_hearthflame_tera/ogerpon_hearthflame_tera.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.74,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 1.544,
+ "caixa_unidades": {
+  "min": [
+   -15.948,
+   0,
+   -7.182
+  ],
+  "max": [
+   17.444,
+   36.173,
+   5
+  ]
+ },
+ "cubos": 294,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 486500,
+ "tempo_s": 32.2,
+ "blockbench": {
+  "log": [
+   "cubos=294 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 486500,
+  "erros": []
+ }
+}

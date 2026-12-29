@@ -1,0 +1,109 @@
+{
+ "nome": "archen",
+ "especie": "archen",
+ "numero": 566,
+ "data": "2026-11-08T03:48:34.419Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0566_archen/archen.geo.json",
+  "textura": "textures/pokemon/0566_archen/archen.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0566_archen/archen.animation.json"
+  ],
+  "grupo_animacao": "archen",
+  "cobblemon_id": "cobblemon:archen"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.3,
+ "tamanho_glb": 553340,
+ "ossos": 111,
+ "vertices": 2112,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 61,
+   "trilhas_que_variam": 54,
+   "canais_molang": 54,
+   "canais_molang_animados": 54,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 71,
+   "trilhas_que_variam": 61,
+   "canais_molang": 36,
+   "canais_molang_animados": 36,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 61,
+   "trilhas_que_variam": 55,
+   "canais_molang": 55,
+   "canais_molang_animados": 55,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 78,
+   "trilhas_que_variam": 37,
+   "canais_molang": 37,
+   "canais_molang_animados": 37,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.417,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 38,
+   "trilhas_que_variam": 38,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=4 (aprox)",
+   "cubos=88 grupos=111 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 1.182,
+  "largura": 2.524,
+  "profundidade": 2.024
+ }
+}

@@ -32,8 +32,30 @@ extends Resource
 @export var evolucoes: Array[Dictionary] = []
 @export var golpes_por_nivel: Array = []  ## [[nivel, golpe_id], ...] em ordem de nível
 @export var habitat: Array[String] = []  ## biomas onde nasce selvagem
-@export var forma: String = ""  ## "" | "mega"
+@export var forma: String = ""  ## "" (base) | "mega" | região/forma ("alola", "gmax", "wash"…)
 @export var tamanho: float = 1.0
+## --- Universo Pokémon (plano §4.1, gerado por tools/pokemon/gerar_catalogo.py) ---
+@export var geracao: int = 0  ## 1..9
+@export var especie_base: String = ""  ## slug da espécie-base (= especie_id na forma base)
+@export var forma_nome: String = ""  ## "Forma de Alola", "Mega X", "Gigantamax"…; "" na base
+@export var categoria: String = ""  ## categoria da Pokédex em PT-BR ("Semente")
+@export var habilidades: Array[String] = []
+@export var altura: float = 0.0  ## metros
+@export var peso: float = 0.0  ## quilos
+@export var cobblemon_id: String = ""  ## "cobblemon:<id>[ aspectos]"
+@export var cobblemon_implementado: bool = false
+@export var modelo: String = ""  ## res:// do .glb; "" = caixa
+@export var modelo_origem: String = "caixa"  ## cobblemon | proprio | cobblemon_base | caixa
+@export var estagio: int = 1  ## 1/2/3 na linha evolutiva
+@export var pre_evolucao: String = ""
+@export var ginasios: Array[String] = []  ## tipos de ginásio (data/campanha/ginasios.json)
+## selvagem | evolucao | recompensa | lider | indisponivel
+@export var disponibilidade: String = "indisponivel"
+## {tipo: terra|ar|agua, tipos, assentos, velocidade}; {} = não monta
+@export var montaria: Dictionary = {}
+@export var selvagem_candidato: bool = false  ## 1º estágio, não lendário, com spawn no Cobblemon
+@export var status_implementacao: String = "A"  ## A oficial | B Cobblemon | C no jogo
+@export var variantes_visuais: Array[Dictionary] = []
 ## --- Animais (Ciclo 8, Frente 8B): bichos passivos que dão comida ---
 @export var eh_animal: bool = false  ## animal não luta nem é capturado: bater dá dano e dropa
 @export var drops: Dictionary = {}  ## item_id -> quantidade máxima (sorteia de 1 até ela)

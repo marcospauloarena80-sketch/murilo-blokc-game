@@ -1,0 +1,78 @@
+{
+ "nome": "munna",
+ "especie": "munna",
+ "numero": 517,
+ "data": "2026-11-08T03:48:08.038Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0517_munna/munna.geo.json",
+  "textura": "textures/pokemon/0517_munna/munna.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0517_munna/munna.animation.json"
+  ],
+  "grupo_animacao": "munna",
+  "cobblemon_id": "cobblemon:munna"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 5.35,
+ "tamanho_glb": 78088,
+ "ossos": 49,
+ "vertices": 1008,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=42 grupos=49 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.182,
+  "max_y": 1.039,
+  "largura": 0.633,
+  "profundidade": 0.919
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "nome": "carvanha",
+ "especie": "carvanha",
+ "numero": 318,
+ "data": "2026-11-08T03:53:47.907Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0318_carvanha/carvanha.geo.json",
+  "textura": "textures/pokemon/0318_carvanha/carvanha.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0318_carvanha/carvanha.animation.json"
+  ],
+  "grupo_animacao": "carvanha",
+  "cobblemon_id": "cobblemon:carvanha"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.73,
+ "tamanho_glb": 151640,
+ "ossos": 29,
+ "vertices": 888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=4 (aprox)",
+   "duracao estimada water_battle_idle=4 (aprox)",
+   "duracao estimada water_swim=4",
+   "duracao estimada ground_idle=2",
+   "duracao estimada ground_sleep=4",
+   "duracao estimada pose=1 (pose)",
+   "cubos=37 grupos=29 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "boiar": "water_battle_idle",
+  "idle": "ground_idle",
+  "walk": "water_swim",
+  "nado": "water_swim",
+  "dormir": "ground_sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.134,
+  "max_y": 1.244,
+  "largura": 1.749,
+  "profundidade": 1.697
+ }
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_safari"
+nome = "Bola Safári"
+stack_maximo = 64
+cor = Color(0.478, 0.541, 0.227, 1)
+bloco_id = 0
+descricao = "1,5x quando lançada fora do combate (na fase de captura, depois de vencer)."
+raridade = "raro"
+eh_bola = true

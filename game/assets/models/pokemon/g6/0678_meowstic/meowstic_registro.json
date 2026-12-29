@@ -1,0 +1,77 @@
+{
+ "nome": "meowstic",
+ "especie": "meowstic",
+ "numero": 678,
+ "data": "2026-11-08T03:49:34.558Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0678_meowstic/meowstic_male.geo.json",
+  "textura": "textures/pokemon/0678_meowstic/meowstic_male.png",
+  "emissiva": "textures/pokemon/0678_meowstic/meowstic_male_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0678_meowstic/meowstic_male.animation.json"
+  ],
+  "grupo_animacao": "meowstic_male",
+  "cobblemon_id": "cobblemon:meowstic"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 166216,
+ "ossos": 96,
+ "vertices": 2136,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=89 grupos=96 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 1.641,
+  "largura": 1.432,
+  "profundidade": 1.539
+ }
+}

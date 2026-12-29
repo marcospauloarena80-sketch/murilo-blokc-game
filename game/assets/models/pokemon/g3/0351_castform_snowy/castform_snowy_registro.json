@@ -1,0 +1,66 @@
+{
+ "nome": "castform_snowy",
+ "especie": "castform_snowy",
+ "numero": 351,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T12:26:45.171Z",
+ "glb": "res://assets/models/pokemon/g3/0351_castform_snowy/castform_snowy.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.4396,
+ "altura_m": 0.625,
+ "chao_y": 0.023,
+ "largura_m": 0.483,
+ "caixa_unidades": {
+  "min": [
+   -8.988,
+   0.363,
+   -7.857
+  ],
+  "max": [
+   8.6,
+   22.749,
+   7.057
+  ]
+ },
+ "cubos": 342,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 634152,
+ "tempo_s": 14.3,
+ "blockbench": {
+  "log": [
+   "cubos=342 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 634152,
+  "erros": []
+ }
+}

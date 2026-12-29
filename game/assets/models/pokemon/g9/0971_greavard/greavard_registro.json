@@ -1,0 +1,65 @@
+{
+ "nome": "greavard",
+ "especie": "greavard",
+ "numero": 971,
+ "data": "2026-11-08T03:51:52.383Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0971_greavard/greavard.geo.json",
+  "textura": "textures/pokemon/0971_greavard/greavard.png",
+  "emissiva": "textures/pokemon/0971_greavard/greavard_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0971_greavard/greavard.animation.json"
+  ],
+  "grupo_animacao": "greavard",
+  "cobblemon_id": "cobblemon:greavard"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 80920,
+ "ossos": 56,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=43 grupos=56 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 1.441,
+  "largura": 0.768,
+  "profundidade": 1.651
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "nome": "giratina_origin",
+ "especie": "giratina_origin",
+ "numero": 487,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-14T12:11:11.139Z",
+ "glb": "res://assets/models/pokemon/g4/0487_giratina_origin/giratina_origin.glb",
+ "altura_oficial_m": 6.9,
+ "base_scale": 3.5208,
+ "altura_m": 8.28,
+ "chao_y": 0.183,
+ "largura_m": 6.058,
+ "caixa_unidades": {
+  "min": [
+   -13.766,
+   2.935,
+   -15.532
+  ],
+  "max": [
+   13.766,
+   37.628,
+   31.86
+  ]
+ },
+ "cubos": 133,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 294368,
+ "tempo_s": 9.5,
+ "blockbench": {
+  "log": [
+   "cubos=133 grupos=10 texturas=1 animacoes=6"
+  ],
+  "bytes": 294368,
+  "erros": []
+ }
+}

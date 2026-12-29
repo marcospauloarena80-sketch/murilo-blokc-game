@@ -1,0 +1,100 @@
+{
+ "nome": "magnezone",
+ "especie": "magnezone",
+ "numero": 462,
+ "data": "2026-11-08T03:47:35.608Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0462_magnezone/magnezone.geo.json",
+  "textura": "textures/pokemon/0462_magnezone/magnezone.png",
+  "emissiva": "textures/pokemon/0462_magnezone/magnezone_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0462_magnezone/magnezone.animation.json"
+  ],
+  "grupo_animacao": "magnezone",
+  "cobblemon_id": "cobblemon:magnezone"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1.6,
+  "fixed": false,
+  "width": 1.5
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 180232,
+ "ossos": 48,
+ "vertices": 984,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 21,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 6,
+   "canais_molang": 7,
+   "canais_molang_animados": 6,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada air_idle=8",
+   "duracao estimada air_fly=8",
+   "duracao estimada sleep=8",
+   "cubos=41 grupos=48 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.318,
+  "max_y": 1.85,
+  "largura": 2.946,
+  "profundidade": 2.42
+ }
+}

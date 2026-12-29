@@ -1,0 +1,77 @@
+{
+ "nome": "lilligant",
+ "especie": "lilligant",
+ "numero": 549,
+ "data": "2026-11-08T03:48:23.244Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0549_lilligant/lilligant.geo.json",
+  "textura": "textures/pokemon/0549_lilligant/lilligant.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0549_lilligant/lilligant.animation.json"
+  ],
+  "grupo_animacao": "lilligant",
+  "cobblemon_id": "cobblemon:lilligant"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.1,
+  "height": 2.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 251064,
+ "ossos": 138,
+ "vertices": 3072,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=128 grupos=138 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.572,
+  "largura": 2.02,
+  "profundidade": 1.585
+ }
+}

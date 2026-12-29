@@ -1,0 +1,66 @@
+{
+ "nome": "tapu_koko",
+ "especie": "tapu_koko",
+ "numero": 785,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T12:09:48.916Z",
+ "glb": "res://assets/models/pokemon/g7/0785_tapu_koko/tapu_koko.glb",
+ "altura_oficial_m": 1.8,
+ "base_scale": 0.9184,
+ "altura_m": 2.231,
+ "chao_y": 0.401,
+ "largura_m": 2.083,
+ "caixa_unidades": {
+  "min": [
+   -18.141,
+   6.422,
+   -5.516
+  ],
+  "max": [
+   18.141,
+   38.867,
+   4.779
+  ]
+ },
+ "cubos": 446,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 785252,
+ "tempo_s": 28.4,
+ "blockbench": {
+  "log": [
+   "cubos=446 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 785252,
+  "erros": []
+ }
+}

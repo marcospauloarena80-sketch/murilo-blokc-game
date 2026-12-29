@@ -1,0 +1,120 @@
+{
+ "nome": "corsola_galar",
+ "especie": "corsola_galar",
+ "numero": 222,
+ "data": "2026-11-08T03:45:21.807Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0222_corsola/corsola_galarian.geo.json",
+  "textura": "textures/pokemon/0222_corsola/corsola_galarian.png",
+  "emissiva": "textures/pokemon/0222_corsola/corsola_galarian_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0222_corsola/corsola_galarian.animation.json"
+  ],
+  "grupo_animacao": "corsola_galarian",
+  "cobblemon_id": "cobblemon:corsola galarian"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.65,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.68,
+ "tamanho_glb": 125992,
+ "ossos": 53,
+ "vertices": 1440,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 13,
+   "trilhas_que_variam": 13,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=1 (pose)",
+   "cubos=60 grupos=53 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.023,
+  "max_y": 0.626,
+  "largura": 0.564,
+  "profundidade": 0.69
+ }
+}

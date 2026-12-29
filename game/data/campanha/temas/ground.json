@@ -1,0 +1,127 @@
+{
+	"_leia": "Tema do Ginásio Terra (F-035). A chave 'tema' vai para monumentais/ginasio_ground.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py ground). Cenografia, emblema de estratos com pepita de ouro e percurso M3 (trincheiras entre massas de estratos e escalada): core/campanha/temas/tema_ground.gd. 'ajustes_ambientes' tira as plataformas móveis e as piscinas do Normal.",
+	"tipo": "ground",
+	"nome": "Terra",
+	"referencia": null,
+	"sem_referencia": true,
+	"conceito": "Sem prancha: conceito próprio. Mina/pedreira escavada de terra, areia e barro em terraços; emblema de estratos com pepita de ouro; torres de adobe com cabrestante; vigas de madeira, vagonetes e trilhos, cactos e dunas; percurso M3: trincheiras de 3 de largura entre massas de estratos (terra arada, terra, arenito, areia e barro, com veios de carvão e ouro) e escadas de tábua de 5 degraus até a plataforma do Lucas e a do baú, sempre a pé.",
+	"mecanica": "M3",
+	"paleta_prancha": [
+		[
+			"#c9803f",
+			0.2
+		],
+		[
+			"#8a5a3c",
+			0.18
+		],
+		[
+			"#d9c28a",
+			0.16
+		],
+		[
+			"#5c3a1e",
+			0.14
+		],
+		[
+			"#b5714a",
+			0.1
+		],
+		[
+			"#2a2626",
+			0.08
+		],
+		[
+			"#e0b23a",
+			0.08
+		],
+		[
+			"#4b7a2e",
+			0.06
+		]
+	],
+	"blocos_sugeridos": [
+		2,
+		6,
+		22,
+		76,
+		11,
+		12,
+		10,
+		38,
+		87,
+		48,
+		37,
+		89,
+		112,
+		25
+	],
+	"tema": {
+		"tipo": "ground",
+		"materiais": {
+			"1": 2,
+			"5": 74,
+			"23": 38,
+			"31": 76,
+			"32": 6,
+			"34": 22,
+			"35": 6,
+			"40": 85,
+			"51": 85,
+			"44": 74,
+			"45": 89,
+			"54": 85,
+			"60": 85,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 25,
+			"67": 76,
+			"68": 76
+		},
+		"emblema": {
+			"vermelho": 22,
+			"branco": 12,
+			"preto": 10,
+			"aro": 85,
+			"estandarte": [
+				"BBB",
+				"RBR",
+				"RBR",
+				"RBR",
+				"RBR",
+				"RBR",
+				"RBR"
+			],
+			"estandarte_grande": [
+				"RBBBBBR",
+				"BBRRRBB",
+				"BRRBRRB",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "ameias",
+			"torre_monumental": "cupula"
+		},
+		"muro": 76,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M3 do Terra (F-035): o percurso são trincheiras entre massas de estratos com escadas de tábua; sem plataformas móveis e sem piscinas (null remove a chave).",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null
+		}
+	}
+}

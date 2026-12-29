@@ -1,0 +1,71 @@
+{
+ "nome": "celebi",
+ "especie": "celebi",
+ "numero": 251,
+ "geracao": 2,
+ "pacote": "g2",
+ "origem": "proprio",
+ "data": "2026-11-08T12:19:31.215Z",
+ "glb": "res://assets/models/pokemon/g2/0251_celebi/celebi.glb",
+ "altura_oficial_m": 0.6,
+ "base_scale": 0.6777,
+ "altura_m": 1.023,
+ "chao_y": 0.056,
+ "largura_m": 0.745,
+ "caixa_unidades": {
+  "min": [
+   -8.8,
+   0.9,
+   -5.82
+  ],
+  "max": [
+   8.8,
+   24.154,
+   6.748
+  ]
+ },
+ "cubos": 137,
+ "grupos": 11,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 243188,
+ "tempo_s": 13,
+ "blockbench": {
+  "log": [
+   "cubos=137 grupos=11 texturas=1 animacoes=6"
+  ],
+  "bytes": 243188,
+  "erros": []
+ }
+}

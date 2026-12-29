@@ -1,0 +1,86 @@
+{
+ "nome": "krabby",
+ "especie": "krabby",
+ "numero": 98,
+ "data": "2026-11-08T03:44:05.917Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0098_krabby/krabby.geo.json",
+  "textura": "textures/pokemon/0098_krabby/krabby.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0098_krabby/krabby.animation.json"
+  ],
+  "grupo_animacao": "krabby",
+  "cobblemon_id": "cobblemon:krabby"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 163104,
+ "ossos": 34,
+ "vertices": 984,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 25,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=41 grupos=34 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 0.683,
+  "largura": 1.573,
+  "profundidade": 1.038
+ }
+}

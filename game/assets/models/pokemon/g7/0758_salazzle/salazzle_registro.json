@@ -1,0 +1,88 @@
+{
+ "nome": "salazzle",
+ "especie": "salazzle",
+ "numero": 758,
+ "data": "2026-11-08T03:50:16.944Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0758_salazzle/salazzle.geo.json",
+  "textura": "textures/pokemon/0758_salazzle/salazzle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0758_salazzle/salazzle.animation.json"
+  ],
+  "grupo_animacao": "salazzle",
+  "cobblemon_id": "cobblemon:salazzle"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 1.4,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 356624,
+ "ossos": 124,
+ "vertices": 3192,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 93,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 96,
+   "trilhas_que_variam": 30,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 90,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "cubos=133 grupos=124 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.016,
+  "max_y": 2.334,
+  "largura": 1.479,
+  "profundidade": 2.517
+ }
+}

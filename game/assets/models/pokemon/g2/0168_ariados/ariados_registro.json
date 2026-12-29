@@ -1,0 +1,151 @@
+{
+ "nome": "ariados",
+ "especie": "ariados",
+ "numero": 168,
+ "data": "2026-11-08T03:53:39.542Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0168_ariados/ariados.geo.json",
+  "textura": "textures/pokemon/0168_ariados/ariados.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0168_ariados/ariados.animation.json"
+  ],
+  "grupo_animacao": "ariados",
+  "cobblemon_id": "cobblemon:ariados"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "height": 1,
+  "fixed": false,
+  "width": 0.83
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.05,
+ "tamanho_glb": 235904,
+ "ossos": 48,
+ "vertices": 1080,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 24,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 24,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 16,
+   "canais_molang": 19,
+   "canais_molang_animados": 16,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada battle_idle=2",
+   "duracao estimada ride_jump=0.8",
+   "duracao estimada sleep=1.333",
+   "cubos=45 grupos=48 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ride_jump",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.013,
+  "max_y": 1.463,
+  "largura": 1.716,
+  "profundidade": 1.816
+ }
+}

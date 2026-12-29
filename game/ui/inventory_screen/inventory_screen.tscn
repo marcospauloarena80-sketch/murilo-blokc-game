@@ -42,7 +42,7 @@ theme_override_constants/separation = 8
 
 [node name="TituloMochila" type="Label" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
-text = "Mochila (clique pra levar pra hotbar)"
+text = "Mochila (clique para levar para a barra)"
 
 [node name="GridMochila" type="GridContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2

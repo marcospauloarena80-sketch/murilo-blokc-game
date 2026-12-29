@@ -3,6 +3,21 @@ extends GutTest
 ## carregadas de data/pokemon/especies_*.json; animais continuam em .tres.
 
 const METODOS_DE_EVOLUCAO: Array[String] = ["nivel", "pedra", "amizade", "troca", "especial"]
+## Espécies que oficialmente não têm golpe de dano no nível 1 (lutam com Struggle
+## do motor). Lista gerada por tools/pokemon/gerar_catalogo.py
+## (docs/pesquisa/catalogo_contagens.md); Abra e Magikarp curados já têm golpe de dano.
+const SEM_GOLPE_DE_DANO_NV1: Array[String] = [
+	"bonsly",
+	"bounsweet",
+	"burmy",
+	"cosmoem",
+	"cosmog",
+	"ditto",
+	"shaymin",
+	"shaymin_sky",
+	"smeargle",
+	"wailmer",
+]
 
 
 ## [para, método, valor inteiro] — o JSON guarda números como float.
@@ -88,6 +103,8 @@ func test_charmander_evolui_pra_charmeleon_no_nivel_oficial_16() -> void:
 
 func test_todas_as_especies_tem_golpe_de_dano_desde_o_nivel_1() -> void:
 	for id: String in CreatureRegistry.todos_os_ids():
+		if SEM_GOLPE_DE_DANO_NV1.has(id):
+			continue
 		var instancia := CreatureInstance.new(id, 1)
 		var tem_dano := false
 		for golpe_id: String in instancia.ataques_conhecidos:
@@ -104,3 +121,18 @@ func test_toda_evolucao_aponta_pra_especie_existente_com_metodo_valido() -> void
 			assert_true(METODOS_DE_EVOLUCAO.has(metodo), "%s: método %s" % [id, metodo])
 			if metodo == "nivel":
 				assert_between(int(evolucao["valor"]), 2, 100, "%s -> %s" % [id, para])
+			elif metodo == "especial":
+				var valor: Variant = evolucao.get("valor", 0)
+				assert_true(valor is int or valor is float, "%s -> %s: valor numérico" % [id, para])
+				assert_gt(int(valor), 0, "%s -> %s: nível do gatilho especial" % [id, para])
+				assert_eq(float(int(valor)), float(valor), "%s -> %s: nível inteiro" % [id, para])
+
+
+func test_lista_sem_golpe_de_dano_so_tem_quem_realmente_nao_tem() -> void:
+	for id: String in SEM_GOLPE_DE_DANO_NV1:
+		assert_not_null(CreatureRegistry.get_creature(id), id)
+		var instancia := CreatureInstance.new(id, 1)
+		for golpe_id: String in instancia.ataques_conhecidos:
+			assert_false(
+				AttackRegistry.get_ataque(golpe_id).eh_dano(), "%s tem dano: tire da lista" % id
+			)

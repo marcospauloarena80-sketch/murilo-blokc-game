@@ -16,7 +16,9 @@ enum EstadoArquivo {
 	VERSAO_FUTURA,  ## schema_version maior que a suportada: lido, mas nunca regravado por cima
 }
 
-const SCHEMA_VERSION: int = 2  ## 2 = Pokémon e Poké Bolas (ADR-040)
+## 2 = Pokémon e Poké Bolas (ADR-040); 3 = zonas de 368 blocos (F-016, Proposta A):
+## posições das zonas >= 3 deslocadas ao norte (MigracaoSave.v2_para_v3).
+const SCHEMA_VERSION: int = 3
 
 ## Os caminhos abaixo eram constantes; viraram propriedades montadas sobre
 ## PastaUsuario.raiz a cada leitura (QA-031). No jogo dão exatamente
@@ -41,7 +43,19 @@ var CRIATIVO_BACKUP_PATH: String:
 var PASTA_LEGADO: String:
 	get:
 		return PastaUsuario.caminho("saves/legado")
+## Cópia exata do save v2, feita ao lado do save ANTES de qualquer escrita v3
+## (F-016): é o caminho de volta que nunca perde nada.
+var ANTES_MIGRACAO_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/save_v2_antes_da_migracao.json")
+var CRIATIVO_ANTES_MIGRACAO_PATH: String:
+	get:
+		return PastaUsuario.caminho("saves/criativo_v2_antes_da_migracao.json")
 # gdlint: enable=class-variable-name
+
+## Motivo da última migração abortada ("" = nenhuma). Com ela, `carregar`
+## devolve vazio e o save antigo fica como estava em disco.
+var erro_migracao: String = ""
 
 ## Pontos de injeção de falha SÓ PARA TESTES; vazios em produção, onde nada muda.
 ## `renomear_para_teste(origem, destino) -> Error` substitui `rename_absolute`;
@@ -50,6 +64,11 @@ var renomear_para_teste: Callable = Callable()
 var copiar_para_teste: Callable = Callable()
 ## true enquanto se joga o Criativo: salvar/carregar/existe usam os arquivos dele.
 var modo_criativo: bool = false
+## O que a migração v2 -> v3 acrescentou (migracao_v3), guardado da última carga:
+## quem monta o save a gravar (a cena) não conhece o campo, então `_gravar` o
+## devolve, para a volta v3 -> v2 continuar exata. Só vale para a mesma semente.
+var _meta_v3: Dictionary = {}
+var _meta_v3_semente: int = -1
 
 
 func _principal() -> String:
@@ -112,6 +131,12 @@ func salvar(dados: Dictionary) -> bool:
 ## ausente ou inválido; é por isso que o backup válido é preservado antes dela.
 func _gravar(dados: Dictionary, caminho: String, caminho_backup: String) -> bool:
 	dados["schema_version"] = SCHEMA_VERSION
+	if (
+		not dados.has(MigracaoSave.CHAVE_META)
+		and not _meta_v3.is_empty()
+		and int(dados.get("seed", -2)) == _meta_v3_semente
+	):
+		dados[MigracaoSave.CHAVE_META] = _meta_v3.duplicate(true)
 	if ValidadorSave.avaliar(dados, SCHEMA_VERSION) != ValidadorSave.Resultado.VALIDO:
 		return false
 	if not _garantir_pasta(caminho.get_base_dir()):
@@ -119,6 +144,10 @@ func _gravar(dados: Dictionary, caminho: String, caminho_backup: String) -> bool
 	var estado_principal := _avaliar_arquivo(caminho)
 	if not _pode_gravar_sobre(estado_principal, caminho_backup):
 		return false
+	if estado_principal == EstadoArquivo.VALIDO and _versao_em_disco(caminho) < SCHEMA_VERSION:
+		## Rede de segurança: nunca se grava v3 sobre v2 sem a cópia do v2.
+		if not _guardar_v2_antes(caminho, _destino_antes_da_migracao(caminho)):
+			return false
 	var texto := JSON.stringify(dados)
 	var temporario := caminho + ".tmp"
 	var pronto := _escrever_e_conferir(temporario, texto)
@@ -128,6 +157,11 @@ func _gravar(dados: Dictionary, caminho: String, caminho_backup: String) -> bool
 		pronto = _renomear(temporario, caminho) == OK
 	_remover(temporario)  ## depois do rename já não existe; em falha, não deixa órfão
 	return pronto and _conferir(caminho, texto)
+
+
+func _versao_em_disco(caminho: String) -> int:
+	var lido := _ler_arquivo(caminho)
+	return int(lido.get("schema_version", 1)) if not lido.is_empty() else SCHEMA_VERSION
 
 
 func _garantir_pasta(pasta: String) -> bool:
@@ -248,10 +282,31 @@ func carregar() -> Dictionary:
 ## Lê o principal se ele passar na validação; senão tenta o backup; senão "sem
 ## save". Versão futura é lida (política existente: avisa e tenta mesmo assim).
 func _carregar_de(caminho: String, caminho_backup: String) -> Dictionary:
+	var origem := caminho
 	var dados := _ler_aproveitavel(caminho)
 	if dados.is_empty():
+		origem = caminho_backup
 		dados = _ler_aproveitavel(caminho_backup)
+	if not dados.is_empty() and int(dados.get("schema_version", 1)) < SCHEMA_VERSION:
+		## Antes de qualquer migração (e de qualquer escrita v3): o v2 como está.
+		_guardar_v2_antes(origem, _destino_antes_da_migracao(caminho))
 	return migrar(dados)
+
+
+func _destino_antes_da_migracao(caminho_principal: String) -> String:
+	return (
+		CRIATIVO_ANTES_MIGRACAO_PATH if caminho_principal == CRIATIVO_PATH else ANTES_MIGRACAO_PATH
+	)
+
+
+## Copia o arquivo v2/v1 byte a byte para o destino, uma única vez: se já
+## existe uma cópia, ela é a mais antiga e nunca é sobrescrita.
+func _guardar_v2_antes(origem: String, destino: String) -> bool:
+	if FileAccess.file_exists(destino):
+		return true
+	if not FileAccess.file_exists(origem) or not _garantir_pasta(destino.get_base_dir()):
+		return false
+	return _copiar(origem, destino) == OK and _ler_texto(destino) == _ler_texto(origem)
 
 
 func _ler_aproveitavel(caminho: String) -> Dictionary:
@@ -272,8 +327,21 @@ func migrar(dados: Dictionary) -> Dictionary:
 		return dados
 	if versao < SCHEMA_VERSION:
 		_guardar_copia_legado(dados, versao)
+	erro_migracao = ""
 	if versao == 1:
 		dados = MigracaoSave.v1_para_v2(dados)
+	if versao <= 2:
+		## Qualquer item sem mapa aborta: devolve vazio, não carrega coordenadas
+		## erradas e o save antigo segue em disco (nada é regravado aqui).
+		var r := MigracaoSave.v2_para_v3(dados)
+		if not bool(r["ok"]):
+			erro_migracao = "; ".join(r["erros"])
+			push_warning("Migração v2 -> v3 abortada, save antigo mantido: %s" % erro_migracao)
+			return {}
+		dados = r["dados"]
+	if dados.get(MigracaoSave.CHAVE_META) is Dictionary:
+		_meta_v3 = (dados[MigracaoSave.CHAVE_META] as Dictionary).duplicate(true)
+		_meta_v3_semente = int(dados.get("seed", -1))
 	return dados
 
 

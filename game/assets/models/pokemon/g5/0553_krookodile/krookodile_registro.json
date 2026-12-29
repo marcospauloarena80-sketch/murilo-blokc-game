@@ -1,0 +1,167 @@
+{
+ "nome": "krookodile",
+ "especie": "krookodile",
+ "numero": 553,
+ "data": "2026-11-08T03:48:26.531Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0553_krookodile/krookodile.geo.json",
+  "textura": "textures/pokemon/0553_krookodile/krookodile.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0553_krookodile/krookodile.animation.json"
+  ],
+  "grupo_animacao": "krookodile",
+  "cobblemon_id": "cobblemon:krookodile"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.75,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.47,
+ "tamanho_glb": 574328,
+ "ossos": 83,
+ "vertices": 2232,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 10,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 33,
+   "canais_molang": 33,
+   "canais_molang_animados": 33,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 45,
+   "trilhas_que_variam": 35,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 53,
+   "trilhas_que_variam": 39,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 11,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 16,
+   "trilhas_que_variam": 16,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 53,
+   "trilhas_que_variam": 39,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 52,
+   "trilhas_que_variam": 39,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=8",
+   "duracao estimada happy=1 (pose)",
+   "cubos=93 grupos=83 texturas=1 animacoes=10"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 2.652,
+  "largura": 2.043,
+  "profundidade": 3.506
+ }
+}

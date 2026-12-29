@@ -7,8 +7,8 @@ extends RefCounted
 
 const MARCOS: Array[Dictionary] = [
 	{"capturadas": 10, "moedas": 200, "itens": {"grande_bola": 5}},
-	{"capturadas": 25, "moedas": 500, "itens": {"ultra_bola": 3}},
-	{"capturadas": 50, "moedas": 1000, "itens": {"bola_mestra": 1}},
+	{"capturadas": 25, "moedas": 500, "itens": {"ultra_bola": 3, "disco_golpe_rapido": 1}},
+	{"capturadas": 50, "moedas": 1000, "itens": {"bola_mestra": 1, "disco_super_golpe": 1}},
 	{"capturadas": 100, "moedas": 2000, "itens": {"ultra_bola": 10}},
 ]
 

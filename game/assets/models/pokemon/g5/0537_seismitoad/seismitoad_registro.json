@@ -1,0 +1,77 @@
+{
+ "nome": "seismitoad",
+ "especie": "seismitoad",
+ "numero": 537,
+ "data": "2026-11-08T03:48:16.444Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0537_seismitoad/seismitoad.geo.json",
+  "textura": "textures/pokemon/0537_seismitoad/seismitoad.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0537_seismitoad/seismitoad.animation.json"
+  ],
+  "grupo_animacao": "seismitoad",
+  "cobblemon_id": "cobblemon:seismitoad"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 1.5,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.79,
+ "tamanho_glb": 238288,
+ "ossos": 119,
+ "vertices": 2688,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=112 grupos=119 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.023,
+  "max_y": 1.993,
+  "largura": 2.745,
+  "profundidade": 1.76
+ }
+}

@@ -1,0 +1,123 @@
+{
+	"_leia": "Tema do Ginásio Planta (piloto F-012). A chave 'tema' vai para monumentais/ginasio_grass.json (rode tools/campanha/gerar_ginasios_monumentais.py grass); as outras são referência. Volumetria, percurso M3 e emblema de folha: core/campanha/temas/tema_grass.gd (cenografia 'auto').",
+	"tipo": "grass",
+	"nome": "Planta",
+	"referencia": "Ginásio Planta_ Projeto em Voxel.png",
+	"sem_referencia": false,
+	"conceito": "Estufas com domos de vidro, jardins suspensos, árvores gigantes, pontes de madeira",
+	"mecanica": "M3",
+	"paleta_prancha": [
+		[
+			"#5d3c17",
+			0.09
+		],
+		[
+			"#88a994",
+			0.08
+		],
+		[
+			"#aa6b29",
+			0.079
+		],
+		[
+			"#cf9a51",
+			0.067
+		],
+		[
+			"#3e4524",
+			0.067
+		],
+		[
+			"#3c2912",
+			0.066
+		],
+		[
+			"#883f17",
+			0.065
+		],
+		[
+			"#718974",
+			0.06
+		]
+	],
+	"blocos_sugeridos": [
+		38,
+		3,
+		76
+	],
+	"ajustes_ambientes": {
+		"_leia": "Ajustes do traçado (F-012, pedido 1; gerador F0a parte 3): o M3 da Planta não tem plataformas móveis nem piscinas no percurso (null remove a chave).",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null
+		}
+	},
+	"tema": {
+		"tipo": "grass",
+		"materiais": {
+			"24": 106,
+			"34": 87,
+			"35": 112,
+			"36": 38,
+			"45": 95,
+			"46": 102,
+			"61": 96,
+			"62": 97,
+			"63": 98,
+			"64": 99,
+			"65": 100
+		},
+		"emblema": {
+			"vermelho": 87,
+			"branco": 88,
+			"preto": 74,
+			"aro": 102,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"BPB",
+				"RBR",
+				"RPR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRRRRBR",
+				"RRRRBBR",
+				"RRRBBPR",
+				"RRBBPBR",
+				"RBBPBBR",
+				"RBPBBRR",
+				"RPBBRRR",
+				"PRRRRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "domo_vidro",
+			"torre_monumental": "domo_vidro"
+		},
+		"cenografia": "auto"
+	},
+	"blocos_do_tema": {
+		"tijolo_musgo": 110,
+		"telha_verde": [
+			95,
+			96,
+			97,
+			98,
+			99,
+			100
+		],
+		"faixa_verde": 102,
+		"vidro_estufa": 106,
+		"folhas_floridas": 111,
+		"tabuas_claras": 112,
+		"flores_rosas": 113,
+		"la_verde": 87,
+		"la_lima": 88
+	}
+}

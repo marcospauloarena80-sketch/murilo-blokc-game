@@ -1,0 +1,111 @@
+{
+ "nome": "bunnelby",
+ "especie": "bunnelby",
+ "numero": 659,
+ "data": "2026-11-08T03:49:25.344Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0659_bunnelby/bunnelby.geo.json",
+  "textura": "textures/pokemon/0659_bunnelby/bunnelby.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0659_bunnelby/bunnelby.animation.json"
+  ],
+  "grupo_animacao": "bunnelby",
+  "cobblemon_id": "cobblemon:bunnelby"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.8,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.03,
+ "tamanho_glb": 245440,
+ "ossos": 46,
+ "vertices": 1128,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "cubos=47 grupos=46 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 2.103,
+  "largura": 1.409,
+  "profundidade": 0.739
+ }
+}

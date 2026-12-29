@@ -1,0 +1,66 @@
+{
+ "nome": "iron_treads",
+ "especie": "iron_treads",
+ "numero": 990,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-28T18:11:03.651Z",
+ "glb": "res://assets/models/pokemon/g9/0990_iron_treads/iron_treads.glb",
+ "altura_oficial_m": 0.9,
+ "base_scale": 1.2504,
+ "altura_m": 1.364,
+ "chao_y": 0,
+ "largura_m": 1.477,
+ "caixa_unidades": {
+  "min": [
+   -9.452,
+   0,
+   -17.222
+  ],
+  "max": [
+   9.452,
+   17.454,
+   17.987
+  ]
+ },
+ "cubos": 130,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 279416,
+ "tempo_s": 16.9,
+ "blockbench": {
+  "log": [
+   "cubos=130 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 279416,
+  "erros": []
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "jolteon",
+ "especie": "jolteon",
+ "numero": 135,
+ "data": "2026-11-08T03:44:30.659Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0135_jolteon/jolteon.geo.json",
+  "textura": "textures/pokemon/0135_jolteon/jolteon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0135_jolteon/jolteon.animation.json"
+  ],
+  "grupo_animacao": "jolteon",
+  "cobblemon_id": "cobblemon:jolteon"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.15,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 156208,
+ "ossos": 93,
+ "vertices": 1968,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=82 grupos=93 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 1.827,
+  "largura": 1.62,
+  "profundidade": 1.71
+ }
+}

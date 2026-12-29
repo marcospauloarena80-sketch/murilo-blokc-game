@@ -1,0 +1,66 @@
+{
+ "nome": "kubfu",
+ "especie": "kubfu",
+ "numero": 891,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T18:06:31.091Z",
+ "glb": "res://assets/models/pokemon/g8/0891_kubfu/kubfu.glb",
+ "altura_oficial_m": 0.6,
+ "base_scale": 0.7445,
+ "altura_m": 1.023,
+ "chao_y": 0,
+ "largura_m": 0.649,
+ "caixa_unidades": {
+  "min": [
+   -6.889,
+   -0.006,
+   -4.858
+  ],
+  "max": [
+   7.06,
+   21.979,
+   8.189
+  ]
+ },
+ "cubos": 145,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 248216,
+ "tempo_s": 77.5,
+ "blockbench": {
+  "log": [
+   "cubos=145 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 248216,
+  "erros": []
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "nome": "feraligatr",
+ "especie": "feraligatr",
+ "numero": 160,
+ "data": "2026-11-08T03:53:38.481Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0160_feraligatr/feraligatr.geo.json",
+  "textura": "textures/pokemon/0160_feraligatr/feraligatr.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0160_feraligatr/feraligatr.animation.json"
+  ],
+  "grupo_animacao": "feraligatr",
+  "cobblemon_id": "cobblemon:feraligatr"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 1.05,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 762068,
+ "ossos": 87,
+ "vertices": 2664,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 11,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 52,
+   "trilhas_que_variam": 33,
+   "canais_molang": 33,
+   "canais_molang_animados": 33,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 40,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 65,
+   "trilhas_que_variam": 45,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 63,
+   "trilhas_que_variam": 33,
+   "canais_molang": 33,
+   "canais_molang_animados": 33,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 58,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 59,
+   "trilhas_que_variam": 43,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "watersurface_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "watersurface_swim",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada sleep=4",
+   "duracao estimada watersurface_idle=4",
+   "duracao estimada watersurface_swim=4",
+   "duracao estimada water_idle=4",
+   "duracao estimada water_swim=4",
+   "cubos=111 grupos=87 texturas=1 animacoes=11"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "battle_idle": "battle_idle",
+  "walk": "ground_walk",
+  "boiar": "watersurface_idle",
+  "nado": "watersurface_swim",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.514,
+  "largura": 2.085,
+  "profundidade": 3.365
+ }
+}

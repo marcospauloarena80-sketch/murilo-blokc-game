@@ -38,7 +38,7 @@ const DICAS: Dictionary = {
 	Campanha.MEDIA: "Médio",
 	Campanha.DIFICIL: "Difícil",
 	"voltar": "Voltar",
-	"opcoes": "Configurações",
+	"opcoes": "Opções",
 	"ajuda": "Ajuda",
 }
 const SEGUNDOS_AVISO: float = 3.0
@@ -51,6 +51,10 @@ const FONTE_AVISO_MIN: int = 14
 ## lados, senão em 568×320 o texto quebrava em duas linhas até na faixa.
 const REGIAO_AVISO_FAIXA := Rect2(290, 855, 1360, 70)
 const MARGEM_AVISO_FAIXA: float = 4.0
+## H-001 (Consolidação 2): margem interna do aviso na região reservada, fixa
+## aqui. O tema novo de 08/nov (UI-DETALHE) passou o painel para 18/16/18/18 e
+## em 1280×720 o aviso em duas linhas descia para a faixa (QA-001 pede a região).
+const MARGEM_AVISO: float = 14.0
 ## Encostar menos que isso (px) na borda da caixa do cadeado não cobre o texto:
 ## em 1280×720 o aviso em duas linhas encosta meio pixel nela.
 const FOLGA_CADEADO: float = 1.0
@@ -163,7 +167,9 @@ func _criar_aviso() -> void:
 	_texto_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.add_child(_texto_aviso)
 	_moldura.add_child(_aviso)
-	_estilo_aviso = _aviso.get_theme_stylebox("panel")
+	_estilo_aviso = _aviso.get_theme_stylebox("panel").duplicate() as StyleBox
+	_estilo_aviso.set_content_margin_all(MARGEM_AVISO)
+	_aviso.add_theme_stylebox_override("panel", _estilo_aviso)
 	_estilo_aviso_faixa = _estilo_aviso.duplicate() as StyleBox
 	_estilo_aviso_faixa.set_content_margin_all(MARGEM_AVISO_FAIXA)
 	_moldura.resized.connect(_ajustar_fonte_aviso)
@@ -185,7 +191,7 @@ func _ajustar_fonte_aviso() -> void:
 	if na_faixa:
 		_aviso.add_theme_stylebox_override("panel", _estilo_aviso_faixa)
 	else:
-		_aviso.remove_theme_stylebox_override("panel")
+		_aviso.add_theme_stylebox_override("panel", _estilo_aviso)
 
 
 ## Altura (px) do aviso na região reservada: o texto quebra como no Label e o

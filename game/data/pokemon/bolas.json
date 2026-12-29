@@ -1,0 +1,1114 @@
+{
+	"_leia": "48 Poké Bolas do Cobblemon (32 modernas + 16 antigas). Regras: wiki.cobblemon.com (08/11/2026). Nomes PT-BR adaptados. Ver tools/pokemon/gerar_bolas.py.",
+	"bolas": [
+		{
+			"id": "poke_bola",
+			"cobblemon_id": "cobblemon:poke_ball",
+			"nome": "Poké Bola",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "e3350d",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "e3350d"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 0,
+			"preco": 20,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "A bola básica de captura (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_citrina",
+			"cobblemon_id": "cobblemon:citrine_ball",
+			"nome": "Bola Citrina",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "f2c12e",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "c8901a"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 1,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Bola básica amarela feita de Apricorns amarelos (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_verdejante",
+			"cobblemon_id": "cobblemon:verdant_ball",
+			"nome": "Bola Verdejante",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "4caf50",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "2e7d32"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 1,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Bola básica verde feita de Apricorns verdes (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_celeste",
+			"cobblemon_id": "cobblemon:azure_ball",
+			"nome": "Bola Celeste",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "3a86ff",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "1f4fa8"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 1,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Bola básica azul feita de Apricorns azuis (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_rosea",
+			"cobblemon_id": "cobblemon:roseate_ball",
+			"nome": "Bola Rósea",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "ff7eb6",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "d0507f"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 1,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Bola básica rosa feita de Apricorns rosa (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_ardosia",
+			"cobblemon_id": "cobblemon:slate_ball",
+			"nome": "Bola Ardósia",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "4a4e5a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "2a2d35"
+			},
+			"padrao": "liso",
+			"nivel_liberacao": 1,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Bola básica cinza-escura feita de Apricorns pretos (1x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_premier",
+			"cobblemon_id": "cobblemon:premier_ball",
+			"nome": "Bola Premier",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "f4f4f4",
+				"faixa": "d0202e",
+				"botao": "f4f4f4",
+				"detalhe": "d0202e"
+			},
+			"padrao": "faixa_vermelha",
+			"nivel_liberacao": 0,
+			"preco": null,
+			"origem": "recompensa",
+			"raridade": "incomum",
+			"descricao": "Bola comemorativa branca com faixa vermelha (1x). Brinde da loja e de missões.",
+			"antiga": false
+		},
+		{
+			"id": "grande_bola",
+			"cobblemon_id": "cobblemon:great_ball",
+			"nome": "Grande Bola",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "2f63d3",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "e3350d"
+			},
+			"padrao": "asas",
+			"nivel_liberacao": 1,
+			"preco": 60,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Melhor que a Poké Bola (1,5x).",
+			"antiga": false
+		},
+		{
+			"id": "ultra_bola",
+			"cobblemon_id": "cobblemon:ultra_ball",
+			"nome": "Ultra Bola",
+			"regra": "fixo",
+			"parametros": {
+				"x": 2.0
+			},
+			"cores": {
+				"topo": "2a2a2a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "h",
+			"nivel_liberacao": 3,
+			"preco": 150,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "Bola de alto desempenho (2x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_safari",
+			"cobblemon_id": "cobblemon:safari_ball",
+			"nome": "Bola Safári",
+			"regra": "fora_de_batalha",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "7a8a3a",
+				"base": "e8dcae",
+				"faixa": "4a3b1c",
+				"botao": "e8dcae",
+				"detalhe": "4f5f20"
+			},
+			"padrao": "manchas",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "1,5x quando lançada fora do combate (na fase de captura, depois de vencer).",
+			"antiga": false
+		},
+		{
+			"id": "bola_veloz",
+			"cobblemon_id": "cobblemon:fast_ball",
+			"nome": "Bola Veloz",
+			"regra": "velocidade",
+			"parametros": {
+				"x": 4.0,
+				"min_spe": 100
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2a81e"
+			},
+			"padrao": "aletas",
+			"nivel_liberacao": 5,
+			"preco": 140,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "4x contra Pokémon com Velocidade base 100 ou mais.",
+			"antiga": false
+		},
+		{
+			"id": "bola_nivel",
+			"cobblemon_id": "cobblemon:level_ball",
+			"nome": "Bola de Nível",
+			"regra": "nivel",
+			"parametros": {},
+			"cores": {
+				"topo": "d0202e",
+				"base": "2a2a2a",
+				"faixa": "f2c12e",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "metades",
+			"nivel_liberacao": 5,
+			"preco": 140,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "2x a 4x conforme o maior nível da sua equipe supera o do alvo.",
+			"antiga": false
+		},
+		{
+			"id": "bola_isca",
+			"cobblemon_id": "cobblemon:lure_ball",
+			"nome": "Bola Isca",
+			"regra": "isca",
+			"parametros": {
+				"x": 4.0
+			},
+			"cores": {
+				"topo": "2f63d3",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "e3350d"
+			},
+			"padrao": "faixas",
+			"nivel_liberacao": 5,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "4x em Pokémon fisgados com vara; o jogo ainda não tem pesca, então vale 1x.",
+			"antiga": false
+		},
+		{
+			"id": "bola_pesada",
+			"cobblemon_id": "cobblemon:heavy_ball",
+			"nome": "Bola Pesada",
+			"regra": "peso",
+			"parametros": {},
+			"cores": {
+				"topo": "8a96a8",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "2f63d3"
+			},
+			"padrao": "chapa",
+			"nivel_liberacao": 5,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "1x a 4x conforme o peso do alvo (100 kg 1,5x; 200 kg 2,5x; 300 kg 4x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_amor",
+			"cobblemon_id": "cobblemon:love_ball",
+			"nome": "Bola do Amor",
+			"regra": "amor",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "ff7eb6",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "ffd0e4"
+			},
+			"padrao": "coracao",
+			"nivel_liberacao": 5,
+			"preco": 25,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "No Cobblemon depende do gênero; o jogo não tem gênero, então vale 1x.",
+			"antiga": false
+		},
+		{
+			"id": "bola_amiga",
+			"cobblemon_id": "cobblemon:friend_ball",
+			"nome": "Bola Amiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0,
+				"amizade_inicial": 150
+			},
+			"cores": {
+				"topo": "4caf50",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "e3350d"
+			},
+			"padrao": "folhas",
+			"nivel_liberacao": 2,
+			"preco": 40,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "1x; o Pokémon capturado já começa com amizade 150.",
+			"antiga": false
+		},
+		{
+			"id": "bola_lunar",
+			"cobblemon_id": "cobblemon:moon_ball",
+			"nome": "Bola Lunar",
+			"regra": "lua",
+			"parametros": {
+				"x_noite": 2.5
+			},
+			"cores": {
+				"topo": "1f2f6b",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2d84e"
+			},
+			"padrao": "lua",
+			"nivel_liberacao": 5,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "Só funciona à noite; o jogo não tem fases da lua, então à noite vale 2,5x (média de 1x a 4x).",
+			"antiga": false
+		},
+		{
+			"id": "bola_esporte",
+			"cobblemon_id": "cobblemon:sport_ball",
+			"nome": "Bola Esporte",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "f2861e",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "7a4a1c"
+			},
+			"padrao": "costura",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "1,5x fixo.",
+			"antiga": false
+		},
+		{
+			"id": "bola_parque",
+			"cobblemon_id": "cobblemon:park_ball",
+			"nome": "Bola Parque",
+			"regra": "bioma",
+			"parametros": {
+				"x": 2.5,
+				"habitats": [
+					"campos_dourados",
+					"floresta_cubica"
+				]
+			},
+			"cores": {
+				"topo": "f2c12e",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "2f63d3"
+			},
+			"padrao": "faixas",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "2,5x em campos e florestas.",
+			"antiga": false
+		},
+		{
+			"id": "bola_rede",
+			"cobblemon_id": "cobblemon:net_ball",
+			"nome": "Bola Rede",
+			"regra": "tipo",
+			"parametros": {
+				"x": 3.0,
+				"tipos": [
+					"bug",
+					"water"
+				]
+			},
+			"cores": {
+				"topo": "2a2a2a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "3fc4c4"
+			},
+			"padrao": "rede",
+			"nivel_liberacao": 2,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "3x contra Pokémon dos tipos Inseto ou Água.",
+			"antiga": false
+		},
+		{
+			"id": "bola_mergulho",
+			"cobblemon_id": "cobblemon:dive_ball",
+			"nome": "Bola Mergulho",
+			"regra": "agua",
+			"parametros": {
+				"x": 3.5
+			},
+			"cores": {
+				"topo": "3a86ff",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "b8e0ff"
+			},
+			"padrao": "ondas",
+			"nivel_liberacao": 5,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "3,5x contra Pokémon dentro d'água.",
+			"antiga": false
+		},
+		{
+			"id": "bola_ninho",
+			"cobblemon_id": "cobblemon:nest_ball",
+			"nome": "Bola Ninho",
+			"regra": "ninho",
+			"parametros": {},
+			"cores": {
+				"topo": "6a8a2a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "anel",
+			"nivel_liberacao": 2,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "Até 4x contra Pokémon de nível baixo: (41 - nível) / 10 abaixo do nível 30.",
+			"antiga": false
+		},
+		{
+			"id": "bola_repeticao",
+			"cobblemon_id": "cobblemon:repeat_ball",
+			"nome": "Bola Repetição",
+			"regra": "repeticao",
+			"parametros": {
+				"x": 3.5
+			},
+			"cores": {
+				"topo": "f2861e",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "d0202e"
+			},
+			"padrao": "aneis",
+			"nivel_liberacao": 3,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "3,5x em espécies já capturadas na sua Pokédex.",
+			"antiga": false
+		},
+		{
+			"id": "bola_cronometro",
+			"cobblemon_id": "cobblemon:timer_ball",
+			"nome": "Bola Cronômetro",
+			"regra": "tempo",
+			"parametros": {
+				"por_turno": 0.3,
+				"max": 4.0
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "d0202e"
+			},
+			"padrao": "relogio",
+			"nivel_liberacao": 3,
+			"preco": 140,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "Ganha cerca de 0,3x por turno da batalha, até 4x.",
+			"antiga": false
+		},
+		{
+			"id": "bola_luxo",
+			"cobblemon_id": "cobblemon:luxury_ball",
+			"nome": "Bola Luxo",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0,
+				"amizade_dobrada": true
+			},
+			"cores": {
+				"topo": "2a2a2a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "faixas_douradas",
+			"nivel_liberacao": 5,
+			"preco": 40,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "1x; o Pokémon ganha amizade duas vezes mais rápido.",
+			"antiga": false
+		},
+		{
+			"id": "bola_crepusculo",
+			"cobblemon_id": "cobblemon:dusk_ball",
+			"nome": "Bola Crepúsculo",
+			"regra": "escuro",
+			"parametros": {
+				"x_escuro": 3.5,
+				"x_meia_luz": 3.0
+			},
+			"cores": {
+				"topo": "1f3f2a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2861e"
+			},
+			"padrao": "chamas",
+			"nivel_liberacao": 3,
+			"preco": 100,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "3x à noite ou em caverna; 3,5x à noite dentro de caverna.",
+			"antiga": false
+		},
+		{
+			"id": "bola_cura",
+			"cobblemon_id": "cobblemon:heal_ball",
+			"nome": "Bola Cura",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0,
+				"cura_total": true
+			},
+			"cores": {
+				"topo": "ff7eb6",
+				"base": "f4f4f4",
+				"faixa": "f4f4f4",
+				"botao": "f4f4f4",
+				"detalhe": "ffd0e4"
+			},
+			"padrao": "cruz",
+			"nivel_liberacao": 2,
+			"preco": 40,
+			"origem": "loja",
+			"raridade": "comum",
+			"descricao": "1x; o Pokémon capturado sai com vida, PP e status restaurados.",
+			"antiga": false
+		},
+		{
+			"id": "bola_rapida",
+			"cobblemon_id": "cobblemon:quick_ball",
+			"nome": "Bola Rápida",
+			"regra": "primeiro_turno",
+			"parametros": {
+				"x": 5.0
+			},
+			"cores": {
+				"topo": "3a86ff",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "raios",
+			"nivel_liberacao": 3,
+			"preco": 140,
+			"origem": "loja",
+			"raridade": "incomum",
+			"descricao": "5x se lançada logo no primeiro turno.",
+			"antiga": false
+		},
+		{
+			"id": "bola_sonho",
+			"cobblemon_id": "cobblemon:dream_ball",
+			"nome": "Bola Sonho",
+			"regra": "dormindo",
+			"parametros": {
+				"x": 4.0
+			},
+			"cores": {
+				"topo": "ff9ed8",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "8a4fd8"
+			},
+			"padrao": "bolhas",
+			"nivel_liberacao": 8,
+			"preco": 140,
+			"origem": "loja",
+			"raridade": "raro",
+			"descricao": "4x contra Pokémon dormindo.",
+			"antiga": false
+		},
+		{
+			"id": "bola_fera",
+			"cobblemon_id": "cobblemon:beast_ball",
+			"nome": "Bola Fera",
+			"regra": "fera",
+			"parametros": {
+				"x": 5.0,
+				"x_outros": 0.1
+			},
+			"cores": {
+				"topo": "2f63d3",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "fera",
+			"nivel_liberacao": 12,
+			"preco": null,
+			"origem": "recompensa",
+			"raridade": "raro",
+			"descricao": "5x contra Ultracriaturas; 0,1x contra os demais.",
+			"antiga": false
+		},
+		{
+			"id": "bola_mestra",
+			"cobblemon_id": "cobblemon:master_ball",
+			"nome": "Bola Mestra",
+			"regra": "garantida",
+			"parametros": {},
+			"cores": {
+				"topo": "6a2a8a",
+				"base": "f4f4f4",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "ff7eb6"
+			},
+			"padrao": "m",
+			"nivel_liberacao": 14,
+			"preco": null,
+			"origem": "recompensa",
+			"raridade": "lendario",
+			"descricao": "Captura garantida.",
+			"antiga": false
+		},
+		{
+			"id": "bola_preciosa",
+			"cobblemon_id": "cobblemon:cherish_ball",
+			"nome": "Bola Preciosa",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "c8102e",
+				"base": "c8102e",
+				"faixa": "1b1b1b",
+				"botao": "f4f4f4",
+				"detalhe": "7a0a1a"
+			},
+			"padrao": "pontos",
+			"nivel_liberacao": 18,
+			"preco": null,
+			"origem": "criativo",
+			"raridade": "lendario",
+			"descricao": "Bola de eventos (1x). No Cobblemon só existe no modo criativo; aqui também.",
+			"antiga": false
+		},
+		{
+			"id": "bola_antiga",
+			"cobblemon_id": "cobblemon:ancient_poke_ball",
+			"nome": "Poké Bola Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "c8402a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Poké Bola (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_citrina",
+			"cobblemon_id": "cobblemon:ancient_citrine_ball",
+			"nome": "Bola Citrina Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "e0b02a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Bola Citrina (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_verdejante",
+			"cobblemon_id": "cobblemon:ancient_verdant_ball",
+			"nome": "Bola Verdejante Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "4a9a4a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Bola Verdejante (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_celeste",
+			"cobblemon_id": "cobblemon:ancient_azure_ball",
+			"nome": "Bola Celeste Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "3a76d8",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Bola Celeste (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_rosea",
+			"cobblemon_id": "cobblemon:ancient_roseate_ball",
+			"nome": "Bola Rósea Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "e870a6",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Bola Rósea (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_ardosia",
+			"cobblemon_id": "cobblemon:ancient_slate_ball",
+			"nome": "Bola Ardósia Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "4a4e5a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Versão antiga da Bola Ardósia (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_marfim",
+			"cobblemon_id": "cobblemon:ancient_ivory_ball",
+			"nome": "Bola Marfim Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "ece4cc",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "6a4a2a"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Bola antiga cor de marfim (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_grande",
+			"cobblemon_id": "cobblemon:ancient_great_ball",
+			"nome": "Grande Bola Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "2f63d3",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "e3350d"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Versão antiga da Grande Bola (1,5x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_ultra",
+			"cobblemon_id": "cobblemon:ancient_ultra_ball",
+			"nome": "Ultra Bola Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 2.0
+			},
+			"cores": {
+				"topo": "2a2a2a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 10,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Versão antiga da Ultra Bola (2x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_pena",
+			"cobblemon_id": "cobblemon:ancient_feather_ball",
+			"nome": "Bola Pena Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "8ab8ff"
+			},
+			"padrao": "aletas",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Bola antiga leve, feita para alvos que voam (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_asa",
+			"cobblemon_id": "cobblemon:ancient_wing_ball",
+			"nome": "Bola Asa Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "3a86ff"
+			},
+			"padrao": "aletas",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Bola antiga com asas (1,5x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_jato",
+			"cobblemon_id": "cobblemon:ancient_jet_ball",
+			"nome": "Bola Jato Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 2.0
+			},
+			"cores": {
+				"topo": "f4f4f4",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "1f4fa8"
+			},
+			"padrao": "aletas",
+			"nivel_liberacao": 10,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Bola antiga a jato (2x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_pesada",
+			"cobblemon_id": "cobblemon:ancient_heavy_ball",
+			"nome": "Bola Pesada Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.0
+			},
+			"cores": {
+				"topo": "8a96a8",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "4a4e5a"
+			},
+			"padrao": "chapa",
+			"nivel_liberacao": 6,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "incomum",
+			"descricao": "Bola antiga de ferro (1x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_chumbo",
+			"cobblemon_id": "cobblemon:ancient_leaden_ball",
+			"nome": "Bola de Chumbo Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 1.5
+			},
+			"cores": {
+				"topo": "6a7080",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "4a4e5a"
+			},
+			"padrao": "chapa",
+			"nivel_liberacao": 8,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Bola antiga de chumbo (1,5x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_gigaton",
+			"cobblemon_id": "cobblemon:ancient_gigaton_ball",
+			"nome": "Bola Gigaton Antiga",
+			"regra": "fixo",
+			"parametros": {
+				"x": 2.0
+			},
+			"cores": {
+				"topo": "4a4e5a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "c9c9c9",
+				"detalhe": "2a2d35"
+			},
+			"padrao": "chapa",
+			"nivel_liberacao": 10,
+			"preco": null,
+			"origem": "bau",
+			"raridade": "raro",
+			"descricao": "Bola antiga maciça (2x).",
+			"antiga": true
+		},
+		{
+			"id": "bola_antiga_origem",
+			"cobblemon_id": "cobblemon:ancient_origin_ball",
+			"nome": "Bola Origem Antiga",
+			"regra": "garantida",
+			"parametros": {},
+			"cores": {
+				"topo": "6a2a8a",
+				"base": "8a5a32",
+				"faixa": "4a3b2a",
+				"botao": "f2c12e",
+				"detalhe": "f2c12e"
+			},
+			"padrao": "madeira",
+			"nivel_liberacao": 18,
+			"preco": null,
+			"origem": "criativo",
+			"raridade": "lendario",
+			"descricao": "Equivale à Bola Mestra. No Cobblemon só existe no modo criativo; aqui também.",
+			"antiga": true
+		}
+	]
+}

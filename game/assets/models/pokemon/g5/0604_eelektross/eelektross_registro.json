@@ -1,0 +1,125 @@
+{
+ "nome": "eelektross",
+ "especie": "eelektross",
+ "numero": 604,
+ "data": "2026-11-08T03:48:58.321Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0604_eelektross/eelektross.geo.json",
+  "textura": "textures/pokemon/0604_eelektross/eelektross.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0604_eelektross/eelektross.animation.json"
+  ],
+  "grupo_animacao": "eelektross",
+  "cobblemon_id": "cobblemon:eelektross"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.25,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 341948,
+ "ossos": 104,
+ "vertices": 2088,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada air_idle=4",
+   "duracao estimada air_fly=4",
+   "duracao estimada water_idle=4",
+   "duracao estimada water_swim=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=87 grupos=104 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.003,
+  "max_y": 2.166,
+  "largura": 2.424,
+  "profundidade": 3.473
+ }
+}

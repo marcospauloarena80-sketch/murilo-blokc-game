@@ -1,0 +1,66 @@
+{
+ "nome": "groudon_primal",
+ "especie": "groudon_primal",
+ "numero": 383,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-14T12:17:27.757Z",
+ "glb": "res://assets/models/pokemon/g3/0383_groudon_primal/groudon_primal.glb",
+ "altura_oficial_m": 5,
+ "base_scale": 2.8131,
+ "altura_m": 6,
+ "chao_y": -0.012,
+ "largura_m": 4.491,
+ "caixa_unidades": {
+  "min": [
+   -12.771,
+   -0.189,
+   -19.6
+  ],
+  "max": [
+   12.771,
+   33.937,
+   31.352
+  ]
+ },
+ "cubos": 421,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 867508,
+ "tempo_s": 34.4,
+ "blockbench": {
+  "log": [
+   "cubos=421 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 867508,
+  "erros": []
+ }
+}

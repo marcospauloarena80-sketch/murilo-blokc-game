@@ -1,0 +1,146 @@
+{
+ "nome": "greninja_ash",
+ "especie": "greninja_ash",
+ "numero": 658,
+ "data": "2026-11-08T03:49:24.311Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0658_greninja/greninja_ash.geo.json",
+  "textura": "textures/pokemon/0658_greninja/greninja_ash.png",
+  "emissiva": "textures/pokemon/0658_greninja/greninja_ash_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0658_greninja/greninja_ash.animation.json"
+  ],
+  "grupo_animacao": "greninja_ash",
+  "cobblemon_id": "cobblemon:greninja ash"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.5,
+  "height": 3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.03,
+ "tamanho_glb": 508008,
+ "ossos": 176,
+ "vertices": 4272,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 13,
+   "canais_molang": 16,
+   "canais_molang_animados": 13,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 15,
+   "canais_molang": 17,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 21,
+   "canais_molang": 16,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 15,
+   "canais_molang": 20,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 22,
+   "canais_molang": 18,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 3,
+   "canais_molang": 4,
+   "canais_molang_animados": 3,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 87,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada water_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=178 grupos=176 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 3.273,
+  "largura": 3.75,
+  "profundidade": 2.615
+ }
+}

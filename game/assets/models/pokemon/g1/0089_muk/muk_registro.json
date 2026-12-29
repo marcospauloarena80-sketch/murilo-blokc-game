@@ -1,0 +1,77 @@
+{
+ "nome": "muk",
+ "especie": "muk",
+ "numero": 89,
+ "data": "2026-11-08T03:44:00.948Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0089_muk/muk.geo.json",
+  "textura": "textures/pokemon/0089_muk/muk.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0089_muk/muk.animation.json"
+  ],
+  "grupo_animacao": "muk",
+  "cobblemon_id": "cobblemon:muk"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.35,
+ "hitbox": {
+  "width": 1.75,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.46,
+ "tamanho_glb": 116136,
+ "ossos": 55,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=59 grupos=55 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.675,
+  "largura": 2.567,
+  "profundidade": 2.06
+ }
+}

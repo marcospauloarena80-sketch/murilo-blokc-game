@@ -3,6 +3,9 @@ extends CanvasLayer
 ## Pausa (tecla "pausar"): Continuar/Salvar/Opções/Sair. Reaproveita GameState.PAUSED
 ## (mesmo estado usado pela tela de inventário). Ver docs/04-ROADMAP.md F5.
 ## Opções abre a OptionsScreen por cima (entra na pilha de telas, Frente 6D).
+## "Tela cheia" / "Sair da tela cheia" logo abaixo de Opções (BotaoTelaCheia).
+## UI-DETALHE (08/nov): mundo desfocado atrás, placa de madeira "Pausado",
+## resumo da aventura (equipe, insígnias, moedas) e botões com ícone.
 
 const DURACAO_CONFIRMACAO_SEG: float = 1.5
 const COR_SALVO: Color = Color(0.6, 1.0, 0.6)
@@ -13,6 +16,7 @@ const COR_ERRO: Color = Color(1.0, 0.45, 0.45)
 var salvador: Callable = Callable()
 
 var _aberto: bool = false
+var _resumo: Label
 
 @onready var _botao_continuar: Button = $Control/Painel/Margem/VBox/BotaoContinuar
 @onready var _botao_salvar: Button = $Control/Painel/Margem/VBox/BotaoSalvar
@@ -28,6 +32,47 @@ func _ready() -> void:
 	_botao_salvar.pressed.connect(_ao_salvar)
 	_botao_opcoes.pressed.connect(_opcoes.abrir)
 	_botao_sair.pressed.connect(_ao_sair)
+	_botao_opcoes.add_sibling(BotaoTelaCheia.new())
+	_vestir()
+
+
+func _vestir() -> void:
+	var titulo := $Control/Painel/Margem/VBox/Titulo as Label
+	var placa := EstiloMurilo.vestir_tela($Control as ColorRect, titulo, "pausa", 280.0)
+	_resumo = Label.new()
+	_resumo.name = "Resumo"
+	_resumo.theme_type_variation = &"Legenda"
+	_resumo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_resumo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	placa.add_sibling(_resumo)
+	_resumo.add_sibling(EstiloMurilo.separador())
+	_botao_continuar.theme_type_variation = &"BotaoPrimario"
+	_botao_sair.theme_type_variation = &"BotaoPerigo"
+	for par: Array in [
+		[_botao_continuar, "jogar"],
+		[_botao_salvar, "salvar"],
+		[_botao_opcoes, "engrenagem"],
+		[_botao_sair, "porta"],
+	]:
+		(par[0] as Button).icon = EstiloMurilo.icone(par[1])
+	var sep := EstiloMurilo.separador()
+	_botao_sair.add_sibling(sep)
+	_botao_sair.get_parent().move_child(sep, _botao_sair.get_index())
+
+
+## Insígnias pela mesma conta do HUD e do Estojo (ProgressoCampanha): o
+## tamanho de insignias_conquistadas conta também ids de arenas antigas.
+func _atualizar_resumo() -> void:
+	var ranhuras := ProgressoCampanha.ranhuras_do_jogo()
+	_resumo.text = (
+		"Equipe %d/6  ·  Insígnias %d/%d  ·  %d moedas"
+		% [
+			GameState.equipe_cubelins.size(),
+			ProgressoCampanha.conquistadas(ranhuras),
+			ranhuras.size(),
+			GameState.moedas,
+		]
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,7 +87,9 @@ func _abrir() -> void:
 	_aberto = true
 	visible = true
 	_rotulo_status.text = ""
+	_atualizar_resumo()
 	GameState.abrir_tela("pausa")
+	EstiloMurilo.entrar($Control/Painel as Control)
 
 
 func _fechar() -> void:

@@ -1,0 +1,76 @@
+{
+ "nome": "rowlet",
+ "especie": "rowlet",
+ "numero": 722,
+ "data": "2026-11-08T03:49:56.145Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0722_rowlet/rowlet.geo.json",
+  "textura": "textures/pokemon/0722_rowlet/rowlet.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0722_rowlet/rowlet.animation.json"
+  ],
+  "grupo_animacao": "rowlet",
+  "cobblemon_id": "cobblemon:rowlet"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.95,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.68,
+ "tamanho_glb": 81072,
+ "ossos": 54,
+ "vertices": 1056,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=44 grupos=54 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.062,
+  "largura": 2.131,
+  "profundidade": 0.903
+ }
+}

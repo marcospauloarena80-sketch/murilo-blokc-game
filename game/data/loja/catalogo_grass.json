@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "grass",
+	"nome": "Estufa do Jardineiro",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "chapeu_palha",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "avental_jardineiro",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "galochas",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "luvas_jardim",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

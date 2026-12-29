@@ -1,0 +1,112 @@
+{
+ "nome": "lickitung",
+ "especie": "lickitung",
+ "numero": 108,
+ "data": "2026-11-08T03:44:12.005Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0108_lickitung/lickitung.geo.json",
+  "textura": "textures/pokemon/0108_lickitung/lickitung.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0108_lickitung/lickitung.animation.json"
+  ],
+  "grupo_animacao": "lickitung",
+  "cobblemon_id": "cobblemon:lickitung"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1,
+  "height": 1.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 211148,
+ "ossos": 54,
+ "vertices": 984,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada ground_run=4 (aprox)",
+   "cubos=41 grupos=54 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 1.553,
+  "largura": 1.462,
+  "profundidade": 2.302
+ }
+}

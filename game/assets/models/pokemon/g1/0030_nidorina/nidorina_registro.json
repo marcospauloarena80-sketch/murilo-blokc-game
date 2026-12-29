@@ -1,0 +1,133 @@
+{
+ "nome": "nidorina",
+ "especie": "nidorina",
+ "numero": 30,
+ "data": "2026-11-08T03:43:19.421Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0030_nidorina/nidorina.geo.json",
+  "textura": "textures/pokemon/0030_nidorina/nidorina.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0030_nidorina/nidorina.animation.json"
+  ],
+  "grupo_animacao": "nidorina",
+  "cobblemon_id": "cobblemon:nidorina"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.93,
+ "tamanho_glb": 260648,
+ "ossos": 60,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 25,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 42,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=2",
+   "duracao estimada sleep=4 (aprox)",
+   "cubos=46 grupos=60 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 1.261,
+  "largura": 0.791,
+  "profundidade": 1.235
+ }
+}

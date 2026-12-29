@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doce_xp_l"
+nome = "Doce de Experiência L"
+stack_maximo = 32
+cor = Color(0.949, 0.757, 0.180, 1)
+bloco_id = 0
+descricao = "Dá 10000 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens."
+raridade = "raro"
+eh_remedio = true
+xp_concedido = 10000
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 10
+valor_venda = 120
+origem_cobblemon = "cobblemon:exp_candy_l"
+efeito_implementado = true

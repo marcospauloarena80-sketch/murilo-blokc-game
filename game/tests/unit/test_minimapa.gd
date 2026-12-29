@@ -86,3 +86,14 @@ func test_cor_guardada_ate_o_chunk_ser_remontado() -> void:
 	assert_eq(_mapa._cor_guardada(20, 10), Color.RED)
 	_mapa._esquecer_chunk(Vector2i(1, 0))
 	assert_eq(_mapa._cor_valida[i], 0)
+
+
+## Consolidação 08/nov: o norte (zonas 2–18, z < 0) não é mais "fora do mundo".
+func test_norte_da_jornada_nao_e_fora_do_mundo() -> void:
+	var mapa := Minimapa.new()
+	add_child_autofree(mapa)
+	assert_ne(mapa._cor_da_coluna(10, -20), Minimapa.COR_FORA)
+	assert_eq(
+		mapa._cor_da_coluna(10, ChunkManager.chunk_z_minimo() * ChunkData.SIZE_H - 5),
+		Minimapa.COR_FORA
+	)

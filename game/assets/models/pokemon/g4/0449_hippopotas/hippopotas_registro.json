@@ -1,0 +1,108 @@
+{
+ "nome": "hippopotas",
+ "especie": "hippopotas",
+ "numero": 449,
+ "data": "2026-11-08T03:47:27.672Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0449_hippopotas/hippopotas.geo.json",
+  "textura": "textures/pokemon/0449_hippopotas/hippopotas_male.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0449_hippopotas/hippopotas.animation.json"
+  ],
+  "grupo_animacao": "hippopotas",
+  "cobblemon_id": "cobblemon:hippopotas"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.75,
+ "tamanho_glb": 139124,
+ "ossos": 20,
+ "vertices": 744,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 13,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=31 grupos=20 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.313,
+  "largura": 1.044,
+  "profundidade": 2.014
+ }
+}

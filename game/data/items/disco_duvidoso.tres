@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "disco_duvidoso"
+nome = "Disco Duvidoso"
+stack_maximo = 16
+cor = Color(0.941, 0.478, 0.706, 1)
+bloco_id = 0
+descricao = "Disco estranho que evolui Porygon2 em Porygon-Z (por troca). Ainda não está ligado a nenhuma evolução do jogo. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:dubious_disc"
+efeito_implementado = false

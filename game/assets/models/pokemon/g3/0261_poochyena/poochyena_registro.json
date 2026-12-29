@@ -1,0 +1,76 @@
+{
+ "nome": "poochyena",
+ "especie": "poochyena",
+ "numero": 261,
+ "data": "2026-11-08T03:45:40.318Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0261_poochyena/poochyena.geo.json",
+  "textura": "textures/pokemon/0261_poochyena/poochyena.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0261_poochyena/poochyena.animation.json"
+  ],
+  "grupo_animacao": "poochyena",
+  "cobblemon_id": "cobblemon:poochyena"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 87688,
+ "ossos": 35,
+ "vertices": 1152,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.333,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=48 grupos=35 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 1.271,
+  "largura": 0.531,
+  "profundidade": 1.931
+ }
+}

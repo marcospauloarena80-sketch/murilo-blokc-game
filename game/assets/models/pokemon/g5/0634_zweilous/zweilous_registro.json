@@ -1,0 +1,76 @@
+{
+ "nome": "zweilous",
+ "especie": "zweilous",
+ "numero": 634,
+ "data": "2026-11-08T03:49:14.575Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0634_zweilous/zweilous.geo.json",
+  "textura": "textures/pokemon/0634_zweilous/zweilous.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0634_zweilous/zweilous.animation.json"
+  ],
+  "grupo_animacao": "zweilous",
+  "cobblemon_id": "cobblemon:zweilous"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.5,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.02,
+ "tamanho_glb": 388840,
+ "ossos": 101,
+ "vertices": 1560,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 34,
+   "canais_molang": 53,
+   "canais_molang_animados": 34,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 15.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 36,
+   "canais_molang": 55,
+   "canais_molang_animados": 36,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "cubos=65 grupos=101 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.011,
+  "max_y": 2.135,
+  "largura": 3.074,
+  "profundidade": 2.082
+ }
+}

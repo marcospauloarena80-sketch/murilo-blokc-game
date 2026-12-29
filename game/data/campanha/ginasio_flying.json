@@ -1,0 +1,352 @@
+{
+	"_leia": "Planta do Ginásio Voador (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "flying",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 32,
+		"parede": 35,
+		"coluna": 32,
+		"telhado": 24,
+		"janela": 24,
+		"jardim": 1,
+		"sebe": 5,
+		"flor": 17,
+		"tocha": 37,
+		"agua": 16,
+		"campo": 1,
+		"minerio": 84,
+		"cristal": 84,
+		"chao_caverna": 32,
+		"mural_escuro": 33,
+		"mural_claro": 35,
+		"mural_prata": 84,
+		"tronco": 4,
+		"folhas": 84,
+		"enfeite": 84
+	},
+	"mural": [
+		"#....",
+		"##...",
+		"#o#..",
+		"#oo##",
+		"#ooP#",
+		".####"
+	],
+	"salas": [
+		{
+			"tipo": "patio",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "obstaculos",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Plataformas"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "escalada",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Mirante dos Ventos"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de Sofia",
+			"batalha": {
+				"arena": "ginasio_flying",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_flying_pedro"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_flying_clara"
+		}
+	],
+	"npcs": [
+		{
+			"id": "flying_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#9fb7f0",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Voador! Aqui se vence com leveza e equilíbrio.",
+				"Para chegar à arena, vença Pedro e Clara, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Voador! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "flying_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Voador!"
+			]
+		},
+		{
+			"id": "flying_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#9fb7f0",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "flying_pedro",
+			"nome": "Pedro",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_flying_pedro",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#9fb7f0",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Plataformas é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Clara te espera na próxima sala."
+			],
+			"altura": 2
+		},
+		{
+			"id": "flying_clara",
+			"nome": "Clara",
+			"pos": [
+				13,
+				33
+			],
+			"arena": "intermediario_flying_clara",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#9fb7f0",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. Sofia já sabe que você chegou."
+			],
+			"altura": 3
+		},
+		{
+			"id": "flying_lider",
+			"nome": "Líder Sofia",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_flying",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#9fb7f0",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou Sofia, líder do Ginásio Voador.",
+				"Pokémon do tipo Voador têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Pedro e Clara. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Voador. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "flying_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"bola_veloz": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "flying_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"grande_bola": 3,
+				"moedas": 250
+			}
+		},
+		{
+			"id": "flying_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"bola_celeste": 2
+				},
+				{
+					"ultra_bola": 2
+				},
+				{
+					"pocao_maior": 3
+				}
+			]
+		},
+		{
+			"id": "flying_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maior": 2,
+				"moedas": 450,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

@@ -1,0 +1,76 @@
+{
+ "nome": "nidoqueen",
+ "especie": "nidoqueen",
+ "numero": 31,
+ "data": "2026-11-08T03:43:20.392Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0031_nidoqueen/nidoqueen.geo.json",
+  "textura": "textures/pokemon/0031_nidoqueen/nidoqueen.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0031_nidoqueen/nidoqueen.animation.json"
+  ],
+  "grupo_animacao": "nidoqueen",
+  "cobblemon_id": "cobblemon:nidoqueen"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.2,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 99764,
+ "ossos": 60,
+ "vertices": 1200,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=50 grupos=60 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.008,
+  "max_y": 2.008,
+  "largura": 1.971,
+  "profundidade": 2.1
+ }
+}

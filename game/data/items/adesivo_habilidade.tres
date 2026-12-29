@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "adesivo_habilidade"
+nome = "Adesivo de Habilidade"
+stack_maximo = 64
+cor = Color(0.627, 0.314, 0.753, 1)
+bloco_id = 0
+descricao = "Troca a habilidade de um Pokémon pela habilidade oculta. Sem sistema no jogo: habilidades não agem em batalha. Efeito ainda não implementado nesta versão."
+raridade = "lendario"
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 16
+valor_venda = 400
+origem_cobblemon = "cobblemon:ability_patch"
+efeito_implementado = false

@@ -1,0 +1,71 @@
+{
+ "nome": "vullaby",
+ "especie": "vullaby",
+ "numero": 629,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T05:04:42.106Z",
+ "glb": "res://assets/models/pokemon/g5/0629_vullaby/vullaby.glb",
+ "altura_oficial_m": 0.5,
+ "base_scale": 0.381,
+ "altura_m": 0.899,
+ "chao_y": 0,
+ "largura_m": 1.033,
+ "caixa_unidades": {
+  "min": [
+   -21.68,
+   0,
+   -9.136
+  ],
+  "max": [
+   21.68,
+   37.757,
+   9.186
+  ]
+ },
+ "cubos": 299,
+ "grupos": 10,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 531728,
+ "tempo_s": 9.4,
+ "blockbench": {
+  "log": [
+   "cubos=299 grupos=10 texturas=1 animacoes=6"
+  ],
+  "bytes": 531728,
+  "erros": []
+ }
+}

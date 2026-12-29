@@ -1,0 +1,130 @@
+{
+ "nome": "venomoth",
+ "especie": "venomoth",
+ "numero": 49,
+ "data": "2026-11-08T03:43:29.528Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0049_venomoth/venomoth.geo.json",
+  "textura": "textures/pokemon/0049_venomoth/venomoth.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0049_venomoth/venomoth.animation.json"
+  ],
+  "grupo_animacao": "venomoth",
+  "cobblemon_id": "cobblemon:venomoth"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.8,
+  "height": 1.55,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 227044,
+ "ossos": 60,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.708,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=43 grupos=60 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.144,
+  "max_y": 2.446,
+  "largura": 1.897,
+  "profundidade": 1.427
+ }
+}

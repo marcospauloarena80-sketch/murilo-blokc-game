@@ -1,0 +1,91 @@
+{
+ "nome": "pansear",
+ "especie": "pansear",
+ "numero": 513,
+ "data": "2026-11-08T03:48:01.462Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0513_pansear/pansear.geo.json",
+  "textura": "textures/pokemon/0513_pansear/pansear.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0513_pansear/pansear.animation.json"
+  ],
+  "grupo_animacao": "pansear",
+  "cobblemon_id": "cobblemon:pansear"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 171716,
+ "ossos": 94,
+ "vertices": 2064,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=86 grupos=94 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.002,
+  "max_y": 1.575,
+  "largura": 1.36,
+  "profundidade": 1.053
+ }
+}

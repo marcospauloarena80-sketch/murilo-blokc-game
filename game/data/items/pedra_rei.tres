@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pedra_rei"
+nome = "Pedra do Rei"
+stack_maximo = 16
+cor = Color(0.949, 0.757, 0.180, 1)
+bloco_id = 0
+descricao = "Coroa que evolui Poliwhirl e Slowpoke (por troca). Segurado em batalha: 10% de chance de fazer o alvo recuar."
+raridade = "raro"
+eh_evolutivo = true
+efeito_segurado = "recuo10"
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:kings_rock"
+efeito_implementado = true

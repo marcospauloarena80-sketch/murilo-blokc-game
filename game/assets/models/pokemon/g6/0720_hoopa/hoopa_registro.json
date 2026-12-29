@@ -1,0 +1,66 @@
+{
+ "nome": "hoopa",
+ "especie": "hoopa",
+ "numero": 720,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-08T12:07:39.556Z",
+ "glb": "res://assets/models/pokemon/g6/0720_hoopa/hoopa.glb",
+ "altura_oficial_m": 0.5,
+ "base_scale": 0.5869,
+ "altura_m": 0.899,
+ "chao_y": 0.002,
+ "largura_m": 0.98,
+ "caixa_unidades": {
+  "min": [
+   -11.203,
+   0.03,
+   -4.918
+  ],
+  "max": [
+   15.51,
+   24.51,
+   4.863
+  ]
+ },
+ "cubos": 216,
+ "grupos": 6,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 353480,
+ "tempo_s": 24.7,
+ "blockbench": {
+  "log": [
+   "cubos=216 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 353480,
+  "erros": []
+ }
+}

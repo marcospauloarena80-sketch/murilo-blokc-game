@@ -1,0 +1,66 @@
+{
+ "nome": "terapagos_stellar",
+ "especie": "terapagos_stellar",
+ "numero": 1024,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T11:54:23.893Z",
+ "glb": "res://assets/models/pokemon/g9/1024_terapagos_stellar/terapagos_stellar.glb",
+ "altura_oficial_m": 1.7,
+ "base_scale": 0.8174,
+ "altura_m": 2.143,
+ "chao_y": 0,
+ "largura_m": 1.471,
+ "caixa_unidades": {
+  "min": [
+   -14.4,
+   0,
+   -13.884
+  ],
+  "max": [
+   14.4,
+   41.95,
+   16.394
+  ]
+ },
+ "cubos": 291,
+ "grupos": 6,
+ "atlas": "1024x1024",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 901840,
+ "tempo_s": 9.8,
+ "blockbench": {
+  "log": [
+   "cubos=291 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 901840,
+  "erros": []
+ }
+}

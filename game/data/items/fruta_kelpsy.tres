@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_kelpsy"
+nome = "Fruta Kelpsy"
+stack_maximo = 32
+cor = Color(0.227, 0.478, 0.878, 1)
+bloco_id = 0
+descricao = "Diminui em 10 o treino de Ataque de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome)."
+raridade = "incomum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = true
+treino_stat = "atk"
+treino_pontos = -10
+amizade_delta = 5
+categoria_fixa = "Berries"
+nivel_liberacao = 5
+valor_venda = 40
+origem_cobblemon = "cobblemon:kelpsy_berry"
+efeito_implementado = true

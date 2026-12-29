@@ -1,0 +1,66 @@
+{
+ "nome": "necrozma_dusk_mane",
+ "especie": "necrozma_dusk_mane",
+ "numero": 800,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-28T18:21:37.536Z",
+ "glb": "res://assets/models/pokemon/g7/0800_necrozma_dusk_mane/necrozma_dusk_mane.glb",
+ "altura_oficial_m": 3.8,
+ "base_scale": 1.7622,
+ "altura_m": 4.56,
+ "chao_y": -0.003,
+ "largura_m": 3.552,
+ "caixa_unidades": {
+  "min": [
+   -16.125,
+   -0.052,
+   -25.146
+  ],
+  "max": [
+   16.125,
+   41.35,
+   20.875
+  ]
+ },
+ "cubos": 481,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 834752,
+ "tempo_s": 21.4,
+ "blockbench": {
+  "log": [
+   "cubos=481 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 834752,
+  "erros": []
+ }
+}

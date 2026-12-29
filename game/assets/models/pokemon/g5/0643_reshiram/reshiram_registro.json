@@ -1,0 +1,71 @@
+{
+ "nome": "reshiram",
+ "especie": "reshiram",
+ "numero": 643,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:45:54.842Z",
+ "glb": "res://assets/models/pokemon/g5/0643_reshiram/reshiram.glb",
+ "altura_oficial_m": 3.2,
+ "base_scale": 1.4355,
+ "altura_m": 3.84,
+ "chao_y": 0,
+ "largura_m": 4.422,
+ "caixa_unidades": {
+  "min": [
+   -24.646,
+   0,
+   -12.624
+  ],
+  "max": [
+   24.646,
+   42.8,
+   25.843
+  ]
+ },
+ "cubos": 323,
+ "grupos": 11,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 587836,
+ "tempo_s": 8,
+ "blockbench": {
+  "log": [
+   "cubos=323 grupos=11 texturas=1 animacoes=6"
+  ],
+  "bytes": 587836,
+  "erros": []
+ }
+}

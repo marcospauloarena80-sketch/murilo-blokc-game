@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_leppa"
+nome = "Fruta Leppa"
+stack_maximo = 32
+cor = Color(0.878, 0.345, 0.165, 1)
+bloco_id = 0
+descricao = "Devolve 10 PP ao golpe que mais precisa. Segurada, devolve 10 PP ao golpe que zerar (golpes com PP)."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = true
+restaura_pp = 10
+efeito_segurado = "fruta_pp"
+categoria_fixa = "Berries"
+nivel_liberacao = 1
+valor_venda = 40
+origem_cobblemon = "cobblemon:leppa_berry"
+efeito_implementado = true

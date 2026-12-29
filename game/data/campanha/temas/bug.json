@@ -1,0 +1,126 @@
+{
+	"_leia": "Tema do Ginásio Inseto (F-034). A chave 'tema' vai para monumentais/ginasio_bug.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py bug). Cenografia, emblema de favo (hexágono) e percurso M3 (túneis de ninho e escalada): core/campanha/temas/tema_bug.gd. 'ajustes_ambientes' tira as plataformas móveis e as piscinas do Normal.",
+	"tipo": "bug",
+	"nome": "Inseto",
+	"referencia": null,
+	"sem_referencia": true,
+	"conceito": "Sem prancha: conceito próprio. Colmeia/ninho gigante em âmbar, cera e musgo; emblema de favo (hexágonos); torres de cúpula como colmeias; cogumelos gigantes, teias e vagalumes; percurso M3: túneis de ninho (paredes de favo, janelas, teto) com escadas de escalada até a câmara do Felipe e a do baú, sempre a pé.",
+	"mecanica": "M3",
+	"paleta_prancha": [
+		[
+			"#d9a21b",
+			0.2
+		],
+		[
+			"#f2c94c",
+			0.16
+		],
+		[
+			"#8a5a1c",
+			0.14
+		],
+		[
+			"#4f6b2a",
+			0.14
+		],
+		[
+			"#9cb83a",
+			0.12
+		],
+		[
+			"#e8832a",
+			0.1
+		],
+		[
+			"#3a3026",
+			0.08
+		],
+		[
+			"#c9d96a",
+			0.06
+		]
+	],
+	"blocos_sugeridos": [
+		15,
+		85,
+		86,
+		88,
+		74,
+		110,
+		111,
+		112,
+		38,
+		76,
+		102,
+		41,
+		18
+	],
+	"tema": {
+		"tipo": "bug",
+		"materiais": {
+			"1": 74,
+			"5": 111,
+			"23": 112,
+			"31": 110,
+			"32": 76,
+			"34": 15,
+			"35": 86,
+			"40": 15,
+			"51": 85,
+			"44": 111,
+			"45": 95,
+			"54": 85,
+			"60": 88,
+			"61": 96,
+			"62": 97,
+			"63": 98,
+			"64": 99,
+			"65": 100,
+			"66": 96,
+			"67": 110,
+			"68": 110
+		},
+		"emblema": {
+			"vermelho": 38,
+			"branco": 15,
+			"preto": 33,
+			"aro": 85,
+			"estandarte": [
+				"BBB",
+				"BRB",
+				"BRB",
+				"BBB",
+				"BRB",
+				"BRB",
+				"BBB"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRBBBRR",
+				"RBRRRBR",
+				"BRRBRRB",
+				"BRBBBRB",
+				"BRRBRRB",
+				"RBRRRBR",
+				"RRBBBRR",
+				"RRRRRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "cupula",
+			"torre_monumental": "cupula"
+		},
+		"muro": 110,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M3 do Inseto (F-034): o percurso são túneis de ninho com escadas de escalada; sem plataformas móveis e sem piscinas (null remove a chave).",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null
+		}
+	}
+}

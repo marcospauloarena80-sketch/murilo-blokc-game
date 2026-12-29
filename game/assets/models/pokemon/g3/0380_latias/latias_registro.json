@@ -1,0 +1,77 @@
+{
+ "nome": "latias",
+ "especie": "latias",
+ "numero": 380,
+ "data": "2026-11-08T03:46:48.730Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0380_latias/latias.geo.json",
+  "textura": "textures/pokemon/0380_latias/latias.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0380_latias/latias.animation.json"
+  ],
+  "grupo_animacao": "latias",
+  "cobblemon_id": "cobblemon:latias"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 2,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.69,
+ "tamanho_glb": 117064,
+ "ossos": 66,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=61 grupos=66 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.387,
+  "max_y": 2.537,
+  "largura": 3.618,
+  "profundidade": 3.654
+ }
+}

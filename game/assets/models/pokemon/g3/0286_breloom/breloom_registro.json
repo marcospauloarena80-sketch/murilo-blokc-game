@@ -1,0 +1,133 @@
+{
+ "nome": "breloom",
+ "especie": "breloom",
+ "numero": 286,
+ "data": "2026-11-08T03:45:51.834Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0286_breloom/breloom.geo.json",
+  "textura": "textures/pokemon/0286_breloom/breloom.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0286_breloom/breloom.animation.json"
+  ],
+  "grupo_animacao": "breloom",
+  "cobblemon_id": "cobblemon:breloom"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 345756,
+ "ossos": 52,
+ "vertices": 1368,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 29,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 33,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 37,
+   "canais_molang": 37,
+   "canais_molang_animados": 37,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 38,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.458,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "cubos=57 grupos=52 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.543,
+  "largura": 0.79,
+  "profundidade": 1.629
+ }
+}

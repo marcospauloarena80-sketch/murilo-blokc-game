@@ -1,0 +1,65 @@
+{
+ "nome": "jangmo_o",
+ "especie": "jangmo_o",
+ "numero": 782,
+ "data": "2026-11-08T03:50:28.421Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0782_jangmoo/jangmo-o.geo.json",
+  "textura": "textures/pokemon/0782_jangmoo/jangmo-o.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0782_jangmoo/jangmo-o.animation.json"
+  ],
+  "grupo_animacao": "jangmo-o",
+  "cobblemon_id": "cobblemon:jangmoo"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.75,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.68,
+ "tamanho_glb": 97444,
+ "ossos": 52,
+ "vertices": 1344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=56 grupos=52 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 1.405,
+  "largura": 0.843,
+  "profundidade": 1.686
+ }
+}

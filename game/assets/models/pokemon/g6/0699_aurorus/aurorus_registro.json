@@ -1,0 +1,111 @@
+{
+ "nome": "aurorus",
+ "especie": "aurorus",
+ "numero": 699,
+ "data": "2026-11-08T03:49:46.657Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0699_aurorus/aurorus.geo.json",
+  "textura": "textures/pokemon/0699_aurorus/aurorus.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0699_aurorus/aurorus.animation.json"
+  ],
+  "grupo_animacao": "aurorus",
+  "cobblemon_id": "cobblemon:aurorus"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 1.25,
+ "hitbox": {
+  "width": 2.4,
+  "height": 5.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.29,
+ "tamanho_glb": 596504,
+ "ossos": 79,
+ "vertices": 2184,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 68,
+   "trilhas_que_variam": 64,
+   "canais_molang": 64,
+   "canais_molang_animados": 64,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 70,
+   "trilhas_que_variam": 65,
+   "canais_molang": 65,
+   "canais_molang_animados": 65,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 67,
+   "trilhas_que_variam": 64,
+   "canais_molang": 47,
+   "canais_molang_animados": 47,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 73,
+   "trilhas_que_variam": 53,
+   "canais_molang": 53,
+   "canais_molang_animados": 53,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 13,
+   "trilhas_que_variam": 13,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4",
+   "cubos=91 grupos=79 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.008,
+  "max_y": 5.911,
+  "largura": 2.557,
+  "profundidade": 5.364
+ }
+}

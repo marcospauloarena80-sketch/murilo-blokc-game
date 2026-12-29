@@ -1,0 +1,350 @@
+{
+	"_leia": "Planta do Ginásio Água (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "water",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 32,
+		"parede": 31,
+		"coluna": 35,
+		"telhado": 14,
+		"janela": 24,
+		"jardim": 1,
+		"sebe": 5,
+		"flor": 17,
+		"tocha": 37,
+		"agua": 16,
+		"campo": 6,
+		"minerio": 43,
+		"cristal": 14,
+		"chao_caverna": 6,
+		"mural_escuro": 43,
+		"mural_claro": 35,
+		"mural_prata": 14,
+		"tronco": 4,
+		"folhas": 5,
+		"enfeite": 43
+	},
+	"mural": [
+		"..#..",
+		".#o#.",
+		"#ooo#",
+		"#oPo#",
+		".###."
+	],
+	"salas": [
+		{
+			"tipo": "patio",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "lago",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Lagoa"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "escalada",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Cascata"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de Lívia",
+			"batalha": {
+				"arena": "ginasio_water",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_water_iara"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_water_caetano"
+		}
+	],
+	"npcs": [
+		{
+			"id": "water_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#4f7fd0",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Água! Aqui se vence fluindo como a água.",
+				"Para chegar à arena, vença Iara e Caetano, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Água! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "water_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Água!"
+			]
+		},
+		{
+			"id": "water_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#4f7fd0",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "water_iara",
+			"nome": "Iara",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_water_iara",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#4f7fd0",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Lagoa é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Caetano te espera na próxima sala."
+			]
+		},
+		{
+			"id": "water_caetano",
+			"nome": "Caetano",
+			"pos": [
+				13,
+				33
+			],
+			"arena": "intermediario_water_caetano",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#4f7fd0",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. Lívia já sabe que você chegou."
+			],
+			"altura": 3
+		},
+		{
+			"id": "water_lider",
+			"nome": "Líder Lívia",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_water",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#4f7fd0",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou Lívia, líder do Ginásio Água.",
+				"Pokémon do tipo Água têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Iara e Caetano. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Água. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "water_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"bola_mergulho": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "water_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"bola_rede": 2,
+				"moedas": 250
+			}
+		},
+		{
+			"id": "water_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"pedra_agua": 1
+				},
+				{
+					"ultra_bola": 2
+				},
+				{
+					"pocao_maior": 3
+				}
+			]
+		},
+		{
+			"id": "water_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maior": 2,
+				"moedas": 450,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

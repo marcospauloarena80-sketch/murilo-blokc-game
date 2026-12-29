@@ -1,0 +1,100 @@
+{
+ "nome": "starly",
+ "especie": "starly",
+ "numero": 396,
+ "data": "2026-11-08T03:46:55.302Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0396_starly/starly_male.geo.json",
+  "textura": "textures/pokemon/0396_starly/starly.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0396_starly/starly.animation.json"
+  ],
+  "grupo_animacao": "starly",
+  "cobblemon_id": "cobblemon:starly"
+ },
+ "geracao": 4,
+ "pacote": "principal",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 137992,
+ "ossos": 73,
+ "vertices": 1296,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "duracao estimada air_fly=1 (pose)",
+   "cubos=54 grupos=73 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 0.984,
+  "largura": 0.56,
+  "profundidade": 0.954
+ }
+}

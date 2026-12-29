@@ -1,0 +1,119 @@
+{
+ "nome": "cetoddle",
+ "especie": "cetoddle",
+ "numero": 974,
+ "data": "2026-11-08T03:51:53.265Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0974_cetoddle/cetoddle.geo.json",
+  "textura": "textures/pokemon/0974_cetoddle/cetoddle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0974_cetoddle/cetoddle.animation.json"
+  ],
+  "grupo_animacao": "cetoddle",
+  "cobblemon_id": "cobblemon:cetoddle"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.5,
+  "height": 1.05,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 158032,
+ "ossos": 24,
+ "vertices": 504,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 18,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 23,
+   "trilhas_que_variam": 22,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=21 grupos=24 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.249,
+  "largura": 2.012,
+  "profundidade": 2.008
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "nome": "slither_wing",
+ "especie": "slither_wing",
+ "numero": 988,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T18:22:35.254Z",
+ "glb": "res://assets/models/pokemon/g9/0988_slither_wing/slither_wing.glb",
+ "altura_oficial_m": 3.2,
+ "base_scale": 2.181,
+ "altura_m": 3.84,
+ "chao_y": 0.007,
+ "largura_m": 4.604,
+ "caixa_unidades": {
+  "min": [
+   -16.888,
+   0.119,
+   -17.89
+  ],
+  "max": [
+   16.888,
+   28.17,
+   22.4
+  ]
+ },
+ "cubos": 399,
+ "grupos": 14,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 701440,
+ "tempo_s": 116.6,
+ "blockbench": {
+  "log": [
+   "cubos=399 grupos=14 texturas=1 animacoes=5"
+  ],
+  "bytes": 701440,
+  "erros": []
+ }
+}

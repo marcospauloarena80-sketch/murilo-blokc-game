@@ -1,0 +1,198 @@
+{
+ "nome": "gastrodon",
+ "especie": "gastrodon",
+ "numero": 423,
+ "data": "2026-11-08T03:53:59.756Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0423_gastrodon/gastrodon_west.geo.json",
+  "textura": "textures/pokemon/0423_gastrodon/gastrodon_west.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0423_gastrodon/gastrodon_west.animation.json"
+  ],
+  "grupo_animacao": "gastrodon_west",
+  "cobblemon_id": "cobblemon:gastrodon"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.62,
+ "hitbox": {
+  "height": 1.95,
+  "fixed": false,
+  "width": 1.8
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 367208,
+ "ossos": 44,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 12,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 5.292,
+   "duracao_estimada": "5.333",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 8,
+   "canais_molang": 14,
+   "canais_molang_animados": 8,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 25,
+   "canais_molang": 31,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 24,
+   "canais_molang": 18,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 26,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 19,
+   "canais_molang": 27,
+   "canais_molang_animados": 19,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 22,
+   "canais_molang": 28,
+   "canais_molang_animados": 22,
+   "molang": "parcial"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 32,
+   "trilhas_que_variam": 32,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 30,
+   "trilhas_que_variam": 29,
+   "canais_molang": 10,
+   "canais_molang_animados": 4,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.542,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 29,
+   "trilhas_que_variam": 28,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.083,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=5.333",
+   "duracao estimada ground_idle=2",
+   "duracao estimada ride_jump=4 (aprox)",
+   "duracao estimada battle_idle=2",
+   "duracao estimada happy=1 (pose)",
+   "cubos=38 grupos=44 texturas=1 animacoes=12"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ride_jump",
+  "walk": "ride_jump",
+  "nado": "ground_run",
+  "boiar": "ground_idle",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.024,
+  "max_y": 2.088,
+  "largura": 1.769,
+  "profundidade": 2.047
+ }
+}

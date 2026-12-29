@@ -72,6 +72,8 @@ func test_tunel_nao_fura_a_superficie() -> void:
 						continue  # vilarejo (8D) aplaina o terreno
 					if PlantaGinasio.terreno_de_algum(wx, wz):
 						continue  # prédio de ginásio (ADR-043) e rampa (ADR-053) também
+					if Zonas.terreno_da_divisa(wx, wz):
+						continue  # muro e caminho da divisa (ADR-060)
 					var altura := gerador._altura_em(wx, wz)
 					assert_ne(
 						chunk.get_block(x, altura, z),

@@ -1,0 +1,76 @@
+{
+ "nome": "kommo_o",
+ "especie": "kommo_o",
+ "numero": 784,
+ "data": "2026-11-08T03:50:29.551Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0784_kommoo/kommo-o.geo.json",
+  "textura": "textures/pokemon/0784_kommoo/kommo-o.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0784_kommoo/kommo-o.animation.json"
+  ],
+  "grupo_animacao": "kommo-o",
+  "cobblemon_id": "cobblemon:kommoo"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2.2,
+  "height": 3.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.77,
+ "tamanho_glb": 254040,
+ "ossos": 111,
+ "vertices": 2928,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 90,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=122 grupos=111 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.043,
+  "max_y": 3.484,
+  "largura": 3.079,
+  "profundidade": 5.84
+ }
+}

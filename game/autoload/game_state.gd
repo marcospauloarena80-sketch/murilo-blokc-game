@@ -38,8 +38,13 @@ var especies_vistas: Array[String] = []
 var especies_capturadas: Array[String] = []
 ## Espécies obtidas por evolução (estado "evoluído" da Pokédex, ADR-043).
 var especies_evoluidas: Array[String] = []
+## Pokémon inicial escolhido na TelaInicial ("" = ainda não; "legado" = save
+## antigo que já tinha Pokémon). Ver EscolhaInicial.
+var inicial_escolhido: String = ""
 ## Treinadores de mundo (Ciclo 9, 9E): arena_id -> dia de jogo da última vitória.
 var treinadores_vencidos: Dictionary = {}
+## Contadores das medalhas de progresso (10.8): chave de Insignias -> int.
+var medalhas: Dictionary = {}
 ## Aventura: campanha dos 18 ginásios e moedas (ADR-041).
 var campanha: Campanha = Campanha.new()
 var moedas: int = 0:
@@ -65,6 +70,13 @@ var _craft_service: CraftService = CraftService.new()
 func _ready() -> void:
 	EventBus.battle_started.connect(_ao_iniciar_batalha)
 	EventBus.creature_captured.connect(CadernoRegistro.registrar_capturada)
+	EventBus.creature_captured.connect(_contar_captura)
+	DesafioLendario.ligar()  ## conquista e limite de usos dos lendários
+	Doces.ligar()  ## 3 doces por captura da linha (Bloco E)
+	EventBus.pokemon_evoluiu.connect(
+		func(_i: RefCounted, _de: String, _para: String) -> void:
+			Insignias.registrar(medalhas, Insignias.EVOLUCOES)
+	)
 	## Na Web a janela tem pixels físicos (devicePixelRatio × pixels CSS): num
 	## celular 3x a interface ficaria com um terço do tamanho. A escala faz a
 	## interface medir em pixels CSS (ADR-050).
@@ -117,7 +129,9 @@ func reiniciar_para_novo_jogo(dificuldade: String = Campanha.FACIL) -> void:
 	especies_vistas = []
 	especies_capturadas = []
 	especies_evoluidas = []
+	inicial_escolhido = ""
 	treinadores_vencidos = {}
+	medalhas = {}
 	veio_de_continuar = false
 	delta_blocos_carregado = {}
 
@@ -201,6 +215,11 @@ func adicionar_cubelin(instancia: CreatureInstance) -> void:
 	EventBus.team_changed.emit()
 
 
+func _contar_captura(especie_id: String) -> void:
+	var def := CreatureRegistry.get_creature(especie_id)
+	Insignias.registrar_captura(medalhas, def.tipos if def != null else ([] as Array[String]))
+
+
 func _ao_iniciar_batalha(criatura: Creature) -> void:
 	if criatura != null and criatura.especie != null:
 		CadernoRegistro.registrar_vista(criatura.especie.especie_id)
@@ -208,7 +227,7 @@ func _ao_iniciar_batalha(criatura: Creature) -> void:
 
 func tem_cubelin_disponivel() -> bool:
 	for cubelin: CreatureInstance in equipe_cubelins:
-		if not cubelin.esta_desmaiado():
+		if not cubelin.esta_desmaiado() and DesafioLendario.pode_lutar(cubelin):
 			return true
 	return false
 
@@ -243,6 +262,7 @@ func quest_atual_completa() -> bool:
 func conquistar_insignia(arena_id: String) -> void:
 	if not insignias_conquistadas.has(arena_id):
 		insignias_conquistadas.append(arena_id)
+		EventBus.insignia_conquistada.emit(arena_id)
 
 
 func tem_insignia(arena_id: String) -> bool:

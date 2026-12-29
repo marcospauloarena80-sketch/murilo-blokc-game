@@ -1,0 +1,65 @@
+{
+ "nome": "qwilfish",
+ "especie": "qwilfish",
+ "numero": 211,
+ "data": "2026-11-08T03:45:14.728Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0211_qwilfish/qwilfish.geo.json",
+  "textura": "textures/pokemon/0211_qwilfish/qwilfish.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0211_qwilfish/qwilfish.animation.json"
+  ],
+  "grupo_animacao": "qwilfish",
+  "cobblemon_id": "cobblemon:qwilfish"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 4.89,
+ "tamanho_glb": 72220,
+ "ossos": 42,
+ "vertices": 1008,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=42 grupos=42 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.133,
+  "max_y": 0.934,
+  "largura": 1.006,
+  "profundidade": 1.313
+ }
+}

@@ -31,24 +31,26 @@ func test_quatro_estados() -> void:
 
 
 func test_busca_so_entre_vistas() -> void:
-	assert_false(CadernoScreen.passa_na_busca("snorlax", "snor"), "não revela quem não viu")
+	assert_false(IndicePokedex.passa_na_busca(143, "snor"), "não revela quem não viu")
 	CadernoRegistro.registrar_vista("snorlax")
-	assert_true(CadernoScreen.passa_na_busca("snorlax", "snor"))
-	assert_true(CadernoScreen.passa_na_busca("snorlax", "143"))
-	assert_false(CadernoScreen.passa_na_busca("snorlax", "eevee"))
+	assert_true(IndicePokedex.passa_na_busca(143, "snor"))
+	assert_true(IndicePokedex.passa_na_busca(143, "143"))
+	assert_true(IndicePokedex.passa_na_busca(143, "#0143"))
+	assert_false(IndicePokedex.passa_na_busca(143, "eevee"))
 
 
 func test_filtros_novos() -> void:
 	CadernoRegistro.registrar_vista("snorlax")
-	assert_true(CadernoScreen.passa_no_filtro("eevee", "nao_encontradas"))
-	assert_false(CadernoScreen.passa_no_filtro("snorlax", "nao_encontradas"))
-	assert_false(CadernoScreen.passa_no_filtro("snorlax", "evoluidas"))
+	assert_true(IndicePokedex.passa_no_estado(133, "nao_descoberto"), "Eevee")
+	assert_false(IndicePokedex.passa_no_estado(143, "nao_descoberto"))
+	assert_true(IndicePokedex.passa_no_estado(143, "encontrado"), "visto, falta capturar")
+	assert_false(IndicePokedex.passa_no_estado(143, "capturado"))
 
 
 func test_ficha_tem_habitat_cadeia_base_e_golpes() -> void:
 	CadernoRegistro.registrar_vista("charmander")
 	var texto := CadernoScreen.texto_detalhe("charmander")
-	for trecho: String in ["Onde vive:", "Cadeia: Charmander → ???", "Base: PS 39", "Golpes:"]:
+	for trecho: String in ["Onde vive:", "Cadeia: Charmander » ???", "Base: PS 39", "Golpes:"]:
 		assert_string_contains(texto, trecho)
 
 
@@ -101,9 +103,8 @@ func test_tela_mostra_selo_evoluido_e_busca_filtra() -> void:
 	var tela := CadernoScreenScene.instantiate() as CadernoScreen
 	add_child_autofree(tela)
 	tela._abrir()
-	var grade: GridContainer = tela.get_node("Control/Painel/Margem/VBox/Rolagem/Grade")
-	assert_string_contains((grade.get_node("glaceon") as Button).text, "Evoluído")
-	(tela.find_child("Busca", true, false) as LineEdit).text = "glac"
-	tela._atualizar()
-	assert_true((grade.get_node("glaceon") as Button).visible)
-	assert_false((grade.get_node("eevee") as Button).visible)
+	tela.buscar("glac")
+	var glaceon := CreatureRegistry.get_creature("glaceon").numero_dex
+	assert_eq(tela.numeros_exibidos(), [glaceon] as Array[int], "busca na Pokédex toda")
+	assert_string_contains(tela.cartao(glaceon).resumo(), "Capturado")
+	assert_string_contains(DetalhePokedex.texto_estado("glaceon"), "Evoluído")

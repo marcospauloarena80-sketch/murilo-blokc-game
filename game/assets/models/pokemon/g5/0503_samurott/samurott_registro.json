@@ -1,0 +1,65 @@
+{
+ "nome": "samurott",
+ "especie": "samurott",
+ "numero": 503,
+ "data": "2026-11-08T03:47:55.673Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0503_samurott/samurott.geo.json",
+  "textura": "textures/pokemon/0503_samurott/samurott.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0503_samurott/samurott.animation.json"
+  ],
+  "grupo_animacao": "samurott",
+  "cobblemon_id": "cobblemon:samurott"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.6,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.15,
+ "tamanho_glb": 153780,
+ "ossos": 66,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=80 grupos=66 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.111,
+  "max_y": 2.611,
+  "largura": 2.484,
+  "profundidade": 3.685
+ }
+}

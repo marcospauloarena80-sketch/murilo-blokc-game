@@ -1,0 +1,66 @@
+{
+ "nome": "gulpin",
+ "especie": "gulpin",
+ "numero": 316,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T05:02:00.049Z",
+ "glb": "res://assets/models/pokemon/g3/0316_gulpin/gulpin.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.5718,
+ "altura_m": 0.767,
+ "chao_y": 0,
+ "largura_m": 0.929,
+ "caixa_unidades": {
+  "min": [
+   -14.4,
+   0,
+   -10.3
+  ],
+  "max": [
+   11.6,
+   21.463,
+   8.578
+  ]
+ },
+ "cubos": 66,
+ "grupos": 6,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 143912,
+ "tempo_s": 10.4,
+ "blockbench": {
+  "log": [
+   "cubos=66 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 143912,
+  "erros": []
+ }
+}

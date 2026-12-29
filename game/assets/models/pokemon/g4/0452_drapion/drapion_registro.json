@@ -1,0 +1,77 @@
+{
+ "nome": "drapion",
+ "especie": "drapion",
+ "numero": 452,
+ "data": "2026-11-08T03:47:29.936Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0452_drapion/drapion.geo.json",
+  "textura": "textures/pokemon/0452_drapion/drapion.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0452_drapion/drapion.animation.json"
+  ],
+  "grupo_animacao": "drapion",
+  "cobblemon_id": "cobblemon:drapion"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 2.25,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 184648,
+ "ossos": 83,
+ "vertices": 2376,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=99 grupos=83 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 2.446,
+  "largura": 3.808,
+  "profundidade": 4.132
+ }
+}

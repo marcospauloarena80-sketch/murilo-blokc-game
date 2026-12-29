@@ -1,0 +1,65 @@
+{
+ "nome": "electivire",
+ "especie": "electivire",
+ "numero": 466,
+ "data": "2026-11-08T03:47:37.868Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0466_electivire/electivire.geo.json",
+  "textura": "textures/pokemon/0466_electivire/electivire.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0466_electivire/electivire.animation.json"
+  ],
+  "grupo_animacao": "electivire",
+  "cobblemon_id": "cobblemon:electivire"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1.35,
+ "hitbox": {
+  "width": 1,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.25,
+ "tamanho_glb": 193624,
+ "ossos": 96,
+ "vertices": 2424,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=101 grupos=96 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.003,
+  "max_y": 2.401,
+  "largura": 3.079,
+  "profundidade": 1.787
+ }
+}

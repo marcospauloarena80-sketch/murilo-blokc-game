@@ -1,0 +1,77 @@
+{
+ "nome": "gorebyss",
+ "especie": "gorebyss",
+ "numero": 368,
+ "data": "2026-11-08T03:46:39.380Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0368_gorebyss/gorebyss.geo.json",
+  "textura": "textures/pokemon/0368_gorebyss/gorebyss.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0368_gorebyss/gorebyss.animation.json"
+  ],
+  "grupo_animacao": "gorebyss",
+  "cobblemon_id": "cobblemon:gorebyss"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.25,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.64,
+ "tamanho_glb": 69756,
+ "ossos": 21,
+ "vertices": 720,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada water_idle=4",
+   "cubos=30 grupos=21 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.027,
+  "max_y": 1.697,
+  "largura": 1.675,
+  "profundidade": 1.558
+ }
+}

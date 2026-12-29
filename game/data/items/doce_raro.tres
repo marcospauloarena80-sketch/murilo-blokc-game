@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doce_raro"
+nome = "Doce Raro"
+stack_maximo = 32
+cor = Color(0.290, 0.478, 0.910, 1)
+bloco_id = 0
+descricao = "Sobe um nível de um Pokémon na hora. A evolução continua exigindo as 10 batalhas selvagens."
+raridade = "raro"
+eh_remedio = true
+niveis_concedidos = 1
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:rare_candy"
+efeito_implementado = true

@@ -15,3 +15,4 @@ cor_calca = Color(0.173, 0.243, 0.314, 1)
 linhas_dialogo = PackedStringArray("Sou o Guardião da Arena de Pedra.", "Poucos aguentam a força dos meus Pokémon.")
 oferece_quest_id = "quest_r4_capturador"
 abre_arena = "pedra"
+modelo = "res://entities/characters/corpo_guardiao_pedra.tscn"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_lunar"
+nome = "Bola Lunar"
+stack_maximo = 64
+cor = Color(0.122, 0.184, 0.420, 1)
+bloco_id = 0
+descricao = "Só funciona à noite; o jogo não tem fases da lua, então à noite vale 2,5x (média de 1x a 4x)."
+raridade = "incomum"
+eh_bola = true

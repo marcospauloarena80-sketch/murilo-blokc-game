@@ -1,0 +1,77 @@
+{
+ "nome": "swirlix",
+ "especie": "swirlix",
+ "numero": 684,
+ "data": "2026-11-08T03:49:37.223Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0684_swirlix/swirlix.geo.json",
+  "textura": "textures/pokemon/0684_swirlix/swirlix.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0684_swirlix/swirlix.animation.json"
+  ],
+  "grupo_animacao": "swirlix",
+  "cobblemon_id": "cobblemon:swirlix"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.9,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 99924,
+ "ossos": 51,
+ "vertices": 1296,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=2",
+   "cubos=54 grupos=51 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.017,
+  "max_y": 1.054,
+  "largura": 0.982,
+  "profundidade": 1.15
+ }
+}

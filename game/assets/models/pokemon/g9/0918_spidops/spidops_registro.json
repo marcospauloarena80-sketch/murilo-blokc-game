@@ -1,0 +1,80 @@
+{
+ "nome": "spidops",
+ "especie": "spidops",
+ "numero": 918,
+ "data": "2026-11-08T03:54:29.984Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0918_spidops/spidops.geo.json",
+  "textura": "textures/pokemon/0918_spidops/spidops.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0918_spidops/spidops.animation.json"
+  ],
+  "grupo_animacao": "spidops",
+  "cobblemon_id": "cobblemon:spidops"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.45,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.66,
+ "tamanho_glb": 187320,
+ "ossos": 73,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 70,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 45,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada idle=1 (pose)",
+   "cubos=80 grupos=73 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "idle",
+  "walk": "idle"
+ },
+ "caixa_pose": {
+  "min_y": -0.012,
+  "max_y": 2.155,
+  "largura": 1.809,
+  "profundidade": 1.289
+ }
+}

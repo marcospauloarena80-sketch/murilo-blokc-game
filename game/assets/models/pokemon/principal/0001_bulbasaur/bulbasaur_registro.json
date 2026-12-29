@@ -1,0 +1,134 @@
+{
+ "nome": "bulbasaur",
+ "especie": "bulbasaur",
+ "numero": 1,
+ "data": "2026-11-08T03:42:43.071Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0001_bulbasaur/bulbasaur_male.geo.json",
+  "textura": "textures/pokemon/0001_bulbasaur/bulbasaur.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0001_bulbasaur/bulbasaur.animation.json"
+  ],
+  "grupo_animacao": "bulbasaur",
+  "cobblemon_id": "cobblemon:bulbasaur"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.7,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 7.95,
+ "tamanho_glb": 218816,
+ "ossos": 62,
+ "vertices": 1368,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 38,
+   "trilhas_que_variam": 19,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1",
+   "duracao estimada battle_idle=4",
+   "duracao estimada ground_walk=1",
+   "duracao estimada sleep=2",
+   "cubos=57 grupos=62 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 0.914,
+  "largura": 0.747,
+  "profundidade": 1.095
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "nome": "klawf",
+ "especie": "klawf",
+ "numero": 950,
+ "data": "2026-11-08T03:51:39.795Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0950_klawf/klawf.geo.json",
+  "textura": "textures/pokemon/0950_klawf/klawf.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0950_klawf/klawf.animation.json"
+  ],
+  "grupo_animacao": "klawf",
+  "cobblemon_id": "cobblemon:klawf"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 2.65,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 230876,
+ "ossos": 76,
+ "vertices": 2808,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "cubos=117 grupos=76 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.042,
+  "max_y": 1.329,
+  "largura": 4.353,
+  "profundidade": 2.893
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "nome": "cetitan",
+ "especie": "cetitan",
+ "numero": 975,
+ "data": "2026-11-08T03:51:54.444Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0975_cetitan/cetitan.geo.json",
+  "textura": "textures/pokemon/0975_cetitan/cetitan.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0975_cetitan/cetitan.animation.json"
+  ],
+  "grupo_animacao": "cetitan",
+  "cobblemon_id": "cobblemon:cetitan"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 2.8,
+  "height": 2.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.18,
+ "tamanho_glb": 233036,
+ "ossos": 36,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 23,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.833,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 26,
+   "trilhas_que_variam": 22,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada sleep=4",
+   "cubos=43 grupos=36 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.018,
+  "max_y": 4.226,
+  "largura": 4.878,
+  "profundidade": 6.021
+ }
+}

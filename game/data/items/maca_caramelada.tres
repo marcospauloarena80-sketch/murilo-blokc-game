@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "maca_caramelada"
+nome = "Maçã Caramelada"
+stack_maximo = 16
+cor = Color(0.847, 0.125, 0.180, 1)
+bloco_id = 0
+descricao = "Maçã coberta de calda: recupera 6 de fome."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 6
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 20
+origem_cobblemon = "cobblemon:candied_apple"
+efeito_implementado = true

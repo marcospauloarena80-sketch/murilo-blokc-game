@@ -1,0 +1,66 @@
+{
+ "nome": "heatran",
+ "especie": "heatran",
+ "numero": 485,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:42:16.738Z",
+ "glb": "res://assets/models/pokemon/g4/0485_heatran/heatran.glb",
+ "altura_oficial_m": 1.7,
+ "base_scale": 1.7146,
+ "altura_m": 2.143,
+ "chao_y": -0.012,
+ "largura_m": 4.877,
+ "caixa_unidades": {
+  "min": [
+   -22.198,
+   -0.198,
+   -13.542
+  ],
+  "max": [
+   23.316,
+   19.8,
+   17.395
+  ]
+ },
+ "cubos": 435,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 795280,
+ "tempo_s": 11.3,
+ "blockbench": {
+  "log": [
+   "cubos=435 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 795280,
+  "erros": []
+ }
+}

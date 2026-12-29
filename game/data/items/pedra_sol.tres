@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pedra_sol"
+nome = "Pedra do Sol"
+stack_maximo = 16
+cor = Color(0.949, 0.525, 0.118, 1)
+bloco_id = 0
+descricao = "Pedra de evolução de Pokémon ligados ao sol (como Gloom, Sunkern e Cottonee)."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 2
+valor_venda = 200
+origem_cobblemon = "cobblemon:sun_stone"
+efeito_implementado = true

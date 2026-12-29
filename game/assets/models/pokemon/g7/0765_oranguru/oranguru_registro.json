@@ -1,0 +1,66 @@
+{
+ "nome": "oranguru",
+ "especie": "oranguru",
+ "numero": 765,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T05:01:48.856Z",
+ "glb": "res://assets/models/pokemon/g7/0765_oranguru/oranguru.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.7974,
+ "altura_m": 1.96,
+ "chao_y": 0,
+ "largura_m": 1.983,
+ "caixa_unidades": {
+  "min": [
+   -22.998,
+   0,
+   -13.2
+  ],
+  "max": [
+   16.786,
+   39.327,
+   10.087
+  ]
+ },
+ "cubos": 263,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 567676,
+ "tempo_s": 9.3,
+ "blockbench": {
+  "log": [
+   "cubos=263 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 567676,
+  "erros": []
+ }
+}

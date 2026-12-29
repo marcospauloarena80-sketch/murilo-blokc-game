@@ -1,0 +1,66 @@
+{
+ "nome": "cobalion",
+ "especie": "cobalion",
+ "numero": 638,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T11:50:03.685Z",
+ "glb": "res://assets/models/pokemon/g5/0638_cobalion/cobalion.glb",
+ "altura_oficial_m": 2.1,
+ "base_scale": 0.882,
+ "altura_m": 2.489,
+ "chao_y": 0,
+ "largura_m": 0.621,
+ "caixa_unidades": {
+  "min": [
+   -5.634,
+   0,
+   -14.6
+  ],
+  "max": [
+   5.634,
+   45.153,
+   16.281
+  ]
+ },
+ "cubos": 190,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 337280,
+ "tempo_s": 709.2,
+ "blockbench": {
+  "log": [
+   "cubos=190 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 337280,
+  "erros": []
+ }
+}

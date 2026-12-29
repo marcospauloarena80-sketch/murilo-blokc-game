@@ -50,6 +50,7 @@
 	"npcs": [
 		{
 			"id": "rock_recepcao", "nome": "Recepcionista", "pos": [5, 7],
+			"modelo": "res://entities/characters/corpo_rock_recepcao.tscn",
 			"cores": ["#c68642", "#2b1a10", "#c9a27a", "#5a4632"],
 			"falas": [
 				"Bem-vindo ao Ginásio Pedra! Aqui se vence com firmeza e paciência.",
@@ -63,16 +64,19 @@
 		},
 		{
 			"id": "rock_enfermeira", "nome": "Enfermeira", "pos": [21, 7], "cura": true,
+			"modelo": "res://entities/characters/corpo_rock_enfermeira.tscn",
 			"cores": ["#8d5524", "#1b1b1b", "#ffffff", "#d8d8e0"],
 			"falas": ["Prontinho, seus Pokémon estão descansados. Cuidado com as pedras soltas."]
 		},
 		{
 			"id": "rock_vendedor", "nome": "Vendedor", "pos": [3, 4], "loja": true,
+			"modelo": "res://entities/characters/corpo_rock_vendedor.tscn",
 			"cores": ["#e0ac69", "#6b4423", "#7a6a55", "#3a3026"],
 			"falas": ["Bolas e poções antes da gruta? É a mesma loja do Comerciante da vila."]
 		},
 		{
 			"id": "rock_mineira", "nome": "Mineira", "pos": [9, 13], "arena": "intermediario_rock_mineira",
+			"modelo": "res://entities/characters/corpo_rock_mineira.tscn",
 			"cores": ["#f1c27d", "#3b2a1a", "#d9a441", "#4a3b2a"],
 			"falas": [
 				"Eu cavo esta gruta todo dia. Meus Pokémon conhecem cada pedra daqui.",
@@ -82,6 +86,7 @@
 		},
 		{
 			"id": "rock_alpinista", "nome": "Alpinista", "pos": [13, 21], "altura": 3, "arena": "intermediario_rock_alpinista",
+			"modelo": "res://entities/characters/corpo_rock_alpinista.tscn",
 			"cores": ["#c68642", "#111111", "#4f7fd0", "#2c2c35"],
 			"falas": [
 				"Subiu bem! Aqui em cima quem escorrega perde.",
@@ -91,6 +96,7 @@
 		},
 		{
 			"id": "rock_lider", "nome": "Líder Romeu", "pos": [13, 33], "arena": "ginasio_rock",
+			"modelo": "res://entities/characters/corpo_rock_lider.tscn",
 			"cores": ["#e0ac69", "#1b1b1b", "#8a6a4a", "#3a3026"],
 			"falas": [
 				"Eu sou o Romeu, líder do Ginásio Pedra.",
@@ -104,11 +110,11 @@
 		}
 	],
 	"baus": [
-		{"id": "rock_recepcao", "pos": [22, 8], "itens": {"grande_bola": 2, "pocao_cura": 2}},
-		{"id": "rock_gruta", "pos": [25, 16], "itens": {"grande_bola": 3, "moedas": 200}},
+		{"id": "rock_recepcao", "pos": [22, 8], "itens": {"grande_bola": 2, "pocao_cura": 2, "bola_ardosia": 2, "pocao_evolucao": 1}},
+		{"id": "rock_gruta", "pos": [25, 16], "itens": {"grande_bola": 3, "moedas": 200, "bola_ninho": 2, "bola_rede": 1}},
 		{"id": "rock_mirante", "pos": [2, 22], "altura": 3, "sorteio": [
 			{"pedra_fogo": 1}, {"pedra_trovao": 1}, {"ultra_bola": 2}, {"pocao_maior": 3}
 		]},
-		{"id": "rock_arena", "pos": [21, 34], "itens": {"pocao_maior": 2, "moedas": 400}}
+		{"id": "rock_arena", "pos": [21, 34], "itens": {"pocao_maior": 2, "moedas": 400, "pocao_evolucao": 2, "bola_crepusculo": 1}}
 	]
 }

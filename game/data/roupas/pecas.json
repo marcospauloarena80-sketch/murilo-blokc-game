@@ -1,0 +1,959 @@
+{
+	"_leia": "Peças do Guarda-roupa (D16, W15): camadas voxel sobre o CorpoMurilo (AcessoriosPecas). slot: chapeu/oculos/camisa/calca/tenis/mochila/acessorio. ginasio = tipo da loja que vende. forma = descrição da geometria voxel (todas as peças têm geometria; a loja de cada ginásio só vende quando catalogo_<tipo>.json tem jogavel = true).",
+	"pecas": [
+		{
+			"id": "bone_treinador",
+			"nome": "Boné de Treinador",
+			"slot": "chapeu",
+			"ginasio": "normal",
+			"preco": 150,
+			"cores": {
+				"copa": "#f4f1ea",
+				"frente": "#2f6fd0",
+				"aba": "#2f6fd0",
+				"emblema": "#e8b931"
+			},
+			"forma": "Copa branca sobre o boné da capa, painel frontal azul saltado 1 u com emblema dourado, aba azul alongada (5 u) e botão no topo.",
+			"descricao": "O boné clássico de quem está começando a jornada."
+		},
+		{
+			"id": "colete_treinador",
+			"nome": "Colete de Treinador",
+			"slot": "camisa",
+			"ginasio": "normal",
+			"preco": 220,
+			"cores": {
+				"base": "#1f8a8a",
+				"acabamento": "#f4f1ea",
+				"bolso": "#176767",
+				"ziper": "#e8b931"
+			},
+			"forma": "Colete azul-petróleo sem mangas sobre o colete da capa: frente aberta com vivo branco, bolsos saltados com lapela e puxadores dourados.",
+			"descricao": "Leve, cheio de bolsos para Poké Bolas."
+		},
+		{
+			"id": "tenis_corrida",
+			"nome": "Tênis de Corrida",
+			"slot": "tenis",
+			"ginasio": "normal",
+			"preco": 180,
+			"cores": {
+				"cabedal": "#2a9df4",
+				"sola": "#ffffff",
+				"faixa": "#ff8a1f",
+				"calcanhar": "#1b5fa3"
+			},
+			"forma": "Cabedal azul-céu, sola alta branca com faixa laranja, listra lateral laranja e lingueta de calcanhar.",
+			"descricao": "Para correr atrás de Pokémon selvagens."
+		},
+		{
+			"id": "mochila_treinador",
+			"nome": "Mochila de Treinador",
+			"slot": "mochila",
+			"ginasio": "normal",
+			"preco": 300,
+			"cores": {
+				"corpo": "#f2c230",
+				"tampa": "#2f6fd0",
+				"alca": "#1d3f78",
+				"fecho": "#c9ccd2"
+			},
+			"forma": "Mochila amarela com tampa azul e lábio pendente, bolso frontal com zíper, alças azuis-marinho no peito com presilha.",
+			"descricao": "Exige a Insígnia Normal: a mochila de quem venceu o primeiro ginásio."
+		},
+		{
+			"id": "capacete_mineiro",
+			"nome": "Capacete de Mineiro",
+			"slot": "chapeu",
+			"ginasio": "rock",
+			"preco": 260,
+			"cores": {
+				"casco": "#ffcc2e",
+				"friso": "#d99a12",
+				"lanterna": "#3b3b3b",
+				"luz": "#ffe45c"
+			},
+			"forma": "Casco amarelo em domo (13 u) com friso central, aba larga em volta e lanterna frontal com lente acesa (material sem sombra).",
+			"descricao": "Ilumina as cavernas das Colinas de Pedra."
+		},
+		{
+			"id": "oculos_protecao",
+			"nome": "Óculos de Proteção",
+			"slot": "oculos",
+			"ginasio": "rock",
+			"preco": 160,
+			"cores": {
+				"armacao": "#4a3a2a",
+				"lente": "#8fd3e8",
+				"tira": "#2b2b2b"
+			},
+			"forma": "Óculos de lente redonda âmbar-azulada sobre a testa, com armação de couro e tira em volta da cabeça.",
+			"descricao": "Protege os olhos das faíscas da picareta."
+		},
+		{
+			"id": "colete_couro",
+			"nome": "Colete de Couro",
+			"slot": "camisa",
+			"ginasio": "rock",
+			"preco": 240,
+			"cores": {
+				"couro": "#8a5a32",
+				"couro_escuro": "#5e3a1e",
+				"costura": "#e1c08a",
+				"fivela": "#c9a14a"
+			},
+			"forma": "Colete marrom de couro com costuras claras, bolsos com lapela e duas fivelas cruzando o peito.",
+			"descricao": "Couro grosso para escalar sem arranhões."
+		},
+		{
+			"id": "luvas_couro",
+			"nome": "Luvas de Couro",
+			"slot": "acessorio",
+			"ginasio": "rock",
+			"preco": 140,
+			"cores": {
+				"couro": "#7a4a26",
+				"punho": "#5e3a1e",
+				"rebite": "#c9ccd2"
+			},
+			"forma": "Luvas inteiras marrons com punho largo dobrado e rebites de metal nos nós dos dedos.",
+			"descricao": "Firmeza para segurar pedras e Poké Bolas."
+		},
+		{
+			"id": "mochila_escalada",
+			"nome": "Mochila de Escalada",
+			"slot": "mochila",
+			"ginasio": "rock",
+			"preco": 380,
+			"cores": {
+				"corpo": "#d4542a",
+				"colchonete": "#3a7bbf",
+				"corda": "#c2a36b",
+				"picareta": "#8a8f99"
+			},
+			"forma": "Mochila laranja alta com colchonete enrolado no topo, corda em rolo nas costas e picareta presa na lateral.",
+			"descricao": "Exige a Insígnia Pedra: equipamento de quem conquistou as colinas."
+		},
+		{
+			"id": "bandana_chamas",
+			"nome": "Bandana de Chamas",
+			"slot": "chapeu",
+			"ginasio": "fire",
+			"preco": 200,
+			"cores": {
+				"base": "#d8302d",
+				"chama": "#ffb02e"
+			},
+			"forma": "Bandana vermelha com estampa de chamas e pontas soltas atrás.",
+			"descricao": "Quente como o Ginásio Fogo."
+		},
+		{
+			"id": "jaqueta_bombeiro",
+			"nome": "Jaqueta de Bombeiro",
+			"slot": "camisa",
+			"ginasio": "fire",
+			"preco": 320,
+			"cores": {
+				"base": "#2b2b2b",
+				"faixa": "#e8e04a"
+			},
+			"forma": "Jaqueta escura com faixas refletivas amarelas.",
+			"descricao": "Resistente ao calor."
+		},
+		{
+			"id": "botas_antichama",
+			"nome": "Botas Antichama",
+			"slot": "tenis",
+			"ginasio": "fire",
+			"preco": 240,
+			"cores": {
+				"base": "#3a2a1e",
+				"sola": "#d8302d"
+			},
+			"forma": "Botas de cano alto com sola vermelha.",
+			"descricao": "Para pisar em brasas."
+		},
+		{
+			"id": "luvas_termicas",
+			"nome": "Luvas Térmicas",
+			"slot": "acessorio",
+			"ginasio": "fire",
+			"preco": 200,
+			"cores": {
+				"base": "#ff8a1f",
+				"punho": "#2b2b2b"
+			},
+			"forma": "Luvas laranjas grossas.",
+			"descricao": "Exige a Insígnia Fogo."
+		},
+		{
+			"id": "chapeu_marinheiro",
+			"nome": "Chapéu de Marinheiro",
+			"slot": "chapeu",
+			"ginasio": "water",
+			"preco": 180,
+			"cores": {
+				"base": "#f4f4f4",
+				"faixa": "#1d3f78"
+			},
+			"forma": "Chapéu branco com faixa azul-marinho.",
+			"descricao": "Para navegar."
+		},
+		{
+			"id": "oculos_mergulho",
+			"nome": "Óculos de Mergulho",
+			"slot": "oculos",
+			"ginasio": "water",
+			"preco": 160,
+			"cores": {
+				"armacao": "#2a9df4",
+				"lente": "#bfeaff"
+			},
+			"forma": "Máscara de mergulho azul.",
+			"descricao": "Ver debaixo d'água."
+		},
+		{
+			"id": "colete_salva_vidas",
+			"nome": "Colete Salva-vidas",
+			"slot": "camisa",
+			"ginasio": "water",
+			"preco": 260,
+			"cores": {
+				"base": "#ff6b1f",
+				"faixa": "#f4f4f4"
+			},
+			"forma": "Colete laranja com faixas brancas.",
+			"descricao": "Segurança no mar."
+		},
+		{
+			"id": "sandalias_aquaticas",
+			"nome": "Sandálias Aquáticas",
+			"slot": "tenis",
+			"ginasio": "water",
+			"preco": 150,
+			"cores": {
+				"base": "#1f8a8a",
+				"sola": "#2b2b2b"
+			},
+			"forma": "Sandálias de tiras.",
+			"descricao": "Exige a Insígnia Água."
+		},
+		{
+			"id": "viseira_raio",
+			"nome": "Viseira Raio",
+			"slot": "chapeu",
+			"ginasio": "electric",
+			"preco": 190,
+			"cores": {
+				"base": "#f2d230",
+				"raio": "#2b2b2b"
+			},
+			"forma": "Viseira amarela com raio preto.",
+			"descricao": "Energia total."
+		},
+		{
+			"id": "jaqueta_eletrica",
+			"nome": "Jaqueta Elétrica",
+			"slot": "camisa",
+			"ginasio": "electric",
+			"preco": 300,
+			"cores": {
+				"base": "#2b2b2b",
+				"raio": "#f2d230"
+			},
+			"forma": "Jaqueta preta com raios amarelos.",
+			"descricao": "Brilha no escuro."
+		},
+		{
+			"id": "tenis_isolante",
+			"nome": "Tênis Isolante",
+			"slot": "tenis",
+			"ginasio": "electric",
+			"preco": 220,
+			"cores": {
+				"base": "#f2d230",
+				"sola": "#2b2b2b"
+			},
+			"forma": "Tênis com sola de borracha grossa.",
+			"descricao": "Nada de choque."
+		},
+		{
+			"id": "mochila_bateria",
+			"nome": "Mochila Bateria",
+			"slot": "mochila",
+			"ginasio": "electric",
+			"preco": 340,
+			"cores": {
+				"base": "#5a5f69",
+				"luz": "#7fe0ff"
+			},
+			"forma": "Mochila cinza em forma de pilha com luzes.",
+			"descricao": "Exige a Insígnia Elétrico."
+		},
+		{
+			"id": "chapeu_palha",
+			"nome": "Chapéu de Palha",
+			"slot": "chapeu",
+			"ginasio": "grass",
+			"preco": 160,
+			"cores": {
+				"base": "#e2c46a",
+				"faixa": "#3f8a3a"
+			},
+			"forma": "Chapéu de palha de aba larga com faixa verde.",
+			"descricao": "Sombra no jardim."
+		},
+		{
+			"id": "avental_jardineiro",
+			"nome": "Avental de Jardineiro",
+			"slot": "camisa",
+			"ginasio": "grass",
+			"preco": 200,
+			"cores": {
+				"base": "#5c8a3a",
+				"bolso": "#3f5f28"
+			},
+			"forma": "Avental verde com bolsos.",
+			"descricao": "Cheio de sementes."
+		},
+		{
+			"id": "galochas",
+			"nome": "Galochas",
+			"slot": "tenis",
+			"ginasio": "grass",
+			"preco": 160,
+			"cores": {
+				"base": "#3f8a3a",
+				"sola": "#2b2b2b"
+			},
+			"forma": "Botas de borracha verdes.",
+			"descricao": "Para a terra molhada."
+		},
+		{
+			"id": "luvas_jardim",
+			"nome": "Luvas de Jardim",
+			"slot": "acessorio",
+			"ginasio": "grass",
+			"preco": 140,
+			"cores": {
+				"base": "#d9c8a0",
+				"punho": "#3f8a3a"
+			},
+			"forma": "Luvas de lona.",
+			"descricao": "Exige a Insígnia Planta."
+		},
+		{
+			"id": "gorro_la",
+			"nome": "Gorro de Lã",
+			"slot": "chapeu",
+			"ginasio": "ice",
+			"preco": 170,
+			"cores": {
+				"base": "#3a7bbf",
+				"pompom": "#f4f4f4"
+			},
+			"forma": "Gorro azul com pompom branco.",
+			"descricao": "Aquece as orelhas."
+		},
+		{
+			"id": "parka",
+			"nome": "Parka",
+			"slot": "camisa",
+			"ginasio": "ice",
+			"preco": 340,
+			"cores": {
+				"base": "#f4f4f4",
+				"pelo": "#d9d2c4"
+			},
+			"forma": "Casaco branco com gola de pelo.",
+			"descricao": "Para nevascas."
+		},
+		{
+			"id": "botas_neve",
+			"nome": "Botas de Neve",
+			"slot": "tenis",
+			"ginasio": "ice",
+			"preco": 240,
+			"cores": {
+				"base": "#5a3825",
+				"pelo": "#f4f4f4"
+			},
+			"forma": "Botas forradas.",
+			"descricao": "Não escorregam no gelo."
+		},
+		{
+			"id": "cachecol",
+			"nome": "Cachecol",
+			"slot": "acessorio",
+			"ginasio": "ice",
+			"preco": 150,
+			"cores": {
+				"base": "#d8302d",
+				"listra": "#f4f4f4"
+			},
+			"forma": "Cachecol listrado.",
+			"descricao": "Exige a Insígnia Gelo."
+		},
+		{
+			"id": "faixa_cabeca",
+			"nome": "Faixa de Cabeça",
+			"slot": "chapeu",
+			"ginasio": "fighting",
+			"preco": 140,
+			"cores": {
+				"base": "#f4f4f4",
+				"detalhe": "#d8302d"
+			},
+			"forma": "Faixa branca com ponto vermelho.",
+			"descricao": "Foco total."
+		},
+		{
+			"id": "kimono",
+			"nome": "Kimono",
+			"slot": "camisa",
+			"ginasio": "fighting",
+			"preco": 280,
+			"cores": {
+				"base": "#f4f4f4",
+				"faixa": "#2b2b2b"
+			},
+			"forma": "Kimono branco com faixa preta.",
+			"descricao": "Para treinar."
+		},
+		{
+			"id": "calca_kimono",
+			"nome": "Calça de Kimono",
+			"slot": "calca",
+			"ginasio": "fighting",
+			"preco": 200,
+			"cores": {
+				"base": "#f4f4f4"
+			},
+			"forma": "Calça larga branca.",
+			"descricao": "Movimento livre."
+		},
+		{
+			"id": "munhequeiras",
+			"nome": "Munhequeiras",
+			"slot": "acessorio",
+			"ginasio": "fighting",
+			"preco": 160,
+			"cores": {
+				"base": "#d8302d"
+			},
+			"forma": "Munhequeiras vermelhas.",
+			"descricao": "Exige a Insígnia Lutador."
+		},
+		{
+			"id": "mascara_gas",
+			"nome": "Máscara de Gás",
+			"slot": "oculos",
+			"ginasio": "poison",
+			"preco": 220,
+			"cores": {
+				"base": "#5a5f69",
+				"filtro": "#8a4fb0"
+			},
+			"forma": "Máscara com filtro roxo.",
+			"descricao": "Respira em qualquer lugar."
+		},
+		{
+			"id": "jaleco_toxico",
+			"nome": "Jaleco Tóxico",
+			"slot": "camisa",
+			"ginasio": "poison",
+			"preco": 260,
+			"cores": {
+				"base": "#d9e8d0",
+				"detalhe": "#8a4fb0"
+			},
+			"forma": "Jaleco claro com detalhes roxos.",
+			"descricao": "Para experimentos."
+		},
+		{
+			"id": "botas_borracha",
+			"nome": "Botas de Borracha",
+			"slot": "tenis",
+			"ginasio": "poison",
+			"preco": 180,
+			"cores": {
+				"base": "#8a4fb0",
+				"sola": "#2b2b2b"
+			},
+			"forma": "Botas roxas.",
+			"descricao": "Pisa no pântano."
+		},
+		{
+			"id": "luvas_borracha",
+			"nome": "Luvas de Borracha",
+			"slot": "acessorio",
+			"ginasio": "poison",
+			"preco": 150,
+			"cores": {
+				"base": "#7bc043"
+			},
+			"forma": "Luvas verdes.",
+			"descricao": "Exige a Insígnia Venenoso."
+		},
+		{
+			"id": "chapeu_explorador",
+			"nome": "Chapéu de Explorador",
+			"slot": "chapeu",
+			"ginasio": "ground",
+			"preco": 200,
+			"cores": {
+				"base": "#c2a36b",
+				"faixa": "#5a3825"
+			},
+			"forma": "Chapéu cáqui de aba larga.",
+			"descricao": "Contra o sol do deserto."
+		},
+		{
+			"id": "bermuda_cargo",
+			"nome": "Bermuda Cargo",
+			"slot": "calca",
+			"ginasio": "ground",
+			"preco": 180,
+			"cores": {
+				"base": "#a08a5a",
+				"bolso": "#7a6a42"
+			},
+			"forma": "Bermuda com bolsos laterais.",
+			"descricao": "Bolsos para tudo."
+		},
+		{
+			"id": "botas_trilha",
+			"nome": "Botas de Trilha",
+			"slot": "tenis",
+			"ginasio": "ground",
+			"preco": 240,
+			"cores": {
+				"base": "#7a4a26",
+				"sola": "#2b2b2b"
+			},
+			"forma": "Botas de cano médio.",
+			"descricao": "Firmes na areia."
+		},
+		{
+			"id": "mochila_cantil",
+			"nome": "Mochila com Cantil",
+			"slot": "mochila",
+			"ginasio": "ground",
+			"preco": 320,
+			"cores": {
+				"base": "#a08a5a",
+				"cantil": "#8a8f99"
+			},
+			"forma": "Mochila cáqui com cantil.",
+			"descricao": "Exige a Insígnia Terrestre."
+		},
+		{
+			"id": "touca_aviador",
+			"nome": "Touca de Aviador",
+			"slot": "chapeu",
+			"ginasio": "flying",
+			"preco": 200,
+			"cores": {
+				"base": "#7a4a26",
+				"pelo": "#e8dcc4"
+			},
+			"forma": "Touca de couro com abas.",
+			"descricao": "Contra o vento."
+		},
+		{
+			"id": "oculos_aviador",
+			"nome": "Óculos de Aviador",
+			"slot": "oculos",
+			"ginasio": "flying",
+			"preco": 180,
+			"cores": {
+				"armacao": "#c9a14a",
+				"lente": "#5a3825"
+			},
+			"forma": "Óculos de aviador dourados.",
+			"descricao": "Visão nas alturas."
+		},
+		{
+			"id": "jaqueta_aviador",
+			"nome": "Jaqueta de Aviador",
+			"slot": "camisa",
+			"ginasio": "flying",
+			"preco": 340,
+			"cores": {
+				"base": "#7a4a26",
+				"gola": "#e8dcc4"
+			},
+			"forma": "Jaqueta de couro com gola de pelo.",
+			"descricao": "Clássica."
+		},
+		{
+			"id": "cachecol_vento",
+			"nome": "Cachecol de Vento",
+			"slot": "acessorio",
+			"ginasio": "flying",
+			"preco": 160,
+			"cores": {
+				"base": "#f4f4f4"
+			},
+			"forma": "Cachecol longo branco.",
+			"descricao": "Exige a Insígnia Voador."
+		},
+		{
+			"id": "tiara_cristal",
+			"nome": "Tiara de Cristal",
+			"slot": "chapeu",
+			"ginasio": "psychic",
+			"preco": 220,
+			"cores": {
+				"base": "#c9a14a",
+				"cristal": "#e86fd0"
+			},
+			"forma": "Tiara dourada com cristal rosa.",
+			"descricao": "Concentração."
+		},
+		{
+			"id": "manto_estrelas",
+			"nome": "Manto de Estrelas",
+			"slot": "camisa",
+			"ginasio": "psychic",
+			"preco": 340,
+			"cores": {
+				"base": "#3a2a6a",
+				"estrela": "#f2d230"
+			},
+			"forma": "Manto roxo com estrelas.",
+			"descricao": "Misterioso."
+		},
+		{
+			"id": "oculos_redondos",
+			"nome": "Óculos Redondos",
+			"slot": "oculos",
+			"ginasio": "psychic",
+			"preco": 150,
+			"cores": {
+				"armacao": "#2b2b2b",
+				"lente": "#e86fd0"
+			},
+			"forma": "Óculos redondos rosados.",
+			"descricao": "Enxerga além."
+		},
+		{
+			"id": "amuleto",
+			"nome": "Amuleto",
+			"slot": "acessorio",
+			"ginasio": "psychic",
+			"preco": 200,
+			"cores": {
+				"base": "#c9a14a",
+				"pedra": "#e86fd0"
+			},
+			"forma": "Colar com pedra.",
+			"descricao": "Exige a Insígnia Psíquico."
+		},
+		{
+			"id": "chapeu_safari",
+			"nome": "Chapéu de Safári",
+			"slot": "chapeu",
+			"ginasio": "bug",
+			"preco": 180,
+			"cores": {
+				"base": "#a8b86a",
+				"faixa": "#5a6a2a"
+			},
+			"forma": "Chapéu verde-claro.",
+			"descricao": "Para a floresta."
+		},
+		{
+			"id": "colete_explorador",
+			"nome": "Colete de Explorador",
+			"slot": "camisa",
+			"ginasio": "bug",
+			"preco": 240,
+			"cores": {
+				"base": "#7a8a3a",
+				"bolso": "#5a6a2a"
+			},
+			"forma": "Colete com muitos bolsos.",
+			"descricao": "Guarda potes."
+		},
+		{
+			"id": "oculos_lupa",
+			"nome": "Óculos Lupa",
+			"slot": "oculos",
+			"ginasio": "bug",
+			"preco": 160,
+			"cores": {
+				"armacao": "#2b2b2b",
+				"lente": "#d9f0ff"
+			},
+			"forma": "Óculos com lente de aumento.",
+			"descricao": "Vê os menores insetos."
+		},
+		{
+			"id": "rede_insetos",
+			"nome": "Rede de Insetos",
+			"slot": "acessorio",
+			"ginasio": "bug",
+			"preco": 200,
+			"cores": {
+				"cabo": "#a0522d",
+				"rede": "#f4f4f4"
+			},
+			"forma": "Rede de cabo longo nas costas.",
+			"descricao": "Exige a Insígnia Inseto."
+		},
+		{
+			"id": "capuz_sombrio",
+			"nome": "Capuz Sombrio",
+			"slot": "chapeu",
+			"ginasio": "ghost",
+			"preco": 200,
+			"cores": {
+				"base": "#3a2a5a"
+			},
+			"forma": "Capuz roxo-escuro.",
+			"descricao": "Some na névoa."
+		},
+		{
+			"id": "capa_fantasma",
+			"nome": "Capa Fantasma",
+			"slot": "camisa",
+			"ginasio": "ghost",
+			"preco": 320,
+			"cores": {
+				"base": "#2a1f3a",
+				"forro": "#8a4fb0"
+			},
+			"forma": "Capa longa com forro roxo.",
+			"descricao": "Arrepia."
+		},
+		{
+			"id": "botas_veludo",
+			"nome": "Botas de Veludo",
+			"slot": "tenis",
+			"ginasio": "ghost",
+			"preco": 200,
+			"cores": {
+				"base": "#2a1f3a"
+			},
+			"forma": "Botas silenciosas.",
+			"descricao": "Passos sem barulho."
+		},
+		{
+			"id": "lanterna_espiritos",
+			"nome": "Lanterna dos Espíritos",
+			"slot": "acessorio",
+			"ginasio": "ghost",
+			"preco": 260,
+			"cores": {
+				"base": "#5a5f69",
+				"chama": "#7fe0ff"
+			},
+			"forma": "Lanterna com chama azul presa ao cinto.",
+			"descricao": "Exige a Insígnia Fantasma."
+		},
+		{
+			"id": "elmo_dragao",
+			"nome": "Elmo de Dragão",
+			"slot": "chapeu",
+			"ginasio": "dragon",
+			"preco": 300,
+			"cores": {
+				"base": "#3a5fb0",
+				"chifre": "#e8dcc4"
+			},
+			"forma": "Elmo azul com chifres.",
+			"descricao": "Imponente."
+		},
+		{
+			"id": "capa_escamas",
+			"nome": "Capa de Escamas",
+			"slot": "camisa",
+			"ginasio": "dragon",
+			"preco": 360,
+			"cores": {
+				"base": "#2a4a8a",
+				"escama": "#c9a14a"
+			},
+			"forma": "Capa com escamas douradas.",
+			"descricao": "Rara."
+		},
+		{
+			"id": "botas_escamas",
+			"nome": "Botas de Escamas",
+			"slot": "tenis",
+			"ginasio": "dragon",
+			"preco": 260,
+			"cores": {
+				"base": "#2a4a8a"
+			},
+			"forma": "Botas escamadas.",
+			"descricao": "Resistentes."
+		},
+		{
+			"id": "braceletes_garra",
+			"nome": "Braceletes de Garra",
+			"slot": "acessorio",
+			"ginasio": "dragon",
+			"preco": 280,
+			"cores": {
+				"base": "#c9a14a"
+			},
+			"forma": "Braceletes dourados.",
+			"descricao": "Exige a Insígnia Dragão."
+		},
+		{
+			"id": "bone_aba_reta",
+			"nome": "Boné Aba Reta",
+			"slot": "chapeu",
+			"ginasio": "dark",
+			"preco": 180,
+			"cores": {
+				"base": "#1c1c1c",
+				"detalhe": "#8a1f2a"
+			},
+			"forma": "Boné preto de aba reta.",
+			"descricao": "Estilo da noite."
+		},
+		{
+			"id": "jaqueta_couro_preta",
+			"nome": "Jaqueta de Couro Preta",
+			"slot": "camisa",
+			"ginasio": "dark",
+			"preco": 320,
+			"cores": {
+				"base": "#1c1c1c",
+				"ziper": "#c9ccd2"
+			},
+			"forma": "Jaqueta preta com zíperes.",
+			"descricao": "Sombria."
+		},
+		{
+			"id": "oculos_escuros",
+			"nome": "Óculos Escuros",
+			"slot": "oculos",
+			"ginasio": "dark",
+			"preco": 160,
+			"cores": {
+				"armacao": "#1c1c1c",
+				"lente": "#2b2b2b"
+			},
+			"forma": "Óculos escuros.",
+			"descricao": "Discreto."
+		},
+		{
+			"id": "calca_rasgada",
+			"nome": "Calça Rasgada",
+			"slot": "calca",
+			"ginasio": "dark",
+			"preco": 200,
+			"cores": {
+				"base": "#2b2b3a"
+			},
+			"forma": "Calça escura com rasgos.",
+			"descricao": "Exige a Insígnia Sombrio."
+		},
+		{
+			"id": "capacete_soldador",
+			"nome": "Capacete de Soldador",
+			"slot": "chapeu",
+			"ginasio": "steel",
+			"preco": 260,
+			"cores": {
+				"base": "#5a5f69",
+				"visor": "#2b4a3a"
+			},
+			"forma": "Capacete com visor escuro.",
+			"descricao": "Faíscas não passam."
+		},
+		{
+			"id": "macacao_metal",
+			"nome": "Macacão de Metal",
+			"slot": "camisa",
+			"ginasio": "steel",
+			"preco": 320,
+			"cores": {
+				"base": "#8a8f99",
+				"faixa": "#f2c230"
+			},
+			"forma": "Macacão cinza com faixas.",
+			"descricao": "Para a oficina."
+		},
+		{
+			"id": "botas_aco",
+			"nome": "Botas de Biqueira de Aço",
+			"slot": "tenis",
+			"ginasio": "steel",
+			"preco": 240,
+			"cores": {
+				"base": "#3a3a3a",
+				"biqueira": "#c9ccd2"
+			},
+			"forma": "Botas com biqueira de metal.",
+			"descricao": "Proteção."
+		},
+		{
+			"id": "mochila_ferramentas",
+			"nome": "Mochila de Ferramentas",
+			"slot": "mochila",
+			"ginasio": "steel",
+			"preco": 340,
+			"cores": {
+				"base": "#5a5f69",
+				"ferramenta": "#c9ccd2"
+			},
+			"forma": "Mochila com chaves penduradas.",
+			"descricao": "Exige a Insígnia Metal."
+		},
+		{
+			"id": "laco_fita",
+			"nome": "Laço de Fita",
+			"slot": "chapeu",
+			"ginasio": "fairy",
+			"preco": 150,
+			"cores": {
+				"base": "#f28ab8"
+			},
+			"forma": "Laço rosa grande.",
+			"descricao": "Fofura."
+		},
+		{
+			"id": "casaco_pastel",
+			"nome": "Casaco Pastel",
+			"slot": "camisa",
+			"ginasio": "fairy",
+			"preco": 260,
+			"cores": {
+				"base": "#f7c8e0",
+				"botao": "#ffffff"
+			},
+			"forma": "Casaco rosa-claro.",
+			"descricao": "Delicado."
+		},
+		{
+			"id": "sapatilhas",
+			"nome": "Sapatilhas",
+			"slot": "tenis",
+			"ginasio": "fairy",
+			"preco": 180,
+			"cores": {
+				"base": "#f28ab8"
+			},
+			"forma": "Sapatilhas rosa.",
+			"descricao": "Leves."
+		},
+		{
+			"id": "asas_brilho",
+			"nome": "Asas de Brilho",
+			"slot": "mochila",
+			"ginasio": "fairy",
+			"preco": 360,
+			"cores": {
+				"base": "#e8d0ff",
+				"brilho": "#ffffff"
+			},
+			"forma": "Pequenas asas cintilantes nas costas.",
+			"descricao": "Exige a Insígnia Fada."
+		}
+	]
+}

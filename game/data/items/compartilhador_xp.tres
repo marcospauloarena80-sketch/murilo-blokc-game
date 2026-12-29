@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "compartilhador_xp"
+nome = "Compartilhador de Experiência"
+stack_maximo = 1
+cor = Color(0.227, 0.525, 1.000, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: fora de campo, ganha metade da experiência que o Pokémon em campo ganhar."
+raridade = "raro"
+efeito_segurado = "compartilhador_xp"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:exp_share"
+efeito_implementado = true

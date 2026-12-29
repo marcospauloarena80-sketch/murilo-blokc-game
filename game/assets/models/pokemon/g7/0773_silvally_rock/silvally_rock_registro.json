@@ -1,0 +1,66 @@
+{
+ "nome": "silvally_rock",
+ "especie": "silvally_rock",
+ "numero": 773,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T12:04:20.513Z",
+ "glb": "res://assets/models/pokemon/g7/0773_silvally_rock/silvally_rock.glb",
+ "altura_oficial_m": 2.3,
+ "base_scale": 0.8579,
+ "altura_m": 2.655,
+ "chao_y": -0.026,
+ "largura_m": 0.835,
+ "caixa_unidades": {
+  "min": [
+   -7.786,
+   -0.413,
+   -16.035
+  ],
+  "max": [
+   7.786,
+   49.102,
+   38.2
+  ]
+ },
+ "cubos": 183,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 367284,
+ "tempo_s": 10.3,
+ "blockbench": {
+  "log": [
+   "cubos=183 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 367284,
+  "erros": []
+ }
+}

@@ -1,3 +1,4 @@
+# gdlint: disable=max-file-lines
 class_name Hud
 extends CanvasLayer
 ## HUD sempre visível: hotbar refletindo GameState.inventario_hotbar, objetivo
@@ -11,9 +12,19 @@ extends CanvasLayer
 ## (o mesmo dos TouchControls), a hotbar, o minimapa e o objetivo respondem ao
 ## toque (tocar), o anel na mira mostra a quebra e uma tela cobre o mundo
 ## enquanto a área inicial é gerada.
+## Pedidos 4 e 6 (NPCS-ACABAMENTO): faixa das 18 insígnias com o próximo
+## desafio (FaixaInsignias) e o ícone de tela cheia (BotaoTelaCheia) numa
+## coluna à direita, abaixo do minimapa (teclado) ou das moedas (toque);
+## em telas estreitas a faixa recolhe para "Insígnias N/18".
+## UI-DETALHE (08/nov): barra de itens sobre uma placa de pedra com cada slot
+## num buraco de pixel (número da tecla no canto), slot escolhido com moldura
+## branca, brilho dourado e "levantado"; nome do item aparece e some ao trocar;
+## moedas numa plaquinha com moeda de pixel; cartão de objetivo e faixa de
+## insígnias com moldura de pixel (caixa_hud) e ícone.
 
 const TAMANHO_SLOT := Vector2(44, 44)
 const COR_SLOT_VAZIO := Color(0.15, 0.15, 0.15, 0.6)
+const AVISO_TOPO: float = 110.0
 const DURACAO_AVISO_SEG: float = 3.0
 const DURACAO_AVISO_IMPORTANTE_SEG: float = 5.0
 ## O aviso esmaece (modulate) nesse tempo final em vez de sumir de uma vez.
@@ -82,19 +93,17 @@ const COR_ICONE_VAZIO_CONTORNO := Color("2e2e2e")
 const COR_PAINEL := Color(0.08, 0.1, 0.16, 0.86)
 const COR_BORDA_PAINEL := Color(0.95, 0.78, 0.35)
 ## Dicas de controle de um jogo novo: cada linha some ao usar uma das ações.
+## Abaixo disso a faixa de insígnias recolhe (as 18 ranhuras não cabem ao
+## lado do cartão de objetivo sem cobrir nada).
+const LARGURA_FAIXA_COMPLETA: float = 900.0
 const DURACAO_DICAS_SEG: float = 25.0
-const DICAS_CONTROLES: Dictionary = {
-	"WASD anda": ["mover_frente", "mover_tras", "mover_esquerda", "mover_direita"],
-	"Espaço pula": ["pular"],
-	"E conversa/usa": ["interagir"],
-	"Q quebra": ["quebrar"],
-	"C coloca": ["colocar"],
-	"I mochila": ["inventario"],
-	"Esc pausa": ["pausar"],
-}
+## D-006: textos em ControlesTexto (Ctrl corre, Shift agacha, B monta, F...).
+const DICAS_CONTROLES: Dictionary = ControlesTexto.DICAS_HUD
 
 ## Só pra teste: força o layout "com tela de toque" (como TouchControls).
 var forcar_toque: bool = false
+## Ações que o teste declara "apertadas neste quadro" (just_pressed real varia com o quadro).
+var acoes_novas_teste: PackedStringArray = PackedStringArray()
 ## Objetivo recolhido (só o título) por toque no cartão.
 var objetivo_recolhido: bool = false
 
@@ -140,6 +149,17 @@ var _minimapa: Minimapa
 var _anel_quebra: AnelQuebra
 var _tela_carregando: ColorRect
 var _versao_toque: int = -1
+var _painel_progresso: HBoxContainer
+var _faixa_insignias: FaixaInsignias
+var _botao_tela_cheia: BotaoTelaCheia
+var _topo_progresso: float = 0.0
+var _margem_progresso: float = 16.0
+var _posicao_progresso: Vector3 = -Vector3.ONE
+var _placa_hotbar: PlacaHotbar
+var _label_nome_item: Label
+var _tween_nome_item: Tween
+var _ultimo_hotbar: int = -1
+var _icone_objetivo: TextureRect
 
 @onready var _hotbar: HBoxContainer = $Control/HotbarContainer
 @onready var _barra_vida: ProgressBar = $Control/BarraVida
@@ -152,28 +172,45 @@ func _ready() -> void:
 		var botao := Button.new()
 		botao.custom_minimum_size = TAMANHO_SLOT
 		botao.focus_mode = Control.FOCUS_NONE
+		botao.pressed.connect(_ao_clicar_slot.bind(i))
 		_hotbar.add_child(botao)
 		_botoes.append(botao)
 		_slots.append(SlotItem.decorar(botao))
 
+		## O buraco do slot é desenhado na placa (_desenhar_placa); o estilo só
+		## escurece de leve. Escolhido: moldura branca, brilho dourado e 3 px
+		## "levantado" (expand_margin em cima).
 		var normal := StyleBoxFlat.new()
-		normal.bg_color = COR_SLOT_VAZIO
+		normal.bg_color = Color(0, 0, 0, 0.12)
+		normal.anti_aliasing = false
 		var selecionado := StyleBoxFlat.new()
-		selecionado.bg_color = COR_SLOT_VAZIO
+		selecionado.bg_color = Color(0.95, 0.78, 0.35, 0.22)
 		selecionado.set_border_width_all(3)
 		selecionado.border_color = Color.WHITE
+		selecionado.anti_aliasing = false
+		selecionado.expand_margin_top = 3
+		selecionado.shadow_color = Color(0.95, 0.78, 0.35, 0.55)
+		selecionado.shadow_size = 5
+		var passando := normal.duplicate() as StyleBoxFlat
+		passando.set_border_width_all(2)
+		passando.border_color = COR_BORDA_PAINEL
 		botao.add_theme_stylebox_override("normal", normal)
+		botao.add_theme_stylebox_override("hover", passando)
+		botao.add_theme_stylebox_override("pressed", selecionado)
+		botao.add_theme_stylebox_override("hover_pressed", selecionado)
 		_estilos_normal.append(normal)
 		_estilos_selecionado.append(selecionado)
 		_ultimo_selecionado.append(false)
 
 	## A barra antiga fica na cena (6B e 6C não editam hud.tscn), só escondida.
 	_barra_vida.visible = false
+	_criar_placa_hotbar()
 	_criar_vida_fome_energia()
 	_criar_cartao_objetivo()
 	_criar_toast()
 	_criar_dicas()
 	_criar_minimapa()
+	_criar_painel_progresso()
 	## Nome do alvo logo abaixo da mira "+", centrado como o aviso.
 	_label_alvo = _criar_label(16)
 	_label_alvo.set_anchors_preset(Control.PRESET_CENTER)
@@ -331,6 +368,18 @@ func _criar_vida_fome_energia() -> void:
 func _criar_label_moedas() -> void:
 	_label_moedas = _criar_label(18)
 	_label_moedas.name = "Moedas"
+	## Plaquinha escura com a moeda de pixel à esquerda do valor.
+	var placa := PlacaHotbar.caixa(Color(0.08, 0.1, 0.16, 0.78), Color("9a6a1c"), [26, 1, 8, 2])
+	_label_moedas.add_theme_stylebox_override("normal", placa)
+	_label_moedas.add_theme_color_override("font_color", EstiloMurilo.COR_MOEDA)
+	_label_moedas.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var moeda := EstiloMurilo.imagem(EstiloMurilo.icone("moeda"), 18.0, "IconeMoeda")
+	_label_moedas.add_child(moeda)
+	moeda.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	moeda.offset_left = 5
+	moeda.offset_right = 23
+	moeda.offset_top = -9
+	moeda.offset_bottom = 9
 	_label_moedas.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_label_moedas.offset_left = 276
 	_label_moedas.offset_right = 420
@@ -384,7 +433,7 @@ func _arrumar_largura() -> void:
 	if estreita:
 		_posicionar_moedas(dx, Rect2(0.0, -166.0, 129.0, 26.0), HORIZONTAL_ALIGNMENT_RIGHT)
 	else:
-		_posicionar_moedas(dx, Rect2(276.0, -94.0, 144.0, 26.0), HORIZONTAL_ALIGNMENT_LEFT)
+		_posicionar_moedas(dx, Rect2(272.0, -94.0, 144.0, 26.0), HORIZONTAL_ALIGNMENT_LEFT)
 	var texto := 0.0
 	if tela.x < LARGURA_ESTREITA:
 		texto = tela.x - 2.0 * Minimapa.MARGEM - Minimapa.TAMANHO_PEQUENO - 8.0 - 28.0
@@ -393,6 +442,12 @@ func _arrumar_largura() -> void:
 	)
 	_label_descricao_cartao.custom_minimum_size.x = texto
 	_barra_cartao.custom_minimum_size.x = texto if texto > 0.0 else 220.0
+	_arrumar_progresso(
+		Minimapa.MARGEM + Minimapa.TAMANHO_PEQUENO + 8.0,
+		Minimapa.MARGEM,
+		tela.x < LARGURA_FAIXA_COMPLETA,
+		BotaoTelaCheia.LADO_COMPACTO
+	)
 
 
 ## Layout do toque (ADR-051): as mesmas contas dos TouchControls, então nada se
@@ -429,9 +484,13 @@ func _arrumar_toque(tela: Vector2) -> void:
 	_label_descricao_cartao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label_descricao_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
 	_label_titulo_cartao.clip_text = true
-	_label_titulo_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
+	_label_titulo_cartao.custom_minimum_size.x = objetivo.size.x - 28.0 - 26.0  ## ícone
 	_barra_cartao.custom_minimum_size.x = objetivo.size.x - 28.0
 	_cartao_objetivo.reset_size()
+	var moedas: Rect2 = r["moedas"]
+	_arrumar_progresso(
+		moedas.end.y + 8.0, r["margem"], tela.x < LARGURA_FAIXA_COMPLETA, r["secundario"]
+	)
 
 
 func _colocar(no: Control, ret: Rect2) -> void:
@@ -451,6 +510,13 @@ func _posicionar_moedas(dx: float, r: Rect2, alinhamento: HorizontalAlignment) -
 	_label_moedas.offset_top = r.position.y
 	_label_moedas.offset_bottom = r.end.y
 	_label_moedas.horizontal_alignment = alinhamento
+	_abracar_moedas()
+
+
+## Alinhada à esquerda, a plaquinha abraça o valor (senão passava da borda em 812 px).
+func _abracar_moedas() -> void:
+	if _label_moedas.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT:
+		_label_moedas.offset_right = _label_moedas.offset_left + _label_moedas.get_minimum_size().x
 
 
 static func texto_moedas() -> String:
@@ -460,7 +526,9 @@ static func texto_moedas() -> String:
 
 
 func _atualizar_vida_fome_energia() -> void:
-	_label_moedas.text = texto_moedas()
+	if _label_moedas.text != texto_moedas():
+		_label_moedas.text = texto_moedas()
+		_abracar_moedas()
 	## Cada ícone vale 2 pontos: vida 13 = 6 cheios, 1 meio e 3 vazios.
 	var cheios: int = GameState.vida_atual / 2
 	var tem_meio: bool = GameState.vida_atual % 2 == 1
@@ -485,18 +553,31 @@ func _atualizar_vida_fome_energia() -> void:
 func _criar_cartao_objetivo() -> void:
 	_cartao_objetivo = _criar_painel(Control.PRESET_TOP_LEFT)
 	_cartao_objetivo.name = "CartaoObjetivo"
+	_cartao_objetivo.add_theme_stylebox_override(
+		"panel", PlacaHotbar.caixa(COR_PAINEL, COR_BORDA_PAINEL, [14, 8, 14, 10])
+	)
 	_cartao_objetivo.position = Vector2(16, 14)
 	var coluna := VBoxContainer.new()
 	coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	coluna.add_theme_constant_override("separation", 4)
 	_cartao_objetivo.add_child(coluna)
-	_label_titulo_cartao = _criar_label(18, coluna)
+	var topo := HBoxContainer.new()
+	topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	topo.add_theme_constant_override("separation", 6)
+	coluna.add_child(topo)
+	_icone_objetivo = EstiloMurilo.imagem(EstiloMurilo.icone("insignia"), 20.0, "IconeObjetivo")
+	topo.add_child(_icone_objetivo)
+	_label_titulo_cartao = _criar_label(18, topo)
 	_label_titulo_cartao.add_theme_color_override("font_color", COR_BORDA_PAINEL)
+	_label_titulo_cartao.add_theme_font_override(
+		"font", ThemeDB.get_project_theme().get_font("font", "Titulo")
+	)
 	_label_descricao_cartao = _criar_label(14, coluna)
 	_barra_cartao = ProgressBar.new()
 	_barra_cartao.custom_minimum_size = Vector2(220, 10)
 	_barra_cartao.show_percentage = false
 	_barra_cartao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	EstiloMurilo.pintar_barra(_barra_cartao, EstiloMurilo.COR_VIDA_ALTA)
 	coluna.add_child(_barra_cartao)
 
 
@@ -543,8 +624,8 @@ func _criar_toast() -> void:
 	_painel_aviso.name = "Aviso"
 	_painel_aviso.offset_left = 0
 	_painel_aviso.offset_right = 0
-	_painel_aviso.offset_top = 110
-	_painel_aviso.offset_bottom = 110
+	_painel_aviso.offset_top = AVISO_TOPO
+	_painel_aviso.offset_bottom = AVISO_TOPO
 	_painel_aviso.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_painel_aviso.visible = false
 	_label_aviso = _criar_label(24, _painel_aviso)
@@ -555,6 +636,62 @@ func _criar_toast() -> void:
 func _criar_minimapa() -> void:
 	_minimapa = Minimapa.new()
 	$Control.add_child(_minimapa)
+
+
+## --- Insígnias e tela cheia (pedidos 4 e 6) -------------------------------
+
+
+func _criar_painel_progresso() -> void:
+	_painel_progresso = HBoxContainer.new()
+	_painel_progresso.name = "PainelProgresso"
+	_painel_progresso.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel_progresso.add_theme_constant_override("separation", 8)
+	$Control.add_child(_painel_progresso)
+	_faixa_insignias = FaixaInsignias.new()
+	_faixa_insignias.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_painel_progresso.add_child(_faixa_insignias)
+	_botao_tela_cheia = BotaoTelaCheia.new(true)
+	_botao_tela_cheia.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_painel_progresso.add_child(_botao_tela_cheia)
+
+
+## Coluna da direita: `topo` logo abaixo do minimapa pequeno (teclado) ou das
+## moedas (toque); com o minimapa grande ela desce junto (_posicionar_progresso).
+func _arrumar_progresso(topo: float, margem: float, compacta: bool, lado_botao: float) -> void:
+	_topo_progresso = topo
+	_margem_progresso = margem
+	_botao_tela_cheia.custom_minimum_size = Vector2(lado_botao, lado_botao)
+	if _faixa_insignias.compacta != compacta:
+		_faixa_insignias.definir_compacta(compacta)
+	_posicao_progresso = -Vector3.ONE
+	_posicionar_progresso()
+
+
+func _posicionar_progresso() -> void:
+	var topo := _topo_progresso
+	if _minimapa.visible:
+		topo = maxf(topo, _minimapa.offset_bottom + 8.0)
+		## Pedido do agente H (Consolidação 2): a ficha do minimapa aparece
+		## embaixo dele; a faixa desce junto enquanto ela está visível.
+		if _minimapa.ficha.visible:
+			topo = maxf(topo, _minimapa.offset_bottom + 4.0 + _minimapa.ficha.size.y + 8.0)
+	var largura := _painel_progresso.get_combined_minimum_size().x
+	var chave := Vector3(topo, _margem_progresso, largura)
+	if chave == _posicao_progresso:
+		return
+	_posicao_progresso = chave
+	_painel_progresso.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_painel_progresso.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_painel_progresso.offset_right = -_margem_progresso
+	_painel_progresso.offset_left = -_margem_progresso - largura
+	_painel_progresso.offset_top = topo
+	_painel_progresso.offset_bottom = topo
+
+
+func _atualizar_painel_progresso() -> void:
+	_painel_progresso.visible = _mira.visible and not _tela_carregando.visible
+	if _painel_progresso.visible:
+		_posicionar_progresso()
 
 
 ## Cobre o mundo enquanto a área inicial é gerada (ADR-051): antes só um texto
@@ -576,6 +713,17 @@ func _criar_tela_carregando() -> void:
 	_label_carregando.add_theme_color_override("font_color", COR_BORDA_PAINEL)
 
 
+## Clique do mouse num slot (PC): seleciona; clicar de novo no já selecionado
+## usa o item (comida = comer). No toque quem seleciona é tocar().
+func _ao_clicar_slot(indice: int) -> void:
+	if _toque():
+		return
+	if GameState.hotbar_selecionado == indice:
+		get_tree().call_group("player", "comer_item_selecionado")
+	else:
+		GameState.hotbar_selecionado = indice
+
+
 func _toque() -> bool:
 	return forcar_toque or DisplayServer.is_touchscreen_available()
 
@@ -591,7 +739,14 @@ func tocar(posicao: Vector2) -> bool:
 			GameState.hotbar_selecionado = i
 			return true
 	if _minimapa.visible and _minimapa.get_global_rect().has_point(posicao):
-		alternar_mapa()
+		if not _minimapa.tocar(posicao):  ## perto de um marcador: mostra a ficha
+			alternar_mapa()
+		return true
+	if (
+		_botao_tela_cheia.is_visible_in_tree()
+		and _botao_tela_cheia.get_global_rect().has_point(posicao)
+	):
+		_botao_tela_cheia.apertar()
 		return true
 	if _cartao_objetivo.visible and _cartao_objetivo.get_global_rect().has_point(posicao):
 		objetivo_recolhido = not objetivo_recolhido
@@ -617,10 +772,14 @@ func _criar_dicas() -> void:
 	_label_dicas.visible = false
 
 
+func _acao_nova(acao: String) -> bool:
+	return acao in acoes_novas_teste or Input.is_action_just_pressed(acao)
+
+
 func _atualizar_dicas() -> void:
 	for texto: String in _dicas_pendentes.duplicate():
 		for acao: String in DICAS_CONTROLES[texto]:
-			if Input.is_action_just_pressed(acao):
+			if _acao_nova(acao):
 				_dicas_pendentes.erase(texto)
 				break
 	var mostrar: bool = (
@@ -663,9 +822,10 @@ func _ao_concluir_missao(quest_id: String) -> void:
 		var def := ItemRegistry.get_item(item_id)
 		var nome: String = def.nome if def != null else item_id
 		partes.append("+%d %s" % [int(quest.recompensa_itens[item_id]), nome])
-	if quest.recompensa_cubelin != "":
-		var especie := CreatureRegistry.get_creature(quest.recompensa_cubelin)
-		var nome_especie: String = especie.nome if especie != null else quest.recompensa_cubelin
+	var presente := EscolhaInicial.presente_da_missao(quest)
+	if presente != "":
+		var especie := CreatureRegistry.get_creature(presente)
+		var nome_especie: String = especie.nome if especie != null else presente
 		partes.append("Novo Pokémon na equipe: %s!" % nome_especie)
 	_mostrar_aviso("\n".join(PackedStringArray(partes)), true)
 
@@ -690,11 +850,15 @@ func _process(delta: float) -> void:
 	_mira.visible = GameState.current_state == GameState.State.PLAYING
 	_atualizar_label_alvo()
 	_anel_quebra.visible = _mira.visible
+	_atualizar_painel_progresso()
 	if _mira.visible and is_instance_valid(_jogador):
 		_anel_quebra.definir(_jogador.fracao_quebra())
 	_atualizar_barra_de_poder()
 	_atualizar_cartao_objetivo()
 	_atualizar_dicas()
+	## D-006: F fora do Criativo explica o que falta (o F continua sem voar lá).
+	if _mira.visible and not ModoCriativo.ativo() and _acao_nova("voar"):
+		_mostrar_aviso(ControlesTexto.aviso_voo(GameState.insignias_conquistadas.size()), true)
 	## O aviso só conta tempo jogando: concluído dentro da batalha ou do
 	## inventário, ele espera a tela fechar pra ser lido (senão expirava coberto).
 	if _tempo_aviso > 0.0 and GameState.current_state == GameState.State.PLAYING:
@@ -702,9 +866,16 @@ func _process(delta: float) -> void:
 		_label_aviso.visible = _tempo_aviso > 0.0
 		_painel_aviso.visible = _label_aviso.visible
 		_painel_aviso.modulate.a = clampf(_tempo_aviso / FADE_AVISO_SEG, 0.0, 1.0)
+		if _painel_aviso.visible:
+			PosicaoAviso.aplicar(_painel_aviso, _faixa_insignias, AVISO_TOPO)
 	for i in range(8):
 		_atualizar_slot(i)
 	_atualizar_vida_fome_energia()
+	_atualizar_placa_hotbar()
+	if GameState.hotbar_selecionado != _ultimo_hotbar:
+		if _ultimo_hotbar >= 0:
+			_mostrar_nome_item()
+		_ultimo_hotbar = GameState.hotbar_selecionado
 
 
 func _atualizar_label_alvo() -> void:
@@ -724,6 +895,9 @@ func _atualizar_label_alvo() -> void:
 		var dica: String = "" if toque else DICA_POR_TIPO.get(_jogador.alvo_tipo, "")
 		if dica != "" and _jogador.alvo_tipo == "bloco":
 			dica = DICA_USAR_BLOCO.get(_jogador.acao_contextual(), dica)
+		## Animal não luta: E só mostra o nome (I-003b).
+		if dica != "" and _jogador.alvo_tipo == "criatura" and _jogador.acao_contextual() == "ver":
+			dica = "E ver"
 		texto = _jogador.alvo_mirado if dica == "" else "%s  %s" % [_jogador.alvo_mirado, dica]
 	_label_alvo.text = texto
 	_label_alvo.visible = texto != ""
@@ -791,3 +965,45 @@ func _atualizar_barra_de_poder() -> void:
 	var poderes: Poderes = _jogador.poderes
 	_barra_poder.value = poderes.carga
 	_barra_poder.visible = poderes.ativo() or poderes.carga < Poderes.CARGA_MAXIMA
+
+
+## --- Acabamento (UI-DETALHE) ------------------------------------------------
+
+
+## Placa de pedra atrás da barra de itens (PlacaHotbar) e o nome do item.
+func _criar_placa_hotbar() -> void:
+	_placa_hotbar = PlacaHotbar.new()
+	_placa_hotbar.name = "PlacaHotbar"
+	_placa_hotbar.botoes = _botoes
+	$Control.add_child(_placa_hotbar)
+	$Control.move_child(_placa_hotbar, _hotbar.get_index())
+	_label_nome_item = _criar_label(18)
+	_label_nome_item.name = "NomeItem"
+	_label_nome_item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_nome_item.add_theme_color_override("font_color", Color("fff4d6"))
+	_label_nome_item.add_theme_font_override(
+		"font", ThemeDB.get_project_theme().get_font("font", "Titulo")
+	)
+	_label_nome_item.visible = false
+
+
+func _atualizar_placa_hotbar() -> void:
+	_placa_hotbar.acompanhar(_hotbar, $Control as Control, _toque())
+
+
+## Nome do item escolhido logo acima dos corações/fome; some sozinho.
+func _mostrar_nome_item() -> void:
+	var item_id := GameState.inventario_hotbar.get_item_id(GameState.hotbar_selecionado)
+	var def := ItemRegistry.get_item(item_id) if item_id != "" else null
+	if _tween_nome_item != null and _tween_nome_item.is_valid():
+		_tween_nome_item.kill()
+	_label_nome_item.visible = def != null
+	if def == null:
+		return
+	var topo := minf(
+		(_coracoes[0].get_parent() as Control).get_global_rect().position.y,
+		(_macas[0].get_parent() as Control).get_global_rect().position.y
+	)
+	_tween_nome_item = PlacaHotbar.mostrar_nome(
+		_label_nome_item, def.nome, _hotbar.get_global_rect().get_center().x, topo - 30.0
+	)

@@ -1,0 +1,98 @@
+{
+ "nome": "rapidash_galar",
+ "especie": "rapidash_galar",
+ "numero": 78,
+ "data": "2026-11-08T03:43:52.994Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0078_rapidash/rapidash_galar.geo.json",
+  "textura": "textures/pokemon/0078_rapidash/rapidash_galar.png",
+  "emissiva": "textures/pokemon/0078_rapidash/rapidash_galar_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0078_rapidash/rapidash_galar.animation.json"
+  ],
+  "grupo_animacao": "rapidash_galar",
+  "cobblemon_id": "cobblemon:rapidash galarian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.2,
+ "hitbox": {
+  "width": 0.9,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 575536,
+ "ossos": 162,
+ "vertices": 3192,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 108,
+   "trilhas_que_variam": 47,
+   "canais_molang": 47,
+   "canais_molang_animados": 47,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 116,
+   "trilhas_que_variam": 48,
+   "canais_molang": 48,
+   "canais_molang_animados": 48,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.583,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 126,
+   "trilhas_que_variam": 110,
+   "canais_molang": 76,
+   "canais_molang_animados": 76,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.917,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=4",
+   "cubos=133 grupos=162 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.009,
+  "max_y": 2.463,
+  "largura": 1.288,
+  "profundidade": 2.454
+ }
+}

@@ -28,6 +28,7 @@ var _regeneracoes_sem_custo: int = 0
 var _era_noite: bool = false
 var _fade_dormir: ColorRect
 var _ginasio_fisico: GinasioFisico
+var _area_neblina: Rect2 = Neblina.area_do_ginasio()
 
 @onready var _chunk_manager: ChunkManager = $ChunkManager
 @onready var _player: Player = $Player
@@ -49,9 +50,21 @@ func _ready() -> void:
 	var ginasios := GinasiosScreen.new()
 	ginasios.name = "GinasiosScreen"
 	add_child(ginasios)
+	var insignias := InsigniasScreen.new()
+	insignias.name = "InsigniasScreen"
+	add_child(insignias)
+	var conquista := InsigniaConquista.new()
+	conquista.name = "InsigniaConquista"
+	add_child(conquista)
+	var evolucao := EvolucaoAviso.new()  ## "Evoluir / Ainda não": nada evolui sozinho
+	evolucao.name = "EvolucaoAviso"
+	add_child(evolucao)
 	var loja := LojaScreen.new()
 	loja.name = "LojaScreen"
 	add_child(loja)
+	var inicial := TelaInicial.new()  ## escolha do inicial: abre sozinha uma vez
+	inicial.name = "TelaInicial"
+	add_child(inicial)
 	_ginasio_fisico = GinasioFisico.new()
 	_ginasio_fisico.name = "GinasioFisico"
 	add_child(_ginasio_fisico)
@@ -247,6 +260,10 @@ func _atualizar_iluminacao() -> void:
 	ceu.set_shader_parameter("cor_luz", r["cor_luz"])
 	ceu.set_shader_parameter("noite", r["noite"])
 	ambiente.fog_light_color = horizonte
+	## ADR-054: neblina recua dentro do Ginásio Normal (Neblina.distancias).
+	var neblina := Neblina.distancias_do_mundo(_player.global_position)
+	ambiente.fog_depth_begin = neblina.x
+	ambiente.fog_depth_end = neblina.y
 	_chunk_manager.definir_cor_do_ceu(horizonte.lerp(topo, 0.3))
 	_chunk_manager.definir_noite(float(r["noite"]))
 	_atualizar_cor_ambiente(horizonte.lerp(topo, 0.35).lerp(Color.WHITE, 0.35))
@@ -303,7 +320,9 @@ func salvar_jogo() -> bool:
 		"especies_vistas": GameState.especies_vistas,
 		"especies_capturadas": GameState.especies_capturadas,
 		"especies_evoluidas": GameState.especies_evoluidas,
+		"inicial_escolhido": GameState.inicial_escolhido,
 		"treinadores_vencidos": GameState.treinadores_vencidos,
+		"medalhas": GameState.medalhas,
 		"campanha": GameState.campanha.serializar(),
 		"moedas": GameState.moedas,
 		"modo": GameState.modo,

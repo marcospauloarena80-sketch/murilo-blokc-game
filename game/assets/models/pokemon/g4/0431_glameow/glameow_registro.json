@@ -1,0 +1,76 @@
+{
+ "nome": "glameow",
+ "especie": "glameow",
+ "numero": 431,
+ "data": "2026-11-08T03:47:17.329Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0431_glameow/glameow.geo.json",
+  "textura": "textures/pokemon/0431_glameow/glameow.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0431_glameow/glameow.animation.json"
+  ],
+  "grupo_animacao": "glameow",
+  "cobblemon_id": "cobblemon:glameow"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 137272,
+ "ossos": 59,
+ "vertices": 1704,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=71 grupos=59 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.01,
+  "max_y": 2.103,
+  "largura": 1.174,
+  "profundidade": 1.782
+ }
+}

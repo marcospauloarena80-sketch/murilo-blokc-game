@@ -1,0 +1,65 @@
+{
+ "nome": "escavalier",
+ "especie": "escavalier",
+ "numero": 589,
+ "data": "2026-11-08T03:48:48.799Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0589_escavalier/escavalier.geo.json",
+  "textura": "textures/pokemon/0589_escavalier/escavalier.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0589_escavalier/escavalier.animation.json"
+  ],
+  "grupo_animacao": "escavalier",
+  "cobblemon_id": "cobblemon:escavalier"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.4,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 134336,
+ "ossos": 68,
+ "vertices": 1848,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=77 grupos=68 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.082,
+  "max_y": 2.625,
+  "largura": 2.569,
+  "profundidade": 2.669
+ }
+}

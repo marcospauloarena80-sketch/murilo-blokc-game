@@ -1,0 +1,89 @@
+{
+ "nome": "fraxure",
+ "especie": "fraxure",
+ "numero": 611,
+ "data": "2026-11-08T03:49:02.339Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0611_fraxure/fraxure.geo.json",
+  "textura": "textures/pokemon/0611_fraxure/fraxure.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0611_fraxure/fraxure.animation.json"
+  ],
+  "grupo_animacao": "fraxure",
+  "cobblemon_id": "cobblemon:fraxure"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 163940,
+ "ossos": 76,
+ "vertices": 1728,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=72 grupos=76 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.038,
+  "max_y": 2.105,
+  "largura": 2.6,
+  "profundidade": 2.404
+ }
+}

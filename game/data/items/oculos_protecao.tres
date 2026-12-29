@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "oculos_protecao"
+nome = "Óculos de Proteção"
+stack_maximo = 1
+cor = Color(0.227, 0.659, 0.290, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: protege o dono do dano da tempestade de areia."
+raridade = "raro"
+efeito_segurado = "oculos_protecao"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:safety_goggles"
+efeito_implementado = true

@@ -1,0 +1,129 @@
+{
+ "nome": "eldegoss",
+ "especie": "eldegoss",
+ "numero": 830,
+ "data": "2026-11-08T03:54:22.336Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0830_eldegoss/eldegoss.geo.json",
+  "textura": "textures/pokemon/0830_eldegoss/eldegoss.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0830_eldegoss/eldegoss.animation.json"
+  ],
+  "grupo_animacao": "eldegoss",
+  "cobblemon_id": "cobblemon:eldegoss"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.7,
+ "tamanho_glb": 154176,
+ "ossos": 24,
+ "vertices": 600,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.167,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada battle_idle=8",
+   "duracao estimada battle_sleep=8",
+   "cubos=25 grupos=24 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "dormir": "battle_sleep"
+ },
+ "caixa_pose": {
+  "min_y": 0.291,
+  "max_y": 2.302,
+  "largura": 1.438,
+  "profundidade": 1.933
+ }
+}

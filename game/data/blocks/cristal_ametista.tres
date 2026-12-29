@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 81
+nome = "Cristal Ametista"
+dureza = 1.0
+drop_id = ""
+cor = Color(0.58, 0.4, 0.88, 1)
+solido = true
+textura_lado = "cristal_ametista"
+brilho = 0.55
+ferramenta_ideal = "picareta"
+tier_minimo = 1

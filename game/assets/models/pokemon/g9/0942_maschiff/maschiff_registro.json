@@ -1,0 +1,76 @@
+{
+ "nome": "maschiff",
+ "especie": "maschiff",
+ "numero": 942,
+ "data": "2026-11-08T03:51:35.872Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0942_maschiff/maschiff.geo.json",
+  "textura": "textures/pokemon/0942_maschiff/maschiff.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0942_maschiff/maschiff.animation.json"
+  ],
+  "grupo_animacao": "maschiff",
+  "cobblemon_id": "cobblemon:maschiff"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.03,
+ "tamanho_glb": 90024,
+ "ossos": 38,
+ "vertices": 1176,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=49 grupos=38 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.084,
+  "largura": 0.988,
+  "profundidade": 2.068
+ }
+}

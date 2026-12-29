@@ -1,0 +1,77 @@
+{
+ "nome": "delcatty",
+ "especie": "delcatty",
+ "numero": 301,
+ "data": "2026-11-08T03:46:02.345Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0301_delcatty/delcatty.geo.json",
+  "textura": "textures/pokemon/0301_delcatty/delcatty.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0301_delcatty/delcatty.animation.json"
+  ],
+  "grupo_animacao": "delcatty",
+  "cobblemon_id": "cobblemon:delcatty"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.85,
+ "tamanho_glb": 143640,
+ "ossos": 90,
+ "vertices": 1584,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=66 grupos=90 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.012,
+  "max_y": 1.932,
+  "largura": 1.791,
+  "profundidade": 1.95
+ }
+}

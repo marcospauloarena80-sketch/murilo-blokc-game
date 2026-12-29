@@ -1,0 +1,66 @@
+{
+ "nome": "dialga",
+ "especie": "dialga",
+ "numero": 483,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:31:22.111Z",
+ "glb": "res://assets/models/pokemon/g4/0483_dialga/dialga.glb",
+ "altura_oficial_m": 5.4,
+ "base_scale": 2.2789,
+ "altura_m": 6.48,
+ "chao_y": -0.005,
+ "largura_m": 2.594,
+ "caixa_unidades": {
+  "min": [
+   -9.106,
+   -0.083,
+   -16
+  ],
+  "max": [
+   9.106,
+   45.411,
+   30.018
+  ]
+ },
+ "cubos": 237,
+ "grupos": 11,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 417440,
+ "tempo_s": 9.8,
+ "blockbench": {
+  "log": [
+   "cubos=237 grupos=11 texturas=1 animacoes=5"
+  ],
+  "bytes": 417440,
+  "erros": []
+ }
+}

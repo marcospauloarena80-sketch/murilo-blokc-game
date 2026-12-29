@@ -1,0 +1,6521 @@
+{
+ "1": {
+  "base": "bulbasaur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "2": {
+  "base": "ivysaur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "3": {
+  "base": "venusaur",
+  "formas": [
+   {
+    "slug": "venusaur_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   },
+   {
+    "slug": "venusaur_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "4": {
+  "base": "charmander",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "5": {
+  "base": "charmeleon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "6": {
+  "base": "charizard",
+  "formas": [
+   {
+    "slug": "charizard_mega_x",
+    "categoria": "mega",
+    "forma_nome": "Mega X"
+   },
+   {
+    "slug": "charizard_mega_y",
+    "categoria": "mega",
+    "forma_nome": "Mega Y"
+   },
+   {
+    "slug": "charizard_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "7": {
+  "base": "squirtle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "8": {
+  "base": "wartortle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "9": {
+  "base": "blastoise",
+  "formas": [
+   {
+    "slug": "blastoise_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   },
+   {
+    "slug": "blastoise_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "10": {
+  "base": "caterpie",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "11": {
+  "base": "metapod",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "12": {
+  "base": "butterfree",
+  "formas": [
+   {
+    "slug": "butterfree_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "13": {
+  "base": "weedle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "14": {
+  "base": "kakuna",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "15": {
+  "base": "beedrill",
+  "formas": [
+   {
+    "slug": "beedrill_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "16": {
+  "base": "pidgey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "17": {
+  "base": "pidgeotto",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "18": {
+  "base": "pidgeot",
+  "formas": [
+   {
+    "slug": "pidgeot_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "19": {
+  "base": "rattata",
+  "formas": [
+   {
+    "slug": "rattata_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "20": {
+  "base": "raticate",
+  "formas": [
+   {
+    "slug": "raticate_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "21": {
+  "base": "spearow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "22": {
+  "base": "fearow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "23": {
+  "base": "ekans",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "24": {
+  "base": "arbok",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "25": {
+  "base": "pikachu",
+  "formas": [
+   {
+    "slug": "pikachu_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 2
+ },
+ "26": {
+  "base": "raichu",
+  "formas": [
+   {
+    "slug": "raichu_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "27": {
+  "base": "sandshrew",
+  "formas": [
+   {
+    "slug": "sandshrew_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "28": {
+  "base": "sandslash",
+  "formas": [
+   {
+    "slug": "sandslash_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "29": {
+  "base": "nidoran_f",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "30": {
+  "base": "nidorina",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "31": {
+  "base": "nidoqueen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "32": {
+  "base": "nidoran_m",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "33": {
+  "base": "nidorino",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "34": {
+  "base": "nidoking",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "35": {
+  "base": "clefairy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "36": {
+  "base": "clefable",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "37": {
+  "base": "vulpix",
+  "formas": [
+   {
+    "slug": "vulpix_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "38": {
+  "base": "ninetales",
+  "formas": [
+   {
+    "slug": "ninetales_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "39": {
+  "base": "jigglypuff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "40": {
+  "base": "wigglytuff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "41": {
+  "base": "zubat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "42": {
+  "base": "golbat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "43": {
+  "base": "oddish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "44": {
+  "base": "gloom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "45": {
+  "base": "vileplume",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "46": {
+  "base": "paras",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "47": {
+  "base": "parasect",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "48": {
+  "base": "venonat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "49": {
+  "base": "venomoth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "50": {
+  "base": "diglett",
+  "formas": [
+   {
+    "slug": "diglett_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "51": {
+  "base": "dugtrio",
+  "formas": [
+   {
+    "slug": "dugtrio_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "52": {
+  "base": "meowth",
+  "formas": [
+   {
+    "slug": "meowth_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   },
+   {
+    "slug": "meowth_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   },
+   {
+    "slug": "meowth_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "53": {
+  "base": "persian",
+  "formas": [
+   {
+    "slug": "persian_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "54": {
+  "base": "psyduck",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "55": {
+  "base": "golduck",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "56": {
+  "base": "mankey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "57": {
+  "base": "primeape",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "58": {
+  "base": "growlithe",
+  "formas": [
+   {
+    "slug": "growlithe_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "59": {
+  "base": "arcanine",
+  "formas": [
+   {
+    "slug": "arcanine_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "60": {
+  "base": "poliwag",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "61": {
+  "base": "poliwhirl",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "62": {
+  "base": "poliwrath",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "63": {
+  "base": "abra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "64": {
+  "base": "kadabra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "65": {
+  "base": "alakazam",
+  "formas": [
+   {
+    "slug": "alakazam_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "66": {
+  "base": "machop",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "67": {
+  "base": "machoke",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "68": {
+  "base": "machamp",
+  "formas": [
+   {
+    "slug": "machamp_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "69": {
+  "base": "bellsprout",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "70": {
+  "base": "weepinbell",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "71": {
+  "base": "victreebel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "72": {
+  "base": "tentacool",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "73": {
+  "base": "tentacruel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "74": {
+  "base": "geodude",
+  "formas": [
+   {
+    "slug": "geodude_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "75": {
+  "base": "graveler",
+  "formas": [
+   {
+    "slug": "graveler_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "76": {
+  "base": "golem",
+  "formas": [
+   {
+    "slug": "golem_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "77": {
+  "base": "ponyta",
+  "formas": [
+   {
+    "slug": "ponyta_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "78": {
+  "base": "rapidash",
+  "formas": [
+   {
+    "slug": "rapidash_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "79": {
+  "base": "slowpoke",
+  "formas": [
+   {
+    "slug": "slowpoke_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "80": {
+  "base": "slowbro",
+  "formas": [
+   {
+    "slug": "slowbro_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   },
+   {
+    "slug": "slowbro_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "81": {
+  "base": "magnemite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "82": {
+  "base": "magneton",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "83": {
+  "base": "farfetchd",
+  "formas": [
+   {
+    "slug": "farfetchd_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "84": {
+  "base": "doduo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "85": {
+  "base": "dodrio",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "86": {
+  "base": "seel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "87": {
+  "base": "dewgong",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "88": {
+  "base": "grimer",
+  "formas": [
+   {
+    "slug": "grimer_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "89": {
+  "base": "muk",
+  "formas": [
+   {
+    "slug": "muk_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "90": {
+  "base": "shellder",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "91": {
+  "base": "cloyster",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "92": {
+  "base": "gastly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "93": {
+  "base": "haunter",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "94": {
+  "base": "gengar",
+  "formas": [
+   {
+    "slug": "gengar_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   },
+   {
+    "slug": "gengar_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "95": {
+  "base": "onix",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "96": {
+  "base": "drowzee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "97": {
+  "base": "hypno",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "98": {
+  "base": "krabby",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "99": {
+  "base": "kingler",
+  "formas": [
+   {
+    "slug": "kingler_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "100": {
+  "base": "voltorb",
+  "formas": [
+   {
+    "slug": "voltorb_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "101": {
+  "base": "electrode",
+  "formas": [
+   {
+    "slug": "electrode_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "102": {
+  "base": "exeggcute",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "103": {
+  "base": "exeggutor",
+  "formas": [
+   {
+    "slug": "exeggutor_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "104": {
+  "base": "cubone",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "105": {
+  "base": "marowak",
+  "formas": [
+   {
+    "slug": "marowak_alola",
+    "categoria": "regional",
+    "forma_nome": "Forma de Alola"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "106": {
+  "base": "hitmonlee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "107": {
+  "base": "hitmonchan",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "108": {
+  "base": "lickitung",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "109": {
+  "base": "koffing",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "110": {
+  "base": "weezing",
+  "formas": [
+   {
+    "slug": "weezing_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "111": {
+  "base": "rhyhorn",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "112": {
+  "base": "rhydon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "113": {
+  "base": "chansey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "114": {
+  "base": "tangela",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "115": {
+  "base": "kangaskhan",
+  "formas": [
+   {
+    "slug": "kangaskhan_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "116": {
+  "base": "horsea",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "117": {
+  "base": "seadra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "118": {
+  "base": "goldeen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "119": {
+  "base": "seaking",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "120": {
+  "base": "staryu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "121": {
+  "base": "starmie",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "122": {
+  "base": "mr_mime",
+  "formas": [
+   {
+    "slug": "mr_mime_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "123": {
+  "base": "scyther",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "124": {
+  "base": "jynx",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "125": {
+  "base": "electabuzz",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "126": {
+  "base": "magmar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "127": {
+  "base": "pinsir",
+  "formas": [
+   {
+    "slug": "pinsir_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "128": {
+  "base": "tauros",
+  "formas": [
+   {
+    "slug": "tauros_paldea_combat",
+    "categoria": "regional",
+    "forma_nome": "Forma de Paldea (Combate)"
+   },
+   {
+    "slug": "tauros_paldea_blaze",
+    "categoria": "regional",
+    "forma_nome": "Forma de Paldea (Chamas)"
+   },
+   {
+    "slug": "tauros_paldea_aqua",
+    "categoria": "regional",
+    "forma_nome": "Forma de Paldea (Água)"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "129": {
+  "base": "magikarp",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "130": {
+  "base": "gyarados",
+  "formas": [
+   {
+    "slug": "gyarados_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "131": {
+  "base": "lapras",
+  "formas": [
+   {
+    "slug": "lapras_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "132": {
+  "base": "ditto",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "133": {
+  "base": "eevee",
+  "formas": [
+   {
+    "slug": "eevee_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "134": {
+  "base": "vaporeon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "135": {
+  "base": "jolteon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "136": {
+  "base": "flareon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "137": {
+  "base": "porygon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "138": {
+  "base": "omanyte",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "139": {
+  "base": "omastar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "140": {
+  "base": "kabuto",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "141": {
+  "base": "kabutops",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "142": {
+  "base": "aerodactyl",
+  "formas": [
+   {
+    "slug": "aerodactyl_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "143": {
+  "base": "snorlax",
+  "formas": [
+   {
+    "slug": "snorlax_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "144": {
+  "base": "articuno",
+  "formas": [
+   {
+    "slug": "articuno_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "145": {
+  "base": "zapdos",
+  "formas": [
+   {
+    "slug": "zapdos_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "146": {
+  "base": "moltres",
+  "formas": [
+   {
+    "slug": "moltres_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "147": {
+  "base": "dratini",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "148": {
+  "base": "dragonair",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "149": {
+  "base": "dragonite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "150": {
+  "base": "mewtwo",
+  "formas": [
+   {
+    "slug": "mewtwo_mega_x",
+    "categoria": "mega",
+    "forma_nome": "Mega X"
+   },
+   {
+    "slug": "mewtwo_mega_y",
+    "categoria": "mega",
+    "forma_nome": "Mega Y"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "151": {
+  "base": "mew",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "152": {
+  "base": "chikorita",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "153": {
+  "base": "bayleef",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "154": {
+  "base": "meganium",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "155": {
+  "base": "cyndaquil",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "156": {
+  "base": "quilava",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "157": {
+  "base": "typhlosion",
+  "formas": [
+   {
+    "slug": "typhlosion_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "158": {
+  "base": "totodile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "159": {
+  "base": "croconaw",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "160": {
+  "base": "feraligatr",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "161": {
+  "base": "sentret",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "162": {
+  "base": "furret",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "163": {
+  "base": "hoothoot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "164": {
+  "base": "noctowl",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "165": {
+  "base": "ledyba",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "166": {
+  "base": "ledian",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "167": {
+  "base": "spinarak",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "168": {
+  "base": "ariados",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "169": {
+  "base": "crobat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "170": {
+  "base": "chinchou",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "171": {
+  "base": "lanturn",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "172": {
+  "base": "pichu",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "173": {
+  "base": "cleffa",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "174": {
+  "base": "igglybuff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "175": {
+  "base": "togepi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "176": {
+  "base": "togetic",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "177": {
+  "base": "natu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "178": {
+  "base": "xatu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "179": {
+  "base": "mareep",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "180": {
+  "base": "flaaffy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "181": {
+  "base": "ampharos",
+  "formas": [
+   {
+    "slug": "ampharos_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "182": {
+  "base": "bellossom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "183": {
+  "base": "marill",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "184": {
+  "base": "azumarill",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "185": {
+  "base": "sudowoodo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "186": {
+  "base": "politoed",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "187": {
+  "base": "hoppip",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "188": {
+  "base": "skiploom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "189": {
+  "base": "jumpluff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "190": {
+  "base": "aipom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "191": {
+  "base": "sunkern",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "192": {
+  "base": "sunflora",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "193": {
+  "base": "yanma",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "194": {
+  "base": "wooper",
+  "formas": [
+   {
+    "slug": "wooper_paldea",
+    "categoria": "regional",
+    "forma_nome": "Forma de Paldea"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "195": {
+  "base": "quagsire",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "196": {
+  "base": "espeon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "197": {
+  "base": "umbreon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "198": {
+  "base": "murkrow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "199": {
+  "base": "slowking",
+  "formas": [
+   {
+    "slug": "slowking_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "200": {
+  "base": "misdreavus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "201": {
+  "base": "unown",
+  "formas": [],
+  "variantes_visuais": 27
+ },
+ "202": {
+  "base": "wobbuffet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "203": {
+  "base": "girafarig",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "204": {
+  "base": "pineco",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "205": {
+  "base": "forretress",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "206": {
+  "base": "dunsparce",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "207": {
+  "base": "gligar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "208": {
+  "base": "steelix",
+  "formas": [
+   {
+    "slug": "steelix_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "209": {
+  "base": "snubbull",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "210": {
+  "base": "granbull",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "211": {
+  "base": "qwilfish",
+  "formas": [
+   {
+    "slug": "qwilfish_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "212": {
+  "base": "scizor",
+  "formas": [
+   {
+    "slug": "scizor_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "213": {
+  "base": "shuckle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "214": {
+  "base": "heracross",
+  "formas": [
+   {
+    "slug": "heracross_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "215": {
+  "base": "sneasel",
+  "formas": [
+   {
+    "slug": "sneasel_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "216": {
+  "base": "teddiursa",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "217": {
+  "base": "ursaring",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "218": {
+  "base": "slugma",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "219": {
+  "base": "magcargo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "220": {
+  "base": "swinub",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "221": {
+  "base": "piloswine",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "222": {
+  "base": "corsola",
+  "formas": [
+   {
+    "slug": "corsola_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "223": {
+  "base": "remoraid",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "224": {
+  "base": "octillery",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "225": {
+  "base": "delibird",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "226": {
+  "base": "mantine",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "227": {
+  "base": "skarmory",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "228": {
+  "base": "houndour",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "229": {
+  "base": "houndoom",
+  "formas": [
+   {
+    "slug": "houndoom_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "230": {
+  "base": "kingdra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "231": {
+  "base": "phanpy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "232": {
+  "base": "donphan",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "233": {
+  "base": "porygon2",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "234": {
+  "base": "stantler",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "235": {
+  "base": "smeargle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "236": {
+  "base": "tyrogue",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "237": {
+  "base": "hitmontop",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "238": {
+  "base": "smoochum",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "239": {
+  "base": "elekid",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "240": {
+  "base": "magby",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "241": {
+  "base": "miltank",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "242": {
+  "base": "blissey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "243": {
+  "base": "raikou",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "244": {
+  "base": "entei",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "245": {
+  "base": "suicune",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "246": {
+  "base": "larvitar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "247": {
+  "base": "pupitar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "248": {
+  "base": "tyranitar",
+  "formas": [
+   {
+    "slug": "tyranitar_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "249": {
+  "base": "lugia",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "250": {
+  "base": "ho_oh",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "251": {
+  "base": "celebi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "252": {
+  "base": "treecko",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "253": {
+  "base": "grovyle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "254": {
+  "base": "sceptile",
+  "formas": [
+   {
+    "slug": "sceptile_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "255": {
+  "base": "torchic",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "256": {
+  "base": "combusken",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "257": {
+  "base": "blaziken",
+  "formas": [
+   {
+    "slug": "blaziken_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "258": {
+  "base": "mudkip",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "259": {
+  "base": "marshtomp",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "260": {
+  "base": "swampert",
+  "formas": [
+   {
+    "slug": "swampert_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "261": {
+  "base": "poochyena",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "262": {
+  "base": "mightyena",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "263": {
+  "base": "zigzagoon",
+  "formas": [
+   {
+    "slug": "zigzagoon_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "264": {
+  "base": "linoone",
+  "formas": [
+   {
+    "slug": "linoone_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "265": {
+  "base": "wurmple",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "266": {
+  "base": "silcoon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "267": {
+  "base": "beautifly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "268": {
+  "base": "cascoon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "269": {
+  "base": "dustox",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "270": {
+  "base": "lotad",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "271": {
+  "base": "lombre",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "272": {
+  "base": "ludicolo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "273": {
+  "base": "seedot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "274": {
+  "base": "nuzleaf",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "275": {
+  "base": "shiftry",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "276": {
+  "base": "taillow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "277": {
+  "base": "swellow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "278": {
+  "base": "wingull",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "279": {
+  "base": "pelipper",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "280": {
+  "base": "ralts",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "281": {
+  "base": "kirlia",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "282": {
+  "base": "gardevoir",
+  "formas": [
+   {
+    "slug": "gardevoir_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "283": {
+  "base": "surskit",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "284": {
+  "base": "masquerain",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "285": {
+  "base": "shroomish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "286": {
+  "base": "breloom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "287": {
+  "base": "slakoth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "288": {
+  "base": "vigoroth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "289": {
+  "base": "slaking",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "290": {
+  "base": "nincada",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "291": {
+  "base": "ninjask",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "292": {
+  "base": "shedinja",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "293": {
+  "base": "whismur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "294": {
+  "base": "loudred",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "295": {
+  "base": "exploud",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "296": {
+  "base": "makuhita",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "297": {
+  "base": "hariyama",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "298": {
+  "base": "azurill",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "299": {
+  "base": "nosepass",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "300": {
+  "base": "skitty",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "301": {
+  "base": "delcatty",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "302": {
+  "base": "sableye",
+  "formas": [
+   {
+    "slug": "sableye_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "303": {
+  "base": "mawile",
+  "formas": [
+   {
+    "slug": "mawile_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "304": {
+  "base": "aron",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "305": {
+  "base": "lairon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "306": {
+  "base": "aggron",
+  "formas": [
+   {
+    "slug": "aggron_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "307": {
+  "base": "meditite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "308": {
+  "base": "medicham",
+  "formas": [
+   {
+    "slug": "medicham_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "309": {
+  "base": "electrike",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "310": {
+  "base": "manectric",
+  "formas": [
+   {
+    "slug": "manectric_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "311": {
+  "base": "plusle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "312": {
+  "base": "minun",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "313": {
+  "base": "volbeat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "314": {
+  "base": "illumise",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "315": {
+  "base": "roselia",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "316": {
+  "base": "gulpin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "317": {
+  "base": "swalot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "318": {
+  "base": "carvanha",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "319": {
+  "base": "sharpedo",
+  "formas": [
+   {
+    "slug": "sharpedo_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "320": {
+  "base": "wailmer",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "321": {
+  "base": "wailord",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "322": {
+  "base": "numel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "323": {
+  "base": "camerupt",
+  "formas": [
+   {
+    "slug": "camerupt_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "324": {
+  "base": "torkoal",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "325": {
+  "base": "spoink",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "326": {
+  "base": "grumpig",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "327": {
+  "base": "spinda",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "328": {
+  "base": "trapinch",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "329": {
+  "base": "vibrava",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "330": {
+  "base": "flygon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "331": {
+  "base": "cacnea",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "332": {
+  "base": "cacturne",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "333": {
+  "base": "swablu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "334": {
+  "base": "altaria",
+  "formas": [
+   {
+    "slug": "altaria_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "335": {
+  "base": "zangoose",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "336": {
+  "base": "seviper",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "337": {
+  "base": "lunatone",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "338": {
+  "base": "solrock",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "339": {
+  "base": "barboach",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "340": {
+  "base": "whiscash",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "341": {
+  "base": "corphish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "342": {
+  "base": "crawdaunt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "343": {
+  "base": "baltoy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "344": {
+  "base": "claydol",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "345": {
+  "base": "lileep",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "346": {
+  "base": "cradily",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "347": {
+  "base": "anorith",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "348": {
+  "base": "armaldo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "349": {
+  "base": "feebas",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "350": {
+  "base": "milotic",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "351": {
+  "base": "castform",
+  "formas": [
+   {
+    "slug": "castform_sunny",
+    "categoria": "batalha",
+    "forma_nome": "Ensolarada"
+   },
+   {
+    "slug": "castform_rainy",
+    "categoria": "batalha",
+    "forma_nome": "Chuvosa"
+   },
+   {
+    "slug": "castform_snowy",
+    "categoria": "batalha",
+    "forma_nome": "Nevada"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "352": {
+  "base": "kecleon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "353": {
+  "base": "shuppet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "354": {
+  "base": "banette",
+  "formas": [
+   {
+    "slug": "banette_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "355": {
+  "base": "duskull",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "356": {
+  "base": "dusclops",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "357": {
+  "base": "tropius",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "358": {
+  "base": "chimecho",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "359": {
+  "base": "absol",
+  "formas": [
+   {
+    "slug": "absol_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "360": {
+  "base": "wynaut",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "361": {
+  "base": "snorunt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "362": {
+  "base": "glalie",
+  "formas": [
+   {
+    "slug": "glalie_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "363": {
+  "base": "spheal",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "364": {
+  "base": "sealeo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "365": {
+  "base": "walrein",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "366": {
+  "base": "clamperl",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "367": {
+  "base": "huntail",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "368": {
+  "base": "gorebyss",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "369": {
+  "base": "relicanth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "370": {
+  "base": "luvdisc",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "371": {
+  "base": "bagon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "372": {
+  "base": "shelgon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "373": {
+  "base": "salamence",
+  "formas": [
+   {
+    "slug": "salamence_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "374": {
+  "base": "beldum",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "375": {
+  "base": "metang",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "376": {
+  "base": "metagross",
+  "formas": [
+   {
+    "slug": "metagross_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "377": {
+  "base": "regirock",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "378": {
+  "base": "regice",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "379": {
+  "base": "registeel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "380": {
+  "base": "latias",
+  "formas": [
+   {
+    "slug": "latias_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "381": {
+  "base": "latios",
+  "formas": [
+   {
+    "slug": "latios_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "382": {
+  "base": "kyogre",
+  "formas": [
+   {
+    "slug": "kyogre_primal",
+    "categoria": "batalha",
+    "forma_nome": "Primitiva"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "383": {
+  "base": "groudon",
+  "formas": [
+   {
+    "slug": "groudon_primal",
+    "categoria": "batalha",
+    "forma_nome": "Primitiva"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "384": {
+  "base": "rayquaza",
+  "formas": [
+   {
+    "slug": "rayquaza_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "385": {
+  "base": "jirachi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "386": {
+  "base": "deoxys",
+  "formas": [
+   {
+    "slug": "deoxys_attack",
+    "categoria": "especial",
+    "forma_nome": "Ataque"
+   },
+   {
+    "slug": "deoxys_defense",
+    "categoria": "especial",
+    "forma_nome": "Defesa"
+   },
+   {
+    "slug": "deoxys_speed",
+    "categoria": "especial",
+    "forma_nome": "Velocidade"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "387": {
+  "base": "turtwig",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "388": {
+  "base": "grotle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "389": {
+  "base": "torterra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "390": {
+  "base": "chimchar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "391": {
+  "base": "monferno",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "392": {
+  "base": "infernape",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "393": {
+  "base": "piplup",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "394": {
+  "base": "prinplup",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "395": {
+  "base": "empoleon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "396": {
+  "base": "starly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "397": {
+  "base": "staravia",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "398": {
+  "base": "staraptor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "399": {
+  "base": "bidoof",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "400": {
+  "base": "bibarel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "401": {
+  "base": "kricketot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "402": {
+  "base": "kricketune",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "403": {
+  "base": "shinx",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "404": {
+  "base": "luxio",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "405": {
+  "base": "luxray",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "406": {
+  "base": "budew",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "407": {
+  "base": "roserade",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "408": {
+  "base": "cranidos",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "409": {
+  "base": "rampardos",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "410": {
+  "base": "shieldon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "411": {
+  "base": "bastiodon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "412": {
+  "base": "burmy",
+  "formas": [],
+  "variantes_visuais": 2
+ },
+ "413": {
+  "base": "wormadam",
+  "formas": [
+   {
+    "slug": "wormadam_sandy",
+    "categoria": "especial",
+    "forma_nome": "Areia"
+   },
+   {
+    "slug": "wormadam_trash",
+    "categoria": "especial",
+    "forma_nome": "Lixo"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "414": {
+  "base": "mothim",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "415": {
+  "base": "combee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "416": {
+  "base": "vespiquen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "417": {
+  "base": "pachirisu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "418": {
+  "base": "buizel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "419": {
+  "base": "floatzel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "420": {
+  "base": "cherubi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "421": {
+  "base": "cherrim",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "422": {
+  "base": "shellos",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "423": {
+  "base": "gastrodon",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "424": {
+  "base": "ambipom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "425": {
+  "base": "drifloon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "426": {
+  "base": "drifblim",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "427": {
+  "base": "buneary",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "428": {
+  "base": "lopunny",
+  "formas": [
+   {
+    "slug": "lopunny_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "429": {
+  "base": "mismagius",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "430": {
+  "base": "honchkrow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "431": {
+  "base": "glameow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "432": {
+  "base": "purugly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "433": {
+  "base": "chingling",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "434": {
+  "base": "stunky",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "435": {
+  "base": "skuntank",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "436": {
+  "base": "bronzor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "437": {
+  "base": "bronzong",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "438": {
+  "base": "bonsly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "439": {
+  "base": "mime_jr",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "440": {
+  "base": "happiny",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "441": {
+  "base": "chatot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "442": {
+  "base": "spiritomb",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "443": {
+  "base": "gible",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "444": {
+  "base": "gabite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "445": {
+  "base": "garchomp",
+  "formas": [
+   {
+    "slug": "garchomp_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "446": {
+  "base": "munchlax",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "447": {
+  "base": "riolu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "448": {
+  "base": "lucario",
+  "formas": [
+   {
+    "slug": "lucario_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "449": {
+  "base": "hippopotas",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "450": {
+  "base": "hippowdon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "451": {
+  "base": "skorupi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "452": {
+  "base": "drapion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "453": {
+  "base": "croagunk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "454": {
+  "base": "toxicroak",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "455": {
+  "base": "carnivine",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "456": {
+  "base": "finneon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "457": {
+  "base": "lumineon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "458": {
+  "base": "mantyke",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "459": {
+  "base": "snover",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "460": {
+  "base": "abomasnow",
+  "formas": [
+   {
+    "slug": "abomasnow_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "461": {
+  "base": "weavile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "462": {
+  "base": "magnezone",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "463": {
+  "base": "lickilicky",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "464": {
+  "base": "rhyperior",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "465": {
+  "base": "tangrowth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "466": {
+  "base": "electivire",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "467": {
+  "base": "magmortar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "468": {
+  "base": "togekiss",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "469": {
+  "base": "yanmega",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "470": {
+  "base": "leafeon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "471": {
+  "base": "glaceon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "472": {
+  "base": "gliscor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "473": {
+  "base": "mamoswine",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "474": {
+  "base": "porygon_z",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "475": {
+  "base": "gallade",
+  "formas": [
+   {
+    "slug": "gallade_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "476": {
+  "base": "probopass",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "477": {
+  "base": "dusknoir",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "478": {
+  "base": "froslass",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "479": {
+  "base": "rotom",
+  "formas": [
+   {
+    "slug": "rotom_heat",
+    "categoria": "especial",
+    "forma_nome": "Calor"
+   },
+   {
+    "slug": "rotom_wash",
+    "categoria": "especial",
+    "forma_nome": "Lavagem"
+   },
+   {
+    "slug": "rotom_frost",
+    "categoria": "especial",
+    "forma_nome": "Geladeira"
+   },
+   {
+    "slug": "rotom_fan",
+    "categoria": "especial",
+    "forma_nome": "Ventilador"
+   },
+   {
+    "slug": "rotom_mow",
+    "categoria": "especial",
+    "forma_nome": "Cortador"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "480": {
+  "base": "uxie",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "481": {
+  "base": "mesprit",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "482": {
+  "base": "azelf",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "483": {
+  "base": "dialga",
+  "formas": [
+   {
+    "slug": "dialga_origin",
+    "categoria": "especial",
+    "forma_nome": "Origem"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "484": {
+  "base": "palkia",
+  "formas": [
+   {
+    "slug": "palkia_origin",
+    "categoria": "especial",
+    "forma_nome": "Origem"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "485": {
+  "base": "heatran",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "486": {
+  "base": "regigigas",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "487": {
+  "base": "giratina",
+  "formas": [
+   {
+    "slug": "giratina_origin",
+    "categoria": "especial",
+    "forma_nome": "Origem"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "488": {
+  "base": "cresselia",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "489": {
+  "base": "phione",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "490": {
+  "base": "manaphy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "491": {
+  "base": "darkrai",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "492": {
+  "base": "shaymin",
+  "formas": [
+   {
+    "slug": "shaymin_sky",
+    "categoria": "especial",
+    "forma_nome": "Céu"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "493": {
+  "base": "arceus",
+  "formas": [
+   {
+    "slug": "arceus_fighting",
+    "categoria": "especial",
+    "forma_nome": "Lutador"
+   },
+   {
+    "slug": "arceus_flying",
+    "categoria": "especial",
+    "forma_nome": "Voador"
+   },
+   {
+    "slug": "arceus_poison",
+    "categoria": "especial",
+    "forma_nome": "Venenoso"
+   },
+   {
+    "slug": "arceus_ground",
+    "categoria": "especial",
+    "forma_nome": "Terrestre"
+   },
+   {
+    "slug": "arceus_rock",
+    "categoria": "especial",
+    "forma_nome": "Pedra"
+   },
+   {
+    "slug": "arceus_bug",
+    "categoria": "especial",
+    "forma_nome": "Inseto"
+   },
+   {
+    "slug": "arceus_ghost",
+    "categoria": "especial",
+    "forma_nome": "Fantasma"
+   },
+   {
+    "slug": "arceus_steel",
+    "categoria": "especial",
+    "forma_nome": "Metal"
+   },
+   {
+    "slug": "arceus_fire",
+    "categoria": "especial",
+    "forma_nome": "Fogo"
+   },
+   {
+    "slug": "arceus_water",
+    "categoria": "especial",
+    "forma_nome": "Água"
+   },
+   {
+    "slug": "arceus_grass",
+    "categoria": "especial",
+    "forma_nome": "Planta"
+   },
+   {
+    "slug": "arceus_electric",
+    "categoria": "especial",
+    "forma_nome": "Elétrico"
+   },
+   {
+    "slug": "arceus_psychic",
+    "categoria": "especial",
+    "forma_nome": "Psíquico"
+   },
+   {
+    "slug": "arceus_ice",
+    "categoria": "especial",
+    "forma_nome": "Gelo"
+   },
+   {
+    "slug": "arceus_dragon",
+    "categoria": "especial",
+    "forma_nome": "Dragão"
+   },
+   {
+    "slug": "arceus_dark",
+    "categoria": "especial",
+    "forma_nome": "Sombrio"
+   },
+   {
+    "slug": "arceus_fairy",
+    "categoria": "especial",
+    "forma_nome": "Fada"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "494": {
+  "base": "victini",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "495": {
+  "base": "snivy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "496": {
+  "base": "servine",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "497": {
+  "base": "serperior",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "498": {
+  "base": "tepig",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "499": {
+  "base": "pignite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "500": {
+  "base": "emboar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "501": {
+  "base": "oshawott",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "502": {
+  "base": "dewott",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "503": {
+  "base": "samurott",
+  "formas": [
+   {
+    "slug": "samurott_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "504": {
+  "base": "patrat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "505": {
+  "base": "watchog",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "506": {
+  "base": "lillipup",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "507": {
+  "base": "herdier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "508": {
+  "base": "stoutland",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "509": {
+  "base": "purrloin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "510": {
+  "base": "liepard",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "511": {
+  "base": "pansage",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "512": {
+  "base": "simisage",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "513": {
+  "base": "pansear",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "514": {
+  "base": "simisear",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "515": {
+  "base": "panpour",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "516": {
+  "base": "simipour",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "517": {
+  "base": "munna",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "518": {
+  "base": "musharna",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "519": {
+  "base": "pidove",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "520": {
+  "base": "tranquill",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "521": {
+  "base": "unfezant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "522": {
+  "base": "blitzle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "523": {
+  "base": "zebstrika",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "524": {
+  "base": "roggenrola",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "525": {
+  "base": "boldore",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "526": {
+  "base": "gigalith",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "527": {
+  "base": "woobat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "528": {
+  "base": "swoobat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "529": {
+  "base": "drilbur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "530": {
+  "base": "excadrill",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "531": {
+  "base": "audino",
+  "formas": [
+   {
+    "slug": "audino_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "532": {
+  "base": "timburr",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "533": {
+  "base": "gurdurr",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "534": {
+  "base": "conkeldurr",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "535": {
+  "base": "tympole",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "536": {
+  "base": "palpitoad",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "537": {
+  "base": "seismitoad",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "538": {
+  "base": "throh",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "539": {
+  "base": "sawk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "540": {
+  "base": "sewaddle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "541": {
+  "base": "swadloon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "542": {
+  "base": "leavanny",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "543": {
+  "base": "venipede",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "544": {
+  "base": "whirlipede",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "545": {
+  "base": "scolipede",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "546": {
+  "base": "cottonee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "547": {
+  "base": "whimsicott",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "548": {
+  "base": "petilil",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "549": {
+  "base": "lilligant",
+  "formas": [
+   {
+    "slug": "lilligant_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "550": {
+  "base": "basculin",
+  "formas": [],
+  "variantes_visuais": 2
+ },
+ "551": {
+  "base": "sandile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "552": {
+  "base": "krokorok",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "553": {
+  "base": "krookodile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "554": {
+  "base": "darumaka",
+  "formas": [
+   {
+    "slug": "darumaka_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "555": {
+  "base": "darmanitan",
+  "formas": [
+   {
+    "slug": "darmanitan_zen",
+    "categoria": "batalha",
+    "forma_nome": "Zen"
+   },
+   {
+    "slug": "darmanitan_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   },
+   {
+    "slug": "darmanitan_galar_zen",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar (Zen)"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "556": {
+  "base": "maractus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "557": {
+  "base": "dwebble",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "558": {
+  "base": "crustle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "559": {
+  "base": "scraggy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "560": {
+  "base": "scrafty",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "561": {
+  "base": "sigilyph",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "562": {
+  "base": "yamask",
+  "formas": [
+   {
+    "slug": "yamask_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "563": {
+  "base": "cofagrigus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "564": {
+  "base": "tirtouga",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "565": {
+  "base": "carracosta",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "566": {
+  "base": "archen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "567": {
+  "base": "archeops",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "568": {
+  "base": "trubbish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "569": {
+  "base": "garbodor",
+  "formas": [
+   {
+    "slug": "garbodor_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "570": {
+  "base": "zorua",
+  "formas": [
+   {
+    "slug": "zorua_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "571": {
+  "base": "zoroark",
+  "formas": [
+   {
+    "slug": "zoroark_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "572": {
+  "base": "minccino",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "573": {
+  "base": "cinccino",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "574": {
+  "base": "gothita",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "575": {
+  "base": "gothorita",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "576": {
+  "base": "gothitelle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "577": {
+  "base": "solosis",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "578": {
+  "base": "duosion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "579": {
+  "base": "reuniclus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "580": {
+  "base": "ducklett",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "581": {
+  "base": "swanna",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "582": {
+  "base": "vanillite",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "583": {
+  "base": "vanillish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "584": {
+  "base": "vanilluxe",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "585": {
+  "base": "deerling",
+  "formas": [],
+  "variantes_visuais": 3
+ },
+ "586": {
+  "base": "sawsbuck",
+  "formas": [],
+  "variantes_visuais": 3
+ },
+ "587": {
+  "base": "emolga",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "588": {
+  "base": "karrablast",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "589": {
+  "base": "escavalier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "590": {
+  "base": "foongus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "591": {
+  "base": "amoonguss",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "592": {
+  "base": "frillish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "593": {
+  "base": "jellicent",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "594": {
+  "base": "alomomola",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "595": {
+  "base": "joltik",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "596": {
+  "base": "galvantula",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "597": {
+  "base": "ferroseed",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "598": {
+  "base": "ferrothorn",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "599": {
+  "base": "klink",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "600": {
+  "base": "klang",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "601": {
+  "base": "klinklang",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "602": {
+  "base": "tynamo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "603": {
+  "base": "eelektrik",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "604": {
+  "base": "eelektross",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "605": {
+  "base": "elgyem",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "606": {
+  "base": "beheeyem",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "607": {
+  "base": "litwick",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "608": {
+  "base": "lampent",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "609": {
+  "base": "chandelure",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "610": {
+  "base": "axew",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "611": {
+  "base": "fraxure",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "612": {
+  "base": "haxorus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "613": {
+  "base": "cubchoo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "614": {
+  "base": "beartic",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "615": {
+  "base": "cryogonal",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "616": {
+  "base": "shelmet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "617": {
+  "base": "accelgor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "618": {
+  "base": "stunfisk",
+  "formas": [
+   {
+    "slug": "stunfisk_galar",
+    "categoria": "regional",
+    "forma_nome": "Forma de Galar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "619": {
+  "base": "mienfoo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "620": {
+  "base": "mienshao",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "621": {
+  "base": "druddigon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "622": {
+  "base": "golett",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "623": {
+  "base": "golurk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "624": {
+  "base": "pawniard",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "625": {
+  "base": "bisharp",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "626": {
+  "base": "bouffalant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "627": {
+  "base": "rufflet",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "628": {
+  "base": "braviary",
+  "formas": [
+   {
+    "slug": "braviary_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "629": {
+  "base": "vullaby",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "630": {
+  "base": "mandibuzz",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "631": {
+  "base": "heatmor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "632": {
+  "base": "durant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "633": {
+  "base": "deino",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "634": {
+  "base": "zweilous",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "635": {
+  "base": "hydreigon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "636": {
+  "base": "larvesta",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "637": {
+  "base": "volcarona",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "638": {
+  "base": "cobalion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "639": {
+  "base": "terrakion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "640": {
+  "base": "virizion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "641": {
+  "base": "tornadus",
+  "formas": [
+   {
+    "slug": "tornadus_therian",
+    "categoria": "especial",
+    "forma_nome": "Therian"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "642": {
+  "base": "thundurus",
+  "formas": [
+   {
+    "slug": "thundurus_therian",
+    "categoria": "especial",
+    "forma_nome": "Therian"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "643": {
+  "base": "reshiram",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "644": {
+  "base": "zekrom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "645": {
+  "base": "landorus",
+  "formas": [
+   {
+    "slug": "landorus_therian",
+    "categoria": "especial",
+    "forma_nome": "Therian"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "646": {
+  "base": "kyurem",
+  "formas": [
+   {
+    "slug": "kyurem_white",
+    "categoria": "especial",
+    "forma_nome": "Branco"
+   },
+   {
+    "slug": "kyurem_black",
+    "categoria": "especial",
+    "forma_nome": "Negro"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "647": {
+  "base": "keldeo",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "648": {
+  "base": "meloetta",
+  "formas": [
+   {
+    "slug": "meloetta_pirouette",
+    "categoria": "especial",
+    "forma_nome": "Pirueta"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "649": {
+  "base": "genesect",
+  "formas": [],
+  "variantes_visuais": 4
+ },
+ "650": {
+  "base": "chespin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "651": {
+  "base": "quilladin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "652": {
+  "base": "chesnaught",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "653": {
+  "base": "fennekin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "654": {
+  "base": "braixen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "655": {
+  "base": "delphox",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "656": {
+  "base": "froakie",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "657": {
+  "base": "frogadier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "658": {
+  "base": "greninja",
+  "formas": [
+   {
+    "slug": "greninja_ash",
+    "categoria": "batalha",
+    "forma_nome": "Ash"
+   }
+  ],
+  "variantes_visuais": 1
+ },
+ "659": {
+  "base": "bunnelby",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "660": {
+  "base": "diggersby",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "661": {
+  "base": "fletchling",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "662": {
+  "base": "fletchinder",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "663": {
+  "base": "talonflame",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "664": {
+  "base": "scatterbug",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "665": {
+  "base": "spewpa",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "666": {
+  "base": "vivillon",
+  "formas": [],
+  "variantes_visuais": 23
+ },
+ "667": {
+  "base": "litleo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "668": {
+  "base": "pyroar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "669": {
+  "base": "flabebe",
+  "formas": [],
+  "variantes_visuais": 4
+ },
+ "670": {
+  "base": "floette",
+  "formas": [
+   {
+    "slug": "floette_eternal",
+    "categoria": "especial",
+    "forma_nome": "Eterna"
+   }
+  ],
+  "variantes_visuais": 4
+ },
+ "671": {
+  "base": "florges",
+  "formas": [],
+  "variantes_visuais": 4
+ },
+ "672": {
+  "base": "skiddo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "673": {
+  "base": "gogoat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "674": {
+  "base": "pancham",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "675": {
+  "base": "pangoro",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "676": {
+  "base": "furfrou",
+  "formas": [],
+  "variantes_visuais": 15
+ },
+ "677": {
+  "base": "espurr",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "678": {
+  "base": "meowstic",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "679": {
+  "base": "honedge",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "680": {
+  "base": "doublade",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "681": {
+  "base": "aegislash",
+  "formas": [
+   {
+    "slug": "aegislash_blade",
+    "categoria": "batalha",
+    "forma_nome": "Lâmina"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "682": {
+  "base": "spritzee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "683": {
+  "base": "aromatisse",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "684": {
+  "base": "swirlix",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "685": {
+  "base": "slurpuff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "686": {
+  "base": "inkay",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "687": {
+  "base": "malamar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "688": {
+  "base": "binacle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "689": {
+  "base": "barbaracle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "690": {
+  "base": "skrelp",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "691": {
+  "base": "dragalge",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "692": {
+  "base": "clauncher",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "693": {
+  "base": "clawitzer",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "694": {
+  "base": "helioptile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "695": {
+  "base": "heliolisk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "696": {
+  "base": "tyrunt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "697": {
+  "base": "tyrantrum",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "698": {
+  "base": "amaura",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "699": {
+  "base": "aurorus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "700": {
+  "base": "sylveon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "701": {
+  "base": "hawlucha",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "702": {
+  "base": "dedenne",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "703": {
+  "base": "carbink",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "704": {
+  "base": "goomy",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "705": {
+  "base": "sliggoo",
+  "formas": [
+   {
+    "slug": "sliggoo_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "706": {
+  "base": "goodra",
+  "formas": [
+   {
+    "slug": "goodra_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "707": {
+  "base": "klefki",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "708": {
+  "base": "phantump",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "709": {
+  "base": "trevenant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "710": {
+  "base": "pumpkaboo",
+  "formas": [
+   {
+    "slug": "pumpkaboo_small",
+    "categoria": "especial",
+    "forma_nome": "Pequeno"
+   },
+   {
+    "slug": "pumpkaboo_large",
+    "categoria": "especial",
+    "forma_nome": "Grande"
+   },
+   {
+    "slug": "pumpkaboo_super",
+    "categoria": "especial",
+    "forma_nome": "Super"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "711": {
+  "base": "gourgeist",
+  "formas": [
+   {
+    "slug": "gourgeist_small",
+    "categoria": "especial",
+    "forma_nome": "Pequeno"
+   },
+   {
+    "slug": "gourgeist_large",
+    "categoria": "especial",
+    "forma_nome": "Grande"
+   },
+   {
+    "slug": "gourgeist_super",
+    "categoria": "especial",
+    "forma_nome": "Super"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "712": {
+  "base": "bergmite",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "713": {
+  "base": "avalugg",
+  "formas": [
+   {
+    "slug": "avalugg_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "714": {
+  "base": "noibat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "715": {
+  "base": "noivern",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "716": {
+  "base": "xerneas",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "717": {
+  "base": "yveltal",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "718": {
+  "base": "zygarde",
+  "formas": [
+   {
+    "slug": "zygarde_10_percent",
+    "categoria": "especial",
+    "forma_nome": "10%"
+   },
+   {
+    "slug": "zygarde_10_percent_c",
+    "categoria": "especial",
+    "forma_nome": "10%-C"
+   },
+   {
+    "slug": "zygarde_complete",
+    "categoria": "batalha",
+    "forma_nome": "Completo"
+   }
+  ],
+  "variantes_visuais": 1
+ },
+ "719": {
+  "base": "diancie",
+  "formas": [
+   {
+    "slug": "diancie_mega",
+    "categoria": "mega",
+    "forma_nome": "Mega"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "720": {
+  "base": "hoopa",
+  "formas": [
+   {
+    "slug": "hoopa_unbound",
+    "categoria": "especial",
+    "forma_nome": "Liberto"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "721": {
+  "base": "volcanion",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "722": {
+  "base": "rowlet",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "723": {
+  "base": "dartrix",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "724": {
+  "base": "decidueye",
+  "formas": [
+   {
+    "slug": "decidueye_hisui",
+    "categoria": "regional",
+    "forma_nome": "Forma de Hisui"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "725": {
+  "base": "litten",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "726": {
+  "base": "torracat",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "727": {
+  "base": "incineroar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "728": {
+  "base": "popplio",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "729": {
+  "base": "brionne",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "730": {
+  "base": "primarina",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "731": {
+  "base": "pikipek",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "732": {
+  "base": "trumbeak",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "733": {
+  "base": "toucannon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "734": {
+  "base": "yungoos",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "735": {
+  "base": "gumshoos",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "736": {
+  "base": "grubbin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "737": {
+  "base": "charjabug",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "738": {
+  "base": "vikavolt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "739": {
+  "base": "crabrawler",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "740": {
+  "base": "crabominable",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "741": {
+  "base": "oricorio",
+  "formas": [
+   {
+    "slug": "oricorio_pom_pom",
+    "categoria": "especial",
+    "forma_nome": "Pompom"
+   },
+   {
+    "slug": "oricorio_pa_u",
+    "categoria": "especial",
+    "forma_nome": "Pa'u"
+   },
+   {
+    "slug": "oricorio_sensu",
+    "categoria": "especial",
+    "forma_nome": "Sensu"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "742": {
+  "base": "cutiefly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "743": {
+  "base": "ribombee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "744": {
+  "base": "rockruff",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "745": {
+  "base": "lycanroc",
+  "formas": [
+   {
+    "slug": "lycanroc_midnight",
+    "categoria": "especial",
+    "forma_nome": "Meia-Noite"
+   },
+   {
+    "slug": "lycanroc_dusk",
+    "categoria": "especial",
+    "forma_nome": "Crepúsculo"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "746": {
+  "base": "wishiwashi",
+  "formas": [
+   {
+    "slug": "wishiwashi_school",
+    "categoria": "batalha",
+    "forma_nome": "Cardume"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "747": {
+  "base": "mareanie",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "748": {
+  "base": "toxapex",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "749": {
+  "base": "mudbray",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "750": {
+  "base": "mudsdale",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "751": {
+  "base": "dewpider",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "752": {
+  "base": "araquanid",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "753": {
+  "base": "fomantis",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "754": {
+  "base": "lurantis",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "755": {
+  "base": "morelull",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "756": {
+  "base": "shiinotic",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "757": {
+  "base": "salandit",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "758": {
+  "base": "salazzle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "759": {
+  "base": "stufful",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "760": {
+  "base": "bewear",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "761": {
+  "base": "bounsweet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "762": {
+  "base": "steenee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "763": {
+  "base": "tsareena",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "764": {
+  "base": "comfey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "765": {
+  "base": "oranguru",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "766": {
+  "base": "passimian",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "767": {
+  "base": "wimpod",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "768": {
+  "base": "golisopod",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "769": {
+  "base": "sandygast",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "770": {
+  "base": "palossand",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "771": {
+  "base": "pyukumuku",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "772": {
+  "base": "type_null",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "773": {
+  "base": "silvally",
+  "formas": [
+   {
+    "slug": "silvally_fighting",
+    "categoria": "especial",
+    "forma_nome": "Lutador"
+   },
+   {
+    "slug": "silvally_flying",
+    "categoria": "especial",
+    "forma_nome": "Voador"
+   },
+   {
+    "slug": "silvally_poison",
+    "categoria": "especial",
+    "forma_nome": "Venenoso"
+   },
+   {
+    "slug": "silvally_ground",
+    "categoria": "especial",
+    "forma_nome": "Terrestre"
+   },
+   {
+    "slug": "silvally_rock",
+    "categoria": "especial",
+    "forma_nome": "Pedra"
+   },
+   {
+    "slug": "silvally_bug",
+    "categoria": "especial",
+    "forma_nome": "Inseto"
+   },
+   {
+    "slug": "silvally_ghost",
+    "categoria": "especial",
+    "forma_nome": "Fantasma"
+   },
+   {
+    "slug": "silvally_steel",
+    "categoria": "especial",
+    "forma_nome": "Metal"
+   },
+   {
+    "slug": "silvally_fire",
+    "categoria": "especial",
+    "forma_nome": "Fogo"
+   },
+   {
+    "slug": "silvally_water",
+    "categoria": "especial",
+    "forma_nome": "Água"
+   },
+   {
+    "slug": "silvally_grass",
+    "categoria": "especial",
+    "forma_nome": "Planta"
+   },
+   {
+    "slug": "silvally_electric",
+    "categoria": "especial",
+    "forma_nome": "Elétrico"
+   },
+   {
+    "slug": "silvally_psychic",
+    "categoria": "especial",
+    "forma_nome": "Psíquico"
+   },
+   {
+    "slug": "silvally_ice",
+    "categoria": "especial",
+    "forma_nome": "Gelo"
+   },
+   {
+    "slug": "silvally_dragon",
+    "categoria": "especial",
+    "forma_nome": "Dragão"
+   },
+   {
+    "slug": "silvally_dark",
+    "categoria": "especial",
+    "forma_nome": "Sombrio"
+   },
+   {
+    "slug": "silvally_fairy",
+    "categoria": "especial",
+    "forma_nome": "Fada"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "774": {
+  "base": "minior",
+  "formas": [
+   {
+    "slug": "minior_meteor",
+    "categoria": "especial",
+    "forma_nome": "Meteoro"
+   }
+  ],
+  "variantes_visuais": 7
+ },
+ "775": {
+  "base": "komala",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "776": {
+  "base": "turtonator",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "777": {
+  "base": "togedemaru",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "778": {
+  "base": "mimikyu",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "779": {
+  "base": "bruxish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "780": {
+  "base": "drampa",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "781": {
+  "base": "dhelmise",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "782": {
+  "base": "jangmo_o",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "783": {
+  "base": "hakamo_o",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "784": {
+  "base": "kommo_o",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "785": {
+  "base": "tapu_koko",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "786": {
+  "base": "tapu_lele",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "787": {
+  "base": "tapu_bulu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "788": {
+  "base": "tapu_fini",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "789": {
+  "base": "cosmog",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "790": {
+  "base": "cosmoem",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "791": {
+  "base": "solgaleo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "792": {
+  "base": "lunala",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "793": {
+  "base": "nihilego",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "794": {
+  "base": "buzzwole",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "795": {
+  "base": "pheromosa",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "796": {
+  "base": "xurkitree",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "797": {
+  "base": "celesteela",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "798": {
+  "base": "kartana",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "799": {
+  "base": "guzzlord",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "800": {
+  "base": "necrozma",
+  "formas": [
+   {
+    "slug": "necrozma_dusk_mane",
+    "categoria": "especial",
+    "forma_nome": "Juba do Crepúsculo"
+   },
+   {
+    "slug": "necrozma_dawn_wings",
+    "categoria": "especial",
+    "forma_nome": "Asas do Amanhecer"
+   },
+   {
+    "slug": "necrozma_ultra",
+    "categoria": "batalha",
+    "forma_nome": "Ultra"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "801": {
+  "base": "magearna",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "802": {
+  "base": "marshadow",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "803": {
+  "base": "poipole",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "804": {
+  "base": "naganadel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "805": {
+  "base": "stakataka",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "806": {
+  "base": "blacephalon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "807": {
+  "base": "zeraora",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "808": {
+  "base": "meltan",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "809": {
+  "base": "melmetal",
+  "formas": [
+   {
+    "slug": "melmetal_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "810": {
+  "base": "grookey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "811": {
+  "base": "thwackey",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "812": {
+  "base": "rillaboom",
+  "formas": [
+   {
+    "slug": "rillaboom_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "813": {
+  "base": "scorbunny",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "814": {
+  "base": "raboot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "815": {
+  "base": "cinderace",
+  "formas": [
+   {
+    "slug": "cinderace_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "816": {
+  "base": "sobble",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "817": {
+  "base": "drizzile",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "818": {
+  "base": "inteleon",
+  "formas": [
+   {
+    "slug": "inteleon_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "819": {
+  "base": "skwovet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "820": {
+  "base": "greedent",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "821": {
+  "base": "rookidee",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "822": {
+  "base": "corvisquire",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "823": {
+  "base": "corviknight",
+  "formas": [
+   {
+    "slug": "corviknight_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "824": {
+  "base": "blipbug",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "825": {
+  "base": "dottler",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "826": {
+  "base": "orbeetle",
+  "formas": [
+   {
+    "slug": "orbeetle_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "827": {
+  "base": "nickit",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "828": {
+  "base": "thievul",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "829": {
+  "base": "gossifleur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "830": {
+  "base": "eldegoss",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "831": {
+  "base": "wooloo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "832": {
+  "base": "dubwool",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "833": {
+  "base": "chewtle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "834": {
+  "base": "drednaw",
+  "formas": [
+   {
+    "slug": "drednaw_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "835": {
+  "base": "yamper",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "836": {
+  "base": "boltund",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "837": {
+  "base": "rolycoly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "838": {
+  "base": "carkol",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "839": {
+  "base": "coalossal",
+  "formas": [
+   {
+    "slug": "coalossal_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "840": {
+  "base": "applin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "841": {
+  "base": "flapple",
+  "formas": [
+   {
+    "slug": "flapple_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "842": {
+  "base": "appletun",
+  "formas": [
+   {
+    "slug": "appletun_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "843": {
+  "base": "silicobra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "844": {
+  "base": "sandaconda",
+  "formas": [
+   {
+    "slug": "sandaconda_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "845": {
+  "base": "cramorant",
+  "formas": [],
+  "variantes_visuais": 2
+ },
+ "846": {
+  "base": "arrokuda",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "847": {
+  "base": "barraskewda",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "848": {
+  "base": "toxel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "849": {
+  "base": "toxtricity",
+  "formas": [
+   {
+    "slug": "toxtricity_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   },
+   {
+    "slug": "toxtricity_low_key_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax (Discreto)"
+   }
+  ],
+  "variantes_visuais": 1
+ },
+ "850": {
+  "base": "sizzlipede",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "851": {
+  "base": "centiskorch",
+  "formas": [
+   {
+    "slug": "centiskorch_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "852": {
+  "base": "clobbopus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "853": {
+  "base": "grapploct",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "854": {
+  "base": "sinistea",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "855": {
+  "base": "polteageist",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "856": {
+  "base": "hatenna",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "857": {
+  "base": "hattrem",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "858": {
+  "base": "hatterene",
+  "formas": [
+   {
+    "slug": "hatterene_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "859": {
+  "base": "impidimp",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "860": {
+  "base": "morgrem",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "861": {
+  "base": "grimmsnarl",
+  "formas": [
+   {
+    "slug": "grimmsnarl_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "862": {
+  "base": "obstagoon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "863": {
+  "base": "perrserker",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "864": {
+  "base": "cursola",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "865": {
+  "base": "sirfetchd",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "866": {
+  "base": "mr_rime",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "867": {
+  "base": "runerigus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "868": {
+  "base": "milcery",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "869": {
+  "base": "alcremie",
+  "formas": [
+   {
+    "slug": "alcremie_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 8
+ },
+ "870": {
+  "base": "falinks",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "871": {
+  "base": "pincurchin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "872": {
+  "base": "snom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "873": {
+  "base": "frosmoth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "874": {
+  "base": "stonjourner",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "875": {
+  "base": "eiscue",
+  "formas": [
+   {
+    "slug": "eiscue_noice_face",
+    "categoria": "batalha",
+    "forma_nome": "Cara Sem Gelo"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "876": {
+  "base": "indeedee",
+  "formas": [
+   {
+    "slug": "indeedee_f",
+    "categoria": "genero",
+    "forma_nome": "Fêmea"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "877": {
+  "base": "morpeko",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "878": {
+  "base": "cufant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "879": {
+  "base": "copperajah",
+  "formas": [
+   {
+    "slug": "copperajah_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "880": {
+  "base": "dracozolt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "881": {
+  "base": "arctozolt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "882": {
+  "base": "dracovish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "883": {
+  "base": "arctovish",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "884": {
+  "base": "duraludon",
+  "formas": [
+   {
+    "slug": "duraludon_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "885": {
+  "base": "dreepy",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "886": {
+  "base": "drakloak",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "887": {
+  "base": "dragapult",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "888": {
+  "base": "zacian",
+  "formas": [
+   {
+    "slug": "zacian_crowned",
+    "categoria": "batalha",
+    "forma_nome": "Coroado"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "889": {
+  "base": "zamazenta",
+  "formas": [
+   {
+    "slug": "zamazenta_crowned",
+    "categoria": "batalha",
+    "forma_nome": "Coroado"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "890": {
+  "base": "eternatus",
+  "formas": [
+   {
+    "slug": "eternatus_eternamax",
+    "categoria": "batalha",
+    "forma_nome": "Eternamax"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "891": {
+  "base": "kubfu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "892": {
+  "base": "urshifu",
+  "formas": [
+   {
+    "slug": "urshifu_rapid_strike",
+    "categoria": "especial",
+    "forma_nome": "Golpe Rápido"
+   },
+   {
+    "slug": "urshifu_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax"
+   },
+   {
+    "slug": "urshifu_rapid_strike_gmax",
+    "categoria": "gmax",
+    "forma_nome": "Gigantamax (Golpe Rápido)"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "893": {
+  "base": "zarude",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "894": {
+  "base": "regieleki",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "895": {
+  "base": "regidrago",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "896": {
+  "base": "glastrier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "897": {
+  "base": "spectrier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "898": {
+  "base": "calyrex",
+  "formas": [
+   {
+    "slug": "calyrex_ice",
+    "categoria": "especial",
+    "forma_nome": "Gelo"
+   },
+   {
+    "slug": "calyrex_shadow",
+    "categoria": "especial",
+    "forma_nome": "Sombra"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "899": {
+  "base": "wyrdeer",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "900": {
+  "base": "kleavor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "901": {
+  "base": "ursaluna",
+  "formas": [
+   {
+    "slug": "ursaluna_bloodmoon",
+    "categoria": "especial",
+    "forma_nome": "Lua de Sangue"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "902": {
+  "base": "basculegion",
+  "formas": [
+   {
+    "slug": "basculegion_f",
+    "categoria": "genero",
+    "forma_nome": "Fêmea"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "903": {
+  "base": "sneasler",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "904": {
+  "base": "overqwil",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "905": {
+  "base": "enamorus",
+  "formas": [
+   {
+    "slug": "enamorus_therian",
+    "categoria": "especial",
+    "forma_nome": "Therian"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "906": {
+  "base": "sprigatito",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "907": {
+  "base": "floragato",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "908": {
+  "base": "meowscarada",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "909": {
+  "base": "fuecoco",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "910": {
+  "base": "crocalor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "911": {
+  "base": "skeledirge",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "912": {
+  "base": "quaxly",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "913": {
+  "base": "quaxwell",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "914": {
+  "base": "quaquaval",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "915": {
+  "base": "lechonk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "916": {
+  "base": "oinkologne",
+  "formas": [
+   {
+    "slug": "oinkologne_f",
+    "categoria": "genero",
+    "forma_nome": "Fêmea"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "917": {
+  "base": "tarountula",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "918": {
+  "base": "spidops",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "919": {
+  "base": "nymble",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "920": {
+  "base": "lokix",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "921": {
+  "base": "pawmi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "922": {
+  "base": "pawmo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "923": {
+  "base": "pawmot",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "924": {
+  "base": "tandemaus",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "925": {
+  "base": "maushold",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "926": {
+  "base": "fidough",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "927": {
+  "base": "dachsbun",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "928": {
+  "base": "smoliv",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "929": {
+  "base": "dolliv",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "930": {
+  "base": "arboliva",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "931": {
+  "base": "squawkabilly",
+  "formas": [],
+  "variantes_visuais": 3
+ },
+ "932": {
+  "base": "nacli",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "933": {
+  "base": "naclstack",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "934": {
+  "base": "garganacl",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "935": {
+  "base": "charcadet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "936": {
+  "base": "armarouge",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "937": {
+  "base": "ceruledge",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "938": {
+  "base": "tadbulb",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "939": {
+  "base": "bellibolt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "940": {
+  "base": "wattrel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "941": {
+  "base": "kilowattrel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "942": {
+  "base": "maschiff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "943": {
+  "base": "mabosstiff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "944": {
+  "base": "shroodle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "945": {
+  "base": "grafaiai",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "946": {
+  "base": "bramblin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "947": {
+  "base": "brambleghast",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "948": {
+  "base": "toedscool",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "949": {
+  "base": "toedscruel",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "950": {
+  "base": "klawf",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "951": {
+  "base": "capsakid",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "952": {
+  "base": "scovillain",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "953": {
+  "base": "rellor",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "954": {
+  "base": "rabsca",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "955": {
+  "base": "flittle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "956": {
+  "base": "espathra",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "957": {
+  "base": "tinkatink",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "958": {
+  "base": "tinkatuff",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "959": {
+  "base": "tinkaton",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "960": {
+  "base": "wiglett",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "961": {
+  "base": "wugtrio",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "962": {
+  "base": "bombirdier",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "963": {
+  "base": "finizen",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "964": {
+  "base": "palafin",
+  "formas": [
+   {
+    "slug": "palafin_hero",
+    "categoria": "batalha",
+    "forma_nome": "Herói"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "965": {
+  "base": "varoom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "966": {
+  "base": "revavroom",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "967": {
+  "base": "cyclizar",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "968": {
+  "base": "orthworm",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "969": {
+  "base": "glimmet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "970": {
+  "base": "glimmora",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "971": {
+  "base": "greavard",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "972": {
+  "base": "houndstone",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "973": {
+  "base": "flamigo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "974": {
+  "base": "cetoddle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "975": {
+  "base": "cetitan",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "976": {
+  "base": "veluza",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "977": {
+  "base": "dondozo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "978": {
+  "base": "tatsugiri",
+  "formas": [],
+  "variantes_visuais": 2
+ },
+ "979": {
+  "base": "annihilape",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "980": {
+  "base": "clodsire",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "981": {
+  "base": "farigiraf",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "982": {
+  "base": "dudunsparce",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "983": {
+  "base": "kingambit",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "984": {
+  "base": "great_tusk",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "985": {
+  "base": "scream_tail",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "986": {
+  "base": "brute_bonnet",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "987": {
+  "base": "flutter_mane",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "988": {
+  "base": "slither_wing",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "989": {
+  "base": "sandy_shocks",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "990": {
+  "base": "iron_treads",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "991": {
+  "base": "iron_bundle",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "992": {
+  "base": "iron_hands",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "993": {
+  "base": "iron_jugulis",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "994": {
+  "base": "iron_moth",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "995": {
+  "base": "iron_thorns",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "996": {
+  "base": "frigibax",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "997": {
+  "base": "arctibax",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "998": {
+  "base": "baxcalibur",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "999": {
+  "base": "gimmighoul",
+  "formas": [
+   {
+    "slug": "gimmighoul_roaming",
+    "categoria": "especial",
+    "forma_nome": "Andarilho"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "1000": {
+  "base": "gholdengo",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1001": {
+  "base": "wo_chien",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1002": {
+  "base": "chien_pao",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1003": {
+  "base": "ting_lu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1004": {
+  "base": "chi_yu",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1005": {
+  "base": "roaring_moon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1006": {
+  "base": "iron_valiant",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1007": {
+  "base": "koraidon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1008": {
+  "base": "miraidon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1009": {
+  "base": "walking_wake",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1010": {
+  "base": "iron_leaves",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1011": {
+  "base": "dipplin",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1012": {
+  "base": "poltchageist",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "1013": {
+  "base": "sinistcha",
+  "formas": [],
+  "variantes_visuais": 1
+ },
+ "1014": {
+  "base": "okidogi",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1015": {
+  "base": "munkidori",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1016": {
+  "base": "fezandipiti",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1017": {
+  "base": "ogerpon",
+  "formas": [
+   {
+    "slug": "ogerpon_wellspring",
+    "categoria": "especial",
+    "forma_nome": "Nascente"
+   },
+   {
+    "slug": "ogerpon_hearthflame",
+    "categoria": "especial",
+    "forma_nome": "Chama da Lareira"
+   },
+   {
+    "slug": "ogerpon_cornerstone",
+    "categoria": "especial",
+    "forma_nome": "Pedra Angular"
+   },
+   {
+    "slug": "ogerpon_wellspring_tera",
+    "categoria": "especial",
+    "forma_nome": "Nascente Tera"
+   },
+   {
+    "slug": "ogerpon_hearthflame_tera",
+    "categoria": "especial",
+    "forma_nome": "Chama da Lareira Tera"
+   },
+   {
+    "slug": "ogerpon_cornerstone_tera",
+    "categoria": "especial",
+    "forma_nome": "Pedra Angular Tera"
+   }
+  ],
+  "variantes_visuais": 1
+ },
+ "1018": {
+  "base": "archaludon",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1019": {
+  "base": "hydrapple",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1020": {
+  "base": "gouging_fire",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1021": {
+  "base": "raging_bolt",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1022": {
+  "base": "iron_boulder",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1023": {
+  "base": "iron_crown",
+  "formas": [],
+  "variantes_visuais": 0
+ },
+ "1024": {
+  "base": "terapagos",
+  "formas": [
+   {
+    "slug": "terapagos_terastal",
+    "categoria": "batalha",
+    "forma_nome": "Terastal"
+   },
+   {
+    "slug": "terapagos_stellar",
+    "categoria": "batalha",
+    "forma_nome": "Estelar"
+   }
+  ],
+  "variantes_visuais": 0
+ },
+ "1025": {
+  "base": "pecharunt",
+  "formas": [],
+  "variantes_visuais": 0
+ }
+}

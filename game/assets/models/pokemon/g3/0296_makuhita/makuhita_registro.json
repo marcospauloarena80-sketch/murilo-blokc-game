@@ -1,0 +1,88 @@
+{
+ "nome": "makuhita",
+ "especie": "makuhita",
+ "numero": 296,
+ "data": "2026-11-08T03:46:00.268Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0296_makuhita/makuhita.geo.json",
+  "textura": "textures/pokemon/0296_makuhita/makuhita.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0296_makuhita/makuhita.animation.json"
+  ],
+  "grupo_animacao": "makuhita",
+  "cobblemon_id": "cobblemon:makuhita"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.05,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 49412,
+ "ossos": 22,
+ "vertices": 504,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=21 grupos=22 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.339,
+  "largura": 1.605,
+  "profundidade": 0.838
+ }
+}

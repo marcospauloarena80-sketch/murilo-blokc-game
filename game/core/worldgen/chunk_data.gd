@@ -4,7 +4,12 @@ extends RefCounted
 ## Coordenadas locais: x,z em [0, SIZE_H), y em [0, SIZE_V).
 
 const SIZE_H: int = 16
-const SIZE_V: int = 64
+## 80 desde o ADR-054: o piso do vilarejo vai de 22 a 38, e com 64 o Ginásio
+## Normal só tinha 25 blocos acima da praça (o telhado do hall já usava todos);
+## as torres com cúpula das referências precisam passar do corpo central. As
+## edições do jogador são salvas por posição de mundo, então saves antigos
+## (todas com y < 64) continuam valendo.
+const SIZE_V: int = 80
 
 var _blocos: PackedByteArray
 

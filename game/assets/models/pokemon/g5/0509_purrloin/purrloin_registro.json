@@ -1,0 +1,155 @@
+{
+ "nome": "purrloin",
+ "especie": "purrloin",
+ "numero": 509,
+ "data": "2026-11-08T03:47:59.266Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0509_purrloin/purrloin.geo.json",
+  "textura": "textures/pokemon/0509_purrloin/purrloin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0509_purrloin/purrloin.animation.json"
+  ],
+  "grupo_animacao": "purrloin",
+  "cobblemon_id": "cobblemon:purrloin"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.25,
+ "tamanho_glb": 430980,
+ "ossos": 55,
+ "vertices": 1296,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 9,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.36,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 38,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 5.292,
+   "duracao_estimada": "5.333",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 1,
+   "canais_molang": 5,
+   "canais_molang_animados": 1,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 30,
+   "canais_molang": 30,
+   "canais_molang_animados": 30,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 51,
+   "trilhas_que_variam": 49,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 51,
+   "trilhas_que_variam": 46,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.208,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 26,
+   "trilhas_que_variam": 26,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 55,
+   "trilhas_que_variam": 54,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada sleep=5.333",
+   "duracao estimada battle_idle=2",
+   "cubos=54 grupos=55 texturas=1 animacoes=9"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.033,
+  "largura": 1.375,
+  "profundidade": 1.474
+ }
+}

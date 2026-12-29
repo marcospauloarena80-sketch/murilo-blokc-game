@@ -1,0 +1,180 @@
+{
+ "nome": "togekiss",
+ "especie": "togekiss",
+ "numero": 468,
+ "data": "2026-11-08T03:47:39.062Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0468_togekiss/togekiss.geo.json",
+  "textura": "textures/pokemon/0468_togekiss/togekiss.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0468_togekiss/togekiss.animation.json"
+  ],
+  "grupo_animacao": "togekiss",
+  "cobblemon_id": "cobblemon:togekiss"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1.7,
+  "fixed": false,
+  "width": 1.7
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.21,
+ "tamanho_glb": 572608,
+ "ossos": 70,
+ "vertices": 1080,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 11,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 21,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 29,
+   "trilhas_que_variam": 28,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 32,
+   "trilhas_que_variam": 32,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada sleep=8",
+   "duracao estimada air_idle=8",
+   "duracao estimada air_fly=8",
+   "duracao estimada battle_idle=8",
+   "duracao estimada happy=1 (pose)",
+   "cubos=45 grupos=70 texturas=1 animacoes=11"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 2.028,
+  "largura": 2.35,
+  "profundidade": 2.373
+ }
+}

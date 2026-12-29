@@ -1,0 +1,67 @@
+{
+ "personagem": "rock_recepcao",
+ "data": "2026-11-07T10:20:23.965Z",
+ "cubos": 26,
+ "grupos": 7,
+ "animacoes": [
+  "idle",
+  "walk",
+  "greet",
+  "confident",
+  "surprised"
+ ],
+ "atlas": "256x256",
+ "blockbench": {
+  "log": [
+   "cubos=26 grupos=7 texturas=2 animacoes=5"
+  ],
+  "bytes": 98380,
+  "erros": []
+ },
+ "glb": {
+  "nos": 8,
+  "malhas": 1,
+  "primitivas": [
+   3
+  ],
+  "materiais": 2,
+  "texturas": 2,
+  "imagens": 2,
+  "skins": 1,
+  "ossos": [
+   7
+  ],
+  "animacoes": [
+   "idle",
+   "walk",
+   "greet",
+   "confident",
+   "surprised"
+  ],
+  "samplers": [
+   {
+    "magFilter": 9728,
+    "minFilter": 9728,
+    "wrapS": 33071,
+    "wrapT": 33071
+   },
+   {
+    "magFilter": 9728,
+    "minFilter": 9728,
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "vertices": [
+   624,
+   624,
+   624
+  ],
+  "indices": [
+   90,
+   6,
+   744
+  ],
+  "tamanho": 98380
+ }
+}

@@ -61,10 +61,10 @@ func _concluir_quest(quest: QuestDef) -> void:
 		and not ModoCriativo.ativo()
 	):
 		GameState.moedas += quest.recompensa_moedas
-	if quest.recompensa_cubelin != "":
-		GameState.adicionar_cubelin(
-			CreatureInstance.new(quest.recompensa_cubelin, NIVEL_CUBELIN_PRESENTE)
-		)
+	## O presente de inicial não vem mais depois da TelaInicial (EscolhaInicial).
+	var presente := EscolhaInicial.presente_da_missao(quest)
+	if presente != "":
+		GameState.adicionar_cubelin(CreatureInstance.new(presente, NIVEL_CUBELIN_PRESENTE))
 	if not GameState.quests_concluidas.has(quest.quest_id):
 		GameState.quests_concluidas.append(quest.quest_id)
 	EventBus.quest_completed.emit(quest.quest_id)

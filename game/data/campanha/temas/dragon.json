@@ -1,0 +1,198 @@
+{
+	"_leia": "Tema do Ginásio Dragão (F-030). A chave 'tema' vai para monumentais/ginasio_dragon.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py dragon); as outras são referência. Cenografia (emblema do dragão enrolado, pagodes vermelhos, estátuas de dragão, cascatas, percurso M1+M2 de pontes e telhados sobre um rio) em core/campanha/temas/tema_dragon.gd ('cenografia': 'auto'). 'ajustes_ambientes' põe os 3 barcos-lanterna verticais (M2) e o piso_de_retorno (M1) nas duas etapas do percurso.",
+	"tipo": "dragon",
+	"nome": "Dragão",
+	"referencia": "Ginásio Dragão_ Projeto Oriental em Minecraft.png",
+	"sem_referencia": false,
+	"conceito": "Pagodes vermelhos e turquesa, estátuas de dragão, pontes e cascatas; percurso M1+M2: pontes, pavilhões e telhados sobre um rio (caiu na água, volta à largada); três barcos-lanterna verticais levam à plataforma da Renata e aos telhados da 2ª etapa",
+	"mecanica": "M1+M2",
+	"paleta_prancha": [
+		[
+			"#614c46",
+			0.084
+		],
+		[
+			"#5a1e12",
+			0.079
+		],
+		[
+			"#9f755d",
+			0.076
+		],
+		[
+			"#2c73a9",
+			0.069
+		],
+		[
+			"#e5bf98",
+			0.063
+		],
+		[
+			"#35433e",
+			0.06
+		],
+		[
+			"#ab1b0e",
+			0.059
+		],
+		[
+			"#302d30",
+			0.058
+		]
+	],
+	"blocos_sugeridos": [
+		71,
+		38,
+		23,
+		82,
+		6,
+		33,
+		34
+	],
+	"tema": {
+		"tipo": "dragon",
+		"materiais": {
+			"31": 34,
+			"32": 33,
+			"23": 38,
+			"66": 82,
+			"68": 82,
+			"35": 77,
+			"5": 111,
+			"44": 113
+		},
+		"emblema": {
+			"vermelho": 34,
+			"branco": 77,
+			"preto": 36,
+			"aro": 43,
+			"estandarte": [
+				"BBB",
+				"BPB",
+				"RBR",
+				"BBR",
+				"RBB",
+				"BBR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RBRRRBR",
+				"RBBBBBR",
+				"RBPBPBR",
+				"RRBBBRR",
+				"RRBRBRR",
+				"RRRBRRR",
+				"RRBBRRR",
+				"RRRBBRR",
+				"RRBBBRR",
+				"RRRBRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "pagode",
+			"torre_monumental": "agulha"
+		},
+		"muro": 71,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1+M2 do Dragão (F-030): a água (16) do rio devolve à largada, em duas etapas; as duas balsas horizontais e as piscinas do Normal saem e entram três barcos-lanterna verticais (M2, 'altura_ate'): B1 sobe à plataforma da Renata (x 9..16, z 108..119), B2 sobe aos telhados da 2ª etapa (x 47..49, z 138..140) e B3 desce deles (x 59..61). 'novos' insere a 2ª etapa antes do percurso.",
+		"percurso": {
+			"moveis": [
+				{
+					"de": [
+						11,
+						120
+					],
+					"ate": [
+						11,
+						120
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						47,
+						138
+					],
+					"ate": [
+						47,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						59,
+						138
+					],
+					"ate": [
+						59,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 10.0
+				}
+			],
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					16
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Você caiu no rio! Voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							16
+						],
+						"largada": [
+							37,
+							102
+						],
+						"altura": 0,
+						"aviso": "Você caiu no rio! Voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	}
+}

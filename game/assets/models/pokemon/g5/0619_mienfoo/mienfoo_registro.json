@@ -1,0 +1,100 @@
+{
+ "nome": "mienfoo",
+ "especie": "mienfoo",
+ "numero": 619,
+ "data": "2026-11-08T03:49:06.025Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0619_mienfoo/mienfoo.geo.json",
+  "textura": "textures/pokemon/0619_mienfoo/mienfoo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0619_mienfoo/mienfoo.animation.json"
+  ],
+  "grupo_animacao": "mienfoo",
+  "cobblemon_id": "cobblemon:mienfoo"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 132768,
+ "ossos": 83,
+ "vertices": 1392,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=58 grupos=83 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.638,
+  "largura": 1.623,
+  "profundidade": 1.332
+ }
+}

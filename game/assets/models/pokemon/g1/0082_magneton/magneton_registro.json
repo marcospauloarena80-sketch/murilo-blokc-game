@@ -1,0 +1,100 @@
+{
+ "nome": "magneton",
+ "especie": "magneton",
+ "numero": 82,
+ "data": "2026-11-08T03:43:55.729Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0082_magneton/magneton.geo.json",
+  "textura": "textures/pokemon/0082_magneton/magneton.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0082_magneton/magneton.animation.json"
+  ],
+  "grupo_animacao": "magneton",
+  "cobblemon_id": "cobblemon:magneton"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.85,
+ "tamanho_glb": 262952,
+ "ossos": 64,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 14,
+   "canais_molang": 15,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.542,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 30,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada air_idle=4 (aprox)",
+   "duracao estimada air_fly=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=59 grupos=64 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.011,
+  "max_y": 1.605,
+  "largura": 2.099,
+  "profundidade": 0.735
+ }
+}

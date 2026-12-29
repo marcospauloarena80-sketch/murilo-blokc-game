@@ -1,0 +1,132 @@
+{
+ "nome": "corvisquire",
+ "especie": "corvisquire",
+ "numero": 822,
+ "data": "2026-11-08T03:50:37.110Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0822_corvisquire/corvisquire.geo.json",
+  "textura": "textures/pokemon/0822_corvisquire/corvisquire.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0822_corvisquire/corvisquire.animation.json"
+  ],
+  "grupo_animacao": "corvisquire",
+  "cobblemon_id": "cobblemon:corvisquire"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.05,
+ "tamanho_glb": 313476,
+ "ossos": 58,
+ "vertices": 1656,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 23,
+   "canais_molang": 27,
+   "canais_molang_animados": 23,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 42,
+   "canais_molang": 19,
+   "canais_molang_animados": 16,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 29,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 30,
+   "canais_molang": 33,
+   "canais_molang_animados": 30,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 41,
+   "trilhas_que_variam": 41,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada sleep=4 (aprox)",
+   "cubos=69 grupos=58 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.233,
+  "largura": 3,
+  "profundidade": 1.376
+ }
+}

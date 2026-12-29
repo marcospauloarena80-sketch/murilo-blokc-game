@@ -100,6 +100,7 @@ func atualizar() -> void:
 		for treinador: Dictionary in CatalogoGinasios.intermediarios(tipo):
 			_adicionar_linha_intermediario(tipo, treinador)
 		_adicionar_linha_lider(i, tipo)
+		LinhasLendarios.adicionar(_lista, tipo, desafiar_arena)
 
 
 func _adicionar_linha_lider(posicao: int, tipo: String) -> void:

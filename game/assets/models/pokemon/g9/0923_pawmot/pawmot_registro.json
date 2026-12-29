@@ -1,0 +1,66 @@
+{
+ "nome": "pawmot",
+ "especie": "pawmot",
+ "numero": 923,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T05:03:22.920Z",
+ "glb": "res://assets/models/pokemon/g9/0923_pawmot/pawmot.glb",
+ "altura_oficial_m": 0.9,
+ "base_scale": 0.5321,
+ "altura_m": 1.364,
+ "chao_y": 0,
+ "largura_m": 1.516,
+ "caixa_unidades": {
+  "min": [
+   -22.79,
+   0,
+   -13.599
+  ],
+  "max": [
+   22.79,
+   41.012,
+   15.855
+  ]
+ },
+ "cubos": 170,
+ "grupos": 10,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 358016,
+ "tempo_s": 9.7,
+ "blockbench": {
+  "log": [
+   "cubos=170 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 358016,
+  "erros": []
+ }
+}

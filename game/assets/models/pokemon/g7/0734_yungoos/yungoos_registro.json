@@ -1,0 +1,132 @@
+{
+ "nome": "yungoos",
+ "especie": "yungoos",
+ "numero": 734,
+ "data": "2026-11-08T03:50:05.147Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0734_yungoos/yungoos.geo.json",
+  "textura": "textures/pokemon/0734_yungoos/yungoos.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0734_yungoos/yungoos.animation.json"
+  ],
+  "grupo_animacao": "yungoos",
+  "cobblemon_id": "cobblemon:yungoos"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.4,
+ "hitbox": {
+  "width": 1.5,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.48,
+ "tamanho_glb": 393608,
+ "ossos": 98,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 9.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 37,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 36,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4",
+   "cubos=80 grupos=98 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 0.78,
+  "largura": 0.825,
+  "profundidade": 3.365
+ }
+}

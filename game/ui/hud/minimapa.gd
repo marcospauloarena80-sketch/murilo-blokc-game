@@ -9,6 +9,9 @@ extends TextureRect
 ## A cor de cada coluna fica guardada até o chunk dela ser remontado: sem isso
 ## cada passada varria a coluna inteira de novo (4 quadros de 65 a 85 ms a cada
 ## 0,5 s na Web, medido na Missão 3).
+## Por cima, a CamadaMapa desenha o PokéRadar e os marcadores de missão; tocar
+## (ou clicar com o mouse solto) perto de um deles mostra a ficha embaixo do
+## mapa. Mapa grande (M) mostra a ficha da missão principal (consolidação).
 
 const LADO_TEXTURA: int = 64
 const BLOCOS_POR_PIXEL: int = 2
@@ -26,6 +29,7 @@ const COR_CAMA := Color8(230, 25, 25)
 const COR_VILAREJO := Color(1.0, 0.8, 0.2)
 const COR_BORDA := Color8(230, 184, 51)
 const CENTRO_VILAREJO := Vector2i(64, 64)
+const DURACAO_FICHA_SEG: float = 5.0
 
 ## Posição (x, z) em blocos do centro do mapa; Vector2i(-1, -1) = seguir o jogador.
 var centro_forcado: Vector2i = Vector2i(-1, -1)
@@ -33,6 +37,9 @@ var direcao: Vector2 = Vector2(0, -1)
 var lado_pequeno: float = TAMANHO_PEQUENO
 var lado_grande: float = TAMANHO_GRANDE
 var margem: float = MARGEM
+
+var camada: CamadaMapa
+var ficha: Label
 
 var _imagem: Image
 var _textura: ImageTexture
@@ -43,6 +50,7 @@ var _grande: bool = false
 var _chunk_manager: ChunkManager
 var _cores: PackedColorArray = PackedColorArray()
 var _cor_valida: PackedByteArray = PackedByteArray()
+var _tempo_ficha: float = 0.0
 
 
 func _init() -> void:
@@ -65,7 +73,57 @@ func _init() -> void:
 	estilo.border_color = COR_BORDA
 	borda.add_theme_stylebox_override("panel", estilo)
 	add_child(borda)
+	camada = CamadaMapa.new()
+	camada.mapa = self
+	add_child(camada)
+	_criar_ficha()
 	_aplicar_tamanho()
+
+
+func _criar_ficha() -> void:
+	ficha = Label.new()
+	ficha.name = "Ficha"
+	ficha.visible = false
+	ficha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ficha.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ficha.add_theme_font_size_override("font_size", 13)
+	var fundo := StyleBoxFlat.new()
+	fundo.bg_color = Color(0.06, 0.08, 0.14, 0.88)
+	fundo.border_color = COR_BORDA
+	fundo.set_border_width_all(1)
+	fundo.set_content_margin_all(6)
+	ficha.add_theme_stylebox_override("normal", fundo)
+	ficha.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	ficha.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(ficha)
+
+
+func centro_atual() -> Vector2i:
+	return _centro
+
+
+## Toque/clique em posição global: mostra a ficha do marcador ou do Pokémon do
+## radar mais perto. false = nada perto (o Hud então alterna o tamanho).
+func tocar(posicao_global: Vector2) -> bool:
+	if not visible or not get_global_rect().has_point(posicao_global):
+		return false
+	var texto := camada.ficha_em(posicao_global - global_position)
+	if texto == "":
+		return false
+	mostrar_ficha(texto)
+	return true
+
+
+func mostrar_ficha(texto: String) -> void:
+	ficha.text = texto
+	var largura := maxf(size.x, 220.0)
+	ficha.custom_minimum_size = Vector2(largura, 0.0)
+	ficha.offset_left = -largura
+	ficha.offset_right = 0.0
+	ficha.offset_top = 4.0
+	ficha.offset_bottom = 4.0
+	ficha.visible = true
+	_tempo_ficha = DURACAO_FICHA_SEG
 
 
 func _ready() -> void:
@@ -127,6 +185,16 @@ func _aplicar_tamanho() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mapa") and visible:
 		alternar_tamanho()
+		if _grande and camada.ficha_principal() != "":
+			mostrar_ficha(camada.ficha_principal())
+	elif (
+		event is InputEventMouseButton
+		and (event as InputEventMouseButton).pressed
+		and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
+		and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE
+		and tocar((event as InputEventMouseButton).position)
+	):
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -135,6 +203,9 @@ func _process(delta: float) -> void:
 	visible = GameState.current_state == GameState.State.PLAYING and pronto
 	if not visible:
 		return
+	if ficha.visible:
+		_tempo_ficha -= delta
+		ficha.visible = _tempo_ficha > 0.0
 	if _linha < LADO_TEXTURA:
 		_calcular_linhas(LINHAS_POR_QUADRO)
 		return
@@ -199,7 +270,9 @@ func _cor_guardada(x: int, z: int) -> Color:
 func _cor_da_coluna(x: int, z: int) -> Color:
 	var limite_x := ChunkManager.WORLD_CHUNKS_X * ChunkData.SIZE_H
 	var limite_z := ChunkManager.WORLD_CHUNKS_Z * ChunkData.SIZE_H
-	if x < 0 or z < 0 or x >= limite_x or z >= limite_z:
+	## Jornada (ADR-061): as zonas 2–18 ficam ao norte (z < 0) e também aparecem.
+	var z_minimo := ChunkManager.chunk_z_minimo() * ChunkData.SIZE_H
+	if x < 0 or z < z_minimo or x >= limite_x or z >= limite_z:
 		return COR_FORA
 	if _chunk_manager == null or not _chunk_manager.chunk_pronto_em(Vector3(x, 0, z)):
 		return COR_NAO_CARREGADO

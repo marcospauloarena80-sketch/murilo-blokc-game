@@ -1,0 +1,71 @@
+{
+ "nome": "yveltal",
+ "especie": "yveltal",
+ "numero": 717,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-14T11:48:38.950Z",
+ "glb": "res://assets/models/pokemon/g6/0717_yveltal/yveltal.glb",
+ "altura_oficial_m": 5.8,
+ "base_scale": 3.1124,
+ "altura_m": 6.96,
+ "chao_y": 0.019,
+ "largura_m": 8.942,
+ "caixa_unidades": {
+  "min": [
+   -22.983,
+   0.302,
+   -9.25
+  ],
+  "max": [
+   22.983,
+   35.779,
+   9.855
+  ]
+ },
+ "cubos": 148,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 264372,
+ "tempo_s": 23.4,
+ "blockbench": {
+  "log": [
+   "cubos=148 grupos=8 texturas=1 animacoes=6"
+  ],
+  "bytes": 264372,
+  "erros": []
+ }
+}

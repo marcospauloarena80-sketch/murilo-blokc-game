@@ -1,0 +1,66 @@
+{
+ "nome": "okidogi",
+ "especie": "okidogi",
+ "numero": 1014,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:37:33.274Z",
+ "glb": "res://assets/models/pokemon/g9/1014_okidogi/okidogi.glb",
+ "altura_oficial_m": 1.8,
+ "base_scale": 1.0468,
+ "altura_m": 2.231,
+ "chao_y": 0,
+ "largura_m": 2.002,
+ "caixa_unidades": {
+  "min": [
+   -15.4,
+   0,
+   -14.949
+  ],
+  "max": [
+   15.2,
+   34.1,
+   10.606
+  ]
+ },
+ "cubos": 145,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 300604,
+ "tempo_s": 7.8,
+ "blockbench": {
+  "log": [
+   "cubos=145 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 300604,
+  "erros": []
+ }
+}

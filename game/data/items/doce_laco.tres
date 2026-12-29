@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doce_laco"
+nome = "Doce de Laço"
+stack_maximo = 16
+cor = Color(0.878, 0.282, 0.235, 1)
+bloco_id = 0
+descricao = "Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:ribbon_sweet"
+efeito_implementado = false

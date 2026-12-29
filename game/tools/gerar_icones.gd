@@ -4,7 +4,7 @@ extends SceneTree
 ## colunas na ordem de IconesItens.NOMES. Item que é bloco (bloco_id != 0) copia
 ## o tile lateral do AtlasBlocos; os demais são desenhados aqui e ganham um
 ## contorno escuro de 1 px pra ler bem sobre o fundo dos slots. Determinístico.
-## Uso: godot --headless -s res://tools/gerar_icones.gd
+## Uso: godot --headless --path . -s res://tools/gerar_icones.gd (depois --import)
 
 const L: int = IconesItens.LADO
 const CONTORNO := Color("1b1420")
@@ -24,13 +24,35 @@ const AMBAR: Array[String] = ["c86e0a", "f0a020", "ffd070"]
 const CARNE_CRUA: Array[String] = ["a8323c", "d9545e", "f08a92"]
 const CARNE_ASSADA: Array[String] = ["5a2a10", "8e4a22", "c07a42"]
 const LA: Array[String] = ["b8b8c4", "ececf2", "ffffff"]
+const FRAMBO: Array[String] = ["8a0f3a", "d42a5e", "ff8fb0"]
+const FRAMBO_DOURADA: Array[String] = ["9a6a08", "e8b420", "fff1a0"]
+const EVOLUCAO: Array[String] = ["17806a", "2fc4a0", "8ff0d8"]
+const SUPER_EVOLUCAO: Array[String] = ["4a2384", "8a4fd8", "c9a2ff"]
+const MEGA_EVOLUCAO: Array[String] = ["a8640a", "f2b01e", "fff09a"]
 ## Itens que são bloco mas têm ícone próprio em vez do tile do atlas (8C).
 const ICONES_DESENHADOS: Array[String] = [
 	"tabua", "vidro", "laje", "escada", "porta", "cerca", "semente"
 ]
 
+## Itens do Cobblemon (W5): desenho por família a partir do campo "icone" de
+## data/pokemon/itens_cobblemon.json (tools/pokemon/pixelart/desenho_itens.gd).
+const DesenhoItens = preload("res://tools/pokemon/pixelart/desenho_itens.gd")
+const ITENS_COBBLEMON: String = "res://data/pokemon/itens_cobblemon.json"
+## Itens próprios do jogo desenhados com as famílias do DesenhoItens (frente
+## MOTOR, 08/nov/2026): Discos de troca de golpe.
+const ICONES_EXTRA: Dictionary = {
+	"disco_golpe_rapido": {"forma": "disco", "cores": ["3a86ff", "b0d8ff"]},
+	"disco_super_golpe": {"forma": "disco", "cores": ["e0483c", "ffd04a"]},
+}
+var _desenho := DesenhoItens.new()
+var _icones_cobblemon: Dictionary = {}
+
 
 func _init() -> void:
+	var dados: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ITENS_COBBLEMON))
+	for e: Dictionary in dados["itens"]:
+		if not e.get("existente", false):
+			_icones_cobblemon[String(e["id"])] = e["icone"]
 	var nomes: Array[String] = IconesItens.NOMES
 	var colunas: int = IconesItens.COLUNAS
 	var linhas: int = ceili(nomes.size() / float(colunas))
@@ -50,6 +72,18 @@ func _init() -> void:
 func _desenhar(item_id: String, atlas: Image) -> Image:
 	var def: ItemDef = ItemRegistry.get_item(item_id)
 	var img := Image.create(L, L, false, Image.FORMAT_RGBA8)
+	if ICONES_EXTRA.has(item_id):
+		_desenho.desenhar(img, ICONES_EXTRA[item_id])
+		_contornar(img)
+		return img
+	if _icones_cobblemon.has(item_id):
+		_desenho.desenhar(img, _icones_cobblemon[item_id])
+		_contornar(img)
+		return img
+	if def.eh_bola and Bolas.existe(item_id):
+		_pokebola(img, item_id)
+		_contornar(img)
+		return img
 	if def.bloco_id != 0 and not ICONES_DESENHADOS.has(item_id):
 		_copiar_tile(img, atlas, BlockRegistry.get_block(def.bloco_id).textura_lado)
 		return img
@@ -86,14 +120,16 @@ func _desenhar(item_id: String, atlas: Image) -> Image:
 			_pocao(img, POCAO_CURA)
 		"pocao_maior":
 			_pocao(img, CRISTAL)
-		"poke_bola":
-			_cubo(img, AZUL)
-		"grande_bola":
-			_cubo(img, CRISTAL)
-		"ultra_bola":
-			_cubo(img, AMBAR)
-		"bola_mestra":
-			_cubo(img, CARVAO)
+		"pocao_evolucao":
+			_pocao_evolucao(img, EVOLUCAO, 1)
+		"super_pocao_evolucao":
+			_pocao_evolucao(img, SUPER_EVOLUCAO, 2)
+		"mega_pocao_evolucao":
+			_pocao_evolucao(img, MEGA_EVOLUCAO, 3)
+		"fruta_frambo":
+			_fruta_frambo(img, FRAMBO)
+		"fruta_frambo_dourada":
+			_fruta_frambo(img, FRAMBO_DOURADA)
 		"carne_crua":
 			_carne(img, CARNE_CRUA)
 		"carne_assada":
@@ -444,6 +480,24 @@ func _maca(img: Image, tons: Array[String], assada: bool) -> void:
 		_ponto(img, 21, 8, Color.html("8ade63"))
 
 
+func _fruta_frambo(img: Image, tons: Array[String]) -> void:
+	## Framboesa: cacho de bolinhas em gota, coroa de folhas e cabinho.
+	var cores := _cores(tons)
+	var linhas: Array = [[11, 3], [14, 4], [17, 5], [20, 4], [23, 3], [26, 2]]
+	for linha: Array in linhas:
+		var y: int = linha[0]
+		var n: int = linha[1]
+		for k: int in range(n):
+			var x := 16.0 + (k - (n - 1) / 2.0) * 4.0
+			_disco(img, Vector2(x, y + 1.0), 2.4, cores[0])
+			_disco(img, Vector2(x - 0.4, y + 0.6), 1.9, cores[1])
+			_ponto(img, int(x) - 1, y, cores[2])
+	_disco(img, Vector2(12.0, 8.5), 2.2, Color.html("3f8f2a"))
+	_disco(img, Vector2(20.0, 8.5), 2.2, Color.html("3f8f2a"))
+	_disco(img, Vector2(16.0, 7.5), 2.0, Color.html("5fae3c"))
+	_retangulo(img, 15, 3, 16, 7, Color.html("5e3c19"))
+
+
 func _carne(img: Image, tons: Array[String]) -> void:
 	## Bife com osso: massa oval sombreada e uma ponta de osso clara.
 	var cores := _cores(tons)
@@ -492,6 +546,44 @@ func _pocao(img: Image, liquido: Array[String]) -> void:
 	## Reflexo do vidro e uma bolha.
 	_linha(img, Vector2(10.0, 17.0), Vector2(9.0, 21.0), 1.2, vidro[2])
 	_disco(img, Vector2(12.0, 24.5), 0.9, liq[2])
+
+
+## Poké Bola vista de frente, levemente de cima (ADR-060): cada pixel vira uma
+## direção na esfera e pega a cor de Bolas.cor_da_superficie (faixa, botão,
+## padrão da bola), com luz no alto à esquerda.
+func _pokebola(img: Image, bola_id: String) -> void:
+	var centro := Vector2(15.5, 16.0)
+	var raio := 13.0
+	var inclinacao := Basis(Vector3.RIGHT, deg_to_rad(-18.0))
+	var luz := Vector3(-0.5, 0.7, 0.6).normalized()
+	for y: int in range(L):
+		for x: int in range(L):
+			var p := (Vector2(x + 0.5, y + 0.5) - centro) / raio
+			if p.length() > 1.0:
+				continue
+			var n := Vector3(p.x, -p.y, sqrt(maxf(0.0, 1.0 - p.length_squared())))
+			var cor := Bolas.cor_da_superficie(bola_id, inclinacao * n)
+			var difusa := clampf(n.dot(luz), 0.0, 1.0)
+			cor = cor.darkened(0.35 * (1.0 - difusa))
+			if n.dot(luz) > 0.93:
+				cor = cor.lightened(0.45)
+			img.set_pixel(x, y, cor)
+
+
+## Frasco de poção com o líquido da evolução e 1 a 3 brilhos de estrela à
+## direita do gargalo (quanto mais estrelas, mais batalhas a poção soma).
+func _pocao_evolucao(img: Image, liquido: Array[String], estrelas: int) -> void:
+	_pocao(img, liquido)
+	var brilho := _cores(liquido)[2]
+	var miolo := Color.html("ffffff")
+	var centros: Array[Vector2i] = [Vector2i(25, 6), Vector2i(27, 13), Vector2i(23, 12)]
+	for i: int in range(estrelas):
+		var c := centros[i]
+		var raio := 2 if i == 0 else 1
+		for d: int in range(-raio, raio + 1):
+			_ponto(img, c.x + d, c.y, brilho)
+			_ponto(img, c.x, c.y + d, brilho)
+		_ponto(img, c.x, c.y, miolo)
 
 
 func _cubo(img: Image, tons: Array[String]) -> void:

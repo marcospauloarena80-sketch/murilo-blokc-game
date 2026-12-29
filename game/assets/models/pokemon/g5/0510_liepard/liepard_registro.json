@@ -1,0 +1,165 @@
+{
+ "nome": "liepard",
+ "especie": "liepard",
+ "numero": 510,
+ "data": "2026-11-08T03:48:00.418Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0510_liepard/liepard.geo.json",
+  "textura": "textures/pokemon/0510_liepard/liepard.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0510_liepard/liepard.animation.json"
+  ],
+  "grupo_animacao": "liepard",
+  "cobblemon_id": "cobblemon:liepard"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.75,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.42,
+ "tamanho_glb": 566932,
+ "ossos": 59,
+ "vertices": 1392,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 10,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 0.917,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 40,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 58,
+   "trilhas_que_variam": 56,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 55,
+   "trilhas_que_variam": 51,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 66,
+   "trilhas_que_variam": 56,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 8,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 29,
+   "trilhas_que_variam": 27,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada battle_idle=2",
+   "duracao estimada pose=1 (pose)",
+   "cubos=58 grupos=59 texturas=1 animacoes=10"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.013,
+  "max_y": 3.663,
+  "largura": 1.512,
+  "profundidade": 3.351
+ }
+}

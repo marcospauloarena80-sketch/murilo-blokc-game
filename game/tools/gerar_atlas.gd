@@ -7,6 +7,8 @@ extends SceneTree
 
 const L: int = AtlasBlocos.LADO
 const Moveis := preload("res://tools/atlas_moveis.gd")
+const Jornada := preload("res://tools/atlas_jornada.gd")
+const Ginasios := preload("res://tools/atlas_ginasios.gd")
 
 
 func _init() -> void:
@@ -147,9 +149,17 @@ func _desenhar(nome: String, semente: int) -> Image:
 			_placa(img, rng)
 		"medalhao":
 			_medalhao(img, rng)
+		"telao":
+			_telao(img, rng)
+		"telao_claro":
+			_telao_claro(img, rng)
 		_:
 			if Moveis.NOMES.has(nome):
 				Moveis.desenhar(self, nome, img, rng)
+			elif Jornada.NOMES.has(nome):
+				Jornada.desenhar(self, nome, img, rng)
+			elif Ginasios.NOMES.has(nome):
+				Ginasios.desenhar(self, nome, img, rng)
 	return img
 
 
@@ -910,3 +920,33 @@ func _medalhao(img: Image, rng: RandomNumberGenerator) -> void:
 				img.set_pixel(x, y, Color.html("fff4c8"))
 			elif d <= 5.0:
 				img.set_pixel(x, y, Color.html("ffb348"))
+
+
+# --- Arena monumental (ADR-055) ----------------------------------------------
+
+
+func _telao(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Painel do telão da arena: azul aceso contínuo (sem moldura, para os
+	## blocos vizinhos formarem uma tela só), com varredura fina a cada 4 px e
+	## um leve degradê que emenda em cima e embaixo.
+	for y: int in range(L):
+		for x: int in range(L):
+			var t: float = absf(y - 15.5) / 16.0
+			var cor: Color = Color.html("3d8cf0").lerp(Color.html("1f5cc8"), t)
+			if y % 4 == 0:
+				cor = cor.darkened(0.12)
+			elif (x + y * 3) % 11 == 0:
+				cor = cor.lightened(0.12)
+			img.set_pixel(x, y, cor)
+
+
+func _telao_claro(img: Image, _rng: RandomNumberGenerator) -> void:
+	## Traço claro do símbolo nos telões: ciano quase branco, com a mesma
+	## varredura do painel.
+	for y: int in range(L):
+		for x: int in range(L):
+			var t: float = absf(x - 15.5) / 16.0
+			var cor: Color = Color.html("f2fbff").lerp(Color.html("a8e4ff"), t)
+			if y % 4 == 0:
+				cor = cor.darkened(0.08)
+			img.set_pixel(x, y, cor)

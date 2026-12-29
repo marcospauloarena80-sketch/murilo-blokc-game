@@ -1,0 +1,66 @@
+{
+ "nome": "mesprit",
+ "especie": "mesprit",
+ "numero": 481,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:28:49.080Z",
+ "glb": "res://assets/models/pokemon/g4/0481_mesprit/mesprit.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.2996,
+ "altura_m": 0.625,
+ "chao_y": 0.014,
+ "largura_m": 0.434,
+ "caixa_unidades": {
+  "min": [
+   -11.581,
+   0.225,
+   -4.131
+  ],
+  "max": [
+   11.581,
+   33.374,
+   4.3
+  ]
+ },
+ "cubos": 157,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 279740,
+ "tempo_s": 12.1,
+ "blockbench": {
+  "log": [
+   "cubos=157 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 279740,
+  "erros": []
+ }
+}

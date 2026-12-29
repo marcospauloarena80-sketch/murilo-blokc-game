@@ -1,0 +1,76 @@
+{
+ "nome": "morelull",
+ "especie": "morelull",
+ "numero": 755,
+ "data": "2026-11-08T03:50:15.943Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0755_morelull/morelull.geo.json",
+  "textura": "textures/pokemon/0755_morelull/morelull.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0755_morelull/morelull.animation.json"
+  ],
+  "grupo_animacao": "morelull",
+  "cobblemon_id": "cobblemon:morelull"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 45908,
+ "ossos": 22,
+ "vertices": 600,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=25 grupos=22 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.063,
+  "largura": 0.608,
+  "profundidade": 0.382
+ }
+}

@@ -4,13 +4,7 @@ extends RefCounted
 ## captura da espécie, o bônus da Poké Bola e o bônus de status. Pura e
 ## testável — o sorteio vem sempre por parâmetro. Ver ADR-040 (D16).
 
-## item_id -> bônus da bola (a Master Ball nunca falha).
-const BOLAS: Dictionary = {
-	"poke_bola": 1.0,
-	"grande_bola": 1.5,
-	"ultra_bola": 2.0,
-	"bola_mestra": 255.0,
-}
+## As bolas e suas regras vêm de data/pokemon/bolas.json (Bolas, ADR-060).
 const BONUS_STATUS: Dictionary = {
 	"dormindo": 2.5,
 	"congelado": 2.5,
@@ -22,11 +16,19 @@ const BONUS_STATUS: Dictionary = {
 
 
 static func eh_bola(item_id: String) -> bool:
-	return BOLAS.has(item_id)
+	return Bolas.existe(item_id)
 
 
-static func bonus_da_bola(item_id: String) -> float:
-	return float(BOLAS.get(item_id, 1.0))
+## Bônus da bola; sem alvo/contexto vale o multiplicador fixo (Poké 1x,
+## Grande 1,5x, Ultra 2x, Mestra 255).
+static func bonus_da_bola(
+	item_id: String, alvo: CreatureInstance = null, contexto: Dictionary = {}
+) -> float:
+	if alvo == null:
+		if Bolas.garantida(item_id):
+			return 255.0
+		return float(Bolas.dados(item_id).get("parametros", {}).get("x", 1.0))
+	return Bolas.multiplicador(item_id, alvo, contexto)
 
 
 ## Valor "a" da fórmula: ((3·máx − 2·atual) · taxa · bola) / (3·máx) · status.

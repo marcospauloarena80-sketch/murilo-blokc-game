@@ -34,7 +34,15 @@ var _camera_sonda: Camera3D
 var _cb_clicar: JavaScriptObject
 ## Missão 5 (ADR-047): marca a jornada atual como concluída (desbloqueio).
 var _cb_concluir: JavaScriptObject
+var _cb_batalhar: JavaScriptObject
+var _cb_equipe: JavaScriptObject
+var _cb_animacao: JavaScriptObject
 var _janela: JavaScriptObject
+## Consolidação 2, D-003: ensaio do spawn por degraus (só em tempo de execução).
+var _cb_spawn_parametros: JavaScriptObject
+var _cb_preencher: JavaScriptObject
+var _cb_contar: JavaScriptObject
+var _cb_arena: JavaScriptObject
 ## Missão 3: tempos dos últimos quadros, para média e pior quadro (travadas).
 var _quadros_ms: PackedFloat32Array = PackedFloat32Array()
 
@@ -66,6 +74,8 @@ func _ready() -> void:
 	_janela.muriloLimparCriaturas = _cb_limpar
 	_cb_teleportar = JavaScriptBridge.create_callback(_teleportar)
 	_janela.muriloTeleportar = _cb_teleportar
+	_cb_animacao = JavaScriptBridge.create_callback(_animacao)
+	_janela.muriloAnimacao = _cb_animacao
 	_cb_dar = JavaScriptBridge.create_callback(_dar)
 	_janela.muriloDar = _cb_dar
 	_cb_matar = JavaScriptBridge.create_callback(_matar)
@@ -85,6 +95,21 @@ func _ready() -> void:
 	_janela.muriloClicar = _cb_clicar
 	_cb_concluir = JavaScriptBridge.create_callback(_concluir_campanha)
 	_janela.muriloConcluirCampanha = _cb_concluir
+	## ADR-060 (universo Pokémon)
+	_cb_batalhar = JavaScriptBridge.create_callback(_batalhar)
+	_janela.muriloBatalhar = _cb_batalhar
+	_cb_equipe = JavaScriptBridge.create_callback(_equipe)
+	_janela.muriloEquipe = _cb_equipe
+	## D-003 (ensaio por degraus do spawn)
+	_cb_spawn_parametros = JavaScriptBridge.create_callback(_spawn_parametros)
+	_janela.muriloSpawnParametros = _cb_spawn_parametros
+	_cb_preencher = JavaScriptBridge.create_callback(_preencher)
+	_janela.muriloPreencher = _cb_preencher
+	_cb_contar = JavaScriptBridge.create_callback(_contar_criaturas)
+	_janela.muriloContarCriaturas = _cb_contar
+	## H-004 (câmera da batalha)
+	_cb_arena = JavaScriptBridge.create_callback(_arena_da_batalha)
+	_janela.muriloArena = _cb_arena
 
 
 func _process(delta: float) -> void:
@@ -396,12 +421,33 @@ func _posicoes_dos_players() -> Array:
 	return posicoes
 
 
+func _animacao(args: Array) -> void:
+	## Só pra teste: muriloAnimacao(0) desliga a animação nova do terreno (mede o
+	## custo no FPS); muriloAnimacao(1) liga. Sem argumento, liga.
+	var cm := get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
+	if cm != null:
+		cm.definir_animacao(args.is_empty() or float(args[0]) != 0.0)
+
+
 func _teleportar(args: Array) -> void:
 	## Só pra teste: sai de buracos que a automação cavou. Pés em (x, y, z).
+	## Ponto fora da área carregada: o jogador cairia no vazio e o jogo o devolve
+	## ao spawn. Recusa e diz o motivo em window.muriloUltimoTeleporte ("ok" ou
+	## "erro: ...").
 	var jogador := _jogador()
-	if jogador != null and args.size() >= 3:
-		jogador.global_position = Vector3(float(args[0]), float(args[1]) + 0.95, float(args[2]))
-		jogador.velocity = Vector3.ZERO
+	if jogador == null or args.size() < 3:
+		_janela.muriloUltimoTeleporte = "erro: sem jogador ou faltam x, y, z"
+		return
+	var destino := Vector3(float(args[0]), float(args[1]) + 0.95, float(args[2]))
+	var cm := get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
+	if cm != null and not cm.chunk_carregado(Vector3i(floori(destino.x), 0, floori(destino.z))):
+		_janela.muriloUltimoTeleporte = (
+			"erro: (%s, %s) fora da área carregada, o jogo voltaria ao spawn" % [args[0], args[2]]
+		)
+		return
+	jogador.global_position = destino
+	jogador.velocity = Vector3.ZERO
+	_janela.muriloUltimoTeleporte = "ok"
 
 
 func _acelerar_crescimento(args: Array) -> void:
@@ -505,3 +551,130 @@ func _concluir_campanha(_args: Array) -> void:
 	if campanha != null and campanha.ativa():
 		campanha.ginasios_vencidos = campanha.sequencia.duplicate()
 	_janela.muriloUltimaConclusao = campanha != null and campanha.concluida()
+
+
+func _batalhar(args: Array) -> void:
+	## Só pra teste (ADR-060): abre a batalha selvagem com a criatura mais
+	## próxima (da espécie args[0], se dada), como o E com a mira nela.
+	var alvo_id := str(args[0]) if args.size() >= 1 else ""
+	var jogador := _jogador()
+	if jogador == null:
+		return
+	var melhor: Creature = null
+	for no: Node in get_tree().get_nodes_in_group("creature"):
+		var criatura := no as Creature
+		if criatura == null or criatura.especie == null or criatura.especie.eh_animal:
+			continue
+		if alvo_id != "" and criatura.especie.especie_id != alvo_id:
+			continue
+		var d := criatura.global_position.distance_to(jogador.global_position)
+		if melhor == null or d < melhor.global_position.distance_to(jogador.global_position):
+			melhor = criatura
+	_janela.muriloUltimaBatalha = melhor.especie.especie_id if melhor != null else ""
+	if melhor != null:
+		jogador.interagir_com_criatura(melhor)
+
+
+func _equipe(_args: Array) -> void:
+	## Só pra teste (ADR-060): espécie, nível e batalhas selvagens (n/10) da
+	## equipe, mais as medalhas (window.muriloUltimaEquipe).
+	var lista: Array = []
+	for m: CreatureInstance in GameState.equipe_cubelins:
+		lista.append({"especie": m.especie_id, "nivel": m.nivel, "batalhas": m.batalhas_selvagens})
+	var pacotes := PacotesModelos.instancia(get_tree())
+	_janela.muriloUltimaEquipe = (
+		JSON
+		. stringify(
+			{
+				"equipe": lista,
+				"medalhas": GameState.medalhas,
+				"pacotes":
+				{
+					"carregados": pacotes._carregados.keys(),
+					"falhas": pacotes._falhas,
+					"fila": pacotes._fila,
+					"baixando": pacotes._baixando,
+				},
+			}
+		)
+	)
+
+
+func _spawner_da_cena() -> CreatureSpawner:
+	return get_tree().current_scene.get_node_or_null("CreatureSpawner") as CreatureSpawner
+
+
+## D-003, só teste: muriloSpawnParametros('{"max_criaturas": 12}') aplica os
+## parâmetros no spawner da cena; '{"padrao": true}' volta aos do jogo. Os
+## atuais vão para window.muriloUltimosParametros.
+func _spawn_parametros(args: Array) -> void:
+	_janela.muriloUltimosParametros = JSON.stringify(
+		aplicar_parametros_spawn(_spawner_da_cena(), args)
+	)
+
+
+static func aplicar_parametros_spawn(spawner: CreatureSpawner, args: Array) -> Dictionary:
+	if spawner == null:
+		return {}
+	var novos: Variant = JSON.parse_string(str(args[0])) if args.size() >= 1 else {}
+	if novos is Dictionary:
+		if bool((novos as Dictionary).get("padrao", false)):
+			spawner.restaurar_padrao()
+		else:
+			spawner.aplicar_parametros(novos)
+	return spawner.parametros()
+
+
+## D-003, só teste: tenta o spawner real até haver n Cubelins vivos (no máximo
+## 20 tentativas por vaga). window.muriloUltimoPreenchimento = {criaturas, tentativas}.
+func _preencher(args: Array) -> void:
+	var n := int(args[0]) if args.size() >= 1 else 1
+	_janela.muriloUltimoPreenchimento = JSON.stringify(preencher_spawn(_spawner_da_cena(), n))
+
+
+static func preencher_spawn(spawner: CreatureSpawner, n: int) -> Dictionary:
+	var tentativas := 0
+	if spawner != null:
+		while contar_cubelins(spawner.get_tree()) < n and tentativas < 20 * n:
+			spawner._tentar_spawnar()
+			tentativas += 1
+	var vivos := contar_cubelins(spawner.get_tree()) if spawner != null else 0
+	return {"criaturas": vivos, "tentativas": tentativas}
+
+
+static func contar_cubelins(arvore: SceneTree) -> int:
+	return arvore.get_nodes_in_group("creature").size() - arvore.get_nodes_in_group("animal").size()
+
+
+## D-003, só teste: contagem barata (sem raycast nem listas) para amostrar
+## durante a medição de quadros. window.muriloUltimaContagem.
+func _contar_criaturas(_args: Array) -> void:
+	var animais := get_tree().get_nodes_in_group("animal").size()
+	_janela.muriloUltimaContagem = JSON.stringify(
+		{"criaturas": contar_cubelins(get_tree()), "animais": animais}
+	)
+
+
+## H-004, só teste: onde estão a câmera e os dois corpos da arena de batalha
+## (window.muriloUltimaArena), para conferir se algum fica escondido.
+func _arena_da_batalha(_args: Array) -> void:
+	var arenas := get_tree().root.find_children("*", "Arena3D", true, false)
+	if arenas.is_empty():
+		_janela.muriloUltimaArena = "{}"
+		return
+	var arena := arenas[0] as Arena3D
+	var camera := arena.get_node("Camera") as Camera3D
+	var dados: Dictionary = {
+		"no_palco": arena.no_palco,
+		"camera": _v3(camera.global_position),
+		"espaco_livre": snappedf(arena.espaco_livre(), 0.001),
+	}
+	for lado: int in [Arena3D.Lado.JOGADOR, Arena3D.Lado.OPONENTE]:
+		var corpo := arena.corpo_do_lado(lado)
+		if corpo != null:
+			dados["corpo_%d" % lado] = _v3(corpo.global_position)
+	_janela.muriloUltimaArena = JSON.stringify(dados)
+
+
+func _v3(v: Vector3) -> Array:
+	return [snappedf(v.x, 0.01), snappedf(v.y, 0.01), snappedf(v.z, 0.01)]

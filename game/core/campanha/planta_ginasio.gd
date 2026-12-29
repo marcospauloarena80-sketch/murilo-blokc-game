@@ -1,5 +1,6 @@
 class_name PlantaGinasio
 extends RefCounted
+# gdlint: disable=max-file-lines
 ## Construção física de um ginásio a partir de data/campanha/ginasio_<tipo>.json
 ## (ADR-043). Plantas com "ambientes" (ADR-045) são construídas por
 ## GinasioMonumental; as com "salas" usam os geradores abaixo. Puro e
@@ -14,22 +15,93 @@ extends RefCounted
 ## frente ficar no z maior do mundo (ginásio ao norte do vilarejo).
 
 const PASTA: String = "res://data/campanha/ginasio_%s.json"
-## Ginásios que já têm prédio no mundo (os outros seguem pela tela G).
-const FISICOS: Array[String] = ["normal", "rock"]
+## F-036: os 17 monumentais gerados (tools/campanha/gerar_ginasios_monumentais.py)
+## valem no mundo real quando Zonas.monumental_implantado(); o Normal nunca troca.
+const PASTA_MONUMENTAL: String = "res://data/campanha/monumentais/ginasio_%s.json"
+## Ginásios com prédio no mundo: desde o ADR-061 os 18. Normal e Pedra têm
+## "origem" fixa no JSON; os da jornada ficam no fundo da zona deles, que
+## depende da ordem sorteada pela semente (Zonas.origem_ginasio).
+const FISICOS: Array[String] = [
+	"normal",
+	"rock",
+	"water",
+	"electric",
+	"fire",
+	"grass",
+	"flying",
+	"ice",
+	"bug",
+	"ground",
+	"psychic",
+	"ghost",
+	"dragon",
+	"dark",
+	"fairy",
+	"fighting",
+	"poison",
+	"steel",
+]
 const BAU_ID: int = 8
 const PORTAO_PADRAO: int = 30  ## cerca: não se pula nem se atravessa
 const ALTURA_PORTAO: int = 3
 const DIRECOES: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+## ADR-055: o resgate aceita o ponto de pouso se a busca chega à mesma coluna
+## até 2 níveis dele (a busca é conservadora com pulos). Um bolsão fechado
+## precisa de 2 livres, então o piso alcançável mais perto fica 3 ou mais acima.
+const TOLERANCIA_POUSO: int = 2
+## Salas da jornada (ADR-061): faixa do meio sempre livre (|x - meio| <= 3).
+const FAIXA_LIVRE: int = 3
+## F-003: no prédio espelhado em z a escada virada ao norte vira a do sul e
+## vice-versa (telhas em escada do ADR-054); leste e oeste não mudam.
+## F-004: idem para as telhas preta (91/93) e verde (97/99) do kit.
+const ESPELHO_Z: Dictionary = {62: 64, 64: 62, 91: 93, 93: 91, 97: 99, 99: 97}
+## F-007: bancada do Laboratório (chave "laboratorio"): madeira escura com a
+## tela por cima da primeira célula, no nível do pé do NPC.
+const BANCADA_PADRAO: int = 38
+const TELA_BANCADA: int = 41
 
 static var _configs: Dictionary = {}
 static var _cache_blocos: Dictionary = {}  ## tipo -> Array[Dictionary]
+static var _gerando: Dictionary = {}  ## tipos com blocos() em andamento (I-001)
 static var _cache_por_chunk: Dictionary = {}  ## tipo -> {Vector2i chunk: Array}
 static var _lugar_da_enfermeira: Dictionary = {}  ## tipo -> Vector3i
+static var _portais: Dictionary = {}  ## tipo -> peças do portal (PortalZona.extrair)
+## F-036: os monumentais têm ~150 mil blocos cada; um Dictionary por bloco custa
+## ~0,5 KB (1 GB com os 17 no web, que para em 2 GB). Ficam compactos: tipo ->
+## {"x","y","z","id": PackedInt32Array} e, por chunk, {Vector2i: mesma forma}.
+static var _compacto: Dictionary = {}
+static var _compacto_por_chunk: Dictionary = {}
+
+
+## Esquece plantas, blocos e buscas já calculados (a geometria, o mundo de
+## teste e o modo monumental mudam o que cada tipo é).
+static func limpar_caches() -> void:
+	_configs.clear()
+	_cache_blocos.clear()
+	_cache_por_chunk.clear()
+	_compacto.clear()
+	_compacto_por_chunk.clear()
+	_lugar_da_enfermeira.clear()
+	_portais.clear()
+	PortalZona.limpar_cache()
+
+
+## True se o tipo usa o monumental (F-036): nunca o Normal.
+static func e_monumental(tipo: String) -> bool:
+	return (
+		tipo != MundoTeste.LUGAR
+		and Zonas.monumental_implantado()
+		and FileAccess.file_exists(PASTA_MONUMENTAL % tipo)
+	)
 
 
 static func config(tipo: String) -> Dictionary:
 	if not _configs.has(tipo):
-		var caminho := PASTA % tipo
+		var teste := MundoTeste.config(tipo)  ## F-010: mundo de teste (depuração)
+		if not teste.is_empty():
+			_configs[tipo] = teste
+			return teste
+		var caminho := PASTA_MONUMENTAL % tipo if e_monumental(tipo) else PASTA % tipo
 		var dados: Variant = null
 		if FileAccess.file_exists(caminho):
 			dados = JSON.parse_string(FileAccess.get_file_as_string(caminho))
@@ -38,13 +110,33 @@ static func config(tipo: String) -> Dictionary:
 
 
 static func origem(tipo: String) -> Vector2i:
-	var o: Array = config(tipo).get("origem", [0, 0])
-	return Vector2i(int(o[0]), int(o[1]))
+	var c := config(tipo)
+	if not c.has("origem"):
+		return Zonas.origem_ginasio(tipo)
+	var o: Array = c["origem"]
+	## F-016: o Pedra pequeno do vale sai de lá e vai para a faixa nova da zona 2.
+	return Zonas.origem_realocada(tipo, Vector2i(int(o[0]), int(o[1])))
 
 
 static func tamanho(tipo: String) -> Vector2i:
 	var c := config(tipo)
 	return Vector2i(int(c.get("largura", 0)), int(c.get("profundidade", 0)))
+
+
+## Tamanho do prédio ANTIGO (molde 41 x 70 e Pedra 27 x 36, data/campanha/
+## ginasio_<tipo>.json), que a migração do save (v2 -> v3) usa para listar o
+## que cai nas pegadas antigas, qualquer que seja a planta em uso (F-036).
+static func tamanho_legado(tipo: String) -> Vector2i:
+	var caminho := PASTA % tipo
+	if not FileAccess.file_exists(caminho):
+		return Vector2i.ZERO
+	var dados: Variant = JSON.parse_string(FileAccess.get_file_as_string(caminho))
+	if not dados is Dictionary:
+		return Vector2i.ZERO
+	return Vector2i(
+		int((dados as Dictionary).get("largura", 0)),
+		int((dados as Dictionary).get("profundidade", 0))
+	)
 
 
 ## Colunas x,z do mundo aplainadas para o ginásio (o retângulo inteiro).
@@ -65,10 +157,7 @@ static func dentro_de_algum(x: int, z: int) -> bool:
 ## gerador mexe no chão das duas.
 static func terreno_de_algum(x: int, z: int) -> bool:
 	for tipo: String in FISICOS:
-		var o := origem(tipo)
-		var t := tamanho(tipo)
-		var m := int(config(tipo).get("margem_terreno", 0))
-		if x >= o.x - m and z >= o.y and x < o.x + t.x + m and z < o.y + t.y + m:
+		if area_com_margem(tipo).has_point(Vector2i(x, z)):
 			return true
 	return false
 
@@ -129,6 +218,18 @@ static func no_mundo(tipo: String, rel: Array, altura: int, nivel_piso: int) -> 
 ## o piso da sala (prédio sobre embasamento, ADR-046).
 static func portoes(tipo: String) -> Array[Dictionary]:
 	var c := config(tipo)
+	## I-001: a cenografia do tema pode ajustar os portões e os baús da própria
+	## configuração (ex.: M4 do Lutador) na primeira geração dos blocos; gerar
+	## antes de ler os portões garante o mesmo resultado em qualquer ordem.
+	if (
+		c.has("ambientes")
+		and not _cache_blocos.has(tipo)
+		and not _compacto.has(tipo)
+		and not _gerando.has(tipo)
+	):
+		_gerando[tipo] = true
+		_garantir_blocos(tipo)
+		_gerando.erase(tipo)
 	var lista: Array[Dictionary] = []
 	for portao: Dictionary in c.get("portoes", []):
 		var xs: Array = portao.get("x", c["porta"])
@@ -152,16 +253,40 @@ static func id_portao(tipo: String) -> int:
 
 
 static func blocos(tipo: String) -> Array[Dictionary]:
+	_garantir_blocos(tipo)
 	if _cache_blocos.has(tipo):
 		return _cache_blocos[tipo]
+	## Monumental (F-036): a lista de Dictionary é montada na hora e não guardada.
+	var lista: Array[Dictionary] = []
+	var k: Dictionary = _compacto.get(tipo, {})
+	var xs: PackedInt32Array = k.get("x", PackedInt32Array())
+	for i in xs.size():
+		lista.append({"pos": Vector3i(xs[i], k["y"][i], k["z"][i]), "id": k["id"][i]})
+	return lista
+
+
+## Gera os blocos do tipo uma vez (cache comum, ou compacto no monumental).
+static func _garantir_blocos(tipo: String) -> void:
+	if _cache_blocos.has(tipo) or _compacto.has(tipo):
+		return
 	var c := config(tipo)
 	var lista: Array[Dictionary] = []
 	if c.is_empty():
 		_cache_blocos[tipo] = lista
-		return lista
+		return
 	var mapa: Dictionary = {}  ## Vector3i -> id (o último gerador vence)
 	if c.has("ambientes"):
+		## F-036: o monumental gera o portal do tipo no pátio de reserva (peças
+		## do tema incluídas); ele sai do prédio para o muro (PortalZona).
+		var ambientes: Array = c["ambientes"]
+		var com_portal := e_monumental(tipo)
+		if com_portal:
+			PortalZona.registrar()
+			ambientes.append(PortalZona.ambiente_do_patio())
 		GinasioMonumental.gerar(c, mapa)
+		if com_portal:
+			ambientes.pop_back()
+			_portais[tipo] = PortalZona.extrair(mapa, int(c.get("elevacao", 0)))
 	else:
 		for sala: Dictionary in c.get("salas", []):
 			_gerar_sala(c, sala, mapa)
@@ -175,21 +300,69 @@ static func blocos(tipo: String) -> Array[Dictionary]:
 		var p: Array = bau["pos"]
 		var altura := int(bau.get("altura", 0))
 		mapa[Vector3i(int(p[0]), 1 + altura, int(p[1]))] = BAU_ID
-	for npc: Dictionary in c.get("npcs", []):
+	var npcs: Array = c.get("npcs", []).duplicate()
+	if c.has("laboratorio"):
+		_bancada(c["laboratorio"], mapa)
+		npcs.append(c["laboratorio"])
+	for npc: Dictionary in npcs:
 		## Garante o lugar do NPC livre (2 de altura) mesmo se a sala pôs algo ali.
 		var p: Array = npc["pos"]
 		var altura := int(npc.get("altura", 0))
 		for dy in range(1, 3):
 			mapa.erase(Vector3i(int(p[0]), altura + dy, int(p[1])))
+	if e_monumental(tipo):
+		var k := {
+			"x": PackedInt32Array(),
+			"y": PackedInt32Array(),
+			"z": PackedInt32Array(),
+			"id": PackedInt32Array()
+		}
+		for pos: Vector3i in mapa:
+			_empilhar(k, pos, int(mapa[pos]))
+		_compacto[tipo] = k
+		return
 	for pos: Vector3i in mapa:
 		lista.append({"pos": pos, "id": mapa[pos]})
 	_cache_blocos[tipo] = lista
-	return lista
+
+
+static func _empilhar(k: Dictionary, pos: Vector3i, id: int) -> void:
+	k["x"].append(pos.x)
+	k["y"].append(pos.y)
+	k["z"].append(pos.z)
+	k["id"].append(id)
+
+
+## Peças do portal temático do tipo (F-036), em coordenadas locais da guarita;
+## vazio se o tipo não é monumental no mundo real.
+static func portal_do_tipo(tipo: String) -> Dictionary:
+	if not e_monumental(tipo):
+		return {}
+	blocos(tipo)
+	return _portais.get(tipo, {})
+
+
+## Bancada do Laboratório (F-007): "bancada" = células [x, z] no nível
+## "altura" + 1; "bloco_bancada" troca a madeira; a tela fica na primeira.
+static func _bancada(lab: Dictionary, mapa: Dictionary) -> void:
+	var y := int(lab.get("altura", 0)) + 1
+	var celulas: Array = lab.get("bancada", [])
+	for cel: Array in celulas:
+		mapa[Vector3i(int(cel[0]), y, int(cel[1]))] = int(lab.get("bloco_bancada", BANCADA_PADRAO))
+	if not celulas.is_empty():
+		var primeira: Array = celulas[0]
+		mapa[Vector3i(int(primeira[0]), y + 1, int(primeira[1]))] = TELA_BANCADA
 
 
 ## Blocos já separados por chunk (coordenadas do mundo em x,z e y relativo).
 static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
-	if not _cache_por_chunk.has(tipo):
+	## A chave leva a origem: o prédio da jornada muda de lugar com a semente.
+	var o := origem(tipo)
+	var chave := "%s@%d,%d" % [tipo, o.x, o.y]
+	_garantir_blocos(tipo)
+	if _compacto.has(tipo):
+		return _blocos_compactos_do_chunk(tipo, chave, coord)
+	if not _cache_por_chunk.has(chave):
 		var por_chunk: Dictionary = {}
 		for bloco: Dictionary in blocos(tipo):
 			var rel: Vector3i = bloco["pos"]
@@ -200,9 +373,61 @@ static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
 			)
 			if not por_chunk.has(c):
 				por_chunk[c] = []
-			por_chunk[c].append({"pos": mundo, "id": bloco["id"]})
-		_cache_por_chunk[tipo] = por_chunk
-	return _cache_por_chunk[tipo].get(coord, [])
+			por_chunk[c].append({"pos": mundo, "id": id_no_mundo(tipo, bloco["id"])})
+		_cache_por_chunk[chave] = por_chunk
+	return _cache_por_chunk[chave].get(coord, [])
+
+
+## Monumental (F-036): separa por chunk uma vez, em arrays compactos, e monta os
+## Dictionary só do chunk pedido (o consumidor lê "pos" e "id").
+static func _blocos_compactos_do_chunk(tipo: String, chave: String, coord: Vector2i) -> Array:
+	if not _compacto_por_chunk.has(chave):
+		var por_chunk: Dictionary = {}
+		var k: Dictionary = _compacto[tipo]
+		var xs: PackedInt32Array = k["x"]
+		var ys: PackedInt32Array = k["y"]
+		var zs: PackedInt32Array = k["z"]
+		var ids: PackedInt32Array = k["id"]
+		for i in xs.size():
+			var coluna := coluna_no_mundo(tipo, xs[i], zs[i])
+			var c := Vector2i(
+				floori(coluna.x / float(ChunkData.SIZE_H)),
+				floori(coluna.y / float(ChunkData.SIZE_H))
+			)
+			if not por_chunk.has(c):
+				por_chunk[c] = {
+					"x": PackedInt32Array(),
+					"y": PackedInt32Array(),
+					"z": PackedInt32Array(),
+					"id": PackedInt32Array()
+				}
+			_empilhar(por_chunk[c], Vector3i(coluna.x, ys[i], coluna.y), id_no_mundo(tipo, ids[i]))
+		_compacto_por_chunk[chave] = por_chunk
+	var dados: Dictionary = (_compacto_por_chunk[chave] as Dictionary).get(coord, {})
+	var lista: Array = []
+	var px: PackedInt32Array = dados.get("x", PackedInt32Array())
+	for i in px.size():
+		lista.append({"pos": Vector3i(px[i], dados["y"][i], dados["z"][i]), "id": dados["id"][i]})
+	return lista
+
+
+## Id do bloco no mundo: o da planta, com as escadas norte/sul trocadas no
+## prédio espelhado (F-003).
+static func id_no_mundo(tipo: String, id: int) -> int:
+	if espelhado(tipo):
+		return int(ESPELHO_Z.get(id, id))
+	return id
+
+
+## Retângulo do mundo (x, z) do prédio mais a rampa de terreno ("margem").
+static func area_com_margem(tipo: String) -> Rect2i:
+	var o := origem(tipo)
+	var t := tamanho(tipo)
+	var m := int(config(tipo).get("margem_terreno", 0))
+	if espelhado(tipo):
+		## Jornada (ADR-061): rampa nos quatro lados.
+		return Rect2i(o.x - m, o.y - m, t.x + 2 * m, t.y + 2 * m)
+	return Rect2i(o.x - m, o.y, t.x + 2 * m, t.y + m)
 
 
 ## Posições (x, y do bloco pisado, z) alcançáveis a pé a partir da frente da
@@ -210,8 +435,11 @@ static func blocos_do_chunk(tipo: String, coord: Vector2i) -> Array:
 ## pulo de 1 bloco com espaço para a cabeça, pulo por cima de vão (ADR-053),
 ## queda livre, 2 de altura livre e cerca não se pisa. Serve para saber se o
 ## jogador ficou preso (ADR-045); com "ate" (coluna x,z) a busca para ao chegar
-## nela, porque o resgate só quer saber daquela coluna.
-static func alcancaveis(tipo: String, abertos: Array, ate := Vector2i(-1, -1)) -> Dictionary:
+## nela, porque o resgate só quer saber daquela coluna, e com "ate_nivel" só
+## quando chega nela até TOLERANCIA_POUSO níveis dele (ADR-055).
+static func alcancaveis(
+	tipo: String, abertos: Array, ate := Vector2i(-1, -1), ate_nivel := -1
+) -> Dictionary:
 	var g := _grade(tipo, abertos)
 	var porta: Array = config(tipo)["porta"]
 	var inicio := Vector3i(int(porta[0]), 0, 0)
@@ -222,7 +450,11 @@ static func alcancaveis(tipo: String, abertos: Array, ate := Vector2i(-1, -1)) -
 	while i < fila.size():
 		var p: Vector3i = fila[i]
 		i += 1
-		if p.x == ate.x and p.z == ate.y:
+		if (
+			p.x == ate.x
+			and p.z == ate.y
+			and (ate_nivel < 0 or absi(p.y - ate_nivel) <= TOLERANCIA_POUSO)
+		):
 			break
 		for d: Vector2i in DIRECOES:
 			var nx := p.x + d.x
@@ -251,6 +483,23 @@ static func alcancaveis(tipo: String, abertos: Array, ate := Vector2i(-1, -1)) -
 					visitados[q] = true
 					fila.append(q)
 	return visitados
+
+
+## ADR-055: nível (y do bloco pisado, relativo à praça) onde o corpo de quem
+## está na coluna em "nivel" pararia: sobe enquanto o corpo (2 blocos) estiver
+## dentro de bloco, como o Player.desencalhar(), e desce até onde dá para
+## ficar. -1 = nada embaixo dentro da planta.
+static func ponto_de_pouso(tipo: String, abertos: Array, coluna: Vector2i, nivel: int) -> int:
+	var g := _grade(tipo, abertos)
+	var s := maxi(nivel, 0)
+	while (
+		s < g.tam.y
+		and (g.bloqueia(coluna.x, s + 1, coluna.y) or g.bloqueia(coluna.x, s + 2, coluna.y))
+	):
+		s += 1
+	while s >= 0 and not g.da_pra_ficar(coluna.x, s, coluna.y):
+		s -= 1
+	return s
 
 
 ## Auditoria QA-013: onde reaparece quem perde uma batalha no prédio — a posição
@@ -418,6 +667,14 @@ static func _gerar_sala(c: Dictionary, sala: Dictionary, mapa: Dictionary) -> vo
 			_arena(c, z0, z1, mapa)
 			if String(sala.get("estilo", "")) == "rochas":
 				_rochas_da_arena(c, z0, z1, mapa)
+			elif String(sala.get("estilo", "")) == "tema":
+				_enfeites_da_arena(c, z0, z1, mapa)
+		"lago":
+			_lago(c, z0, z1, mapa)
+		"salao_colunas":
+			_salao_colunas(c, z0, z1, mapa, String(sala.get("estilo", "colunas")))
+		"bosque":
+			_bosque(c, z0, z1, mapa)
 		"caverna":
 			_caverna(c, z0, z1, mapa)
 		"escalada":
@@ -794,3 +1051,95 @@ static func _rochas_da_arena(c: Dictionary, z0: int, z1: int, mapa: Dictionary) 
 				for y in range(1, altura + 1):
 					mapa[Vector3i(canto.x + dx, y, canto.y + dz)] = _p(c, "parede")
 		mapa[Vector3i(canto.x, 4, canto.y)] = _p(c, "cristal")
+
+
+# --- salas da jornada (ADR-061) -------------------------------------------------
+## Todas deixam livre a faixa do meio (|x - meio| <= FAIXA_LIVRE), do portão de
+## entrada ao de saída, e a última fileira (z1): o treinador fica na faixa e
+## os baús na última fileira, sempre alcançáveis a pé.
+
+
+static func _meio(c: Dictionary) -> int:
+	return (_largura(c) - 1) / 2
+
+
+## Lago: espelho no piso (água, gelo, magma ou lodo, conforme a paleta) dos
+## dois lados da passarela, com ilhotas e tochas nas margens.
+static func _lago(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	_piso(c, z0, z1, _p(c, "piso"), mapa)
+	_teto(c, z0, z1, mapa)
+	var l := _largura(c)
+	var meio := _meio(c)
+	for x in range(3, l - 3):
+		if absi(x - meio) <= FAIXA_LIVRE:
+			continue
+		for z in range(z0 + 2, z1 - 1):
+			mapa[Vector3i(x, 0, z)] = _p(c, "agua")
+	## Ilhotas de 2x2 no meio do espelho, uma de cada lado.
+	for x0: int in [meio - 10, meio + 9]:
+		for dx in range(2):
+			for dz in range(2):
+				mapa[Vector3i(x0 + dx, 0, (z0 + z1) / 2 + dz)] = _p(c, "coluna")
+				mapa[Vector3i(x0 + dx, 1, (z0 + z1) / 2 + dz)] = _p(c, "cristal")
+	for z: int in [z0 + 1, z1 - 1]:
+		mapa[Vector3i(meio - FAIXA_LIVRE - 1, 1, z)] = _p(c, "tocha")
+		mapa[Vector3i(meio + FAIXA_LIVRE + 1, 1, z)] = _p(c, "tocha")
+
+
+## Salão com colunas (estilo "colunas": do piso ao teto; "maquinas": blocos de
+## 2 de altura com o enfeite aceso por cima) em grade, fora da faixa do meio.
+static func _salao_colunas(
+	c: Dictionary, z0: int, z1: int, mapa: Dictionary, estilo: String
+) -> void:
+	_piso(c, z0, z1, _p(c, "piso"), mapa)
+	_teto(c, z0, z1, mapa)
+	var l := _largura(c)
+	var meio := _meio(c)
+	var topo := int(c["altura_parede"]) if estilo == "colunas" else 2
+	for x in range(3, l - 3, 5):
+		if absi(x - meio) <= FAIXA_LIVRE + 1:
+			continue
+		for z in range(z0 + 2, z1 - 1, 4):
+			for y in range(1, topo + 1):
+				mapa[Vector3i(x, y, z)] = _p(c, "coluna")
+			mapa[Vector3i(x, topo + 1, z)] = _p(c, "enfeite")
+	for z: int in [z0 + 1, z1 - 1]:
+		mapa[Vector3i(1, 1, z)] = _p(c, "tocha")
+		mapa[Vector3i(l - 2, 1, z)] = _p(c, "tocha")
+
+
+## Bosque coberto: chão de jardim, árvores pequenas e flores fora da faixa.
+static func _bosque(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	_piso(c, z0, z1, _p(c, "jardim"), mapa)
+	_teto(c, z0, z1, mapa)
+	var l := _largura(c)
+	var meio := _meio(c)
+	for x in range(4, l - 4, 6):
+		if absi(x - meio) <= FAIXA_LIVRE + 2:
+			continue
+		for z in range(z0 + 2, z1 - 2, 5):
+			for y in range(1, 5):
+				mapa[Vector3i(x, y, z)] = _p(c, "tronco")
+			for dx in range(-1, 2):
+				for dz in range(-1, 2):
+					for y in range(4, 6):
+						if dx != 0 or dz != 0 or y == 5:
+							mapa[Vector3i(x + dx, y, z + dz)] = _p(c, "folhas")
+	for z in range(z0 + 1, z1):
+		for x: int in [meio - FAIXA_LIVRE - 1, meio + FAIXA_LIVRE + 1]:
+			if _ruido(x, z, 5) < 45:
+				mapa[Vector3i(x, 1, z)] = _p(c, "flor")
+	mapa[Vector3i(2, 1, z0 + 1)] = _p(c, "tocha")
+	mapa[Vector3i(l - 3, 1, z1 - 1)] = _p(c, "tocha")
+
+
+## Arena com a cara do tipo: pilares de 2 do "enfeite" nos quatro cantos do
+## campo, com o "cristal" aceso no topo.
+static func _enfeites_da_arena(c: Dictionary, z0: int, z1: int, mapa: Dictionary) -> void:
+	var l := _largura(c)
+	for canto: Vector2i in [
+		Vector2i(7, z0 + 1), Vector2i(l - 8, z0 + 1), Vector2i(7, z1 - 2), Vector2i(l - 8, z1 - 2)
+	]:
+		for y in range(1, 3):
+			mapa[Vector3i(canto.x, y, canto.y)] = _p(c, "enfeite")
+		mapa[Vector3i(canto.x, 3, canto.y)] = _p(c, "cristal")

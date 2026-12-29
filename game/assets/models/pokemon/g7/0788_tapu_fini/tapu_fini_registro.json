@@ -1,0 +1,66 @@
+{
+ "nome": "tapu_fini",
+ "especie": "tapu_fini",
+ "numero": 788,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T12:19:12.526Z",
+ "glb": "res://assets/models/pokemon/g7/0788_tapu_fini/tapu_fini.glb",
+ "altura_oficial_m": 1.3,
+ "base_scale": 0.6248,
+ "altura_m": 1.771,
+ "chao_y": 0.007,
+ "largura_m": 1.13,
+ "caixa_unidades": {
+  "min": [
+   -15.364,
+   0.117,
+   -8.199
+  ],
+  "max": [
+   13.582,
+   45.356,
+   7.829
+  ]
+ },
+ "cubos": 437,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 806320,
+ "tempo_s": 8.7,
+ "blockbench": {
+  "log": [
+   "cubos=437 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 806320,
+  "erros": []
+ }
+}

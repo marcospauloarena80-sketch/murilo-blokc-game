@@ -214,6 +214,25 @@ static func patio(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 	for q: Vector2i in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
 		_arvore_no_canteiro(m, cx + q.x * 8, cz + q.y * 10)
 		PadraoNormal.banco(m, cx + q.x * 6 - (1 if q.x < 0 else 0), cz + q.y * 3, 2)
+	## ADR-054: ala de terraço na frente e cascata com espelho d'água junto do
+	## caminho (as luminárias do caminho ficam na borda do espelho).
+	if a.has("ala"):
+		var ala: Dictionary = a["ala"]
+		var portao: Array = ala["portao"]
+		var escada: Array = ala["escada"]
+		ArquiteturaNormal.ala_de_terraco(
+			m,
+			GinasioMonumental.ret(ala),
+			Vector2i(int(portao[0]), int(portao[1])),
+			Vector2i(int(escada[0]), int(escada[1]))
+		)
+	if a.has("espelho"):
+		var e: Dictionary = a["espelho"]
+		var queda: Array = e["cascata"]
+		var espelho := GinasioMonumental.ret(e)
+		ArquiteturaNormal.cascata_com_espelho(
+			m, int(queda[0]), int(queda[1]), espelho.position.y - 1, 4, espelho
+		)
 	for z in range(z0 + 3, z1 - 1, 6):
 		if absi(z - cz) > 3:
 			_luminaria(m, cx - 3, z)

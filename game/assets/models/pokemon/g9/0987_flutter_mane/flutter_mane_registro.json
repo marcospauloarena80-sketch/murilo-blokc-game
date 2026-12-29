@@ -1,0 +1,71 @@
+{
+ "nome": "flutter_mane",
+ "especie": "flutter_mane",
+ "numero": 987,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T12:16:14.905Z",
+ "glb": "res://assets/models/pokemon/g9/0987_flutter_mane/flutter_mane.glb",
+ "altura_oficial_m": 1.4,
+ "base_scale": 0.7514,
+ "altura_m": 1.867,
+ "chao_y": 0.218,
+ "largura_m": 1.766,
+ "caixa_unidades": {
+  "min": [
+   -24.041,
+   3.483,
+   -6.54
+  ],
+  "max": [
+   13.563,
+   39.756,
+   23.687
+  ]
+ },
+ "cubos": 306,
+ "grupos": 6,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 622124,
+ "tempo_s": 16.7,
+ "blockbench": {
+  "log": [
+   "cubos=306 grupos=6 texturas=1 animacoes=6"
+  ],
+  "bytes": 622124,
+  "erros": []
+ }
+}

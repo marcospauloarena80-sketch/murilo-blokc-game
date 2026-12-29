@@ -1,0 +1,111 @@
+{
+ "nome": "hawlucha",
+ "especie": "hawlucha",
+ "numero": 701,
+ "data": "2026-11-08T03:49:47.351Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0701_hawlucha/hawlucha.geo.json",
+  "textura": "textures/pokemon/0701_hawlucha/hawlucha.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0701_hawlucha/hawlucha.animation.json"
+  ],
+  "grupo_animacao": "hawlucha",
+  "cobblemon_id": "cobblemon:hawlucha"
+ },
+ "geracao": 6,
+ "pacote": "principal",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.25,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 294928,
+ "ossos": 134,
+ "vertices": 2568,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 67,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 69,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 74,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=107 grupos=134 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.053,
+  "max_y": 2.261,
+  "largura": 2.044,
+  "profundidade": 1.484
+ }
+}

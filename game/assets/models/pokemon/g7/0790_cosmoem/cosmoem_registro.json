@@ -1,0 +1,66 @@
+{
+ "nome": "cosmoem",
+ "especie": "cosmoem",
+ "numero": 790,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:12:28.421Z",
+ "glb": "res://assets/models/pokemon/g7/0790_cosmoem/cosmoem.glb",
+ "altura_oficial_m": 0.1,
+ "base_scale": 0.2442,
+ "altura_m": 0.287,
+ "chao_y": 0.075,
+ "largura_m": 0.458,
+ "caixa_unidades": {
+  "min": [
+   -15.015,
+   1.195,
+   -9.094
+  ],
+  "max": [
+   15.015,
+   18.805,
+   7.6
+  ]
+ },
+ "cubos": 199,
+ "grupos": 3,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 373696,
+ "tempo_s": 53.8,
+ "blockbench": {
+  "log": [
+   "cubos=199 grupos=3 texturas=1 animacoes=5"
+  ],
+  "bytes": 373696,
+  "erros": []
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "nome": "ducklett",
+ "especie": "ducklett",
+ "numero": 580,
+ "data": "2026-11-08T03:54:10.764Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0580_ducklett/ducklett.geo.json",
+  "textura": "textures/pokemon/0580_ducklett/ducklett.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0580_ducklett/ducklett.animation.json"
+  ],
+  "grupo_animacao": "ducklett",
+  "cobblemon_id": "cobblemon:ducklett"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.59,
+ "tamanho_glb": 113860,
+ "ossos": 73,
+ "vertices": 1152,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "duracao estimada air_fly=1 (pose)",
+   "duracao estimada water_idle=1 (pose)",
+   "duracao estimada surfacewater_idle=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=48 grupos=73 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "walk": "ground_idle",
+  "voo_parado": "air_idle",
+  "voo": "air_fly",
+  "boiar": "surfacewater_idle",
+  "nado": "water_idle"
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.219,
+  "largura": 0.779,
+  "profundidade": 0.972
+ }
+}

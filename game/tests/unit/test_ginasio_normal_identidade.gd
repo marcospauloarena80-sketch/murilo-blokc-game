@@ -124,9 +124,15 @@ func test_hall_monumental() -> void:
 
 
 func test_patios_tem_fonte_e_bancos() -> void:
-	for r: Rect2i in _salas("patio"):
-		assert_gte(_conta(r, 1, 3, [GinasioMonumental.AGUA]), 4, "água da fonte")
-		assert_eq(_conta(r, 1, 5, [GinasioMonumental.CASCATA]), 1, "queda d'água")
+	## ADR-054: o pátio ganhou cascata e espelho d'água; a queda d'água da fonte é
+	## a do miolo 3×3 no cruzamento dos caminhos.
+	for a: Dictionary in _c["ambientes"]:
+		if String(a["tipo"]) != "patio":
+			continue
+		var r := GinasioMonumental.ret(a)
+		var fonte := Rect2i(int(a["caminho"]) - 1, r.position.y + r.size.y / 2 - 1, 3, 3)
+		assert_gte(_conta(fonte, 1, 3, [GinasioMonumental.AGUA]), 4, "água da fonte")
+		assert_eq(_conta(fonte, 1, 5, [GinasioMonumental.CASCATA]), 1, "queda d'água da fonte")
 		assert_gte(_conta(r, 1, 1, [GinasioMonumental.VERMELHO]), 8, "bancos")
 
 

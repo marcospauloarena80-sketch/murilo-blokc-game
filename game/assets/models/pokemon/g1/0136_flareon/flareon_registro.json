@@ -1,0 +1,77 @@
+{
+ "nome": "flareon",
+ "especie": "flareon",
+ "numero": 136,
+ "data": "2026-11-08T03:44:32.080Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0136_flareon/flareon.geo.json",
+  "textura": "textures/pokemon/0136_flareon/flareon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0136_flareon/flareon.animation.json"
+  ],
+  "grupo_animacao": "flareon",
+  "cobblemon_id": "cobblemon:flareon"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1.15,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.42,
+ "tamanho_glb": 190312,
+ "ossos": 118,
+ "vertices": 2256,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=94 grupos=118 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.963,
+  "largura": 1.459,
+  "profundidade": 3.218
+ }
+}

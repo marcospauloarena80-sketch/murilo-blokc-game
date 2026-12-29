@@ -8,13 +8,20 @@ extends Node3D
 const CreatureScene := preload("res://entities/creatures/creature.tscn")
 const ALTURA_ACIMA_DO_CHAO: float = 0.4
 const DESLOCAMENTO_NASCER: float = 2.5
+## Grupo deste nó (o da criatura é "companheiro"): a BattleScreen o acha aqui.
+const GRUPO: String = "sistema_companheiro"
 
 var criatura: Creature  ## null = sem companheiro
+## Consolidação 2, B-006: em batalha só o corpo da arena aparece. Enquanto true,
+## o companheiro (inclusive um refeito por atualizar()) fica invisível.
+var oculto_em_batalha: bool = false
 
 var _instancia_atual: CreatureInstance
+var _visivel_antes_da_batalha: bool = true
 
 
 func _ready() -> void:
+	add_to_group(GRUPO)
 	EventBus.team_changed.connect(atualizar)
 	atualizar()
 
@@ -36,6 +43,21 @@ func atualizar() -> void:
 	criatura.configurar_companheiro(_instancia_atual)
 	add_child(criatura)
 	criatura.global_position = _ponto_de_nascimento()
+	criatura.visible = not oculto_em_batalha
+
+
+## Esconde no começo da batalha e devolve, no fim, a visibilidade de antes
+## (a montaria também o esconde; ver Montaria._esconder_companheiro).
+func ocultar_em_batalha(ocultar: bool) -> void:
+	if ocultar == oculto_em_batalha:
+		return
+	oculto_em_batalha = ocultar
+	if ocultar:
+		_visivel_antes_da_batalha = not is_instance_valid(criatura) or criatura.visible
+		if is_instance_valid(criatura):
+			criatura.visible = false
+	elif is_instance_valid(criatura):
+		criatura.visible = _visivel_antes_da_batalha
 
 
 func _primeiro_da_equipe() -> CreatureInstance:

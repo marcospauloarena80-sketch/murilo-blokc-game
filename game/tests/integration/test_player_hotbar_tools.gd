@@ -152,3 +152,38 @@ func test_colocar_bloco_dentro_do_proprio_corpo_nao_acontece() -> void:
 
 	assert_eq(cm.get_block(Vector3i(3, 40, 3)), 0, "a célula dos pés pertence ao jogador")
 	assert_eq(GameState.inventario_hotbar.contar("pedra"), 5, "nada gasto")
+
+
+## Consolidação 08/nov: no PC o botão direito com comida na mão come (antes só a
+## tecla R) e a rodinha do mouse troca o slot.
+func test_botao_direito_com_maca_come_em_vez_de_colocar() -> void:
+	GameState.reiniciar_para_novo_jogo()
+	GameState.inventario_hotbar = InventoryModel.new(8)
+	GameState.hotbar_selecionado = 0
+	GameState.inventario_hotbar.adicionar("maca", 2)
+	GameState.fome_atual = 5
+	var player := PlayerScene.instantiate() as Player
+	add_child_autofree(player)
+	player._tentar_colocar_bloco(Vector3i(3, 40, 3))
+	assert_eq(GameState.inventario_hotbar.contar("maca"), 1, "comeu uma maçã")
+	assert_gt(GameState.fome_atual, 5)
+
+
+func test_sem_fome_maca_nao_e_gasta() -> void:
+	GameState.inventario_hotbar.adicionar("maca", 1)
+	GameState.fome_atual = GameState.fome_maxima
+	var player := PlayerScene.instantiate() as Player
+	add_child_autofree(player)
+	player._tentar_comer()
+	assert_eq(GameState.inventario_hotbar.contar("maca"), 1)
+
+
+func test_rodinha_do_mouse_troca_o_slot() -> void:
+	GameState.current_state = GameState.State.PLAYING
+	var player := PlayerScene.instantiate() as Player
+	add_child_autofree(player)
+	player._girar_slot(1)
+	assert_eq(GameState.hotbar_selecionado, 1)
+	player._girar_slot(-1)
+	player._girar_slot(-1)
+	assert_eq(GameState.hotbar_selecionado, 7, "volta ao último")

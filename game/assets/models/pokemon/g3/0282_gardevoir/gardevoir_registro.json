@@ -1,0 +1,111 @@
+{
+ "nome": "gardevoir",
+ "especie": "gardevoir",
+ "numero": 282,
+ "data": "2026-11-08T03:45:50.189Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0282_gardevoir/gardevoir.geo.json",
+  "textura": "textures/pokemon/0282_gardevoir/gardevoir.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0282_gardevoir/gardevoir.animation.json"
+  ],
+  "grupo_animacao": "gardevoir",
+  "cobblemon_id": "cobblemon:gardevoir"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.6,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.05,
+ "tamanho_glb": 460868,
+ "ossos": 75,
+ "vertices": 1536,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 53,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 8,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 45,
+   "canais_molang": 39,
+   "canais_molang_animados": 39,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 61,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "cubos=64 grupos=75 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.042,
+  "max_y": 2.209,
+  "largura": 1.31,
+  "profundidade": 1.998
+ }
+}

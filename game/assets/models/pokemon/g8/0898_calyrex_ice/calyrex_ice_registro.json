@@ -1,0 +1,66 @@
+{
+ "nome": "calyrex_ice",
+ "especie": "calyrex_ice",
+ "numero": 898,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T11:45:21.021Z",
+ "glb": "res://assets/models/pokemon/g8/0898_calyrex_ice/calyrex_ice.glb",
+ "altura_oficial_m": 2.4,
+ "base_scale": 1.0008,
+ "altura_m": 2.737,
+ "chao_y": 0,
+ "largura_m": 1.247,
+ "caixa_unidades": {
+  "min": [
+   -9.968,
+   0,
+   -19.077
+  ],
+  "max": [
+   9.968,
+   43.758,
+   20.151
+  ]
+ },
+ "cubos": 405,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 729752,
+ "tempo_s": 99.3,
+ "blockbench": {
+  "log": [
+   "cubos=405 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 729752,
+  "erros": []
+ }
+}

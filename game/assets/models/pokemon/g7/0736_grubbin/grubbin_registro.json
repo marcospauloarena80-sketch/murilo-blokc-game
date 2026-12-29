@@ -1,0 +1,99 @@
+{
+ "nome": "grubbin",
+ "especie": "grubbin",
+ "numero": 736,
+ "data": "2026-11-08T03:50:05.982Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0736_grubbin/grubbin.geo.json",
+  "textura": "textures/pokemon/0736_grubbin/grubbin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0736_grubbin/grubbin.animation.json"
+  ],
+  "grupo_animacao": "grubbin",
+  "cobblemon_id": "cobblemon:grubbin"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.7,
+  "height": 0.45,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.83,
+ "tamanho_glb": 98624,
+ "ossos": 62,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.625,
+   "duracao_estimada": "0.667",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "physical",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 14,
+   "trilhas_que_variam": 13,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=0.667",
+   "cubos=46 grupos=62 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.453,
+  "largura": 0.469,
+  "profundidade": 1.069
+ }
+}

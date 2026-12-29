@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_premier"
+nome = "Bola Premier"
+stack_maximo = 64
+cor = Color(0.957, 0.957, 0.957, 1)
+bloco_id = 0
+descricao = "Bola comemorativa branca com faixa vermelha (1x). Brinde da loja e de missões."
+raridade = "incomum"
+eh_bola = true

@@ -83,3 +83,51 @@ func test_aviso_nao_expira_enquanto_uma_tela_cobre_o_jogo() -> void:
 	GameState.mudar_estado(GameState.State.PLAYING)
 	hud._process(Hud.DURACAO_AVISO_IMPORTANTE_SEG + 1.0)
 	assert_false(hud._label_aviso.visible, "jogando, o aviso expira normalmente")
+
+
+## H-004: o aviso do F (3 linhas, 594 px) entrava 25 px na faixa de insígnias.
+func test_posicao_aviso_sem_encontro_nao_mexe() -> void:
+	var faixa := Rect2(912.0, 185.0, 303.0, 88.0)
+	assert_eq(
+		PosicaoAviso.calcular(1280.0, Vector2(400.0, 40.0), 110.0, faixa), Vector2(0.0, 110.0)
+	)
+	assert_eq(
+		PosicaoAviso.calcular(1280.0, Vector2(594.0, 40.0), 110.0, faixa), Vector2(0.0, 110.0)
+	)
+	assert_eq(
+		PosicaoAviso.calcular(1280.0, Vector2(594.0, 122.0), 110.0, Rect2()), Vector2(0.0, 110.0)
+	)
+
+
+func test_posicao_aviso_empurra_para_a_esquerda_com_folga() -> void:
+	var faixa := Rect2(912.0, 185.0, 303.0, 88.0)
+	var aviso := Vector2(594.0, 122.0)
+	var pos := PosicaoAviso.calcular(1280.0, aviso, 110.0, faixa)
+	assert_lt(pos.x, 0.0)
+	assert_eq(pos.y, 110.0)
+	var direita := 640.0 + aviso.x / 2.0 + pos.x
+	assert_lte(direita, faixa.position.x - 12.0 + 0.01, "termina antes da faixa, com folga")
+	assert_gte(640.0 - aviso.x / 2.0 + pos.x, 0.0, "continua inteiro na tela")
+
+
+func test_posicao_aviso_tela_estreita_desce_para_baixo_da_faixa() -> void:
+	var faixa := Rect2(300.0, 185.0, 300.0, 88.0)
+	var pos := PosicaoAviso.calcular(800.0, Vector2(700.0, 122.0), 110.0, faixa)
+	assert_eq(pos.x, 0.0)
+	assert_gte(pos.y, faixa.end.y)
+
+
+func test_aviso_longo_nao_cruza_a_faixa_no_hud_real() -> void:
+	var hud := _criar_hud()
+	hud._mira.visible = true
+	hud._painel_progresso.visible = true
+	hud._mostrar_aviso(ControlesTexto.aviso_voo(0), true)
+	for _i in range(4):
+		await get_tree().process_frame
+	hud._process(0.0)
+	await get_tree().process_frame
+	var aviso: Rect2 = hud._painel_aviso.get_global_rect()
+	var faixa: Rect2 = hud._faixa_insignias.get_global_rect()
+	assert_gt(aviso.size.x, 0.0)
+	assert_false(aviso.intersects(faixa), "aviso %s x faixa %s" % [aviso, faixa])
+	assert_gte(aviso.position.x, 0.0, "e não sai pela esquerda")

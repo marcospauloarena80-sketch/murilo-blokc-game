@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bloco_turfa"
+nome = "Bloco de Turfa"
+stack_maximo = 16
+cor = Color(0.416, 0.290, 0.165, 1)
+bloco_id = 0
+descricao = "Bloco de turfa que evolui Ursaring em Ursaluna (lua cheia). Ainda não está ligado a nenhuma evolução do jogo. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:peat_block"
+efeito_implementado = false

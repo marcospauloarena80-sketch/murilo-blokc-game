@@ -14,6 +14,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	GameState.modo = GameState.MODO_AVENTURA
 	EventBus.arena_challenge_started.disconnect(_ao_desafiar)
 	GameState.telas_abertas.clear()
 	GameState.reiniciar_para_novo_jogo()
@@ -34,13 +35,17 @@ func test_lista_os_18_ginasios_e_os_treinadores() -> void:
 	var tela := _tela()
 	var linhas := tela._lista.get_child_count()
 	var treinadores := 0
+	var lendarios := 0  ## Desafio Lendário: uma linha por lendário do mundo
 	for tipo: String in CatalogoGinasios.tipos():
 		treinadores += CatalogoGinasios.intermediarios(tipo).size()
-	assert_eq(linhas, 18 + treinadores)
+		lendarios += Lendarios.do_mundo(tipo, GameState.campanha.dificuldade).size()
+	assert_eq(linhas, 18 + treinadores + lendarios)
 	assert_string_contains(tela._titulo.text, "0/18")
 
 
 func test_sem_pokemon_avisa_na_tela_e_nao_abre_batalha() -> void:
+	## ADR-061: os 18 ginásios têm prédio; pela lista, só no Criativo.
+	GameState.modo = GameState.MODO_CRIATIVO
 	var tela := _tela()
 	tela.desafiar_arena("ginasio_water")
 	assert_eq(_arena_pedida, "")
@@ -49,6 +54,8 @@ func test_sem_pokemon_avisa_na_tela_e_nao_abre_batalha() -> void:
 
 
 func test_com_pokemon_desmaiado_pede_descanso() -> void:
+	## ADR-061: os 18 ginásios têm prédio; pela lista, só no Criativo.
+	GameState.modo = GameState.MODO_CRIATIVO
 	var membro := CreatureInstance.new("charmander", 5)
 	membro.vida_atual = 0
 	GameState.equipe_cubelins = [membro]
@@ -59,6 +66,8 @@ func test_com_pokemon_desmaiado_pede_descanso() -> void:
 
 
 func test_com_pokemon_de_pe_abre_a_batalha_e_fecha_a_tela() -> void:
+	## ADR-061: os 18 ginásios têm prédio; pela lista, só no Criativo.
+	GameState.modo = GameState.MODO_CRIATIVO
 	GameState.equipe_cubelins = [CreatureInstance.new("charmander", 5)]
 	var tela := _tela()
 	tela.desafiar_arena("ginasio_water")
@@ -86,3 +95,17 @@ func test_criativo_segue_livre_pela_lista() -> void:
 	tela.desafiar_arena("ginasio_normal")
 	assert_eq(_arena_pedida, "ginasio_normal")
 	GameState.modo = GameState.MODO_AVENTURA
+
+
+func test_desafio_lendario_abre_depois_do_lider() -> void:
+	var especie := String(
+		Lendarios.do_mundo("normal", GameState.campanha.dificuldade)[0]["especie"]
+	)
+	var tela := _tela()
+	var linha := tela._lista.get_node("Lendario_" + especie)
+	assert_true((linha.get_node("DesafiarLendario") as Button).disabled, "líder ainda invicto")
+	GameState.campanha.ginasios_vencidos.append("normal")
+	tela.atualizar()
+	linha = tela._lista.get_node("Lendario_" + especie)
+	assert_false((linha.get_node("DesafiarLendario") as Button).disabled)
+	assert_string_contains((linha.get_child(0) as Label).text, "Desafio aberto")

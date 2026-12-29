@@ -1,0 +1,164 @@
+{
+ "nome": "sudowoodo",
+ "especie": "sudowoodo",
+ "numero": 185,
+ "data": "2026-11-08T03:53:42.126Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0185_sudowoodo/sudowoodo_male.geo.json",
+  "textura": "textures/pokemon/0185_sudowoodo/sudowoodo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0185_sudowoodo/sudowoodo.animation.json"
+  ],
+  "grupo_animacao": "sudowoodo",
+  "cobblemon_id": "cobblemon:sudowoodo"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.9,
+  "height": 2.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.62,
+ "tamanho_glb": 337668,
+ "ossos": 78,
+ "vertices": 1272,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 9,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 8,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 13,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 27,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 27,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.708,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 16,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.208,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 25,
+   "trilhas_que_variam": 25,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada battle_sleep=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=53 grupos=78 texturas=1 animacoes=9"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "boiar": "ground_idle",
+  "battle_idle": "battle_idle",
+  "walk": "ground_walk",
+  "nado": "ground_walk",
+  "dormir": "battle_sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.333,
+  "largura": 2.187,
+  "profundidade": 0.71
+ }
+}

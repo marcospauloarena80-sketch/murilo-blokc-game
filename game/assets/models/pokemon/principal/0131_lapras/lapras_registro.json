@@ -1,0 +1,163 @@
+{
+ "nome": "lapras",
+ "especie": "lapras",
+ "numero": 131,
+ "data": "2026-11-08T03:53:35.764Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0131_lapras/lapras.geo.json",
+  "textura": "textures/pokemon/0131_lapras/lapras.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0131_lapras/lapras.animation.json"
+  ],
+  "grupo_animacao": "lapras",
+  "cobblemon_id": "cobblemon:lapras"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 1.1,
+ "hitbox": {
+  "height": 2.8,
+  "fixed": false,
+  "width": 2.4
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.03,
+ "tamanho_glb": 678156,
+ "ossos": 66,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 9,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 15.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 25,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_surfacewater_jump",
+   "duracao": 0.375,
+   "duracao_estimada": "0.4",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 25,
+   "canais_molang": 30,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 33,
+   "canais_molang": 33,
+   "canais_molang_animados": 33,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 15.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 36,
+   "trilhas_que_variam": 36,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ride_surfacewater_jump=0.4",
+   "duracao estimada water_idle=4 (aprox)",
+   "duracao estimada water_swim=4 (aprox)",
+   "cubos=59 grupos=66 texturas=1 animacoes=9"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle",
+  "boiar": "water_idle",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "nado": "ride_surfacewater_jump",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.077,
+  "max_y": 2.912,
+  "largura": 4.461,
+  "profundidade": 3.266
+ }
+}

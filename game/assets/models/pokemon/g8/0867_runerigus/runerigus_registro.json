@@ -1,0 +1,65 @@
+{
+ "nome": "runerigus",
+ "especie": "runerigus",
+ "numero": 867,
+ "data": "2026-11-08T03:50:58.706Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0867_runerigus/runerigus.geo.json",
+  "textura": "textures/pokemon/0867_runerigus/runerigus.png",
+  "emissiva": "textures/pokemon/0867_runerigus/runerigus_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0867_runerigus/runerigus.animation.json"
+  ],
+  "grupo_animacao": "runerigus",
+  "cobblemon_id": "cobblemon:runerigus"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.4,
+  "height": 3.15,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 177668,
+ "ossos": 82,
+ "vertices": 2088,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=87 grupos=82 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.033,
+  "max_y": 3.203,
+  "largura": 4.715,
+  "profundidade": 2.096
+ }
+}

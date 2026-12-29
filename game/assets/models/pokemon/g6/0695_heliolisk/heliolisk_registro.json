@@ -1,0 +1,77 @@
+{
+ "nome": "heliolisk",
+ "especie": "heliolisk",
+ "numero": 695,
+ "data": "2026-11-08T03:49:43.823Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0695_heliolisk/heliolisk.geo.json",
+  "textura": "textures/pokemon/0695_heliolisk/heliolisk.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0695_heliolisk/heliolisk.animation.json"
+  ],
+  "grupo_animacao": "heliolisk",
+  "cobblemon_id": "cobblemon:heliolisk"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 1,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 205748,
+ "ossos": 96,
+ "vertices": 2568,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=107 grupos=96 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 2.046,
+  "largura": 1.223,
+  "profundidade": 2.159
+ }
+}

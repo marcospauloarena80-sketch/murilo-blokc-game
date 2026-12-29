@@ -1,0 +1,88 @@
+{
+ "nome": "appletun",
+ "especie": "appletun",
+ "numero": 842,
+ "data": "2026-11-08T03:50:46.072Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0842_appletun/appletun.geo.json",
+  "textura": "textures/pokemon/0842_appletun/appletun.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0842_appletun/appletun.animation.json"
+  ],
+  "grupo_animacao": "appletun",
+  "cobblemon_id": "cobblemon:appletun"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.73,
+ "tamanho_glb": 195576,
+ "ossos": 40,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.583,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada pose=1 (pose)",
+   "cubos=38 grupos=40 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 1.569,
+  "largura": 1.427,
+  "profundidade": 2.05
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "nome": "sealeo",
+ "especie": "sealeo",
+ "numero": 364,
+ "data": "2026-11-08T03:53:55.519Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0364_sealeo/sealeo.geo.json",
+  "textura": "textures/pokemon/0364_sealeo/sealeo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0364_sealeo/sealeo.animation.json"
+  ],
+  "grupo_animacao": "sealeo",
+  "cobblemon_id": "cobblemon:sealeo"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1.35,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.08,
+ "tamanho_glb": 70788,
+ "ossos": 42,
+ "vertices": 816,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle2",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle2=1 (pose)",
+   "cubos=34 grupos=42 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle2",
+  "walk": "ground_idle2",
+  "nado": "ground_idle2",
+  "boiar": "ground_idle2"
+ },
+ "caixa_pose": {
+  "min_y": -0.023,
+  "max_y": 1.084,
+  "largura": 1.681,
+  "profundidade": 1.994
+ }
+}

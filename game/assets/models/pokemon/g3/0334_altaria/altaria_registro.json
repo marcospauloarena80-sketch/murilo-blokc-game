@@ -1,0 +1,140 @@
+{
+ "nome": "altaria",
+ "especie": "altaria",
+ "numero": 334,
+ "data": "2026-11-08T03:53:50.456Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0334_altaria/altaria.geo.json",
+  "textura": "textures/pokemon/0334_altaria/altaria.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0334_altaria/altaria.animation.json"
+  ],
+  "grupo_animacao": "altaria",
+  "cobblemon_id": "cobblemon:altaria"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1.8,
+  "fixed": false,
+  "width": 1.7
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.32,
+ "tamanho_glb": 620736,
+ "ossos": 89,
+ "vertices": 1968,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 38,
+   "canais_molang": 38,
+   "canais_molang_animados": 38,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 46,
+   "canais_molang": 42,
+   "canais_molang_animados": 42,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 8,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 57,
+   "trilhas_que_variam": 54,
+   "canais_molang": 50,
+   "canais_molang_animados": 50,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 39,
+   "canais_molang": 35,
+   "canais_molang_animados": 35,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "wild_sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada wild_sleep=4",
+   "duracao estimada sleep=4",
+   "cubos=82 grupos=89 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "voo_parado": "air_idle",
+  "voo": "air_fly",
+  "dormir": "wild_sleep"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.113,
+  "largura": 2.243,
+  "profundidade": 2.798
+ }
+}

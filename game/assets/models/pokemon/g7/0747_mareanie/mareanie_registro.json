@@ -1,0 +1,89 @@
+{
+ "nome": "mareanie",
+ "especie": "mareanie",
+ "numero": 747,
+ "data": "2026-11-08T03:50:11.646Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0747_mareanie/mareanie.geo.json",
+  "textura": "textures/pokemon/0747_mareanie/mareanie.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0747_mareanie/mareanie.animation.json"
+  ],
+  "grupo_animacao": "mareanie",
+  "cobblemon_id": "cobblemon:mareanie"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.83,
+ "tamanho_glb": 196480,
+ "ossos": 102,
+ "vertices": 2688,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_walk=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=112 grupos=102 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.028,
+  "max_y": 1.435,
+  "largura": 1.637,
+  "profundidade": 1.642
+ }
+}

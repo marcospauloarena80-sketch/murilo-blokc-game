@@ -1,0 +1,66 @@
+{
+ "nome": "scream_tail",
+ "especie": "scream_tail",
+ "numero": 985,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:33:07.011Z",
+ "glb": "res://assets/models/pokemon/g9/0985_scream_tail/scream_tail.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 1.0805,
+ "altura_m": 1.673,
+ "chao_y": -0.011,
+ "largura_m": 1.681,
+ "caixa_unidades": {
+  "min": [
+   -12.446,
+   -0.173,
+   -10.011
+  ],
+  "max": [
+   12.446,
+   24.6,
+   16.558
+  ]
+ },
+ "cubos": 150,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 463728,
+ "tempo_s": 35.9,
+ "blockbench": {
+  "log": [
+   "cubos=150 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 463728,
+  "erros": []
+ }
+}

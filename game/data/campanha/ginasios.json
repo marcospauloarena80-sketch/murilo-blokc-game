@@ -2,35 +2,183 @@
 	"normal": {
 		"lider": "André",
 		"equipe": ["sentret", "eevee", "porygon2", "ursaring", "kangaskhan", "snorlax"],
+		"itens": ["mega_pocao_evolucao"],
 		"intermediarios": [
 			{"id": "theo", "nome": "Theo", "equipe": [["sentret", 3], ["hoothoot", 4]], "moedas": 100, "itens": {"poke_bola": 3}},
 			{"id": "marina", "nome": "Marina", "equipe": [["meowth", 5], ["eevee", 6], ["furret", 7]], "moedas": 200, "itens": {"pocao_cura": 2}},
-			{"id": "rafael_normal", "nome": "Rafael", "equipe": [["porygon", 8], ["lickitung", 9], ["tauros", 10]], "moedas": 300, "itens": {"pocao_maior": 1}},
-			{"id": "helena", "nome": "Helena", "equipe": [["porygon2", 10], ["kangaskhan", 11], ["snorlax", 12]], "moedas": 400, "itens": {}}
+			{"id": "rafael_normal", "nome": "Rafael", "equipe": [["porygon", 8], ["lickitung", 9], ["tauros", 10]], "moedas": 300, "itens": {"pocao_maior": 1, "super_pocao_evolucao": 1}},
+			{"id": "helena", "nome": "Helena", "equipe": [["porygon2", 10], ["kangaskhan", 11], ["snorlax", 12]], "moedas": 400, "itens": {"super_pocao_evolucao": 1}}
 		]
 	},
-	"water": {"lider": "Lívia", "equipe": ["milotic", "gyarados", "floatzel", "garchomp", "lapras", "bastiodon"], "pendencias": ["'Flutzee' interpretado como Floatzel"]},
-	"electric": {"lider": "Caio", "equipe": ["luxio", "zeraora", "manectric_mega", "electivire", "raichu", "zapdos"]},
-	"fire": {"lider": "Enzo", "equipe": ["charizard", "arcanine", "blaziken", "infernape", "ceruledge", "talonflame"]},
-	"grass": {"lider": "Bianca", "equipe": ["floette", "florges", "audino", "lurantis", "roserade", "venusaur"], "pendencias": ["Fomantis ou evolução: usado Lurantis até confirmação"]},
-	"flying": {"lider": "Sofia", "equipe": ["dragonite", "corviknight", "noivern", "staraptor", "salamence", "talonflame"]},
+	"water": {
+		"lider": "Lívia",
+		"equipe": ["milotic", "gyarados", "floatzel", "garchomp", "lapras", "bastiodon"],
+		"itens": ["mega_pocao_evolucao"],
+		"pendencias": ["'Flutzee' interpretado como Floatzel"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "water_iara", "nome": "Iara", "extra": true, "nivel_relativo": true, "equipe": [["psyduck", -3], ["horsea", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "water_caetano", "nome": "Caetano", "extra": true, "nivel_relativo": true, "equipe": [["buizel", -2], ["poliwhirl", -1], ["seadra", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"electric": {
+		"lider": "Caio",
+		"equipe": ["luxio", "zeraora", "manectric_mega", "electivire", "raichu", "zapdos"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "electric_elisa", "nome": "Elisa", "extra": true, "nivel_relativo": true, "equipe": [["pichu", -3], ["shinx", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "electric_otavio", "nome": "Otávio", "extra": true, "nivel_relativo": true, "equipe": [["electrike", -2], ["luxio", -1], ["magneton", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"fire": {
+		"lider": "Enzo",
+		"equipe": ["charizard", "arcanine", "blaziken", "infernape", "ceruledge", "talonflame"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "fire_tiago", "nome": "Tiago", "extra": true, "nivel_relativo": true, "equipe": [["growlithe", -3], ["ponyta", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "fire_lara", "nome": "Lara", "extra": true, "nivel_relativo": true, "equipe": [["charmander", -2], ["charmeleon", -1], ["combusken", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"grass": {
+		"lider": "Bianca",
+		"equipe": ["floette", "florges", "audino", "lurantis", "roserade", "venusaur"],
+		"itens": ["mega_pocao_evolucao"],
+		"pendencias": ["Fomantis ou evolução: usado Lurantis até confirmação"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "grass_flora", "nome": "Flora", "extra": true, "nivel_relativo": true, "equipe": [["oddish", -3], ["budew", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "grass_gustavo", "nome": "Gustavo", "extra": true, "nivel_relativo": true, "equipe": [["fomantis", -2], ["gloom", -1], ["ivysaur", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"flying": {
+		"lider": "Sofia",
+		"equipe": ["dragonite", "corviknight", "noivern", "staraptor", "salamence", "talonflame"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "flying_pedro", "nome": "Pedro", "extra": true, "nivel_relativo": true, "equipe": [["pidgey", -3], ["rookidee", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "flying_clara", "nome": "Clara", "extra": true, "nivel_relativo": true, "equipe": [["fletchling", -2], ["staravia", -1], ["corvisquire", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
 	"rock": {
 		"lider": "Romeu",
 		"equipe": ["rockruff", "onix", "geodude", "larvitar", "rhyhorn", "aron"],
+		"itens": ["mega_pocao_evolucao"],
 		"intermediarios": [
 			{"id": "rock_mineira", "nome": "Mineira", "nivel_relativo": true, "equipe": [["geodude", -3], ["shieldon", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
-			{"id": "rock_alpinista", "nome": "Alpinista", "nivel_relativo": true, "equipe": [["rockruff", -2], ["aron", -1], ["rhyhorn", 0]], "moedas": 250, "itens": {"pocao_cura": 2}}
+			{"id": "rock_alpinista", "nome": "Alpinista", "nivel_relativo": true, "equipe": [["rockruff", -2], ["aron", -1], ["rhyhorn", 0]], "moedas": 250, "itens": {"pocao_cura": 2, "super_pocao_evolucao": 1}}
 		]
 	},
-	"ice": {"lider": "Yuki", "equipe": ["froslass", "mamoswine", "lapras", "weavile", "glaceon", "baxcalibur"]},
-	"bug": {"lider": "Davi", "equipe": ["scizor", "volcarona", "heracross", "galvantula", "scolipede", "lokix"]},
-	"ground": {"lider": "Maya", "equipe": ["garchomp", "excadrill", "krookodile", "mamoswine", "flygon", "clodsire"]},
-	"psychic": {"lider": "", "equipe": ["alakazam", "gardevoir", "metagross", "gallade", "reuniclus", "espeon"]},
-	"ghost": {"lider": "", "equipe": ["gengar", "chandelure", "mimikyu", "dragapult", "ceruledge", "aegislash"]},
-	"dragon": {"lider": "", "equipe": ["garchomp", "hydreigon", "haxorus", "goodra", "kingdra", "salamence"]},
-	"dark": {"lider": "", "equipe": ["umbreon", "tyranitar", "absol", "bisharp", "zoroark", "grimmsnarl"]},
-	"fairy": {"lider": "", "equipe": ["sylveon", "mimikyu", "tinkaton", "hatterene", "primarina", "mawile"]},
-	"fighting": {"lider": "", "equipe": ["lucario", "machamp", "annihilape", "hawlucha", "blaziken", "pangoro"]},
-	"poison": {"lider": "", "equipe": ["toxtricity", "gengar", "overqwil", "nidoking", "nidoqueen", "roserade"]},
-	"steel": {"lider": "", "equipe": ["corviknight", "scizor", "kingambit", "lucario", "aggron", "tinkaton"]}
+	"ice": {
+		"lider": "Yuki",
+		"equipe": ["froslass", "mamoswine", "lapras", "weavile", "glaceon", "baxcalibur"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "ice_nina", "nome": "Nina", "extra": true, "nivel_relativo": true, "equipe": [["snorunt", -3], ["swinub", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "ice_rodrigo", "nome": "Rodrigo", "extra": true, "nivel_relativo": true, "equipe": [["spheal", -2], ["piloswine", -1], ["sealeo", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"bug": {
+		"lider": "Davi",
+		"equipe": ["scizor", "volcarona", "heracross", "galvantula", "scolipede", "lokix"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "bug_joana", "nome": "Joana", "extra": true, "nivel_relativo": true, "equipe": [["caterpie", -3], ["nymble", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "bug_felipe", "nome": "Felipe", "extra": true, "nivel_relativo": true, "equipe": [["venipede", -2], ["whirlipede", -1], ["kricketune", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"ground": {
+		"lider": "Maya",
+		"equipe": ["garchomp", "excadrill", "krookodile", "mamoswine", "flygon", "clodsire"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "ground_beatriz", "nome": "Beatriz", "extra": true, "nivel_relativo": true, "equipe": [["sandshrew", -3], ["trapinch", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "ground_lucas", "nome": "Lucas", "extra": true, "nivel_relativo": true, "equipe": [["drilbur", -2], ["vibrava", -1], ["excadrill", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"psychic": {
+		"lider": "",
+		"equipe": ["alakazam", "gardevoir", "metagross", "gallade", "reuniclus", "espeon"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "psychic_alice", "nome": "Alice", "extra": true, "nivel_relativo": true, "equipe": [["abra", -3], ["ralts", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "psychic_vicente", "nome": "Vicente", "extra": true, "nivel_relativo": true, "equipe": [["solosis", -2], ["kadabra", -1], ["kirlia", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"ghost": {
+		"lider": "",
+		"equipe": ["gengar", "chandelure", "mimikyu", "dragapult", "ceruledge", "aegislash"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "ghost_luna", "nome": "Luna", "extra": true, "nivel_relativo": true, "equipe": [["gastly", -3], ["litwick", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "ghost_hugo", "nome": "Hugo", "extra": true, "nivel_relativo": true, "equipe": [["shuppet", -2], ["haunter", -1], ["lampent", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"dragon": {
+		"lider": "",
+		"equipe": ["garchomp", "hydreigon", "haxorus", "goodra", "kingdra", "salamence"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "dragon_tomas", "nome": "Tomás", "extra": true, "nivel_relativo": true, "equipe": [["dratini", -3], ["goomy", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "dragon_renata", "nome": "Renata", "extra": true, "nivel_relativo": true, "equipe": [["bagon", -2], ["dragonair", -1], ["shelgon", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"dark": {
+		"lider": "",
+		"equipe": ["umbreon", "tyranitar", "absol", "bisharp", "zoroark", "grimmsnarl"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "dark_raul", "nome": "Raul", "extra": true, "nivel_relativo": true, "equipe": [["zorua", -3], ["poochyena", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "dark_paula", "nome": "Paula", "extra": true, "nivel_relativo": true, "equipe": [["pawniard", -2], ["mightyena", -1], ["krokorok", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"fairy": {
+		"lider": "",
+		"equipe": ["sylveon", "mimikyu", "tinkaton", "hatterene", "primarina", "mawile"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "fairy_sara", "nome": "Sara", "extra": true, "nivel_relativo": true, "equipe": [["flabebe", -3], ["cleffa", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "fairy_fabio", "nome": "Fábio", "extra": true, "nivel_relativo": true, "equipe": [["tinkatink", -2], ["floette", -1], ["tinkatuff", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"fighting": {
+		"lider": "",
+		"equipe": ["lucario", "machamp", "annihilape", "hawlucha", "blaziken", "pangoro"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "fighting_breno", "nome": "Breno", "extra": true, "nivel_relativo": true, "equipe": [["machop", -3], ["mankey", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "fighting_carla", "nome": "Carla", "extra": true, "nivel_relativo": true, "equipe": [["riolu", -2], ["machoke", -1], ["primeape", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"poison": {
+		"lider": "",
+		"equipe": ["toxtricity", "gengar", "overqwil", "nidoking", "nidoqueen", "roserade"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "poison_ivo", "nome": "Ivo", "extra": true, "nivel_relativo": true, "equipe": [["nidoran_m", -3], ["nidoran_f", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "poison_tania", "nome": "Tânia", "extra": true, "nivel_relativo": true, "equipe": [["grimer", -2], ["nidorino", -1], ["nidorina", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	},
+	"steel": {
+		"lider": "",
+		"equipe": ["corviknight", "scizor", "kingambit", "lucario", "aggron", "tinkaton"],
+		"itens": ["mega_pocao_evolucao"],
+		"intermediarios_extras": true,
+		"intermediarios": [
+			{"id": "steel_igor", "nome": "Igor", "extra": true, "nivel_relativo": true, "equipe": [["aron", -3], ["beldum", -2]], "moedas": 150, "itens": {"poke_bola": 3}},
+			{"id": "steel_vera", "nome": "Vera", "extra": true, "nivel_relativo": true, "equipe": [["magnemite", -2], ["lairon", -1], ["metang", 0]], "moedas": 250, "itens": {"super_pocao_evolucao": 1}}
+		]
+	}
 }

@@ -1,0 +1,144 @@
+{
+ "nome": "brionne",
+ "especie": "brionne",
+ "numero": 729,
+ "data": "2026-11-08T03:50:00.759Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0729_brionne/brionne.geo.json",
+  "textura": "textures/pokemon/0729_brionne/brionne.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0729_brionne/brionne.animation.json"
+  ],
+  "grupo_animacao": "brionne",
+  "cobblemon_id": "cobblemon:brionne"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.05,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.84,
+ "tamanho_glb": 431484,
+ "ossos": 88,
+ "vertices": 1824,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 34,
+   "canais_molang": 36,
+   "canais_molang_animados": 34,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 47,
+   "trilhas_que_variam": 28,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada water_idle=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=76 grupos=88 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.037,
+  "max_y": 1.58,
+  "largura": 1.17,
+  "profundidade": 1.936
+ }
+}

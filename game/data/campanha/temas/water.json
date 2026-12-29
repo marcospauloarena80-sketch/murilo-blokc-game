@@ -1,0 +1,127 @@
+{
+	"_leia": "Tema do Ginásio Água (F-022). A chave 'tema' vai para monumentais/ginasio_water.json (rode tools/campanha/gerar_ginasios_monumentais.py water); as outras são referência. Palácio azul e branco sobre a água: cenografia, emblema de gota e percurso M0 (palafitas e jangadas) em core/campanha/temas/tema_water.gd (cenografia 'auto').",
+	"tipo": "water",
+	"nome": "Água",
+	"referencia": "Ginásio Água_ Arquitetura Aquática em Minecraft.png",
+	"sem_referencia": false,
+	"conceito": "Palácio azul/branco sobre a água, cascatas, aquários, plataformas",
+	"mecanica": "M0",
+	"paleta_prancha": [
+		[
+			"#1a6bc2",
+			0.087
+		],
+		[
+			"#262225",
+			0.082
+		],
+		[
+			"#d09d7b",
+			0.08
+		],
+		[
+			"#474246",
+			0.071
+		],
+		[
+			"#75717c",
+			0.069
+		],
+		[
+			"#6f483c",
+			0.066
+		],
+		[
+			"#09417d",
+			0.065
+		],
+		[
+			"#e5d2b9",
+			0.063
+		]
+	],
+	"blocos_sugeridos": [
+		75,
+		36,
+		11,
+		71,
+		3,
+		38,
+		82,
+		32
+	],
+	"blocos_do_tema": {
+		"azul_profundo": 69,
+		"azul_claro": 70,
+		"gelo": 14,
+		"cascata_agua": 43,
+		"vidro": 24,
+		"coral_rosa": 80,
+		"coral_ametista": 81,
+		"conves": 112,
+		"estaca": 38,
+		"telha_ardosia": [
+			89,
+			90,
+			91,
+			92,
+			93,
+			94
+		],
+		"ardosia": 82,
+		"arenito": 76,
+		"marmore": 77
+	},
+	"tema": {
+		"tipo": "water",
+		"materiais": {
+			"34": 69,
+			"36": 82,
+			"45": 89,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"46": 70,
+			"40": 41,
+			"51": 41,
+			"54": 35,
+			"60": 35
+		},
+		"emblema": {
+			"vermelho": 69,
+			"branco": 70,
+			"preto": 69,
+			"aro": 70,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"BBB",
+				"BPB",
+				"RBR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRBBBRR",
+				"RRBBBRR",
+				"RBBBBBR",
+				"RBBBBBR",
+				"RBPBBBR",
+				"RBPBBBR",
+				"RRBBBRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "agulha",
+			"torre_monumental": "agulha"
+		},
+		"cenografia": "auto"
+	}
+}

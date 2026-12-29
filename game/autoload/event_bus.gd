@@ -29,15 +29,26 @@ signal battle_ended
 ## se refaz com o primeiro da equipe (Ciclo 9, 9C).
 signal team_changed
 signal creature_captured(species_id: String)
+signal pacote_modelos_carregado(geracao: int)
+## Evolução pela regra das 10 batalhas selvagens ou por poção (ADR-060).
+signal pokemon_evoluiu(instancia: RefCounted, de: String, para: String)
+## Pokémon pode evoluir por nível/amizade: o aviso pergunta ao jogador (Evoluir /
+## Ainda não); a evolução nunca é automática.
+signal evolucao_oferecida(instancia: RefCounted, destino: String)
 signal creature_defeated(species_id: String)
 signal quest_completed(quest_id: String)
 ## Treinador de mundo (Ciclo 9, 9E) vencido; arena_id é o da ArenaDef sem insígnia.
 signal treinador_vencido(arena_id: String)
+## Insígnia nova no GameState (10.7): dispara a animação de conquista.
+signal insignia_conquistada(arena_id: String)
 signal dialogue_started(npc: Npc)
+## Diálogo fechado (ADR-059): o NPC volta à expressão de repouso.
+signal dialogue_ended
 signal laboratorio_requested
 signal caderno_requested
-## Comerciante abriu a loja (diálogo -> LojaScreen, ADR-043).
-signal loja_requested
+## Comerciante abriu a loja (diálogo -> LojaScreen, ADR-043); o título vem do
+## NPC (ADR-054: o Bento abre a "Loja do Ginásio"; "" = Loja do Comerciante).
+signal loja_requested(nome_da_loja: String)
 signal arena_challenge_started(arena_id: String)
 signal game_completed
 signal game_saved

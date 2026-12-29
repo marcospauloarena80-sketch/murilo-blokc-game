@@ -1,0 +1,103 @@
+{
+	"_leia": "Tema do Ginásio Lutador (F-025). A chave 'tema' vai para monumentais/ginasio_fighting.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py fighting). Cenografia: core/campanha/temas/tema_fighting.gd (dojô de pedra cinza e laranja, emblema do punho, percurso das três provas com chaves M4).",
+	"tipo": "fighting",
+	"nome": "Lutador",
+	"referencia": "Infográfico do Ginásio Lutador Laranja.png",
+	"sem_referencia": false,
+	"conceito": "Dojô/pagode cinza e laranja, punho, estátuas, área de sparring",
+	"mecanica": "M4",
+	"paleta_prancha": [
+		[
+			"#6a2d13",
+			0.086
+		],
+		[
+			"#dd590e",
+			0.077
+		],
+		[
+			"#441d0c",
+			0.073
+		],
+		[
+			"#fcc582",
+			0.072
+		],
+		[
+			"#e67d30",
+			0.07
+		],
+		[
+			"#46332a",
+			0.065
+		],
+		[
+			"#877b7d",
+			0.062
+		],
+		[
+			"#9f542c",
+			0.061
+		]
+	],
+	"blocos_sugeridos": [
+		38,
+		72,
+		6,
+		15,
+		3,
+		45
+	],
+	"tema": {
+		"tipo": "fighting",
+		"materiais": {
+			"32": 3,
+			"34": 85,
+			"45": 89,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"40": 76,
+			"51": 76,
+			"60": 101,
+			"54": 35
+		},
+		"emblema": {
+			"vermelho": 15,
+			"branco": 46,
+			"preto": 36,
+			"aro": 101,
+			"estandarte": [
+				"RRR",
+				"BRB",
+				"BBB",
+				"BBB",
+				"RBR",
+				"RRR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRRRRRR",
+				"RBRBRBR",
+				"RBBBBBR",
+				"RBBBBBR",
+				"RPPPPBR",
+				"RBBBBBR",
+				"RRBBBRR",
+				"RRBPBRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "pagode",
+			"torre_monumental": "pagode"
+		},
+		"muro": 71,
+		"cenografia": "auto"
+	}
+}

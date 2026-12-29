@@ -1,0 +1,78 @@
+{
+ "nome": "barbaracle",
+ "especie": "barbaracle",
+ "numero": 689,
+ "data": "2026-11-08T03:49:40.460Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0689_barbaracle/barbaracle.geo.json",
+  "textura": "textures/pokemon/0689_barbaracle/barbaracle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0689_barbaracle/barbaracle.animation.json"
+  ],
+  "grupo_animacao": "barbaracle",
+  "cobblemon_id": "cobblemon:barbaracle"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.67,
+ "tamanho_glb": 270652,
+ "ossos": 138,
+ "vertices": 3384,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=141 grupos=138 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.002,
+  "max_y": 3.189,
+  "largura": 3.05,
+  "profundidade": 1.891
+ }
+}

@@ -57,7 +57,7 @@ func _init() -> void:
 
 static func linha(cubelin: CreatureInstance) -> String:
 	var texto := (
-		"%s  Nv %d  PV %d/%d"
+		"%s  Nv.%d  PS %d/%d"
 		% [cubelin.nome_exibido(), cubelin.nivel, cubelin.vida_atual, cubelin.vida_maxima_efetiva()]
 	)
 	return texto + "  (desmaiado)" if cubelin.esta_desmaiado() else texto

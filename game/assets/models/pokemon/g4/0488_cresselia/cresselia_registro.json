@@ -1,0 +1,71 @@
+{
+ "nome": "cresselia",
+ "especie": "cresselia",
+ "numero": 488,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:42:27.923Z",
+ "glb": "res://assets/models/pokemon/g4/0488_cresselia/cresselia.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.9222,
+ "altura_m": 1.96,
+ "chao_y": -0.025,
+ "largura_m": 1.347,
+ "caixa_unidades": {
+  "min": [
+   -11.685,
+   -0.4,
+   -10.273
+  ],
+  "max": [
+   11.685,
+   33.604,
+   16.529
+  ]
+ },
+ "cubos": 226,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 405520,
+ "tempo_s": 7.7,
+ "blockbench": {
+  "log": [
+   "cubos=226 grupos=8 texturas=1 animacoes=6"
+  ],
+  "bytes": 405520,
+  "erros": []
+ }
+}

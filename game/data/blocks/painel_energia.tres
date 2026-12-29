@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 79
+nome = "Painel de Energia"
+dureza = 1.0
+drop_id = ""
+cor = Color(1, 0.88, 0.29, 1)
+solido = true
+textura_lado = "painel_energia"
+brilho = 0.7

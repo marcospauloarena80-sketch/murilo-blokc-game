@@ -1,0 +1,65 @@
+{
+ "nome": "sceptile",
+ "especie": "sceptile",
+ "numero": 254,
+ "data": "2026-11-08T03:45:36.761Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0254_sceptile/sceptile.geo.json",
+  "textura": "textures/pokemon/0254_sceptile/sceptile.png",
+  "emissiva": "textures/pokemon/0254_sceptile/sceptile_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0254_sceptile/sceptile.animation.json"
+  ],
+  "grupo_animacao": "sceptile",
+  "cobblemon_id": "cobblemon:sceptile"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 1,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.08,
+ "tamanho_glb": 238468,
+ "ossos": 121,
+ "vertices": 3192,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=133 grupos=121 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.08,
+  "max_y": 2.469,
+  "largura": 2.191,
+  "profundidade": 2.985
+ }
+}

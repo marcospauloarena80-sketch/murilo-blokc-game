@@ -1,0 +1,66 @@
+{
+ "nome": "castform_sunny",
+ "especie": "castform_sunny",
+ "numero": 351,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T18:07:01.214Z",
+ "glb": "res://assets/models/pokemon/g3/0351_castform_sunny/castform_sunny.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.3834,
+ "altura_m": 0.625,
+ "chao_y": 0.1,
+ "largura_m": 0.63,
+ "caixa_unidades": {
+  "min": [
+   -12.062,
+   1.6,
+   -7.626
+  ],
+  "max": [
+   14.216,
+   26.079,
+   4.6
+  ]
+ },
+ "cubos": 444,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 814832,
+ "tempo_s": 58.5,
+ "blockbench": {
+  "log": [
+   "cubos=444 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 814832,
+  "erros": []
+ }
+}

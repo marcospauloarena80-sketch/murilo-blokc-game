@@ -1,0 +1,66 @@
+{
+ "nome": "nihilego",
+ "especie": "nihilego",
+ "numero": 793,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:13:42.616Z",
+ "glb": "res://assets/models/pokemon/g7/0793_nihilego/nihilego.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.9914,
+ "altura_m": 1.673,
+ "chao_y": 0.015,
+ "largura_m": 1.296,
+ "caixa_unidades": {
+  "min": [
+   -10.462,
+   0.243,
+   -7.736
+  ],
+  "max": [
+   10.462,
+   27,
+   7.736
+  ]
+ },
+ "cubos": 290,
+ "grupos": 11,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 624536,
+ "tempo_s": 68,
+ "blockbench": {
+  "log": [
+   "cubos=290 grupos=11 texturas=1 animacoes=5"
+  ],
+  "bytes": 624536,
+  "erros": []
+ }
+}

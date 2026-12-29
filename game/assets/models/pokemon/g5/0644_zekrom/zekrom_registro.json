@@ -1,0 +1,71 @@
+{
+ "nome": "zekrom",
+ "especie": "zekrom",
+ "numero": 644,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:22:13.770Z",
+ "glb": "res://assets/models/pokemon/g5/0644_zekrom/zekrom.glb",
+ "altura_oficial_m": 2.9,
+ "base_scale": 1.3768,
+ "altura_m": 3.131,
+ "chao_y": 0,
+ "largura_m": 3.265,
+ "caixa_unidades": {
+  "min": [
+   -18.969,
+   0,
+   -7.4
+  ],
+  "max": [
+   18.969,
+   36.386,
+   17.453
+  ]
+ },
+ "cubos": 286,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 462360,
+ "tempo_s": 11.9,
+ "blockbench": {
+  "log": [
+   "cubos=286 grupos=10 texturas=1 animacoes=6"
+  ],
+  "bytes": 462360,
+  "erros": []
+ }
+}

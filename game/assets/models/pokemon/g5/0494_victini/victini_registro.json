@@ -1,0 +1,66 @@
+{
+ "nome": "victini",
+ "especie": "victini",
+ "numero": 494,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:45:15.398Z",
+ "glb": "res://assets/models/pokemon/g5/0494_victini/victini.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.4539,
+ "altura_m": 0.767,
+ "chao_y": 0,
+ "largura_m": 0.506,
+ "caixa_unidades": {
+  "min": [
+   -8.917,
+   0,
+   -4.549
+  ],
+  "max": [
+   8.917,
+   27.037,
+   5.643
+  ]
+ },
+ "cubos": 167,
+ "grupos": 11,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 339316,
+ "tempo_s": 7.9,
+ "blockbench": {
+  "log": [
+   "cubos=167 grupos=11 texturas=1 animacoes=5"
+  ],
+  "bytes": 339316,
+  "erros": []
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "nome": "tangrowth",
+ "especie": "tangrowth",
+ "numero": 465,
+ "data": "2026-11-08T03:47:36.611Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0465_tangrowth/tangrowth.geo.json",
+  "textura": "textures/pokemon/0465_tangrowth/tangrowth.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0465_tangrowth/tangrowth.animation.json"
+  ],
+  "grupo_animacao": "tangrowth",
+  "cobblemon_id": "cobblemon:tangrowth"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 2,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 48988,
+ "ossos": 24,
+ "vertices": 552,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=23 grupos=24 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.359,
+  "largura": 2.03,
+  "profundidade": 1.069
+ }
+}

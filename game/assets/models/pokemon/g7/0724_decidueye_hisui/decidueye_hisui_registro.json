@@ -1,0 +1,51 @@
+{
+ "nome": "decidueye_hisui",
+ "especie": "decidueye_hisui",
+ "numero": 724,
+ "data": "2026-11-08T03:55:11.413Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0724_decidueye/decidueye_hisuian.geo.json",
+  "textura": "textures/pokemon/0724_decidueye/decidueye_hisuian.png",
+  "emissiva": null,
+  "animacao": [],
+  "grupo_animacao": "decidueye_hisuian",
+  "cobblemon_id": "cobblemon:decidueye hisuian"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 0.9,
+  "height": 3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 419680,
+ "ossos": 246,
+ "vertices": 6024,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 0,
+ "animacoes": [],
+ "blockbench": {
+  "log": [
+   "cubos=251 grupos=246 texturas=1 animacoes=0"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": -0.125,
+  "max_y": 3.31,
+  "largura": 5.438,
+  "profundidade": 3.869
+ }
+}

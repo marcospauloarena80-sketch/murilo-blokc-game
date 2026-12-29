@@ -1,0 +1,66 @@
+{
+ "nome": "iron_crown",
+ "especie": "iron_crown",
+ "numero": 1023,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:34:09.307Z",
+ "glb": "res://assets/models/pokemon/g9/1023_iron_crown/iron_crown.glb",
+ "altura_oficial_m": 1.6,
+ "base_scale": 0.7614,
+ "altura_m": 2.052,
+ "chao_y": 0,
+ "largura_m": 0.859,
+ "caixa_unidades": {
+  "min": [
+   -9.03,
+   0,
+   -6.6
+  ],
+  "max": [
+   9.03,
+   43.121,
+   11.059
+  ]
+ },
+ "cubos": 220,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 371964,
+ "tempo_s": 8,
+ "blockbench": {
+  "log": [
+   "cubos=220 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 371964,
+  "erros": []
+ }
+}

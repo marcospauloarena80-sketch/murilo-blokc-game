@@ -1,0 +1,100 @@
+{
+ "nome": "gengar",
+ "especie": "gengar",
+ "numero": 94,
+ "data": "2026-11-08T03:44:03.990Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0094_gengar/gengar.geo.json",
+  "textura": "textures/pokemon/0094_gengar/gengar.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0094_gengar/gengar.animation.json"
+  ],
+  "grupo_animacao": "gengar",
+  "cobblemon_id": "cobblemon:gengar"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.95,
+ "hitbox": {
+  "width": 1.3,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 110132,
+ "ossos": 78,
+ "vertices": 1272,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "duracao estimada air_fly=1 (pose)",
+   "cubos=53 grupos=78 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.511,
+  "largura": 2.627,
+  "profundidade": 1.669
+ }
+}

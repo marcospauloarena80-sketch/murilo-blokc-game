@@ -1,0 +1,102 @@
+{
+ "nome": "gastly",
+ "especie": "gastly",
+ "numero": 92,
+ "data": "2026-11-08T03:44:03.042Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0092_gastly/gastly.geo.json",
+  "textura": "textures/pokemon/0092_gastly/gastly.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0092_gastly/gastly.animation.json",
+   "bedrock/pokemon/animations/0092_gastly/gastly_shiny.animation.json"
+  ],
+  "grupo_animacao": "gastly",
+  "cobblemon_id": "cobblemon:gastly"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.75,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.12,
+ "tamanho_glb": 70800,
+ "ossos": 46,
+ "vertices": 672,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=28 grupos=46 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.38,
+  "max_y": 1.102,
+  "largura": 1.217,
+  "profundidade": 0.732
+ }
+}

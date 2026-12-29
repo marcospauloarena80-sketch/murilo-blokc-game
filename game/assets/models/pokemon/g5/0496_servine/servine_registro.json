@@ -1,0 +1,89 @@
+{
+ "nome": "servine",
+ "especie": "servine",
+ "numero": 496,
+ "data": "2026-11-08T03:47:51.002Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0496_servine/servine.geo.json",
+  "textura": "textures/pokemon/0496_servine/servine.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0496_servine/servine.animation.json"
+  ],
+  "grupo_animacao": "servine",
+  "cobblemon_id": "cobblemon:servine"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.06,
+ "tamanho_glb": 188340,
+ "ossos": 117,
+ "vertices": 2448,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "cubos=102 grupos=117 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 1.884,
+  "largura": 0.845,
+  "profundidade": 1.696
+ }
+}

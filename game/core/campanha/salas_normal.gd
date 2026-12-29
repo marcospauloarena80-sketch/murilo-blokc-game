@@ -11,7 +11,15 @@ extends RefCounted
 
 ## Volumes com casca, um por sala (GinasioMonumental.gerar faz as cascas antes).
 const SALAS: Array[String] = [
-	"hall", "recepcao", "loja", "centro_pokemon", "corredor", "percurso", "vestiario", "portal"
+	"hall",
+	"recepcao",
+	"loja",
+	"centro_pokemon",
+	"corredor",
+	"percurso",
+	"vestiario",
+	"portal",
+	"arena_monumental",
 ]
 
 # --- casca ------------------------------------------------------------------------
@@ -38,28 +46,35 @@ static func casca(a: Dictionary, m: Dictionary, volumes: Array) -> void:
 	## Forro (deque de madeira com nós escuros e claraboias de vidro), borda de
 	## telha vermelha em dois degraus e beiral com friso aceso por baixo só onde
 	## do lado de fora não há outra sala.
+	## ADR-054: onde do lado de fora não há sala mais alta, a borda sobe em três
+	## degraus de telha com meio degrau (ArquiteturaNormal.borda_do_telhado).
 	for x in range(x0 - 1, x1 + 2):
 		for z in range(z0 - 1, z1 + 2):
 			var k := mini(mini(x - x0, x1 - x), mini(z - z0, z1 - z))
-			match k:
-				-1:
-					if _cobertura(Vector2i(x, z), volumes, a) < 0:
-						m[Vector3i(x, y_forro - 1, z)] = GinasioMonumental.FAIXA
-						m[Vector3i(x, y_forro, z)] = GinasioMonumental.TELHA
-				0:
-					m[Vector3i(x, y_forro + 1, z)] = GinasioMonumental.TELHA
-				1:
-					m[Vector3i(x, y_forro, z)] = GinasioMonumental.MADEIRA
-					m[Vector3i(x, y_forro + 1, z)] = GinasioMonumental.TELHA
+			if k == -1:
+				if _cobertura(Vector2i(x, z), volumes, a) < 0:
+					m[Vector3i(x, y_forro - 1, z)] = GinasioMonumental.FAIXA
+					m[Vector3i(x, y_forro, z)] = GinasioMonumental.TELHA
+				continue
+			if k == 1:
+				m[Vector3i(x, y_forro, z)] = GinasioMonumental.MADEIRA
+			elif k >= 2:
+				var id := GinasioMonumental.MADEIRA
+				if x % 6 == 0 or z % 6 == 0:
+					id = GinasioMonumental.ESCURA
+				for c: Rect2i in claraboias:
+					if c.has_point(Vector2i(x, z)):
+						id = GinasioMonumental.VIDRO
+				m[Vector3i(x, y_forro, z)] = id
+			if k > 2:
+				continue
+			var fora := ArquiteturaNormal.fora_do_ret(Vector2i(x, z), r)
+			if _cobertura(Vector2i(x, z) + fora * (k + 1), volumes, a) < y_forro:
+				ArquiteturaNormal.borda_do_telhado(m, x, z, k, y_forro, fora)
+			elif k < 2:
+				m[Vector3i(x, y_forro + 1, z)] = GinasioMonumental.TELHA
+				if k == 1:
 					m[Vector3i(x, y_forro + 2, z)] = GinasioMonumental.TELHA
-				_:
-					var id := GinasioMonumental.MADEIRA
-					if x % 6 == 0 or z % 6 == 0:
-						id = GinasioMonumental.ESCURA
-					for c: Rect2i in claraboias:
-						if c.has_point(Vector2i(x, z)):
-							id = GinasioMonumental.VIDRO
-					m[Vector3i(x, y_forro, z)] = id
 	PadraoNormal.teto_de_vigas(m, r.grow(-1), y_forro)
 
 
@@ -345,6 +360,10 @@ static func hall(a: Dictionary, r: Rect2i, m: Dictionary, elevacao: int) -> void
 		PadraoNormal.pendente(m, cx - 13, pz + 4, y_forro, 7)
 		PadraoNormal.pendente(m, cx + 13, pz + 4, y_forro, 7)
 	_trepadeiras(m, d, y_forro, 6)
+	## Pokébola suspensa no eixo, entre os dois lustres (ADR-054).
+	var lz: Array = a.get("lustres", [z0, z1])
+	var zp := (int(lz[0]) + int(lz[-1])) / 2
+	ArquiteturaNormal.pokebola_suspensa(m, Vector3i(cx, 13, zp), 4, y_forro)
 	_fachada(a, r, m, elevacao, y_forro)
 
 
@@ -359,7 +378,7 @@ static func _fachada(a: Dictionary, r: Rect2i, m: Dictionary, elevacao: int, y_f
 	var p0 := int(porta[0])
 	var p1 := int(porta[1])
 	var h := int(a.get("altura_porta", 6))
-	GinasioMonumental.emblema_com_aro(m, cx, h + 8, z, 5)
+	ArquiteturaNormal.corpo_central(m, r, y_forro, h)
 	GinasioMonumental.limpar(m, p0, p1, 1, h, z, z)
 	for y in range(1, h + 2):
 		m[Vector3i(p0 - 1, y, z)] = GinasioMonumental.ESCURA
@@ -415,15 +434,9 @@ static func recepcao(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 				id = GinasioMonumental.BRANCO if absi(x - cx) == 3 else GinasioMonumental.VERMELHO
 			m[Vector3i(x, 0, z)] = id
 	GinasioMonumental.emblema_deitado(m, cx, ez, 0, 6)
-	## Balcão curvo de 1 bloco (mais alto esconderia a Lia da mira).
-	for x in range(cx - 8, cx + 9):
-		var id := GinasioMonumental.BRANCO if absi(x - cx) <= 2 else GinasioMonumental.VERMELHO
-		m[Vector3i(x, 1, zb)] = id
-	for k in range(1, 3):
-		m[Vector3i(cx - 8 - k, 1, zb - k)] = GinasioMonumental.VERMELHO
-		m[Vector3i(cx + 8 + k, 1, zb - k)] = GinasioMonumental.VERMELHO
-	m[Vector3i(cx - 8, 2, zb)] = GinasioMonumental.LANTERNA
-	m[Vector3i(cx + 8, 2, zb)] = GinasioMonumental.LANTERNA
+	## Núcleo Pokébola em volta da Lia (ADR-054); a frente tem 1 bloco (mais
+	## alto esconderia a Lia da mira).
+	InterioresNormal.nucleo_pokebola(m, Vector2i(cx, zb + 3), 3.5)
 	PadraoNormal.luz_no_piso(m, Vector2i(cx - 7, zb - 1), Vector2i(cx + 7, zb - 1), 2)
 	## Parede do fundo: tela, emblema com aro e estandartes.
 	GinasioMonumental.caixa(m, cx - 2, cx + 2, 3, 4, z1, z1, GinasioMonumental.TELA)
@@ -482,14 +495,8 @@ static func loja(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 	for lado: int in [-1, 1]:
 		PadraoNormal.luz_no_piso(m, Vector2i(xb + 3, cz + lado * 8), Vector2i(x1, cz + lado * 8), 2)
 	GinasioMonumental.emblema_deitado(m, ex, cz, 0, 5)
-	## Balcão curvo de 1 bloco e toldo listrado com bandô na frente.
-	for z in range(cz - 5, cz + 6):
-		var id := GinasioMonumental.BRANCO if absi(z - cz) <= 2 else GinasioMonumental.VERMELHO
-		m[Vector3i(xb, 1, z)] = id
-	for k in range(1, 3):
-		m[Vector3i(xb + k, 1, cz - 5 - k)] = GinasioMonumental.VERMELHO
-		m[Vector3i(xb + k, 1, cz + 5 + k)] = GinasioMonumental.VERMELHO
-	PadraoNormal.luz_no_piso(m, Vector2i(xb + 1, cz - 4), Vector2i(xb + 1, cz + 4), 2)
+	## Balcão-vitrine de 1 bloco (ADR-054) e toldo listrado com bandô na frente.
+	InterioresNormal.balcao_vitrine(m, xb, cz, 1)
 	for z in range(cz - 7, cz + 8):
 		var listra := GinasioMonumental.VERMELHO if z % 2 == 0 else GinasioMonumental.BRANCO
 		for x in range(xb - 2, xb + 3):
@@ -591,6 +598,7 @@ static func centro_pokemon(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 	PadraoNormal.luz_no_piso(m, Vector2i(x1 - 2, cz - 11), Vector2i(x1 - 2, cz - 10), 1)
 	for vz: int in [cz + 9, cz + 11]:
 		GinasioMonumental.caixa(m, x1, x1, 1, 2, vz, vz, GinasioMonumental.MAQUINA_VENDA)
+	InterioresNormal.estacao_de_cura(m, x1, cz, xb - 5)
 	## Sacadas de vidro nas laterais, sofás embaixo, pedestais e arbustos.
 	var largura := xb - 5 - (x0 + 2)
 	sacada(m, Rect2i(x0 + 2, z0, largura, 2), 7, Vector2i(0, 1))
@@ -839,6 +847,7 @@ static func vestiario(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 				4:
 					m[Vector3i(x, 6, zz)] = GinasioMonumental.PRATELEIRA_BOLAS
 	GinasioMonumental.emblema_com_aro(m, cx, 8, z0, 2)
+	InterioresNormal.parede_de_trofeus(m, cx, z0)
 	for bz in range(z0 + 6, z1 - 2, 6):
 		for faixa: Array in [[x0 + 4, cx - 6], [cx + 6, x1 - 4]]:
 			for x in range(int(faixa[0]), int(faixa[1]) + 1):
@@ -868,8 +877,10 @@ static func vestiario(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 ## Área do Portal da arena: piso claro com grade escura, tapete vermelho com
 ## luz embutida e o emblema até o Portal; o Portal ("portal": x, z, vão e
 ## topo) é um pórtico de pedra com o vão contornado por friso aceso, a grade
-## levadiça fechada no meio do túnel (a arena é a próxima missão: atrás fica a
-## reserva), estandartes nos pilares, emblema no alto, tochas e lanternas.
+## levadiça no meio do túnel, estandartes nos pilares, emblema no alto, tochas
+## e lanternas. Com "grade": "erguida" (ADR-055, a arena atrás está pronta) a
+## grade fica recolhida nas 3 linhas de cima do vão e a passagem abre embaixo;
+## sem ela, fecha o vão inteiro.
 static func portal(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 	var y_forro := int(a["altura"]) + 1
 	var d := r.grow(-1)
@@ -920,19 +931,22 @@ static func portal(a: Dictionary, r: Rect2i, m: Dictionary) -> void:
 				if z == pz0 and contorno:
 					id = GinasioMonumental.FAIXA
 				m[Vector3i(x, y, z)] = id
-	## O vão atravessa a parede do fundo até a reserva da arena.
+	## O vão atravessa a parede do fundo até a arena.
 	GinasioMonumental.limpar(m, vx0, vx1, 1, hv, pz1 + 1, r.end.y - 1)
 	## Grade levadiça: barras verticais de cerca e travessas escuras; os vãos
 	## da grade têm 1 bloco, ninguém passa.
 	var zg := (pz0 + pz1) / 2
+	var y_grade := hv - 2 if String(p.get("grade", "")) == "erguida" else 1
 	for x in range(vx0, vx1 + 1):
-		for y in range(1, hv + 1):
+		for y in range(y_grade, hv + 1):
 			if (x - vx0) % 2 == 0:
 				m[Vector3i(x, y, zg)] = GinasioMonumental.CERCA
 			elif y % 2 == 0:
 				m[Vector3i(x, y, zg)] = GinasioMonumental.ESCURA
-	GinasioMonumental.estandarte(m, px0, hv, pz0 - 1)
-	GinasioMonumental.estandarte(m, px1 - 2, hv, pz0 - 1)
+	## Pórtico em camadas e estandartes nos pilones (ADR-054).
+	InterioresNormal.portico_em_camadas(m, Vector2i(vx0, vx1), hv, pz0, Vector2i(px0, px1), topo)
+	GinasioMonumental.estandarte(m, px0 - 3, hv, pz0 - 1)
+	GinasioMonumental.estandarte(m, px1 + 1, hv, pz0 - 1)
 	GinasioMonumental.emblema_em_pe(m, cx, topo - 2, pz0 - 1, 3)
 	pedestal(m, px0 - 2, pz0 - 1, GinasioMonumental.TOCHA, 3)
 	pedestal(m, px1 + 2, pz0 - 1, GinasioMonumental.TOCHA, 3)

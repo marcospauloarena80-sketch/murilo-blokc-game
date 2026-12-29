@@ -1,0 +1,77 @@
+{
+ "nome": "machop",
+ "especie": "machop",
+ "numero": 66,
+ "data": "2026-11-08T03:43:40.751Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0066_machop/machop.geo.json",
+  "textura": "textures/pokemon/0066_machop/machop.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0066_machop/machop.animation.json"
+  ],
+  "grupo_animacao": "machop",
+  "cobblemon_id": "cobblemon:machop"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.88,
+ "tamanho_glb": 152532,
+ "ossos": 59,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 41,
+   "canais_molang": 41,
+   "canais_molang_animados": 41,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada ground_walk=1",
+   "cubos=46 grupos=59 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 1.465,
+  "largura": 0.946,
+  "profundidade": 1.022
+ }
+}

@@ -50,7 +50,8 @@ func test_cria_os_npcs_da_planta_com_posicao_fixa() -> void:
 	var npcs := ginasio.npcs()
 	var esperado := 0
 	for tipo: String in PlantaGinasio.FISICOS:
-		esperado += (PlantaGinasio.config(tipo)["npcs"] as Array).size()
+		## Com o laboratório (F-007), que os monumentais têm (F-036).
+		esperado += GinasioFisico.npcs_da_planta(PlantaGinasio.config(tipo), tipo).size()
 	assert_eq(npcs.size(), esperado)
 	var nomes: Array[String] = []
 	for npc: Npc in npcs:

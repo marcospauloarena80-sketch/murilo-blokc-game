@@ -1,0 +1,66 @@
+{
+ "nome": "great_tusk",
+ "especie": "great_tusk",
+ "numero": 984,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:13:42.542Z",
+ "glb": "res://assets/models/pokemon/g9/0984_great_tusk/great_tusk.glb",
+ "altura_oficial_m": 2.2,
+ "base_scale": 1.6742,
+ "altura_m": 2.573,
+ "chao_y": 0.008,
+ "largura_m": 2.142,
+ "caixa_unidades": {
+  "min": [
+   -10.234,
+   0.134,
+   -25.285
+  ],
+  "max": [
+   10.234,
+   24.589,
+   24.811
+  ]
+ },
+ "cubos": 238,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 467856,
+ "tempo_s": 12.3,
+ "blockbench": {
+  "log": [
+   "cubos=238 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 467856,
+  "erros": []
+ }
+}

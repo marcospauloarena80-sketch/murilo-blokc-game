@@ -1,10 +1,12 @@
 class_name CharacterAppearance
 extends Resource
-## Aparência do Murilo: só cor, sem itens equipáveis (ADR-015).
+## Aparência do Murilo: cores (ADR-015) e o guarda-roupa de peças por cima do
+## corpo (D16, W15: GuardaRoupa). Os padrões são os da capa (camisa branca,
+## jeans, cabelo castanho; ADR-056).
 ## Ver docs/01-GDD.md "Personalização do Murilo" e docs/02-ARQUITETURA.md.
 
 const PALETA_PELE: Array[Color] = [
-	Color("#ffdbac"),
+	Color("#f6c8a0"),
 	Color("#f1c27d"),
 	Color("#e0ac69"),
 	Color("#c68642"),
@@ -30,7 +32,7 @@ const PALETA_CAMISA: Array[Color] = [
 	Color("#34495e"),
 ]
 const PALETA_CALCA: Array[Color] = [
-	Color("#2c3e50"),
+	Color("#4e6f9f"),
 	Color("#7f8c8d"),
 	Color("#34495e"),
 	Color("#5d4037"),
@@ -41,9 +43,10 @@ const PALETA_CALCA: Array[Color] = [
 ]
 
 @export var cor_pele: Color = PALETA_PELE[0]
-@export var cor_cabelo: Color = PALETA_CABELO[0]
-@export var cor_camisa: Color = PALETA_CAMISA[0]
+@export var cor_cabelo: Color = PALETA_CABELO[1]
+@export var cor_camisa: Color = PALETA_CAMISA[5]
 @export var cor_calca: Color = PALETA_CALCA[0]
+var guarda_roupa: GuardaRoupa = GuardaRoupa.new()
 
 
 func serializar() -> Dictionary:
@@ -53,14 +56,17 @@ func serializar() -> Dictionary:
 		"cor_cabelo": _cor_para_array(cor_cabelo),
 		"cor_camisa": _cor_para_array(cor_camisa),
 		"cor_calca": _cor_para_array(cor_calca),
+		"guarda_roupa": guarda_roupa.serializar(),
 	}
 
 
 func carregar_serializado(dados: Dictionary) -> void:
 	cor_pele = _array_para_cor(dados.get("cor_pele", []), PALETA_PELE[0])
-	cor_cabelo = _array_para_cor(dados.get("cor_cabelo", []), PALETA_CABELO[0])
-	cor_camisa = _array_para_cor(dados.get("cor_camisa", []), PALETA_CAMISA[0])
+	cor_cabelo = _array_para_cor(dados.get("cor_cabelo", []), PALETA_CABELO[1])
+	cor_camisa = _array_para_cor(dados.get("cor_camisa", []), PALETA_CAMISA[5])
 	cor_calca = _array_para_cor(dados.get("cor_calca", []), PALETA_CALCA[0])
+	guarda_roupa = GuardaRoupa.new()
+	guarda_roupa.carregar_serializado(dados.get("guarda_roupa", {}))
 
 
 static func _cor_para_array(cor: Color) -> Array:

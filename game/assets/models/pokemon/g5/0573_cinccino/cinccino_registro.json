@@ -1,0 +1,89 @@
+{
+ "nome": "cinccino",
+ "especie": "cinccino",
+ "numero": 573,
+ "data": "2026-11-08T03:48:40.508Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0573_cinccino/cinccino.geo.json",
+  "textura": "textures/pokemon/0573_cinccino/cinccino.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0573_cinccino/cinccino.animation.json"
+  ],
+  "grupo_animacao": "cinccino",
+  "cobblemon_id": "cobblemon:cinccino"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 196668,
+ "ossos": 110,
+ "vertices": 2160,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=90 grupos=110 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.032,
+  "max_y": 1.399,
+  "largura": 1.917,
+  "profundidade": 1.935
+ }
+}

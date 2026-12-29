@@ -19,3 +19,6 @@ build/
 
 # Scripts locais de medição de performance (não fazem parte do jogo)
 game/.perfil/
+
+# Cache do Python (ferramentas)
+__pycache__/

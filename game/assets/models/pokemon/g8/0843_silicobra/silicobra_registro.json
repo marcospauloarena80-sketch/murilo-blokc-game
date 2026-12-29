@@ -1,0 +1,78 @@
+{
+ "nome": "silicobra",
+ "especie": "silicobra",
+ "numero": 843,
+ "data": "2026-11-08T03:50:46.919Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0843_silicobra/silicobra.geo.json",
+  "textura": "textures/pokemon/0843_silicobra/silicobra.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0843_silicobra/silicobra.animation.json"
+  ],
+  "grupo_animacao": "silicobra",
+  "cobblemon_id": "cobblemon:silicobra"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.85,
+ "tamanho_glb": 86372,
+ "ossos": 40,
+ "vertices": 1056,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=44 grupos=40 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 1.099,
+  "largura": 0.715,
+  "profundidade": 1.929
+ }
+}

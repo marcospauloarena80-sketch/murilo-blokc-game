@@ -1,0 +1,66 @@
+{
+ "nome": "terapagos",
+ "especie": "terapagos",
+ "numero": 1024,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T12:17:18.500Z",
+ "glb": "res://assets/models/pokemon/g9/1024_terapagos/terapagos.glb",
+ "altura_oficial_m": 0.2,
+ "base_scale": 0.3341,
+ "altura_m": 0.469,
+ "chao_y": 0,
+ "largura_m": 0.328,
+ "caixa_unidades": {
+  "min": [
+   -7.85,
+   0,
+   -11.178
+  ],
+  "max": [
+   7.85,
+   22.459,
+   10
+  ]
+ },
+ "cubos": 194,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 425360,
+ "tempo_s": 19.9,
+ "blockbench": {
+  "log": [
+   "cubos=194 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 425360,
+  "erros": []
+ }
+}

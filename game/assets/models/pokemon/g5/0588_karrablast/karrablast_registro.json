@@ -1,0 +1,77 @@
+{
+ "nome": "karrablast",
+ "especie": "karrablast",
+ "numero": 588,
+ "data": "2026-11-08T03:48:48.791Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0588_karrablast/karrablast.geo.json",
+  "textura": "textures/pokemon/0588_karrablast/karrablast.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0588_karrablast/karrablast.animation.json"
+  ],
+  "grupo_animacao": "karrablast",
+  "cobblemon_id": "cobblemon:karrablast"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 62580,
+ "ossos": 50,
+ "vertices": 792,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=33 grupos=50 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 1.612,
+  "largura": 1.034,
+  "profundidade": 0.6
+ }
+}

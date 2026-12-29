@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_micle"
+nome = "Fruta Micle"
+stack_maximo = 32
+cor = Color(0.290, 0.722, 0.290, 1)
+bloco_id = 0
+descricao = "Segurada: o próximo golpe fica 20% mais preciso quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome)."
+raridade = "raro"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+efeito_segurado = "fruta_precisao"
+categoria_fixa = "Berries"
+nivel_liberacao = 10
+valor_venda = 120
+origem_cobblemon = "cobblemon:micle_berry"
+efeito_implementado = true

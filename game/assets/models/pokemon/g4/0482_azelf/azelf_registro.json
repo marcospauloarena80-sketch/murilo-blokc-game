@@ -1,0 +1,66 @@
+{
+ "nome": "azelf",
+ "especie": "azelf",
+ "numero": 482,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-28T18:15:05.414Z",
+ "glb": "res://assets/models/pokemon/g4/0482_azelf/azelf.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.4061,
+ "altura_m": 0.625,
+ "chao_y": 0.088,
+ "largura_m": 0.386,
+ "caixa_unidades": {
+  "min": [
+   -9.259,
+   1.401,
+   -4.2
+  ],
+  "max": [
+   5.933,
+   24.627,
+   10.35
+  ]
+ },
+ "cubos": 246,
+ "grupos": 6,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 413204,
+ "tempo_s": 26.8,
+ "blockbench": {
+  "log": [
+   "cubos=246 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 413204,
+  "erros": []
+ }
+}

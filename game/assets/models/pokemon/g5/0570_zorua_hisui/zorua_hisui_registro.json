@@ -1,0 +1,77 @@
+{
+ "nome": "zorua_hisui",
+ "especie": "zorua_hisui",
+ "numero": 570,
+ "data": "2026-11-08T03:48:38.445Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0570_zorua/zorua_hisuian.geo.json",
+  "textura": "textures/pokemon/0570_zorua/zorua_hisuian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0570_zorua/zorua_hisuian.animation.json"
+  ],
+  "grupo_animacao": "zorua_hisuian",
+  "cobblemon_id": "cobblemon:zorua hisuian"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.11,
+ "tamanho_glb": 104612,
+ "ossos": 55,
+ "vertices": 1008,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=42 grupos=55 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.022,
+  "max_y": 1.691,
+  "largura": 0.991,
+  "profundidade": 1.154
+ }
+}

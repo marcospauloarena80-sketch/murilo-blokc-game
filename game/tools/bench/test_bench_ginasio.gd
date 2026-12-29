@@ -87,4 +87,16 @@ func test_medir_chunks() -> void:
 			% [PlantaGinasio.blocos("normal").size(), PlantaGinasio.blocos("rock").size()]
 		)
 	)
+	## Jornada (ADR-061, frente MUNDO): chunks selvagens e de prédio ao norte.
+	var anterior := Zonas.fixar_semente(SEMENTE)
+	var selvagens: Array[Vector2i] = []
+	for zona: int in [3, 8, 13, 18]:
+		var cz := floori((Zonas.z_da_divisa(zona - 1) - 40) / 16.0)
+		selvagens.append_array([Vector2i(1, cz), Vector2i(6, cz)])
+	_medir("jornada_selvagem", selvagens)
+	var predios: Array[Vector2i] = []
+	for tipo: String in ["water", "fire", "ice", "ghost"]:
+		predios.append_array(_chunks_do(tipo))
+	_medir("jornada_ginasio", predios)
+	Zonas.fixar_semente(anterior)
 	assert_true(true)

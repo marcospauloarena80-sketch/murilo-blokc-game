@@ -1,0 +1,111 @@
+{
+ "nome": "sobble",
+ "especie": "sobble",
+ "numero": 816,
+ "data": "2026-11-08T03:50:34.086Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0816_sobble/sobble.geo.json",
+  "textura": "textures/pokemon/0816_sobble/sobble.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0816_sobble/sobble.animation.json"
+  ],
+  "grupo_animacao": "sobble",
+  "cobblemon_id": "cobblemon:sobble"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.05,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 192008,
+ "ossos": 61,
+ "vertices": 1296,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada sleep=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=54 grupos=61 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 1.91,
+  "largura": 0.815,
+  "profundidade": 1.23
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "nome": "rolycoly",
+ "especie": "rolycoly",
+ "numero": 837,
+ "data": "2026-11-08T03:55:13.398Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0837_rolycoly/rolycoly.geo.json",
+  "textura": "textures/pokemon/0837_rolycoly/rolycoly.png",
+  "emissiva": "textures/pokemon/0837_rolycoly/rolycoly_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0837_rolycoly/rolycoly.animation.json"
+  ],
+  "grupo_animacao": "rolycoly",
+  "cobblemon_id": "cobblemon:rolycoly"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.02,
+ "tamanho_glb": 40692,
+ "ossos": 30,
+ "vertices": 480,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_walk_wip",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=20 grupos=30 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle",
+  "walk": "ground_walk_wip"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.764,
+  "largura": 0.812,
+  "profundidade": 0.849
+ }
+}

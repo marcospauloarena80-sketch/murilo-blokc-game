@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "elixir_maximo"
+nome = "Elixir Máximo"
+stack_maximo = 16
+cor = Color(0.941, 0.627, 0.878, 1)
+bloco_id = 0
+descricao = "Devolve todos os PP de todos os golpes de um Pokémon."
+raridade = "raro"
+eh_remedio = true
+restaura_pp = 999
+restaura_pp_todos_golpes = true
+categoria_fixa = "Remédios"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:max_elixir"
+efeito_implementado = true

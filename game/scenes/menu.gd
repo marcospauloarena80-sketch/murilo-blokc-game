@@ -521,14 +521,20 @@ func _carregar_save() -> bool:
 	GameState.especies_capturadas = _array_para_strings(dados.get("especies_capturadas", []))
 	GameState.especies_evoluidas = _array_para_strings(dados.get("especies_evoluidas", []))
 	GameState.treinadores_vencidos = _dicionario_de_dias(dados.get("treinadores_vencidos", {}))
+	GameState.medalhas = _dicionario_de_dias(dados.get("medalhas", {}))  ## save antigo: sem medalhas
 	GameState.moedas = maxi(0, int(dados.get("moedas", 0)))
 	## Save de antes da campanha: começa a campanha no Fácil com a semente do mundo.
 	if dados.get("campanha") is Dictionary:
 		GameState.campanha = Campanha.carregar_serializado(dados["campanha"])
+		GameState.campanha.alinhar_ao_mundo(GameState.seed_atual)
 	else:
 		GameState.campanha = Campanha.new()
 		GameState.campanha.iniciar(Campanha.FACIL, GameState.seed_atual)
 	GameState.modo = String(dados.get("modo", GameState.MODO_AVENTURA))
+	GameState.inicial_escolhido = EscolhaInicial.ao_carregar(
+		String(dados.get("inicial_escolhido", "")),
+		not (GameState.equipe_cubelins.is_empty() and GameState.deposito_cubelins.is_empty())
+	)
 	GameState.veio_de_continuar = true
 	return true
 

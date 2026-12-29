@@ -1,0 +1,192 @@
+{
+ "nome": "flamigo",
+ "especie": "flamigo",
+ "numero": 973,
+ "data": "2026-11-08T03:54:34.963Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0973_flamigo/flamigo.geo.json",
+  "textura": "textures/pokemon/0973_flamigo/flamigo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0973_flamigo/flamigo.animation.json"
+  ],
+  "grupo_animacao": "flamigo",
+  "cobblemon_id": "cobblemon:flamigo"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.34,
+ "tamanho_glb": 755472,
+ "ossos": 70,
+ "vertices": 1728,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 11,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 40,
+   "canais_molang": 40,
+   "canais_molang_animados": 40,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 21,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 44,
+   "canais_molang": 44,
+   "canais_molang_animados": 44,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 41,
+   "canais_molang": 41,
+   "canais_molang_animados": 41,
+   "molang": "animado"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "surfacewater_swim",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 35,
+   "trilhas_que_variam": 35,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada battle_idle=8",
+   "duracao estimada sleep=8",
+   "duracao estimada air_idle=2",
+   "duracao estimada air_fly=4 (aprox)",
+   "duracao estimada surfacewater_idle=8",
+   "duracao estimada surfacewater_swim=8",
+   "duracao estimada happy=1 (pose)",
+   "cubos=72 grupos=70 texturas=1 animacoes=11"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "voo_parado": "air_idle",
+  "voo": "air_fly",
+  "boiar": "surfacewater_idle",
+  "nado": "surfacewater_swim",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 2.063,
+  "largura": 0.703,
+  "profundidade": 1.276
+ }
+}

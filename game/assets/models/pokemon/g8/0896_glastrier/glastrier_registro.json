@@ -1,0 +1,66 @@
+{
+ "nome": "glastrier",
+ "especie": "glastrier",
+ "numero": 896,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T18:05:06.339Z",
+ "glb": "res://assets/models/pokemon/g8/0896_glastrier/glastrier.glb",
+ "altura_oficial_m": 2.2,
+ "base_scale": 0.9068,
+ "altura_m": 2.573,
+ "chao_y": 0,
+ "largura_m": 0.853,
+ "caixa_unidades": {
+  "min": [
+   -7.636,
+   0,
+   -18.733
+  ],
+  "max": [
+   7.419,
+   45.4,
+   17.872
+  ]
+ },
+ "cubos": 186,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 385224,
+ "tempo_s": 75.7,
+ "blockbench": {
+  "log": [
+   "cubos=186 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 385224,
+  "erros": []
+ }
+}

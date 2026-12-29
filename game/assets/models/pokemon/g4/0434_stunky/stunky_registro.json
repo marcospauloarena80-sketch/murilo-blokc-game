@@ -1,0 +1,77 @@
+{
+ "nome": "stunky",
+ "especie": "stunky",
+ "numero": 434,
+ "data": "2026-11-08T03:47:20.612Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0434_stunky/stunky.geo.json",
+  "textura": "textures/pokemon/0434_stunky/stunky.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0434_stunky/stunky.animation.json"
+  ],
+  "grupo_animacao": "stunky",
+  "cobblemon_id": "cobblemon:stunky"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.19,
+ "tamanho_glb": 135908,
+ "ossos": 88,
+ "vertices": 1752,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=73 grupos=88 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.348,
+  "largura": 1.026,
+  "profundidade": 2.071
+ }
+}

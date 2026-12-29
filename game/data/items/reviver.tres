@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "reviver"
+nome = "Reviver"
+stack_maximo = 16
+cor = Color(0.949, 0.816, 0.180, 1)
+bloco_id = 0
+descricao = "Reanima um Pokémon desmaiado com metade da vida."
+raridade = "comum"
+eh_remedio = true
+revive = true
+cura_fracao = 0.5
+categoria_fixa = "Remédios"
+nivel_liberacao = 3
+valor_venda = 150
+origem_cobblemon = "cobblemon:revive"
+efeito_implementado = true

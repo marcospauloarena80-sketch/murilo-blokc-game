@@ -24,6 +24,8 @@ static func get_arena(arena_id: String) -> ArenaDef:
 	## na sequência e pela dificuldade (ADR-041).
 	if Campanha.eh_arena_de_campanha(arena_id):
 		return GameState.campanha.construir_arena(arena_id)
+	if Lendarios.eh_arena(arena_id):
+		return Lendarios.construir_arena(GameState.campanha, arena_id)
 	return _arenas.get(arena_id, null)
 
 

@@ -1,0 +1,66 @@
+{
+ "nome": "raging_bolt",
+ "especie": "raging_bolt",
+ "numero": 1021,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:32:01.049Z",
+ "glb": "res://assets/models/pokemon/g9/1021_raging_bolt/raging_bolt.glb",
+ "altura_oficial_m": 5.2,
+ "base_scale": 2.2622,
+ "altura_m": 6.24,
+ "chao_y": 0,
+ "largura_m": 2.918,
+ "caixa_unidades": {
+  "min": [
+   -10.32,
+   0,
+   -17.536
+  ],
+  "max": [
+   10.32,
+   44.133,
+   25.072
+  ]
+ },
+ "cubos": 277,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 479412,
+ "tempo_s": 11.2,
+ "blockbench": {
+  "log": [
+   "cubos=277 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 479412,
+  "erros": []
+ }
+}

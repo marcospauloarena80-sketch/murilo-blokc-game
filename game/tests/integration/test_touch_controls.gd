@@ -162,7 +162,7 @@ func test_menu_equipe_mostra_a_equipe() -> void:
 	var painel: PainelEquipe = controles.get_node("PainelEquipe")
 	assert_true(painel.aberto())
 	await get_tree().process_frame
-	assert_string_contains(painel.textos()[0], "Nv 5")
+	assert_string_contains(painel.textos()[0], "Nv.5")
 	painel.fechar()
 	GameState.equipe_cubelins.assign(equipe_antes)
 

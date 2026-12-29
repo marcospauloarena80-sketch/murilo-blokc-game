@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "apricorn_preto"
+nome = "Apricorn Preto"
+stack_maximo = 64
+cor = Color(0.227, 0.227, 0.275, 1)
+bloco_id = 0
+descricao = "Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor preto (receita). Efeito ainda não implementado nesta versão."
+raridade = "comum"
+categoria_fixa = "Materiais Cobblemon"
+nivel_liberacao = 0
+valor_venda = 7
+origem_cobblemon = "cobblemon:black_apricorn"
+efeito_implementado = false

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pena_esperteza"
+nome = "Pena da Esperteza"
+stack_maximo = 32
+cor = Color(0.941, 0.478, 0.706, 1)
+bloco_id = 0
+descricao = "Pena leve que soma 1 ao treino de Defesa Especial (até 252)."
+raridade = "comum"
+eh_remedio = true
+treino_stat = "spd"
+treino_pontos = 1
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 3
+valor_venda = 10
+origem_cobblemon = "cobblemon:clever_feather"
+efeito_implementado = true

@@ -1,0 +1,66 @@
+{
+ "nome": "xurkitree",
+ "especie": "xurkitree",
+ "numero": 796,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T11:51:18.341Z",
+ "glb": "res://assets/models/pokemon/g7/0796_xurkitree/xurkitree.glb",
+ "altura_oficial_m": 3.8,
+ "base_scale": 1.4246,
+ "altura_m": 4.56,
+ "chao_y": -0.005,
+ "largura_m": 3.749,
+ "caixa_unidades": {
+  "min": [
+   -21.05,
+   -0.086,
+   -7.096
+  ],
+  "max": [
+   21.05,
+   51.129,
+   7.096
+  ]
+ },
+ "cubos": 533,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 851292,
+ "tempo_s": 17.4,
+ "blockbench": {
+  "log": [
+   "cubos=533 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 851292,
+  "erros": []
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "nome": "panpour",
+ "especie": "panpour",
+ "numero": 515,
+ "data": "2026-11-08T03:48:02.668Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0515_panpour/panpour.geo.json",
+  "textura": "textures/pokemon/0515_panpour/panpour.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0515_panpour/panpour.animation.json"
+  ],
+  "grupo_animacao": "panpour",
+  "cobblemon_id": "cobblemon:panpour"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.15,
+ "tamanho_glb": 156072,
+ "ossos": 88,
+ "vertices": 1896,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=79 grupos=88 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.003,
+  "max_y": 1.431,
+  "largura": 1.36,
+  "profundidade": 1.114
+ }
+}

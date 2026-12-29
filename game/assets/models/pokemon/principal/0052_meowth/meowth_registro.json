@@ -1,0 +1,88 @@
+{
+ "nome": "meowth",
+ "especie": "meowth",
+ "numero": 52,
+ "data": "2026-11-08T03:43:32.361Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0052_meowth/meowth.geo.json",
+  "textura": "textures/pokemon/0052_meowth/meowth.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0052_meowth/meowth.animation.json"
+  ],
+  "grupo_animacao": "meowth",
+  "cobblemon_id": "cobblemon:meowth"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 86752,
+ "ossos": 53,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=38 grupos=53 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.485,
+  "largura": 1.248,
+  "profundidade": 1.122
+ }
+}

@@ -61,6 +61,13 @@ static func montar(def: CreatureDef) -> Node3D:
 	return raiz
 
 
+## Corpo com o modelo 3D do Pokémon (W3) e a mesma caixa como reserva: raiz "Corpo"
+## (CorpoPokemon), base no y = 0, frente -Z. Com modelo não há filho "Caixa": quem pisca ou
+## balança deve chamar corpo.piscar_dano() / corpo.balancar() / corpo.tocar(nome_logico).
+static func montar_pokemon(def: CreatureDef) -> CorpoPokemon:
+	return CorpoPokemon.criar(def)
+
+
 static func _criar_olho(pai: Node3D, nome: String, pos: Vector3) -> void:
 	var olho := MeshInstance3D.new()
 	olho.name = nome

@@ -1,0 +1,77 @@
+{
+ "nome": "yanmega",
+ "especie": "yanmega",
+ "numero": 469,
+ "data": "2026-11-08T03:47:38.767Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0469_yanmega/yanmega.geo.json",
+  "textura": "textures/pokemon/0469_yanmega/yanmega.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0469_yanmega/yanmega.animation.json"
+  ],
+  "grupo_animacao": "yanmega",
+  "cobblemon_id": "cobblemon:yanmega"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.4,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 94460,
+ "ossos": 58,
+ "vertices": 888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "cubos=37 grupos=58 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.077,
+  "max_y": 1.092,
+  "largura": 3.512,
+  "profundidade": 3.502
+ }
+}

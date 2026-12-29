@@ -1,0 +1,350 @@
+{
+	"_leia": "Planta do Ginásio Fantasma (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "ghost",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 82,
+		"parede": 33,
+		"coluna": 82,
+		"telhado": 33,
+		"janela": 24,
+		"jardim": 74,
+		"sebe": 74,
+		"flor": 18,
+		"tocha": 37,
+		"agua": 16,
+		"campo": 74,
+		"minerio": 81,
+		"cristal": 81,
+		"chao_caverna": 82,
+		"mural_escuro": 36,
+		"mural_claro": 81,
+		"mural_prata": 35,
+		"tronco": 38,
+		"folhas": 74,
+		"enfeite": 82
+	},
+	"mural": [
+		".###.",
+		"#ooo#",
+		"#P#P#",
+		"#ooo#",
+		"#.#.#"
+	],
+	"salas": [
+		{
+			"tipo": "patio_rochoso",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada_arco",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "salao_colunas",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Galeria Sombria",
+			"estilo": "colunas"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "caverna",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Cripta"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de do líder",
+			"batalha": {
+				"arena": "ginasio_ghost",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_ghost_luna"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_ghost_hugo"
+		}
+	],
+	"npcs": [
+		{
+			"id": "ghost_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#6c5a9e",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Fantasma! Aqui se vence sem ter medo do escuro.",
+				"Para chegar à arena, vença Luna e Hugo, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Fantasma! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "ghost_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Fantasma!"
+			]
+		},
+		{
+			"id": "ghost_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#6c5a9e",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "ghost_luna",
+			"nome": "Luna",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_ghost_luna",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#6c5a9e",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Galeria Sombria é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Hugo te espera na próxima sala."
+			]
+		},
+		{
+			"id": "ghost_hugo",
+			"nome": "Hugo",
+			"pos": [
+				22,
+				35
+			],
+			"arena": "intermediario_ghost_hugo",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#6c5a9e",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. O líder já sabe que você chegou."
+			]
+		},
+		{
+			"id": "ghost_lider",
+			"nome": "Líder do Ginásio Fantasma",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_ghost",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#6c5a9e",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou o líder do Ginásio Fantasma.",
+				"Pokémon do tipo Fantasma têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Luna e Hugo. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Fantasma. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "ghost_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"bola_crepusculo": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "ghost_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"bola_lunar": 2,
+				"moedas": 250
+			}
+		},
+		{
+			"id": "ghost_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"pedra_crepusculo": 1
+				},
+				{
+					"ultra_bola": 2
+				},
+				{
+					"pocao_maior": 3
+				}
+			]
+		},
+		{
+			"id": "ghost_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maior": 2,
+				"moedas": 450,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

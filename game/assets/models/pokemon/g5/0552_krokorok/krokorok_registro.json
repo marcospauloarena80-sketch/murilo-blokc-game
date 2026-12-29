@@ -1,0 +1,155 @@
+{
+ "nome": "krokorok",
+ "especie": "krokorok",
+ "numero": 552,
+ "data": "2026-11-08T03:48:25.324Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0552_krokorok/krokorok.geo.json",
+  "textura": "textures/pokemon/0552_krokorok/krokorok.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0552_krokorok/krokorok.animation.json"
+  ],
+  "grupo_animacao": "krokorok",
+  "cobblemon_id": "cobblemon:krokorok"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.16,
+ "tamanho_glb": 403560,
+ "ossos": 57,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 9,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 22,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 37,
+   "trilhas_que_variam": 29,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 14,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 41,
+   "trilhas_que_variam": 33,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 37,
+   "trilhas_que_variam": 29,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=4",
+   "cubos=59 grupos=57 texturas=1 animacoes=9"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.803,
+  "largura": 1.18,
+  "profundidade": 2.269
+ }
+}

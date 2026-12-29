@@ -1,0 +1,182 @@
+{
+	"normal": {
+		"indice": 0,
+		"nome": "Insígnia Normal",
+		"lema": "Firmeza em cada passo.",
+		"forma": "circulo",
+		"emblema": "estrela",
+		"cor": "#b9b48a",
+		"cor_escura": "#6b6748",
+		"cor_emblema": "#fff3b0"
+	},
+	"water": {
+		"indice": 1,
+		"nome": "Insígnia Água",
+		"lema": "Flua como o rio.",
+		"forma": "gota",
+		"emblema": "gota",
+		"cor": "#4a86e8",
+		"cor_escura": "#1f3f8a",
+		"cor_emblema": "#e8f6ff"
+	},
+	"electric": {
+		"indice": 2,
+		"nome": "Insígnia Elétrico",
+		"lema": "Rápido como o trovão.",
+		"forma": "losango",
+		"emblema": "raio",
+		"cor": "#f7cf2b",
+		"cor_escura": "#a0700a",
+		"cor_emblema": "#fffbe0"
+	},
+	"fire": {
+		"indice": 3,
+		"nome": "Insígnia Fogo",
+		"lema": "Coragem que não se apaga.",
+		"forma": "escudo",
+		"emblema": "chama",
+		"cor": "#e8572a",
+		"cor_escura": "#8a1f0e",
+		"cor_emblema": "#ffe36a"
+	},
+	"grass": {
+		"indice": 4,
+		"nome": "Insígnia Planta",
+		"lema": "Crescer com paciência.",
+		"forma": "folha",
+		"emblema": "folha",
+		"cor": "#56b83a",
+		"cor_escura": "#245e17",
+		"cor_emblema": "#eaffc8"
+	},
+	"flying": {
+		"indice": 5,
+		"nome": "Insígnia Voador",
+		"lema": "O céu não tem cercas.",
+		"forma": "triangulo",
+		"emblema": "asa",
+		"cor": "#8fa3f0",
+		"cor_escura": "#3d4a99",
+		"cor_emblema": "#ffffff"
+	},
+	"rock": {
+		"indice": 6,
+		"nome": "Insígnia Pedra",
+		"lema": "Firme como a montanha de pedra.",
+		"forma": "hexagono",
+		"emblema": "rocha",
+		"cor": "#b39a4a",
+		"cor_escura": "#5e4c1c",
+		"cor_emblema": "#f2e3b0"
+	},
+	"ice": {
+		"indice": 7,
+		"nome": "Insígnia Gelo",
+		"lema": "Calma fria, mente clara.",
+		"forma": "floco",
+		"emblema": "floco",
+		"cor": "#7fd9e8",
+		"cor_escura": "#2b7c8f",
+		"cor_emblema": "#ffffff"
+	},
+	"bug": {
+		"indice": 8,
+		"nome": "Insígnia Inseto",
+		"lema": "Pequeno, mas incansável.",
+		"forma": "oval",
+		"emblema": "inseto",
+		"cor": "#9bb520",
+		"cor_escura": "#4a5a08",
+		"cor_emblema": "#f2ffb0"
+	},
+	"ground": {
+		"indice": 9,
+		"nome": "Insígnia Terrestre",
+		"lema": "Raízes fundas, passos fortes.",
+		"forma": "trapezio",
+		"emblema": "montanha",
+		"cor": "#d9b25a",
+		"cor_escura": "#7a5820",
+		"cor_emblema": "#fff0c0"
+	},
+	"psychic": {
+		"indice": 10,
+		"nome": "Insígnia Psíquico",
+		"lema": "Veja além do que se vê.",
+		"forma": "lente",
+		"emblema": "olho",
+		"cor": "#f2558a",
+		"cor_escura": "#8a1d48",
+		"cor_emblema": "#ffe6f0"
+	},
+	"ghost": {
+		"indice": 11,
+		"nome": "Insígnia Fantasma",
+		"lema": "Não tema o escuro.",
+		"forma": "arco",
+		"emblema": "fantasma",
+		"cor": "#7a5aa8",
+		"cor_escura": "#33204f",
+		"cor_emblema": "#efe2ff"
+	},
+	"dragon": {
+		"indice": 12,
+		"nome": "Insígnia Dragão",
+		"lema": "Força com sabedoria.",
+		"forma": "pentagono",
+		"emblema": "dragao",
+		"cor": "#6a3ff0",
+		"cor_escura": "#2a1280",
+		"cor_emblema": "#ffd76a"
+	},
+	"dark": {
+		"indice": 13,
+		"nome": "Insígnia Sombrio",
+		"lema": "A noite também ensina.",
+		"forma": "quadrado",
+		"emblema": "lua",
+		"cor": "#5a4a3c",
+		"cor_escura": "#231a12",
+		"cor_emblema": "#ffe08a"
+	},
+	"fairy": {
+		"indice": 14,
+		"nome": "Insígnia Fada",
+		"lema": "Gentileza também é força.",
+		"forma": "coracao",
+		"emblema": "fada",
+		"cor": "#ee8fc0",
+		"cor_escura": "#9a3a6e",
+		"cor_emblema": "#ffffff"
+	},
+	"fighting": {
+		"indice": 15,
+		"nome": "Insígnia Lutador",
+		"lema": "Treine, caia, levante.",
+		"forma": "octogono",
+		"emblema": "punho",
+		"cor": "#c8352a",
+		"cor_escura": "#651410",
+		"cor_emblema": "#ffd9b0"
+	},
+	"poison": {
+		"indice": 16,
+		"nome": "Insígnia Venenoso",
+		"lema": "Cuidado é sabedoria.",
+		"forma": "triangulo_invertido",
+		"emblema": "veneno",
+		"cor": "#a447b8",
+		"cor_escura": "#4f1858",
+		"cor_emblema": "#c8ff5a"
+	},
+	"steel": {
+		"indice": 17,
+		"nome": "Insígnia Metal",
+		"lema": "Inquebrável por dentro.",
+		"forma": "engrenagem",
+		"emblema": "porca",
+		"cor": "#b8bcd0",
+		"cor_escura": "#545870",
+		"cor_emblema": "#ffffff"
+	}
+}

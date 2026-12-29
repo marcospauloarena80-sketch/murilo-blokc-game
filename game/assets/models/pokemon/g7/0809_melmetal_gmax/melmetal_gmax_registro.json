@@ -1,0 +1,66 @@
+{
+ "nome": "melmetal_gmax",
+ "especie": "melmetal_gmax",
+ "numero": 809,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:01:49.743Z",
+ "glb": "res://assets/models/pokemon/g7/0809_melmetal_gmax/melmetal_gmax.glb",
+ "altura_oficial_m": 25,
+ "base_scale": 13.6325,
+ "altura_m": 30,
+ "chao_y": -0.006,
+ "largura_m": 42.333,
+ "caixa_unidades": {
+  "min": [
+   -26.649,
+   -0.1,
+   -11.302
+  ],
+  "max": [
+   23.035,
+   35.11,
+   7.859
+  ]
+ },
+ "cubos": 784,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 1251976,
+ "tempo_s": 150.3,
+ "blockbench": {
+  "log": [
+   "cubos=784 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 1251976,
+  "erros": []
+ }
+}

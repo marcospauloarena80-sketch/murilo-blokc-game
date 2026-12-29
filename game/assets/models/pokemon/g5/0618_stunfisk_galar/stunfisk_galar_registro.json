@@ -1,0 +1,88 @@
+{
+ "nome": "stunfisk_galar",
+ "especie": "stunfisk_galar",
+ "numero": 618,
+ "data": "2026-11-08T03:49:06.006Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0618_stunfisk/stunfisk_galarian.geo.json",
+  "textura": "textures/pokemon/0618_stunfisk/stunfisk_galarian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0618_stunfisk/stunfisk_galarian.animation.json"
+  ],
+  "grupo_animacao": "stunfisk_galarian",
+  "cobblemon_id": "cobblemon:stunfisk galarian"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1,
+  "height": 0.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.88,
+ "tamanho_glb": 73388,
+ "ossos": 55,
+ "vertices": 888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=37 grupos=55 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 0.673,
+  "largura": 1.681,
+  "profundidade": 1.079
+ }
+}

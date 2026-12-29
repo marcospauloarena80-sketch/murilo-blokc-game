@@ -1,0 +1,88 @@
+{
+ "nome": "wigglytuff",
+ "especie": "wigglytuff",
+ "numero": 40,
+ "data": "2026-11-08T03:43:25.662Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0040_wigglytuff/wigglytuff.geo.json",
+  "textura": "textures/pokemon/0040_wigglytuff/wigglytuff.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0040_wigglytuff/wigglytuff.animation.json"
+  ],
+  "grupo_animacao": "wigglytuff",
+  "cobblemon_id": "cobblemon:wigglytuff"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 116532,
+ "ossos": 77,
+ "vertices": 1296,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.583,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=54 grupos=77 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 2.14,
+  "largura": 1.423,
+  "profundidade": 1.236
+ }
+}

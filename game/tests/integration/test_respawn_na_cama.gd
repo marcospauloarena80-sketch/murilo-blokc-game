@@ -8,7 +8,7 @@ extends GutTest
 const MainScene := preload("res://scenes/main.tscn")
 const PlayerScene := preload("res://entities/player/player.tscn")
 const ID_BLOCO_CAMA: int = 7  # data/blocks/cama.tres
-const POS_CAMA := Vector3i(20, 50, 20)
+const POS_CAMA := Vector3i(20, 50, 56)  ## sul da divisa (zona inicial, ADR-060)
 const ALTURA_DOS_PES: float = 0.95
 const Y_EM_PE_NA_CAMA: float = POS_CAMA.y + 1.0 + ALTURA_DOS_PES
 

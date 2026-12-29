@@ -27,6 +27,17 @@ func _npc(npc_id: String) -> Npc:
 	return npc
 
 
+## NPCS-ACABAMENTO: todos os NPCs do registro ganharam GLB; o CorpoBlocos segue
+## como corpo de quem não tem modelo e é testado com uma cópia sem "modelo".
+func _npc_de_caixas(npc_id: String) -> Npc:
+	var def := NpcRegistry.get_npc(npc_id).duplicate() as NpcDef
+	def.modelo = ""
+	var npc := NpcScene.instantiate() as Npc
+	add_child_autofree(npc)
+	npc.configurar(def)
+	return npc
+
+
 func test_configurar_cria_placa_com_o_nome_do_npc() -> void:
 	var npc := _npc("lina")
 
@@ -71,7 +82,7 @@ func test_npc_sem_missao_nao_mostra_marcador() -> void:
 
 
 func test_npc_tem_corpo_de_blocos_com_rosto() -> void:
-	var npc := _npc("lina")
+	var npc := _npc_de_caixas("guardiao_pedra")
 
 	var corpo := npc.get_node_or_null("Corpo") as CorpoBlocos
 
@@ -82,8 +93,8 @@ func test_npc_tem_corpo_de_blocos_com_rosto() -> void:
 
 
 func test_configurar_pinta_o_corpo_com_as_cores_do_npc_def() -> void:
-	var def := NpcRegistry.get_npc("lina")
-	var npc := _npc("lina")
+	var def := NpcRegistry.get_npc("guardiao_pedra")
+	var npc := _npc_de_caixas("guardiao_pedra")
 
 	var corpo := npc.get_node("Corpo") as CorpoBlocos
 
@@ -102,7 +113,7 @@ func test_colisao_do_npc_e_uma_caixa_de_0_6_por_1_8() -> void:
 
 
 func test_guardiao_tem_faixa_na_cor_do_elemento_da_arena() -> void:
-	var npc := _npc("guardiao_brasa")
+	var npc := _npc_de_caixas("guardiao_brasa")
 
 	var faixa := npc.get_node_or_null("Corpo/Tronco/Faixa") as MeshInstance3D
 
@@ -110,6 +121,15 @@ func test_guardiao_tem_faixa_na_cor_do_elemento_da_arena() -> void:
 	var material := faixa.material_override as StandardMaterial3D
 	assert_eq(material.albedo_color, Npc.CORES_ELEMENTO["brasa"])
 	assert_eq(material.shading_mode, BaseMaterial3D.SHADING_MODE_UNSHADED)
+
+
+func test_guardiao_com_glb_guarda_a_cor_do_elemento() -> void:
+	var npc := _npc("guardiao_brasa")
+
+	var corpo := npc.get_node("Corpo") as CorpoGltf
+
+	assert_not_null(corpo, "guardião usa o GLB próprio")
+	assert_eq(corpo.cor_faixa, Npc.CORES_ELEMENTO["brasa"])
 
 
 func test_npc_comum_nao_tem_faixa() -> void:

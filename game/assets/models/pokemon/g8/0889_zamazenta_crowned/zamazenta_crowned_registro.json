@@ -1,0 +1,66 @@
+{
+ "nome": "zamazenta_crowned",
+ "especie": "zamazenta_crowned",
+ "numero": 889,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T12:15:51.034Z",
+ "glb": "res://assets/models/pokemon/g8/0889_zamazenta_crowned/zamazenta_crowned.glb",
+ "altura_oficial_m": 2.9,
+ "base_scale": 1.2385,
+ "altura_m": 3.131,
+ "chao_y": 0,
+ "largura_m": 1.192,
+ "caixa_unidades": {
+  "min": [
+   -7.7,
+   0,
+   -22.433
+  ],
+  "max": [
+   7.7,
+   40.45,
+   16.539
+  ]
+ },
+ "cubos": 996,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 1612016,
+ "tempo_s": 10.2,
+ "blockbench": {
+  "log": [
+   "cubos=996 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 1612016,
+  "erros": []
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "xerneas",
+ "especie": "xerneas",
+ "numero": 716,
+ "data": "2026-11-08T03:49:56.166Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0716_xerneas/xerneas.geo.json",
+  "textura": "textures/pokemon/0716_xerneas/xerneas.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0716_xerneas/xerneas.animation.json"
+  ],
+  "grupo_animacao": "xerneas",
+  "cobblemon_id": "cobblemon:xerneas"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2,
+  "height": 4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 230784,
+ "ossos": 79,
+ "vertices": 2472,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 47,
+   "canais_molang_animados": 20,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada ground_idle=4",
+   "cubos=103 grupos=79 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.03,
+  "max_y": 4.511,
+  "largura": 4.078,
+  "profundidade": 3.294
+ }
+}

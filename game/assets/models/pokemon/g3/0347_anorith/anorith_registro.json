@@ -1,0 +1,135 @@
+{
+ "nome": "anorith",
+ "especie": "anorith",
+ "numero": 347,
+ "data": "2026-11-08T03:46:24.306Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0347_anorith/anorith.geo.json",
+  "textura": "textures/pokemon/0347_anorith/anorith.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0347_anorith/anorith.animation.json"
+  ],
+  "grupo_animacao": "anorith",
+  "cobblemon_id": "cobblemon:anorith"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.9,
+  "height": 0.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.78,
+ "tamanho_glb": 265028,
+ "ossos": 40,
+ "vertices": 960,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.583,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 29,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada sleep=2",
+   "duracao estimada battle_idle=0.8",
+   "duracao estimada water_idle=1.333",
+   "duracao estimada water_swim=2",
+   "cubos=40 grupos=40 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.016,
+  "max_y": 0.227,
+  "largura": 1.104,
+  "profundidade": 1.295
+ }
+}

@@ -105,7 +105,10 @@ func test_ultra_bola_e_bola_mestra_existem_e_capturam_melhor() -> void:
 func test_criativo_libera_o_que_a_aventura_liberou() -> void:
 	var campanha := Campanha.new()
 	campanha.iniciar(Campanha.FACIL, 3)
-	campanha.intermediarios_vencidos.assign(["theo", "marina", "rafael_normal", "helena"])
+	## O 2º é sempre o Pedra (ADR-060), com treinadores antes do líder.
+	campanha.intermediarios_vencidos.assign(
+		["theo", "marina", "rafael_normal", "helena", "rock_mineira", "rock_alpinista"]
+	)
 	campanha.registrar_vitoria("ginasio_normal", false)
 	ModoCriativo.iniciar(campanha)
 	assert_true(GinasiosScreen.pode_desafiar_lider(campanha.sequencia[1]))

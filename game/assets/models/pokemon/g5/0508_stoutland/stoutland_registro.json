@@ -1,0 +1,76 @@
+{
+ "nome": "stoutland",
+ "especie": "stoutland",
+ "numero": 508,
+ "data": "2026-11-08T03:47:58.994Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0508_stoutland/stoutland.geo.json",
+  "textura": "textures/pokemon/0508_stoutland/stoutland.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0508_stoutland/stoutland.animation.json"
+  ],
+  "grupo_animacao": "stoutland",
+  "cobblemon_id": "cobblemon:stoutland"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.4,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 146328,
+ "ossos": 93,
+ "vertices": 1848,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=77 grupos=93 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.022,
+  "max_y": 2.55,
+  "largura": 3.14,
+  "profundidade": 2.995
+ }
+}

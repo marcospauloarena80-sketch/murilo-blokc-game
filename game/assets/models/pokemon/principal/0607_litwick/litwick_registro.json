@@ -1,0 +1,113 @@
+{
+ "nome": "litwick",
+ "especie": "litwick",
+ "numero": 607,
+ "data": "2026-11-08T03:49:00.287Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0607_litwick/litwick.geo.json",
+  "textura": "textures/pokemon/0607_litwick/litwick.png",
+  "emissiva": "textures/pokemon/0607_litwick/litwick_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0607_litwick/litwick.animation.json"
+  ],
+  "grupo_animacao": "litwick",
+  "cobblemon_id": "cobblemon:litwick"
+ },
+ "geracao": 5,
+ "pacote": "principal",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 124540,
+ "ossos": 39,
+ "vertices": 504,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 15,
+   "canais_molang": 16,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada ground_walk=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada sleep=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=21 grupos=39 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 1.098,
+  "largura": 0.688,
+  "profundidade": 0.75
+ }
+}

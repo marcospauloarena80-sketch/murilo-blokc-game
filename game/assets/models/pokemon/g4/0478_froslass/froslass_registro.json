@@ -1,0 +1,90 @@
+{
+ "nome": "froslass",
+ "especie": "froslass",
+ "numero": 478,
+ "data": "2026-11-08T03:47:44.285Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0478_froslass/froslass.geo.json",
+  "textura": "textures/pokemon/0478_froslass/froslass.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0478_froslass/froslass.animation.json"
+  ],
+  "grupo_animacao": "froslass",
+  "cobblemon_id": "cobblemon:froslass"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.85,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.75,
+ "tamanho_glb": 122548,
+ "ossos": 56,
+ "vertices": 1320,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=55 grupos=56 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.054,
+  "max_y": 2.009,
+  "largura": 1.297,
+  "profundidade": 0.918
+ }
+}

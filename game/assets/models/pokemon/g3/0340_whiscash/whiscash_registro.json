@@ -1,0 +1,77 @@
+{
+ "nome": "whiscash",
+ "especie": "whiscash",
+ "numero": 340,
+ "data": "2026-11-08T03:55:06.031Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0340_whiscash/whiscash.geo.json",
+  "textura": "textures/pokemon/0340_whiscash/whiscash.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0340_whiscash/whiscash.animation.json"
+  ],
+  "grupo_animacao": "whiscash",
+  "cobblemon_id": "cobblemon:whiscash"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2.3,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 76580,
+ "ossos": 36,
+ "vertices": 840,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=1 (pose)",
+   "cubos=35 grupos=36 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": -0.218,
+  "max_y": 1.478,
+  "largura": 2.718,
+  "profundidade": 2.946
+ }
+}

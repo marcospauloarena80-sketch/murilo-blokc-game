@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "amuleto_claro"
+nome = "Amuleto Claro"
+stack_maximo = 1
+cor = Color(0.722, 0.941, 1.000, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: impede que o oponente reduza os atributos do dono."
+raridade = "raro"
+efeito_segurado = "amuleto_claro"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:clear_amulet"
+efeito_implementado = true

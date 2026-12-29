@@ -1,0 +1,65 @@
+{
+ "nome": "overqwil",
+ "especie": "overqwil",
+ "numero": 904,
+ "data": "2026-11-08T03:51:16.497Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0904_overqwil/overqwil.geo.json",
+  "textura": "textures/pokemon/0904_overqwil/overqwil.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0904_overqwil/overqwil.animation.json"
+  ],
+  "grupo_animacao": "overqwil",
+  "cobblemon_id": "cobblemon:overqwil"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 117240,
+ "ossos": 37,
+ "vertices": 1704,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=71 grupos=37 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.122,
+  "max_y": 2.867,
+  "largura": 2.75,
+  "profundidade": 2.009
+ }
+}

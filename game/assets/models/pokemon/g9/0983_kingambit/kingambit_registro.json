@@ -1,0 +1,65 @@
+{
+ "nome": "kingambit",
+ "especie": "kingambit",
+ "numero": 983,
+ "data": "2026-11-08T03:51:58.417Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0983_kingambit/kingambit.geo.json",
+  "textura": "textures/pokemon/0983_kingambit/kingambit.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0983_kingambit/kingambit.animation.json"
+  ],
+  "grupo_animacao": "kingambit",
+  "cobblemon_id": "cobblemon:kingambit"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.75,
+  "height": 2.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 229944,
+ "ossos": 119,
+ "vertices": 2832,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=118 grupos=119 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.019,
+  "max_y": 4.74,
+  "largura": 3.75,
+  "profundidade": 3.276
+ }
+}

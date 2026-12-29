@@ -1,0 +1,110 @@
+{
+ "nome": "chikorita",
+ "especie": "chikorita",
+ "numero": 152,
+ "data": "2026-11-08T03:44:40.220Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0152_chikorita/chikorita.geo.json",
+  "textura": "textures/pokemon/0152_chikorita/chikorita.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0152_chikorita/chikorita.animation.json"
+  ],
+  "grupo_animacao": "chikorita",
+  "cobblemon_id": "cobblemon:chikorita"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 230436,
+ "ossos": 65,
+ "vertices": 1536,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 21,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 42,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada sleep=1.333",
+   "cubos=64 grupos=65 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.261,
+  "largura": 0.642,
+  "profundidade": 1.246
+ }
+}

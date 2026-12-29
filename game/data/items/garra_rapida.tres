@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "garra_rapida"
+nome = "Garra Rápida"
+stack_maximo = 1
+cor = Color(0.949, 0.757, 0.180, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: 20% de chance de deixar o dono agir primeiro."
+raridade = "raro"
+efeito_segurado = "garra_rapida"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:quick_claw"
+efeito_implementado = true

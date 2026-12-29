@@ -1,0 +1,66 @@
+{
+ "nome": "wo_chien",
+ "especie": "wo_chien",
+ "numero": 1001,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T18:07:44.154Z",
+ "glb": "res://assets/models/pokemon/g9/1001_wo_chien/wo_chien.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 1.4855,
+ "altura_m": 1.96,
+ "chao_y": -0.015,
+ "largura_m": 1.694,
+ "caixa_unidades": {
+  "min": [
+   -9.124,
+   -0.233,
+   -9.844
+  ],
+  "max": [
+   9.124,
+   20.877,
+   12.164
+  ]
+ },
+ "cubos": 840,
+ "grupos": 6,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 1405568,
+ "tempo_s": 10.4,
+ "blockbench": {
+  "log": [
+   "cubos=840 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 1405568,
+  "erros": []
+ }
+}

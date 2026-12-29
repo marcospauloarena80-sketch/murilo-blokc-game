@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gema_fogo"
+nome = "Gema de Fogo"
+stack_maximo = 64
+cor = Color(0.941, 0.502, 0.188, 1)
+bloco_id = 0
+descricao = "Gema do tipo Fogo encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Fogo sai 30% mais forte e a gema se gasta."
+raridade = "incomum"
+efeito_segurado = "gema:fire"
+categoria_fixa = "Coleção"
+nivel_liberacao = 7
+valor_venda = 40
+origem_cobblemon = "cobblemon:fire_gem"
+efeito_implementado = true

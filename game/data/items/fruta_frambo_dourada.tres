@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_frambo_dourada"
+nome = "Fruta Frambo Dourada"
+stack_maximo = 32
+cor = Color(0.95, 0.75, 0.15, 1)
+bloco_id = 0
+eh_comida = true
+restaura_fome = 4
+descricao = "Fruta adaptada da Golden Razz Berry. Use na fase de captura antes de lançar a bola: o próximo lançamento fica 2,5x mais fácil. Também pode ser comida."
+raridade = "raro"

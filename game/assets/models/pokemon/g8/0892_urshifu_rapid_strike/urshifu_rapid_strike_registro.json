@@ -1,0 +1,66 @@
+{
+ "nome": "urshifu_rapid_strike",
+ "especie": "urshifu_rapid_strike",
+ "numero": 892,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T11:49:58.505Z",
+ "glb": "res://assets/models/pokemon/g8/0892_urshifu_rapid_strike/urshifu_rapid_strike.glb",
+ "altura_oficial_m": 1.9,
+ "base_scale": 0.945,
+ "altura_m": 2.319,
+ "chao_y": 0,
+ "largura_m": 1.541,
+ "caixa_unidades": {
+  "min": [
+   -13.042,
+   0,
+   -12.434
+  ],
+  "max": [
+   13.042,
+   39.262,
+   7.075
+  ]
+ },
+ "cubos": 355,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 595728,
+ "tempo_s": 52.9,
+ "blockbench": {
+  "log": [
+   "cubos=355 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 595728,
+  "erros": []
+ }
+}

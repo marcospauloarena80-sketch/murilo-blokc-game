@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "muffin_jubilife"
+nome = "Muffin de Jubilife"
+stack_maximo = 16
+cor = Color(0.784, 0.478, 0.227, 1)
+bloco_id = 0
+descricao = "Muffin tradicional de Jubilife: recupera 8 de fome. Dado a um Pokémon, cura qualquer status."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 8
+cura_status = "todos"
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 35
+origem_cobblemon = "cobblemon:jubilife_muffin"
+efeito_implementado = true

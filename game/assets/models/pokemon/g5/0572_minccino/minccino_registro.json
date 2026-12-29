@@ -1,0 +1,77 @@
+{
+ "nome": "minccino",
+ "especie": "minccino",
+ "numero": 572,
+ "data": "2026-11-08T03:48:40.490Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0572_minccino/minccino.geo.json",
+  "textura": "textures/pokemon/0572_minccino/minccino.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0572_minccino/minccino.animation.json"
+  ],
+  "grupo_animacao": "minccino",
+  "cobblemon_id": "cobblemon:minccino"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 136036,
+ "ossos": 85,
+ "vertices": 1680,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=70 grupos=85 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.306,
+  "largura": 1.313,
+  "profundidade": 1.13
+ }
+}

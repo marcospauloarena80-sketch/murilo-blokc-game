@@ -1,0 +1,66 @@
+{
+ "nome": "sandy_shocks",
+ "especie": "sandy_shocks",
+ "numero": 989,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:37:44.623Z",
+ "glb": "res://assets/models/pokemon/g9/0989_sandy_shocks/sandy_shocks.glb",
+ "altura_oficial_m": 2.3,
+ "base_scale": 0.9373,
+ "altura_m": 2.655,
+ "chao_y": -0.087,
+ "largura_m": 2.146,
+ "caixa_unidades": {
+  "min": [
+   -18.92,
+   -1.4,
+   -6.227
+  ],
+  "max": [
+   17.72,
+   43.92,
+   6.227
+  ]
+ },
+ "cubos": 287,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 609852,
+ "tempo_s": 15.6,
+ "blockbench": {
+  "log": [
+   "cubos=287 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 609852,
+  "erros": []
+ }
+}

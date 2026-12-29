@@ -1,0 +1,88 @@
+{
+ "nome": "lairon",
+ "especie": "lairon",
+ "numero": 305,
+ "data": "2026-11-08T03:46:04.219Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0305_lairon/lairon.geo.json",
+  "textura": "textures/pokemon/0305_lairon/lairon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0305_lairon/lairon.animation.json"
+  ],
+  "grupo_animacao": "lairon",
+  "cobblemon_id": "cobblemon:lairon"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.1,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.83,
+ "tamanho_glb": 126800,
+ "ossos": 28,
+ "vertices": 1776,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=74 grupos=28 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.244,
+  "largura": 1.5,
+  "profundidade": 2.684
+ }
+}

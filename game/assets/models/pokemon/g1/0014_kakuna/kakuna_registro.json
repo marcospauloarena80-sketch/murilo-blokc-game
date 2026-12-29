@@ -1,0 +1,110 @@
+{
+ "nome": "kakuna",
+ "especie": "kakuna",
+ "numero": 14,
+ "data": "2026-11-08T03:43:09.091Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0014_kakuna/kakuna.geo.json",
+  "textura": "textures/pokemon/0014_kakuna/kakuna.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0014_kakuna/kakuna.animation.json"
+  ],
+  "grupo_animacao": "kakuna",
+  "cobblemon_id": "cobblemon:kakuna"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 38928,
+ "ossos": 22,
+ "vertices": 312,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada sleep=4",
+   "cubos=13 grupos=22 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.018,
+  "max_y": 1.049,
+  "largura": 0.441,
+  "profundidade": 0.525
+ }
+}

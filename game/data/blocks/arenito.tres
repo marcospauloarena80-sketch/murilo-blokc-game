@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 76
+nome = "Arenito"
+dureza = 1.2
+drop_id = "areia"
+cor = Color(0.82, 0.51, 0.29, 1)
+solido = true
+textura_lado = "arenito"
+ferramenta_ideal = "picareta"
+tier_minimo = 1

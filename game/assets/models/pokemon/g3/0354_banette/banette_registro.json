@@ -1,0 +1,85 @@
+{
+ "nome": "banette",
+ "especie": "banette",
+ "numero": 354,
+ "data": "2026-11-08T03:53:53.728Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0354_banette/banette.geo.json",
+  "textura": "textures/pokemon/0354_banette/banette.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0354_banette/banette.animation.json"
+  ],
+  "grupo_animacao": "banette",
+  "cobblemon_id": "cobblemon:banette"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 203548,
+ "ossos": 109,
+ "vertices": 2568,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=107 grupos=109 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle_placeholder",
+  "walk": "ground_idle_placeholder",
+  "voo_parado": "ground_idle_placeholder",
+  "boiar": "ground_idle_placeholder",
+  "voo": "ground_idle_placeholder",
+  "nado": "ground_idle_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.528,
+  "largura": 1.165,
+  "profundidade": 1.727
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "nome": "solgaleo",
+ "especie": "solgaleo",
+ "numero": 791,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-28T18:18:05.024Z",
+ "glb": "res://assets/models/pokemon/g7/0791_solgaleo/solgaleo.glb",
+ "altura_oficial_m": 3.4,
+ "base_scale": 1.6879,
+ "altura_m": 4.08,
+ "chao_y": 0,
+ "largura_m": 2.548,
+ "caixa_unidades": {
+  "min": [
+   -12.077,
+   0,
+   -20.4
+  ],
+  "max": [
+   12.077,
+   38.675,
+   20.4
+  ]
+ },
+ "cubos": 423,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 718012,
+ "tempo_s": 32,
+ "blockbench": {
+  "log": [
+   "cubos=423 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 718012,
+  "erros": []
+ }
+}

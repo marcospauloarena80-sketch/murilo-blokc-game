@@ -1,0 +1,350 @@
+{
+	"_leia": "Planta do Ginásio Dragão (ADR-061, jornada dos 18 ginásios), gerada por tools/campanha/gerar_ginasios_jornada.py (não editar à mão). Formato 'salas' do Ginásio Pedra com a circulação do Ginásio Normal: praça, fachada, recepção (loja, enfermeira), duas salas de desafio com portões, vestiário e arena do líder com palco de batalha. Sem 'origem': fica no fundo da zona do tipo (Zonas.origem_ginasio). Líder e treinadores de data/campanha/ginasios.json.",
+	"tipo": "dragon",
+	"largura": 41,
+	"profundidade": 70,
+	"altura_parede": 9,
+	"margem_terreno": 6,
+	"porta": [
+		18,
+		22
+	],
+	"espelhar_z": true,
+	"coberto": true,
+	"paleta": {
+		"cerca": 30,
+		"portao": 30,
+		"piso": 33,
+		"parede": 31,
+		"coluna": 81,
+		"telhado": 33,
+		"janela": 42,
+		"jardim": 3,
+		"sebe": 81,
+		"flor": 15,
+		"tocha": 37,
+		"agua": 16,
+		"campo": 6,
+		"minerio": 81,
+		"cristal": 12,
+		"chao_caverna": 3,
+		"mural_escuro": 81,
+		"mural_claro": 12,
+		"mural_prata": 34,
+		"tronco": 4,
+		"folhas": 5,
+		"enfeite": 81
+	},
+	"mural": [
+		"#...#",
+		"##.##",
+		"#o#o#",
+		".#P#.",
+		"..#.."
+	],
+	"salas": [
+		{
+			"tipo": "patio_rochoso",
+			"z": [
+				0,
+				4
+			],
+			"nome": "Praça"
+		},
+		{
+			"tipo": "fachada_arco",
+			"z": [
+				5,
+				5
+			],
+			"nome": "Fachada"
+		},
+		{
+			"tipo": "recepcao",
+			"z": [
+				6,
+				15
+			],
+			"nome": "Recepção"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				16,
+				16
+			]
+		},
+		{
+			"tipo": "caverna",
+			"z": [
+				17,
+				28
+			],
+			"nome": "Caverna de Cristal"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				29,
+				29
+			]
+		},
+		{
+			"tipo": "escalada",
+			"z": [
+				30,
+				41
+			],
+			"nome": "Ninho"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				42,
+				42
+			]
+		},
+		{
+			"tipo": "antessala",
+			"z": [
+				43,
+				47
+			],
+			"nome": "Vestiário"
+		},
+		{
+			"tipo": "divisoria",
+			"z": [
+				48,
+				48
+			]
+		},
+		{
+			"tipo": "arena",
+			"z": [
+				49,
+				68
+			],
+			"estilo": "tema",
+			"nome": "Arena de do líder",
+			"batalha": {
+				"arena": "ginasio_dragon",
+				"centro": [
+					20,
+					61
+				],
+				"desafiante": [
+					20,
+					52
+				]
+			}
+		},
+		{
+			"tipo": "fundo",
+			"z": [
+				69,
+				69
+			]
+		}
+	],
+	"portoes": [
+		{
+			"z": 16,
+			"abre": "ginasio"
+		},
+		{
+			"z": 29,
+			"abre": "intermediario_dragon_tomas"
+		},
+		{
+			"z": 42,
+			"abre": "intermediario_dragon_renata"
+		}
+	],
+	"npcs": [
+		{
+			"id": "dragon_recepcao",
+			"nome": "Recepcionista",
+			"pos": [
+				14,
+				11
+			],
+			"cores": [
+				"#f1c27d",
+				"#2b1a10",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Bem-vindo ao Ginásio Dragão! Aqui se vence com força e respeito.",
+				"Para chegar à arena, vença Tomás e Renata, nessa ordem.",
+				"Cada portão só abre depois da vitória da sala anterior. A enfermeira ao lado cura seus Pokémon."
+			],
+			"falas_ginasio_fechado": [
+				"Bem-vindo ao Ginásio Dragão! Ele é o desafio nº {posicao} da sua jornada.",
+				"O portão só abre depois que você vencer o Ginásio {anterior}. Volte quando tiver essa insígnia."
+			]
+		},
+		{
+			"id": "dragon_enfermeira",
+			"nome": "Enfermeira",
+			"pos": [
+				30,
+				9
+			],
+			"cura": true,
+			"cores": [
+				"#c68642",
+				"#1b1b1b",
+				"#ffffff",
+				"#d8d8e0"
+			],
+			"falas": [
+				"Prontinho, seus Pokémon estão descansados. Boa sorte no Ginásio Dragão!"
+			]
+		},
+		{
+			"id": "dragon_vendedor",
+			"nome": "Vendedor",
+			"pos": [
+				9,
+				9
+			],
+			"loja": true,
+			"cores": [
+				"#e0ac69",
+				"#111111",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Bolas e poções antes do desafio? É a mesma loja do Comerciante da vila."
+			]
+		},
+		{
+			"id": "dragon_tomas",
+			"nome": "Tomás",
+			"pos": [
+				22,
+				22
+			],
+			"arena": "intermediario_dragon_tomas",
+			"cores": [
+				"#8d5524",
+				"#1b1b1b",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"A sala Caverna de Cristal é minha! Meus Pokémon conhecem cada canto daqui.",
+				"Quer passar? Primeiro uma batalha."
+			],
+			"falas_vencido": [
+				"Pode seguir. Renata te espera na próxima sala."
+			]
+		},
+		{
+			"id": "dragon_renata",
+			"nome": "Renata",
+			"pos": [
+				13,
+				33
+			],
+			"arena": "intermediario_dragon_renata",
+			"cores": [
+				"#ffdbac",
+				"#3b2a1a",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Chegou até aqui! Vamos ver se sua equipe aguenta mais um desafio.",
+				"Só passa para a arena quem me vencer."
+			],
+			"falas_vencido": [
+				"O portão da arena está aberto. O líder já sabe que você chegou."
+			],
+			"altura": 3
+		},
+		{
+			"id": "dragon_lider",
+			"nome": "Líder do Ginásio Dragão",
+			"pos": [
+				20,
+				66
+			],
+			"arena": "ginasio_dragon",
+			"cores": [
+				"#c68642",
+				"#6b4423",
+				"#6a4fd8",
+				"#3a3026"
+			],
+			"falas": [
+				"Eu sou o líder do Ginásio Dragão.",
+				"Pokémon do tipo Dragão têm o seu jeito de lutar. Mostre o seu!"
+			],
+			"falas_bloqueado": [
+				"A arena ainda não está aberta para você.",
+				"Vença antes Tomás e Renata. Eu espero aqui."
+			],
+			"falas_vencido": [
+				"Você tem a Insígnia Dragão. Quando quiser treinar, aceito uma revanche."
+			]
+		}
+	],
+	"baus": [
+		{
+			"id": "dragon_recepcao",
+			"pos": [
+				36,
+				13
+			],
+			"itens": {
+				"ultra_bola": 2,
+				"pocao_cura": 2
+			}
+		},
+		{
+			"id": "dragon_sala",
+			"pos": [
+				15,
+				28
+			],
+			"itens": {
+				"bola_preciosa": 1,
+				"moedas": 300
+			}
+		},
+		{
+			"id": "dragon_vestiario",
+			"pos": [
+				3,
+				45
+			],
+			"sorteio": [
+				{
+					"pedra_rei": 1
+				},
+				{
+					"ultra_bola": 3
+				},
+				{
+					"pocao_maxima": 2
+				}
+			]
+		},
+		{
+			"id": "dragon_arena",
+			"pos": [
+				26,
+				67
+			],
+			"itens": {
+				"pocao_maxima": 2,
+				"moedas": 500,
+				"pocao_evolucao": 2
+			}
+		}
+	]
+}

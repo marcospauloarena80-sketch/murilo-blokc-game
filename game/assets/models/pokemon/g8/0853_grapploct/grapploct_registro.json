@@ -1,0 +1,76 @@
+{
+ "nome": "grapploct",
+ "especie": "grapploct",
+ "numero": 853,
+ "data": "2026-11-08T03:50:51.333Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0853_grapploct/grapploct.geo.json",
+  "textura": "textures/pokemon/0853_grapploct/grapploct.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0853_grapploct/grapploct.animation.json"
+  ],
+  "grupo_animacao": "grapploct",
+  "cobblemon_id": "cobblemon:grapploct"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.78,
+ "tamanho_glb": 136000,
+ "ossos": 51,
+ "vertices": 1608,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=67 grupos=51 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.061,
+  "max_y": 2.587,
+  "largura": 2.031,
+  "profundidade": 1.955
+ }
+}

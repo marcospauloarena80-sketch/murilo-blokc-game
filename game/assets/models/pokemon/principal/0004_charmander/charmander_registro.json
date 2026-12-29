@@ -1,0 +1,120 @@
+{
+ "nome": "charmander",
+ "especie": "charmander",
+ "numero": 4,
+ "data": "2026-11-08T03:43:03.398Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0004_charmander/charmander.geo.json",
+  "textura": "textures/pokemon/0004_charmander/charmander.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0004_charmander/charmander.animation.json"
+  ],
+  "grupo_animacao": "charmander",
+  "cobblemon_id": "cobblemon:charmander"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.625,
+ "hitbox": {
+  "width": 0.8,
+  "height": 1.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.54,
+ "tamanho_glb": 263868,
+ "ossos": 56,
+ "vertices": 1320,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 27,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 26,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 31,
+   "trilhas_que_variam": 28,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=4 (aprox)",
+   "cubos=55 grupos=56 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.292,
+  "largura": 1.069,
+  "profundidade": 1.514
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "nome": "tauros_paldea_aqua",
+ "especie": "tauros_paldea_aqua",
+ "numero": 128,
+ "data": "2026-11-08T03:53:33.649Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0128_tauros/tauros_paldean_aqua.geo.json",
+  "textura": "textures/pokemon/0128_tauros/tauros_paldean_aqua.png",
+  "emissiva": "textures/pokemon/0128_tauros/tauros_paldean_aqua_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0128_tauros/tauros_paldean_aqua.animation.json"
+  ],
+  "grupo_animacao": "tauros_paldean_aqua",
+  "cobblemon_id": "cobblemon:tauros paldean aqua-breed"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.3,
+ "hitbox": {
+  "height": 1.4,
+  "fixed": false,
+  "width": 1.3
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.34,
+ "tamanho_glb": 558424,
+ "ossos": 84,
+ "vertices": 1992,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 53,
+   "trilhas_que_variam": 46,
+   "canais_molang": 46,
+   "canais_molang_animados": 46,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 46,
+   "canais_molang": 46,
+   "canais_molang_animados": 46,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 43,
+   "canais_molang": 43,
+   "canais_molang_animados": 43,
+   "molang": "animado"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 60,
+   "trilhas_que_variam": 50,
+   "canais_molang": 50,
+   "canais_molang_animados": 50,
+   "molang": "animado"
+  },
+  {
+   "nome": "surfacewater_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 62,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump_liquid",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 12,
+   "canais_molang": 13,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 14,
+   "trilhas_que_variam": 12,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada ground_run=2",
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada surfacewater_idle=4 (aprox)",
+   "duracao estimada surfacewater_swim=4 (aprox)",
+   "duracao estimada ride_jump_liquid=4 (aprox)",
+   "cubos=83 grupos=84 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ride_jump_liquid",
+  "walk": "ride_jump_liquid",
+  "nado": "surfacewater_swim",
+  "boiar": "surfacewater_idle"
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.792,
+  "largura": 1.642,
+  "profundidade": 4.065
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "coalossal",
+ "especie": "coalossal",
+ "numero": 839,
+ "data": "2026-11-08T03:50:44.079Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0839_coalossal/coalossal.geo.json",
+  "textura": "textures/pokemon/0839_coalossal/coalossal.png",
+  "emissiva": "textures/pokemon/0839_coalossal/coalossal_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0839_coalossal/coalossal.animation.json"
+  ],
+  "grupo_animacao": "coalossal",
+  "cobblemon_id": "cobblemon:coalossal"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 1.25,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 152532,
+ "ossos": 86,
+ "vertices": 1800,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=75 grupos=86 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.586,
+  "largura": 2.724,
+  "profundidade": 1.548
+ }
+}

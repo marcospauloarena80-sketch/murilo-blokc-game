@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doce_lento"
+nome = "Doce Lento"
+stack_maximo = 32
+cor = Color(0.310, 0.816, 0.416, 1)
+bloco_id = 0
+descricao = "Diminui em 1 o potencial (IV) de Velocidade de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040). Efeito ainda não implementado nesta versão."
+raridade = "raro"
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:slow_candy"
+efeito_implementado = false

@@ -1,0 +1,65 @@
+{
+ "nome": "sinistcha",
+ "especie": "sinistcha",
+ "numero": 1013,
+ "data": "2026-11-08T03:52:02.493Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/1013_sinistcha/sinistcha_unremarkable.geo.json",
+  "textura": "textures/pokemon/1013_sinistcha/sinistcha.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/1013_sinistcha/sinistcha.animation.json"
+  ],
+  "grupo_animacao": "sinistcha",
+  "cobblemon_id": "cobblemon:sinistcha"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 174176,
+ "ossos": 125,
+ "vertices": 2256,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=94 grupos=125 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.222,
+  "max_y": 1.976,
+  "largura": 1.209,
+  "profundidade": 1.288
+ }
+}

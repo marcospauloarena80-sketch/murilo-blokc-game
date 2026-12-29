@@ -1,0 +1,122 @@
+{
+	"_leia": "Tema do Ginásio Fada (F-031). A chave 'tema' vai para monumentais/ginasio_fairy.json (rode tools/campanha/gerar_ginasios_monumentais.py fairy); as outras são referência. Castelo rosa e branco com cerejeiras, cristais e jardins flutuantes: cenografia, emblema de borboleta e percurso M0 (vitórias-régias de cristal sobre a água e as jangadas do Normal) em core/campanha/temas/tema_fairy.gd (cenografia 'auto').",
+	"tipo": "fairy",
+	"nome": "Fada",
+	"referencia": "Ginásio Fada_ Mapa Encantado.png",
+	"sem_referencia": false,
+	"conceito": "Castelo rosa/branco, cerejeiras, cristais, jardins flutuantes",
+	"mecanica": "M0",
+	"paleta_prancha": [
+		[
+			"#fdddcc",
+			0.091
+		],
+		[
+			"#f382b7",
+			0.089
+		],
+		[
+			"#e38263",
+			0.084
+		],
+		[
+			"#6c5744",
+			0.083
+		],
+		[
+			"#633225",
+			0.077
+		],
+		[
+			"#fcafaa",
+			0.066
+		],
+		[
+			"#6979a2",
+			0.063
+		],
+		[
+			"#b2aec5",
+			0.055
+		]
+	],
+	"blocos_sugeridos": [
+		80,
+		81,
+		77,
+		35,
+		111,
+		113,
+		37,
+		4
+	],
+	"tema": {
+		"tipo": "fairy",
+		"materiais": {
+			"34": 80,
+			"45": 80,
+			"61": 80,
+			"62": 80,
+			"63": 80,
+			"64": 80,
+			"65": 80,
+			"40": 80,
+			"51": 81,
+			"44": 113,
+			"1": 111,
+			"5": 111,
+			"54": 35,
+			"60": 77,
+			"36": 77,
+			"33": 77,
+			"31": 32
+		},
+		"emblema": {
+			"vermelho": 80,
+			"branco": 70,
+			"preto": 81,
+			"aro": 70,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"BPB",
+				"RBR",
+				"RPR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RBRRRBR",
+				"BBBPBBB",
+				"BBBPBBB",
+				"RBBPBBR",
+				"RRBPBRR",
+				"RBBPBBR",
+				"RBRPRBR",
+				"RRRPRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "cupula",
+			"torre_monumental": "agulha"
+		},
+		"cenografia": "auto"
+	},
+	"blocos_do_tema": {
+		"cristal_rosa": 80,
+		"cristal_ametista": 81,
+		"marmore": 77,
+		"branco": 35,
+		"folhas_floridas": 111,
+		"flores_rosas": 113,
+		"lanterna": 37,
+		"tronco": 4,
+		"cascata": 43,
+		"vidro": 24,
+		"telao_claro": 70
+	}
+}

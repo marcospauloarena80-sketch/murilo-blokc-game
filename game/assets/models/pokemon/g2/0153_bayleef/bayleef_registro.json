@@ -1,0 +1,111 @@
+{
+ "nome": "bayleef",
+ "especie": "bayleef",
+ "numero": 153,
+ "data": "2026-11-08T03:44:40.544Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0153_bayleef/bayleef.geo.json",
+  "textura": "textures/pokemon/0153_bayleef/bayleef.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0153_bayleef/bayleef.animation.json"
+  ],
+  "grupo_animacao": "bayleef",
+  "cobblemon_id": "cobblemon:bayleef"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 300952,
+ "ossos": 78,
+ "vertices": 1656,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 33,
+   "canais_molang": 33,
+   "canais_molang_animados": 33,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.583,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 31,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=2",
+   "cubos=69 grupos=78 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.614,
+  "largura": 1.022,
+  "profundidade": 2.128
+ }
+}

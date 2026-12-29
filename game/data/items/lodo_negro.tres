@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "lodo_negro"
+nome = "Lodo Negro"
+stack_maximo = 1
+cor = Color(0.227, 0.165, 0.290, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: cura 1/16 da vida por turno de Pokémon Venenoso e fere os outros em 1/8."
+raridade = "raro"
+efeito_segurado = "lodo_negro"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:black_sludge"
+efeito_implementado = true

@@ -1,0 +1,102 @@
+{
+ "nome": "doublade",
+ "especie": "doublade",
+ "numero": 680,
+ "data": "2026-11-08T03:49:35.472Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0680_doublade/doublade.geo.json",
+  "textura": "textures/pokemon/0680_doublade/doublade.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0680_doublade/doublade.animation.json"
+  ],
+  "grupo_animacao": "doublade",
+  "cobblemon_id": "cobblemon:doublade"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 330312,
+ "ossos": 87,
+ "vertices": 3960,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada ground_walk=2",
+   "duracao estimada battle_idle=4",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=165 grupos=87 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.047,
+  "max_y": 2.197,
+  "largura": 3.112,
+  "profundidade": 0.605
+ }
+}

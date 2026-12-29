@@ -1,0 +1,121 @@
+{
+ "nome": "floragato",
+ "especie": "floragato",
+ "numero": 907,
+ "data": "2026-11-08T03:51:17.682Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0907_floragato/floragato.geo.json",
+  "textura": "textures/pokemon/0907_floragato/floragato.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0907_floragato/floragato.animation.json"
+  ],
+  "grupo_animacao": "floragato",
+  "cobblemon_id": "cobblemon:floragato"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 1.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.93,
+ "tamanho_glb": 493688,
+ "ossos": 92,
+ "vertices": 2208,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 34,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 70,
+   "trilhas_que_variam": 42,
+   "canais_molang": 35,
+   "canais_molang_animados": 35,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 40,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 42,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 60,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 16,
+   "trilhas_que_variam": 16,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada sleep=8",
+   "cubos=92 grupos=92 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.016,
+  "max_y": 2.22,
+  "largura": 1.256,
+  "profundidade": 0.933
+ }
+}

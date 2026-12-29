@@ -1,0 +1,66 @@
+{
+ "nome": "darkrai",
+ "especie": "darkrai",
+ "numero": 491,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-14T11:45:28.057Z",
+ "glb": "res://assets/models/pokemon/g4/0491_darkrai/darkrai.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.9543,
+ "altura_m": 1.96,
+ "chao_y": 0.172,
+ "largura_m": 1.219,
+ "caixa_unidades": {
+  "min": [
+   -11.172,
+   2.758,
+   -5.485
+  ],
+  "max": [
+   9.262,
+   32.863,
+   5.463
+  ]
+ },
+ "cubos": 245,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 394504,
+ "tempo_s": 13.7,
+ "blockbench": {
+  "log": [
+   "cubos=245 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 394504,
+  "erros": []
+ }
+}

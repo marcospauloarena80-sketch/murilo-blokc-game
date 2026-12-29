@@ -1,3 +1,4 @@
+# gdlint: disable=max-file-lines
 class_name Player
 extends CharacterBody3D
 ## Movimento e interação com o mundo do Murilo.
@@ -25,6 +26,8 @@ const FATOR_VELOCIDADE_AGUA: float = 0.55
 ## ela lê o bloco onde os pés estão, não o chão.
 const DESLOCAMENTO_SONDA_PES: float = 0.9
 const ALCANCE: float = 5.5
+## Além disso o companheiro não é alvo da mira (I-003): não tampa o que está atrás.
+const DISTANCIA_COMPANHEIRO_ALVO := 2.0
 ## Passo do raio auxiliar que acha blocos em cruz (sem colisão), em blocos.
 const PASSO_RAIO_CRUZ: float = 0.1
 const GRAMA_ID: int = 1
@@ -42,6 +45,7 @@ const ALTURA_ACIMA_DO_BLOCO: float = 2.0
 ## Botão contextual do toque (acao_contextual) para blocos especiais.
 const ACAO_POR_TIPO_ESPECIAL: Dictionary = {"cama": "dormir", "bau": "abrir", "porta": "porta"}
 const AVISO_GINASIO: String = "As paredes do ginásio são protegidas: siga pelas portas."
+const AVISO_MURO: String = "O muro entre as zonas é protegido: vença o ginásio para abrir o portão."
 const PITCH_INICIAL_CAMERA: float = -0.35
 ## Câmera abre um pouco ao correr (Ciclo 5): sensação de velocidade sem enjoar.
 const FOV_PARADO: float = 72.0
@@ -53,6 +57,9 @@ const FATOR_VELOCIDADE_AGACHADO: float = 0.4
 const DESCIDA_CAMERA_AGACHADO: float = 0.3
 const VELOCIDADE_CAMERA_AGACHAR: float = 12.0  ## fração por segundo do lerp
 const ALCANCE_CHAO_AGACHADO: float = 0.6  ## sem chão até aqui abaixo = borda
+## Montaria (W16): quadril a 0,8 dos pés; câmera afasta com o tamanho da montaria.
+const ALTURA_QUADRIL_MONTADO: float = 0.8
+const AFASTAMENTO_CAMERA_POR_METRO: float = 1.3
 ## Origem do braço da câmera: parte do centro da semiesfera de cima da cápsula
 ## (sempre no ar) e só vai até o ombro se houver essa folga dos blocos.
 const ALTURA_BASE_BRACO: float = 0.6
@@ -66,6 +73,7 @@ var alvo_tipo: String = ""
 ## Agachado neste quadro (Shift): atualizado no _physics_process.
 var agachado: bool = false
 var poderes := Poderes.new()  ## voar e acelerar no toque (ver Poderes)
+var montaria: Montaria  ## W16: montado, a física é da Montaria
 
 var _chunk_manager: ChunkManager
 var _outline: MeshInstance3D
@@ -74,24 +82,28 @@ var _bloco_em_quebra: Vector3i = Vector3i(0, -999, 0)
 var _fase_balanco: float = 0.0
 var _tempo_energia: float = 0.0
 var _estava_no_ar: bool = false
+## Velocidade horizontal do chão que se move (balsa do Percurso, ADR-054): quem
+## pula de cima segue com ela até pousar, em vez de parar no ar e cair.
+var _arrasto_do_chao: Vector3 = Vector3.ZERO
 var _y_inicio_queda: float = 0.0
 var _tempo_desde_ataque: float = INTERVALO_ATAQUE_SEG
 var _altura_base_camera: float = 0.0
 var _posicao_braco_padrao: Vector3 = Vector3.ZERO
 var _consulta_braco := PhysicsShapeQueryParameters3D.new()
 var _avisou_tier: bool = false  ## evita repetir o aviso de tier a cada quadro
+var _comprimento_braco_base: float = 0.0
 ## Alvo da mira guardado para o botão contextual do toque (acao_contextual).
 var _bloco_alvo: Vector3i = Vector3i(0, -999, 0)
 var _criatura_alvo: Creature
 
-## Atalhos pros materiais do CorpoBlocos (o criador de personagem lê a camisa).
+## Atalhos pros materiais do CorpoMurilo (o criador de personagem lê a camisa).
 var _mat_pele: StandardMaterial3D
 var _mat_cabelo: StandardMaterial3D
 var _mat_camisa: StandardMaterial3D
 var _mat_calca: StandardMaterial3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
-@onready var _corpo: CorpoBlocos = $Corpo
+@onready var _corpo: CorpoMurilo = $Corpo
 @onready var _braco_camera: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var _ombro_esquerdo: Node3D = $Corpo/OmbroEsquerdo
@@ -127,7 +139,15 @@ func _ready() -> void:
 	if GameState.veio_de_continuar:
 		global_position = GameState.posicao_salva
 
+	_comprimento_braco_base = _braco_camera.spring_length
+	montaria = Montaria.new()
+	montaria.name = "Montaria"
+	add_child(montaria)
+	montaria.configurar(self)
+	montaria.mudou.connect(_ao_mudar_montaria)
+
 	set_physics_process(false)
+	platform_on_leave = CharacterBody3D.PLATFORM_ON_LEAVE_DO_NOTHING  ## _arrasto_do_chao
 	_chunk_manager = get_tree().get_first_node_in_group("chunk_manager") as ChunkManager
 	if _chunk_manager == null:
 		return
@@ -138,7 +158,7 @@ func _ready() -> void:
 
 
 func _configurar_materiais() -> void:
-	## O corpo (malhas, materiais e rosto) é o CorpoBlocos compartilhado com os
+	## O corpo (malhas, materiais e rosto) é o CorpoMurilo (ADR-056); os NPCs
 	## NPCs (Frente 5A); aqui ficam só os atalhos.
 	_mat_pele = _corpo.mat_pele
 	_mat_cabelo = _corpo.mat_cabelo
@@ -206,7 +226,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		## Sensibilidade vem das opções do jogador (Frente 6D), não de uma constante.
 		girar_camera(event.relative.x, event.relative.y, Opcoes.sensibilidade)
 	elif event is InputEventMouseButton and event.pressed:
+		var botao := (event as InputEventMouseButton).button_index
+		if botao == MOUSE_BUTTON_WHEEL_UP or botao == MOUSE_BUTTON_WHEEL_DOWN:
+			_girar_slot(-1 if botao == MOUSE_BUTTON_WHEEL_UP else 1)
+			return
 		_talvez_capturar_mouse()
+
+
+## Rodinha do mouse troca o item da barra (consolidação 08/nov: no PC só havia
+## as teclas 1–8 e o jogador não achava como usar a maçã ou a picareta).
+func _girar_slot(passo: int) -> void:
+	if GameState.current_state != GameState.State.PLAYING:
+		return
+	GameState.hotbar_selecionado = posmod(GameState.hotbar_selecionado + passo, 8)
 
 
 func girar_camera(delta_x: float, delta_y: float, sensibilidade: float) -> void:
@@ -259,7 +291,10 @@ func _physics_process(delta: float) -> void:
 		## Caiu pela borda do mundo finito: volta pro ponto de respawn.
 		global_position = GameState.ponto_respawn
 		velocity = Vector3.ZERO
+		_arrasto_do_chao = Vector3.ZERO
 		desencalhar()
+		return
+	if _fisica_montado(delta):
 		return
 	## Centro OU pés na água: só o centro deixava o jogador sair do modo nado
 	## na superfície com os pés 0,6 abaixo do topo, sem alcançar a margem.
@@ -345,7 +380,17 @@ func _physics_process(delta: float) -> void:
 	if agachado and is_on_floor():
 		_travar_bordas(delta)
 	_atualizar_camera_agachada(delta)
+	var arrasto := Vector3.ZERO
+	if not is_on_floor() and not na_agua and not poderes.voando:
+		arrasto = _arrasto_do_chao
+	velocity += arrasto
 	move_and_slide()
+	velocity -= arrasto
+	if is_on_floor():
+		var chao := get_platform_velocity()
+		_arrasto_do_chao = Vector3(chao.x, 0.0, chao.z)
+	elif na_agua or poderes.voando:
+		_arrasto_do_chao = Vector3.ZERO
 	_posicionar_braco_camera()
 	_animar_membros(delta)
 	_atualizar_fov(delta, esta_correndo)
@@ -355,8 +400,51 @@ func _physics_process(delta: float) -> void:
 		_processar_mira_e_interacao(delta)
 		if Input.is_action_just_pressed("comer"):
 			_tentar_comer()
+		elif Input.is_action_just_pressed("colocar") and alvo_tipo != "bloco":
+			_tentar_comer()  ## botão direito mirando o céu/criatura também come
 	elif _outline:
 		_outline.visible = false
+
+
+## W16: tecla montar (B) alterna; montado, a Montaria move o corpo e o jogador
+## só olha e troca de slot (sem quebrar/colocar/interagir lá de cima).
+func _fisica_montado(delta: float) -> bool:
+	var jogando := GameState.current_state == GameState.State.PLAYING
+	if jogando and Input.is_action_just_pressed("montar"):
+		montaria.alternar()
+	if not montaria.montado:
+		return false
+	_liberar_mouse_se_necessario(jogando)
+	montaria.fisica(delta, jogando)
+	_estava_no_ar = false
+	_y_inicio_queda = global_position.y
+	_arrasto_do_chao = Vector3.ZERO
+	_posicionar_braco_camera()
+	if _outline:
+		_outline.visible = false
+	if jogando:
+		_processar_selecao_de_bloco()
+	return true
+
+
+## Sentado na montaria: corpo sobe ao assento, pernas abertas para a frente e
+## câmera mais longe e mais alta conforme o tamanho; desmontado, volta ao normal.
+func _ao_mudar_montaria(montado: bool) -> void:
+	var subida := montaria.altura_assento - ALTURA_QUADRIL_MONTADO if montado else 0.0
+	_corpo.position.y = subida
+	camera_pivot.position.y = _altura_base_camera + subida
+	_braco_camera.spring_length = (
+		_comprimento_braco_base
+		+ (montaria.altura_visual * AFASTAMENTO_CAMERA_POR_METRO if montado else 0.0)
+	)
+	_quadril_esquerdo.rotation = Vector3(1.2, 0.0, -0.35) if montado else Vector3.ZERO
+	_quadril_direito.rotation = Vector3(1.2, 0.0, 0.35) if montado else Vector3.ZERO
+	_ombro_esquerdo.rotation = Vector3(0.5, 0.0, 0.0) if montado else Vector3.ZERO
+	_ombro_direito.rotation = Vector3(0.5, 0.0, 0.0) if montado else Vector3.ZERO
+	poderes.voando = false
+	agachado = false
+	_estava_no_ar = false
+	_y_inicio_queda = global_position.y
 
 
 func _tem_chao_em(deslocamento: Vector3) -> bool:
@@ -473,6 +561,16 @@ func _atualizar_energia(delta: float, esta_correndo: bool) -> void:
 		GameState.energia_atual = min(GameState.energia_maxima, GameState.energia_atual + 1)
 
 
+## Muro entre zonas tem aviso próprio (antes dizia "paredes do ginásio").
+func _aviso_protegido(pos: Vector3i) -> String:
+	return AVISO_MURO if Zonas.protegido(pos) else AVISO_GINASIO
+
+
+## Usado pelo clique no slot da barra (HUD) com o mouse.
+func comer_item_selecionado() -> void:
+	_tentar_comer()
+
+
 func _tentar_comer() -> void:
 	var item_id: String = GameState.inventario_hotbar.get_item_id(GameState.hotbar_selecionado)
 	if item_id == "":
@@ -481,6 +579,7 @@ func _tentar_comer() -> void:
 	if def == null or not def.eh_comida:
 		return
 	if GameState.fome_atual >= GameState.fome_maxima:
+		EventBus.aviso.emit("Você está sem fome agora. Guarde %s para depois." % def.nome)
 		return
 	if not GameState.inventario_hotbar.remover(item_id, 1):
 		return
@@ -533,6 +632,19 @@ func _raycast_mira() -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(origem, origem + direcao * comprimento)
 	query.exclude = [get_rid()]
 	var resultado := get_world_3d().direct_space_state.intersect_ray(query)
+	## I-003: o companheiro só é alvo de perto; mais longe ele não tampa o que
+	## está atrás (o raio repete sem ele).
+	var colidiu: Object = resultado.get("collider") as Object
+	if (
+		colidiu is Node
+		and (colidiu as Node).is_in_group("companheiro")
+		and (
+			origem.distance_to(resultado["position"] as Vector3) - _braco_camera.get_hit_length()
+			> DISTANCIA_COMPANHEIRO_ALVO
+		)
+	):
+		query.exclude = [get_rid(), (colidiu as CollisionObject3D).get_rid()]
+		resultado = get_world_3d().direct_space_state.intersect_ray(query)
 	## Garantia: o resto do código (bloco mirado, onde colocar) depende da
 	## normal virada pro jogador. Com a malha do avesso (bug corrigido no
 	## ChunkMesher, ADR-027) ela vinha invertida e trocava os dois blocos.
@@ -683,7 +795,7 @@ func _quebrar_bloco(bloco_mirado: Vector3i, delta: float) -> void:
 		return
 	if _chunk_manager.bloco_protegido(bloco_mirado):
 		if not _avisou_tier:
-			EventBus.aviso.emit(AVISO_GINASIO)
+			EventBus.aviso.emit(_aviso_protegido(bloco_mirado))
 			_avisou_tier = true
 		return
 	if not Ferramentas.pode_quebrar(def, _ferramenta_atual()):
@@ -864,12 +976,15 @@ func _destino_aceita_bloco(adjacente: Vector3i, def: ItemDef) -> bool:
 func _tentar_colocar_bloco(adjacente: Vector3i) -> void:
 	var item_id: String = GameState.inventario_hotbar.get_item_id(GameState.hotbar_selecionado)
 	var def := ItemRegistry.get_item(item_id) if item_id != "" else null
+	if def != null and def.eh_comida and def.bloco_id == BlockRegistry.AR_ID:
+		_tentar_comer()  ## botão direito com comida na mão = comer
+		return
 	if def == null or def.bloco_id == BlockRegistry.AR_ID:
 		return
 	if not _destino_aceita_bloco(adjacente, def):
 		return
 	if _chunk_manager.bloco_protegido(adjacente):
-		EventBus.aviso.emit(AVISO_GINASIO)
+		EventBus.aviso.emit(_aviso_protegido(adjacente))
 		return
 	## Fora do mundo, acima do topo ou em chunk ainda não gerado o set_block
 	## não faz nada: confere antes de gastar o item.

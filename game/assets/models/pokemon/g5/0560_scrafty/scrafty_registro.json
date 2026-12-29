@@ -1,0 +1,77 @@
+{
+ "nome": "scrafty",
+ "especie": "scrafty",
+ "numero": 560,
+ "data": "2026-11-08T03:48:30.375Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0560_scrafty/scrafty.geo.json",
+  "textura": "textures/pokemon/0560_scrafty/scrafty.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0560_scrafty/scrafty.animation.json"
+  ],
+  "grupo_animacao": "scrafty",
+  "cobblemon_id": "cobblemon:scrafty"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.08,
+ "tamanho_glb": 114728,
+ "ossos": 68,
+ "vertices": 1392,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "cubos=58 grupos=68 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.909,
+  "largura": 0.978,
+  "profundidade": 1.578
+ }
+}

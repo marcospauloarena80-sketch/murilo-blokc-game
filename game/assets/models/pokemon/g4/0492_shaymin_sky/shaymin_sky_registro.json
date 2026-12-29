@@ -1,0 +1,66 @@
+{
+ "nome": "shaymin_sky",
+ "especie": "shaymin_sky",
+ "numero": 492,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:45:39.262Z",
+ "glb": "res://assets/models/pokemon/g4/0492_shaymin_sky/shaymin_sky.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.4146,
+ "altura_m": 0.767,
+ "chao_y": 0,
+ "largura_m": 0.699,
+ "caixa_unidades": {
+  "min": [
+   -13.487,
+   0,
+   -10.6
+  ],
+  "max": [
+   13.487,
+   29.6,
+   10.292
+  ]
+ },
+ "cubos": 167,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 307940,
+ "tempo_s": 7.7,
+ "blockbench": {
+  "log": [
+   "cubos=167 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 307940,
+  "erros": []
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "nome": "revavroom",
+ "especie": "revavroom",
+ "numero": 966,
+ "data": "2026-11-08T03:51:49.389Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0966_revavroom/revavroom.geo.json",
+  "textura": "textures/pokemon/0966_revavroom/revavroom.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0966_revavroom/revavroom.animation.json"
+  ],
+  "grupo_animacao": "revavroom",
+  "cobblemon_id": "cobblemon:revavroom"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.9,
+ "hitbox": {
+  "height": 1.55,
+  "fixed": false,
+  "width": 1.4
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.9,
+ "tamanho_glb": 914352,
+ "ossos": 58,
+ "vertices": 1704,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 33,
+   "canais_molang": 44,
+   "canais_molang_animados": 33,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 63.542,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 35,
+   "canais_molang": 46,
+   "canais_molang_animados": 35,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 28,
+   "canais_molang": 37,
+   "canais_molang_animados": 28,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 21,
+   "canais_molang": 23,
+   "canais_molang_animados": 21,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada sleep=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=71 grupos=58 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.072,
+  "max_y": 1.539,
+  "largura": 2.153,
+  "profundidade": 2.631
+ }
+}

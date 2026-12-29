@@ -1,0 +1,100 @@
+{
+ "nome": "mankey",
+ "especie": "mankey",
+ "numero": 56,
+ "data": "2026-11-08T03:43:35.046Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0056_mankey/mankey.geo.json",
+  "textura": "textures/pokemon/0056_mankey/mankey.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0056_mankey/mankey.animation.json"
+  ],
+  "grupo_animacao": "mankey",
+  "cobblemon_id": "cobblemon:mankey"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.83,
+ "tamanho_glb": 188208,
+ "ossos": 69,
+ "vertices": 1056,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 29,
+   "canais_molang": 29,
+   "canais_molang_animados": 29,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 41,
+   "trilhas_que_variam": 41,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1",
+   "duracao estimada ground_walk=1",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=44 grupos=69 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.01,
+  "max_y": 1.554,
+  "largura": 1.382,
+  "profundidade": 0.966
+ }
+}

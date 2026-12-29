@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_persim"
+nome = "Fruta Persim"
+stack_maximo = 32
+cor = Color(0.941, 0.541, 0.353, 1)
+bloco_id = 0
+descricao = "Segurada, cura sozinha a confusão em batalha. Pode ser comida (recupera 2 de fome)."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+efeito_segurado = "fruta_confusao"
+categoria_fixa = "Berries"
+nivel_liberacao = 2
+valor_venda = 10
+origem_cobblemon = "cobblemon:persim_berry"
+efeito_implementado = true

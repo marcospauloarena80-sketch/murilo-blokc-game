@@ -1,0 +1,77 @@
+{
+ "nome": "woobat",
+ "especie": "woobat",
+ "numero": 527,
+ "data": "2026-11-08T03:48:11.035Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0527_woobat/woobat.geo.json",
+  "textura": "textures/pokemon/0527_woobat/woobat.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0527_woobat/woobat.animation.json"
+  ],
+  "grupo_animacao": "woobat",
+  "cobblemon_id": "cobblemon:woobat"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.75,
+  "height": 0.88,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 70908,
+ "ossos": 44,
+ "vertices": 888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada air_idle=1 (pose)",
+   "duracao estimada air_fly=1 (pose)",
+   "cubos=37 grupos=44 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.192,
+  "max_y": 0.9,
+  "largura": 2.282,
+  "profundidade": 0.796
+ }
+}

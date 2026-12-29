@@ -1,0 +1,76 @@
+{
+ "nome": "zarude",
+ "especie": "zarude",
+ "numero": 893,
+ "data": "2026-11-08T03:51:12.497Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0893_zarude/zarude.geo.json",
+  "textura": "textures/pokemon/0893_zarude/zarude.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0893_zarude/zarude.animation.json"
+  ],
+  "grupo_animacao": "zarude",
+  "cobblemon_id": "cobblemon:zarude"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.4,
+  "height": 3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 199916,
+ "ossos": 82,
+ "vertices": 2568,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=107 grupos=82 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.072,
+  "max_y": 3.305,
+  "largura": 2.865,
+  "profundidade": 3.636
+ }
+}

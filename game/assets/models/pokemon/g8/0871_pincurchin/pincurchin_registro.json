@@ -1,0 +1,65 @@
+{
+ "nome": "pincurchin",
+ "especie": "pincurchin",
+ "numero": 871,
+ "data": "2026-11-08T03:51:00.588Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0871_pincurchin/pincurchin.geo.json",
+  "textura": "textures/pokemon/0871_pincurchin/pincurchin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0871_pincurchin/pincurchin.animation.json"
+  ],
+  "grupo_animacao": "pincurchin",
+  "cobblemon_id": "cobblemon:pincurchin"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 75264,
+ "ossos": 27,
+ "vertices": 1056,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=44 grupos=27 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 1.032,
+  "largura": 1.246,
+  "profundidade": 1.225
+ }
+}

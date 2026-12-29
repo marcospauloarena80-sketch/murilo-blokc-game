@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "golpe_certeiro"
+nome = "Golpe Certeiro"
+stack_maximo = 16
+cor = Color(0.941, 0.353, 0.165, 1)
+bloco_id = 0
+descricao = "Em batalha, aumenta muito a chance de acerto crítico até o Pokémon sair de campo."
+raridade = "incomum"
+efeito_batalha = "critico"
+categoria_fixa = "Remédios"
+nivel_liberacao = 5
+valor_venda = 75
+origem_cobblemon = "cobblemon:dire_hit"
+efeito_implementado = true

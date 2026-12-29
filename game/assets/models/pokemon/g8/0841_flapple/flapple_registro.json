@@ -1,0 +1,97 @@
+{
+ "nome": "flapple",
+ "especie": "flapple",
+ "numero": 841,
+ "data": "2026-11-08T03:54:24.044Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0841_flapple/flapple.geo.json",
+  "textura": "textures/pokemon/0841_flapple/flapple.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0841_flapple/flapple.animation.json"
+  ],
+  "grupo_animacao": "flapple",
+  "cobblemon_id": "cobblemon:flapple"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 1,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.37,
+ "tamanho_glb": 168324,
+ "ossos": 66,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "closed_test",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1",
+   "duracao estimada closed_test=1 (pose)",
+   "cubos=80 grupos=66 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle",
+  "idle": "ground_idle",
+  "walk": "ground_idle",
+  "boiar": "ground_idle",
+  "voo_parado": "ground_idle",
+  "voo": "ground_idle",
+  "dormir": "closed_test"
+ },
+ "caixa_pose": {
+  "min_y": 0.12,
+  "max_y": 2.221,
+  "largura": 3.63,
+  "profundidade": 1.475
+ }
+}

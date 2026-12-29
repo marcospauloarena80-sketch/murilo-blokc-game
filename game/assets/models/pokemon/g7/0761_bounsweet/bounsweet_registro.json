@@ -1,0 +1,51 @@
+{
+ "nome": "bounsweet",
+ "especie": "bounsweet",
+ "numero": 761,
+ "data": "2026-11-08T03:55:12.364Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0761_bounsweet/bounsweet.geo.json",
+  "textura": "textures/pokemon/0761_bounsweet/bounsweet.png",
+  "emissiva": null,
+  "animacao": [],
+  "grupo_animacao": "bounsweet",
+  "cobblemon_id": "cobblemon:bounsweet"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 27976,
+ "ossos": 18,
+ "vertices": 360,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 0,
+ "animacoes": [],
+ "blockbench": {
+  "log": [
+   "cubos=15 grupos=18 texturas=1 animacoes=0"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.8,
+  "largura": 0.811,
+  "profundidade": 0.558
+ }
+}

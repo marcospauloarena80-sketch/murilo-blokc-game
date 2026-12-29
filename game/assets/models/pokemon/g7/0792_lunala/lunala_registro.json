@@ -1,0 +1,71 @@
+{
+ "nome": "lunala",
+ "especie": "lunala",
+ "numero": 792,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-14T12:17:36.902Z",
+ "glb": "res://assets/models/pokemon/g7/0792_lunala/lunala.glb",
+ "altura_oficial_m": 4,
+ "base_scale": 1.5694,
+ "altura_m": 4.8,
+ "chao_y": 0.219,
+ "largura_m": 4.63,
+ "caixa_unidades": {
+  "min": [
+   -23.603,
+   3.5,
+   -8.568
+  ],
+  "max": [
+   23.603,
+   48.935,
+   2.4
+  ]
+ },
+ "cubos": 259,
+ "grupos": 6,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 486320,
+ "tempo_s": 9.8,
+ "blockbench": {
+  "log": [
+   "cubos=259 grupos=6 texturas=1 animacoes=6"
+  ],
+  "bytes": 486320,
+  "erros": []
+ }
+}

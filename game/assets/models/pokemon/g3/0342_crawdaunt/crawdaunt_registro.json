@@ -1,0 +1,106 @@
+{
+ "nome": "crawdaunt",
+ "especie": "crawdaunt",
+ "numero": 342,
+ "data": "2026-11-08T03:53:52.466Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0342_crawdaunt/crawdaunt.geo.json",
+  "textura": "textures/pokemon/0342_crawdaunt/crawdaunt.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0342_crawdaunt/crawdaunt.animation.json"
+  ],
+  "grupo_animacao": "crawdaunt",
+  "cobblemon_id": "cobblemon:crawdaunt"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 183596,
+ "ossos": 59,
+ "vertices": 1968,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 2.667,
+   "duracao_estimada": "2.667",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=2.667",
+   "duracao estimada ground_walk_placeholder=1",
+   "duracao estimada pose=1 (pose)",
+   "cubos=82 grupos=59 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle_placeholder",
+  "walk": "ground_walk_placeholder",
+  "boiar": "ground_idle_placeholder",
+  "nado": "ground_walk_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": -0.011,
+  "max_y": 1.802,
+  "largura": 2.312,
+  "profundidade": 1.87
+ }
+}

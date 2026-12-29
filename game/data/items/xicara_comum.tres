@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "xicara_comum"
+nome = "Xícara Comum"
+stack_maximo = 16
+cor = Color(0.353, 0.659, 0.416, 1)
+bloco_id = 0
+descricao = "Xícara simples que evolui o Poltchageist falso em Sinistcha."
+raridade = "raro"
+eh_evolutivo = true
+categoria_fixa = "Evolução"
+nivel_liberacao = 8
+valor_venda = 120
+origem_cobblemon = "cobblemon:unremarkable_teacup"
+efeito_implementado = true

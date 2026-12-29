@@ -1,0 +1,100 @@
+{
+ "nome": "seedot",
+ "especie": "seedot",
+ "numero": 273,
+ "data": "2026-11-08T03:45:46.434Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0273_seedot/seedot.geo.json",
+  "textura": "textures/pokemon/0273_seedot/seedot.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0273_seedot/seedot.animation.json"
+  ],
+  "grupo_animacao": "seedot",
+  "cobblemon_id": "cobblemon:seedot"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.79,
+ "tamanho_glb": 37536,
+ "ossos": 32,
+ "vertices": 384,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=16 grupos=32 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.813,
+  "largura": 0.572,
+  "profundidade": 0.563
+ }
+}

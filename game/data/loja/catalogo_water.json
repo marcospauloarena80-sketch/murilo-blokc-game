@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "water",
+	"nome": "Cais do Marinheiro",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "chapeu_marinheiro",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "oculos_mergulho",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "colete_salva_vidas",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "sandalias_aquaticas",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

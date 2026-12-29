@@ -34,6 +34,9 @@ var _jogador: Node3D
 var _tempo_desde_dano_contato: float = INTERVALO_DANO_CONTATO_SEG
 var _tempo_anim: float = 0.0
 var _pupilas: Array[MeshInstance3D] = []
+## Modelo 3D do Pokémon (W3): null sem modelo no índice; enquanto o pacote não chega,
+## a caixa ($MeshInstance3D) continua visível.
+var _corpo: CorpoPokemon
 
 @onready var _mesh: MeshInstance3D = $MeshInstance3D
 @onready var _hurtbox: Area3D = $Hurtbox
@@ -116,6 +119,9 @@ func _physics_process(delta: float) -> void:
 
 	_virar_para_o_movimento(delta)
 	_animar_pulinho(delta)
+	if _corpo != null:
+		var andando := Vector2(velocity.x, velocity.z).length_squared() >= 0.0001
+		_corpo.tocar("walk" if andando else "idle")
 	move_and_slide()
 	_tempo_desde_dano_contato += delta
 
@@ -260,6 +266,28 @@ func _montar_visual(def: CreatureDef) -> void:
 	placa.visibility_range_end = 16.0
 	placa.position = Vector3(0.0, tamanho.y / 2.0 + 0.35, 0.0)
 	add_child(placa)
+	_montar_corpo_pokemon(def)
+
+
+## Modelo do Cobblemon por cima da caixa (W3): a caixa e os olhos ficam na árvore (contrato
+## dos testes e do pulinho), só escondidos quando o modelo aparece.
+func _montar_corpo_pokemon(def: CreatureDef) -> void:
+	if not def.eh_pokemon() or not ModelosPokemon.tem_modelo(def.especie_id):
+		return
+	var colisao := ($CollisionShape3D as CollisionShape3D).shape as BoxShape3D
+	_corpo = CorpoPokemon.criar(def, "", false)
+	_corpo.position.y = -colisao.size.y / 2.0  ## pés na base da colisão (centrada na origem)
+	add_child(_corpo)
+	_corpo.modelo_carregado.connect(_ao_modelo_carregado)
+	if _corpo.tem_modelo():
+		_ao_modelo_carregado()
+
+
+func _ao_modelo_carregado() -> void:
+	($MeshInstance3D as MeshInstance3D).visible = false
+	var placa := get_node_or_null("Placa") as Label3D
+	if placa != null:
+		placa.position.y = _corpo.position.y + _corpo.altura() + 0.35
 
 
 func _tamanho_do_formato(formato: String) -> Vector3:

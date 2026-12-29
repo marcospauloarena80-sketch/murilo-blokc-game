@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 class_name BattleService
 extends RefCounted
 ## Batalha por turnos 1x1 com equipes de até 6 (ADR-007, ADR-040). Lógica
@@ -47,6 +48,18 @@ const NOMES_STAT: Dictionary = {
 	"precisao": "Precisão",
 	"evasao": "Evasão",
 }
+## Escudos do jogador (ADR-060): os 2 primeiros zeram o dano dos golpes dos dois
+## lados no turno; o 3º e o 4º cortam pela metade; depois acabam.
+const ESCUDOS_TOTAIS: int = 4
+const ESCUDOS_PLENOS: int = 2
+## Estilo Pokémon GO (frente MOTOR, 08/nov/2026): barra de energia por Pokémon,
+## 0..ENERGIA_MAXIMA. Ataque rápido gera AttackDef.energia; super ataque gasta.
+## Rápido e super não gastam PP (o limite do super é a energia).
+const ENERGIA_MAXIMA: int = 100
+const ACOES_DE_GOLPE: Array[String] = ["golpe", "rapido", "super"]
+const TURNOS_GUARDA: int = 5
+## Estágio de crítico -> chance (0: 1/24, 1: 1/8, 2: 1/2, 3+: sempre).
+const CHANCES_CRITICO: Array[float] = [1.0 / 24.0, 1.0 / 8.0, 0.5, 1.0]
 
 var equipe: Array[CreatureInstance]
 var indice_ativo: int
@@ -73,6 +86,20 @@ var selvagem: CreatureInstance:
 	get:
 		return equipe_oponente[indice_oponente]
 
+## Pokémon do jogador que estiveram em campo (para a regra das 10 batalhas,
+## ContadorEvolucao); referências, porque a captura anexa à mesma equipe.
+var participantes: Array[CreatureInstance] = []
+## Turnos jogados (executar_turno), 0 antes do primeiro.
+var turno: int = 0
+## Escudo de proteção do jogador (ADR-060): ver ESCUDOS_TOTAIS/ESCUDOS_PLENOS.
+var escudos_usados: int = 0
+## Estado do estilo GO e dos itens (lido/escrito por AcoesGo e ItensSegurados):
+var recarga: Array[int] = [0, 0]  ## turnos de descanso depois de super com recarga
+var travado: Array[String] = ["", ""]  ## golpe preso pelo item de Escolha
+var critico_extra: Array[int] = [0, 0]  ## Golpe Certeiro / Fruta Lansat
+var precisao_extra: Array[bool] = [false, false]  ## Fruta Micle
+var age_primeiro: Array[bool] = [false, false]  ## Fruta Custap
+var guarda: Array[int] = [0, 0]  ## Guarda Especial: turnos sem queda de atributo
 var _estagios: Array[Dictionary] = [{}, {}]  ## 0 = jogador, 1 = oponente
 var _confusao: Array[int] = [0, 0]
 var _toxico: Array[int] = [0, 0]
@@ -82,6 +109,11 @@ var _recuou: Array[bool] = [false, false]
 var _agiu: Array[bool] = [false, false]
 ## Oponentes que já renderam XP (não premia duas vezes o mesmo desmaio).
 var _derrotados: Array[CreatureInstance] = []
+var _fator_escudo: float = 1.0
+## Energia de cada Pokémon nesta batalha (CreatureInstance -> int).
+var _energia: Dictionary = {}
+var _ultimo_golpe: Array[String] = ["", ""]
+var _repeticoes: Array[int] = [0, 0]  ## Metrônomo
 
 
 func _init(
@@ -97,6 +129,8 @@ func _init(
 			equipe_oponente.append(membro as CreatureInstance)
 	indice_ativo = _primeiro_index_capaz(equipe)
 	indice_oponente = maxi(0, _primeiro_index_capaz(equipe_oponente))
+	if indice_ativo >= 0:
+		participantes.append(equipe[indice_ativo])
 	rng = gerador if gerador != null else RandomNumberGenerator.new()
 	_resetar_volateis(0)
 	_resetar_volateis(1)
@@ -141,6 +175,8 @@ func trocar_ativo(indice: int) -> bool:
 	if equipe[indice].esta_desmaiado():
 		return false
 	indice_ativo = indice
+	if not participantes.has(equipe[indice]):
+		participantes.append(equipe[indice])
 	_resetar_volateis(0)
 	mensagens.append("Vai, %s!" % equipe[indice].nome_exibido())
 	return true
@@ -163,7 +199,8 @@ static func multiplicador_estagio_precisao(valor: int) -> float:
 
 
 static func multiplicador_tipo(golpe: AttackDef, alvo: CreatureInstance) -> float:
-	return TabelaTipos.multiplicador(golpe.tipo, alvo.tipos())
+	var mult := TabelaTipos.multiplicador(golpe.tipo, alvo.tipos())
+	return ItensSegurados.ajustar_multiplicador_tipo(golpe, alvo, mult)
 
 
 ## Dano oficial (geração V em diante), sem o arredondamento por etapa.
@@ -176,33 +213,12 @@ static func calcular_dano(
 	mult_defesa: float = 1.0,
 	clima_atual: String = "",
 	critico: bool = false,
-	aleatorio: float = 1.0
+	aleatorio: float = 1.0,
+	mult_extra: float = 1.0
 ) -> int:
-	if not golpe.eh_dano():
-		return 0
-	var tipo_mult := multiplicador_tipo(golpe, alvo)
-	if tipo_mult == 0.0:
-		return 0
-	if golpe.efeito.contains("dano_nivel"):
-		return atacante.nivel
-	var fisico := golpe.categoria == "fisico"
-	var ataque := float(atacante.stat("atk" if fisico else "spa")) * mult_ataque
-	var defesa := float(alvo.stat("def" if fisico else "spd")) * mult_defesa
-	var base := floorf(floorf(2.0 * atacante.nivel / 5.0 + 2.0) * golpe.poder * ataque / defesa)
-	var dano := floorf(base / 50.0) + 2.0
-	if clima_atual == "sol":
-		dano *= 1.5 if golpe.tipo == "fire" else (0.5 if golpe.tipo == "water" else 1.0)
-	elif clima_atual == "chuva":
-		dano *= 1.5 if golpe.tipo == "water" else (0.5 if golpe.tipo == "fire" else 1.0)
-	if critico:
-		dano *= CRITICO
-	dano *= aleatorio
-	if atacante.tipos().has(golpe.tipo):
-		dano *= STAB
-	dano *= tipo_mult
-	if fisico and atacante.status == "queimado":
-		dano *= 0.5
-	return maxi(1, int(floorf(dano)))
+	return CalculoDano.calcular(
+		atacante, alvo, golpe, mult_ataque, mult_defesa, clima_atual, critico, aleatorio, mult_extra
+	)
 
 
 ## Dano médio esperado, sem crítico — usado pela IA, que não pode ver o futuro.
@@ -233,18 +249,24 @@ func velocidade_efetiva(lado: int) -> float:
 	if membro == null:
 		return 0.0
 	var valor := membro.stat("spe") * multiplicador_estagio(estagio(lado, "spe"))
+	valor *= ItensSegurados.mult_velocidade(membro)
 	if membro.status == "paralisado":
 		valor *= 0.5
 	return valor
 
 
-## Ações: {"tipo": "golpe", "golpe": id} | {"tipo": "troca", "indice": i} |
-## {"tipo": "item", "cura": n} | {"tipo": "nada"}. O oponente sempre age pelo
-## dicionário recebido (a IA decide fora daqui, sem ver a ação do jogador).
+## Ações: {"tipo": "rapido"} | {"tipo": "super"} (estilo GO: os 2 golpes
+## equipados, com energia) | {"tipo": "golpe", "golpe": id} (clássico, com PP) |
+## {"tipo": "troca", "indice": i} | {"tipo": "item", "cura": n} |
+## {"tipo": "item_batalha", "item": id} (X Ataque e afins) | {"tipo": "escudo"} |
+## {"tipo": "nada"}. O oponente sempre age pelo dicionário recebido (a IA
+## decide fora daqui, sem ver a ação do jogador).
 func executar_turno(acao_jogador: Dictionary, acao_oponente: Dictionary) -> void:
 	mensagens.clear()
 	if resultado != Resultado.EM_ANDAMENTO:
 		return
+	turno += 1
+	_fator_escudo = 1.0
 	_protegido.fill(false)
 	_recuou.fill(false)
 	_agiu.fill(false)
@@ -259,6 +281,12 @@ func executar_turno(acao_jogador: Dictionary, acao_oponente: Dictionary) -> void
 			"item":
 				_executar_cura(lado, int(acao.get("cura", 0)))
 				_agiu[lado] = true
+			"item_batalha":
+				AcoesGo.usar_item_batalha(self, lado, String(acao.get("item", "")))
+				_agiu[lado] = true
+			"escudo":
+				_ativar_escudo()
+				_agiu[lado] = true
 	## Quem entrou em campo para golpear; se cair antes de agir, perde a vez.
 	var atores: Array[CreatureInstance] = [_ativo(0), _ativo(1)]
 	var ordem := _ordem_dos_golpes(acoes)
@@ -268,7 +296,7 @@ func executar_turno(acao_jogador: Dictionary, acao_oponente: Dictionary) -> void
 		var membro := _ativo(lado)
 		if membro == null or membro != atores[lado] or membro.esta_desmaiado():
 			continue
-		_executar_golpe(lado, String(acoes[lado].get("golpe", "")))
+		AcoesGo.executar_acao_de_golpe(self, lado, acoes[lado])
 		_agiu[lado] = true
 		_verificar_desmaios()
 	if resultado == Resultado.EM_ANDAMENTO:
@@ -281,17 +309,43 @@ func executar_turno(acao_jogador: Dictionary, acao_oponente: Dictionary) -> void
 		_protegeu_antes[lado] = _protegido[lado]
 
 
+func escudos_restantes() -> int:
+	return maxi(0, ESCUDOS_TOTAIS - escudos_usados)
+
+
+## Fator do próximo escudo: 0 (dano zero) nos 2 primeiros, 0,5 nos seguintes.
+func fator_do_proximo_escudo() -> float:
+	return 0.0 if escudos_usados < ESCUDOS_PLENOS else 0.5
+
+
+func _ativar_escudo() -> void:
+	if escudos_restantes() <= 0:
+		mensagens.append("Os escudos acabaram!")
+		return
+	_fator_escudo = fator_do_proximo_escudo()
+	escudos_usados += 1
+	if _fator_escudo == 0.0:
+		mensagens.append("Escudo de proteção! Ninguém sofre dano neste turno.")
+	else:
+		mensagens.append("Escudo enfraquecido: o dano cai pela metade neste turno.")
+
+
 func _ordem_dos_golpes(acoes: Array[Dictionary]) -> Array[int]:
 	var com_golpe: Array[int] = []
 	for lado: int in [0, 1]:
-		if String(acoes[lado].get("tipo", "nada")) == "golpe":
+		if ACOES_DE_GOLPE.has(String(acoes[lado].get("tipo", "nada"))):
 			com_golpe.append(lado)
 	if com_golpe.size() < 2:
 		return com_golpe
-	var prioridade: Array[int] = [0, 0]
+	var prioridade: Array[float] = [0.0, 0.0]
 	for lado: int in [0, 1]:
-		var golpe := AttackRegistry.get_ataque(String(acoes[lado].get("golpe", "")))
-		prioridade[lado] = golpe.prioridade if golpe != null else 0
+		var golpe := AttackRegistry.get_ataque(golpe_da_acao(lado, acoes[lado]))
+		prioridade[lado] = float(golpe.prioridade) if golpe != null else 0.0
+		if age_primeiro[lado]:
+			age_primeiro[lado] = false
+			prioridade[lado] += 0.5
+		else:
+			prioridade[lado] += ItensSegurados.ajuste_de_ordem(self, lado)
 	var jogador_primeiro: bool
 	if prioridade[0] != prioridade[1]:
 		jogador_primeiro = prioridade[0] > prioridade[1]
@@ -311,6 +365,106 @@ func _ativo(lado: int) -> CreatureInstance:
 	return oponente_ativo()
 
 
+## Pokémon ativo do lado (0 = jogador, 1 = oponente); para ItensSegurados.
+func membro_ativo(lado: int) -> CreatureInstance:
+	return _ativo(lado)
+
+
+func nome_do_lado(lado: int) -> String:
+	return _nome(lado)
+
+
+## --- Estilo GO: golpes equipados e energia ------------------------------------
+
+
+func energia_de(membro: CreatureInstance) -> int:
+	return int(_energia.get(membro, 0))
+
+
+func energia_do_lado(lado: int) -> int:
+	return energia_de(_ativo(lado))
+
+
+func somar_energia(membro: CreatureInstance, quantidade: int) -> void:
+	_energia[membro] = clampi(energia_de(membro) + quantidade, 0, ENERGIA_MAXIMA)
+
+
+## Golpe rápido do ativo do lado; Struggle quando a espécie não tem nenhum.
+func golpe_rapido_do_lado(lado: int) -> String:
+	var membro := _ativo(lado)
+	if membro == null or membro.golpe_rapido == "":
+		return GOLPE_LUTA
+	return membro.golpe_rapido
+
+
+## Super ataque do ativo do lado ("" = não tem).
+func golpe_super_do_lado(lado: int) -> String:
+	var membro := _ativo(lado)
+	return membro.golpe_super if membro != null else ""
+
+
+func custo_do_super(lado: int) -> int:
+	var golpe := AttackRegistry.get_ataque(golpe_super_do_lado(lado))
+	return golpe.custo_como_super() if golpe != null else 0
+
+
+func pode_usar_super(lado: int) -> bool:
+	var golpe := AttackRegistry.get_ataque(golpe_super_do_lado(lado))
+	if golpe == null or energia_do_lado(lado) < golpe.custo_como_super():
+		return false
+	return golpe.eh_dano() or not ItensSegurados.segura(_ativo(lado), "colete_assalto")
+
+
+func esta_recarregando(lado: int) -> bool:
+	return recarga[lado] > 0
+
+
+## Golpe que a ação usaria (para ordem e IA); "" = ação sem golpe.
+func golpe_da_acao(lado: int, acao: Dictionary) -> String:
+	match String(acao.get("tipo", "nada")):
+		"rapido":
+			return golpe_rapido_do_lado(lado)
+		"super":
+			return (
+				golpe_super_do_lado(lado) if pode_usar_super(lado) else golpe_rapido_do_lado(lado)
+			)
+		"golpe":
+			return String(acao.get("golpe", ""))
+	return ""
+
+
+## X Ataque e afins (AcoesGo): a tela só gasta o item quando pode_ é true.
+func pode_usar_item_batalha(lado: int, item_id: String) -> bool:
+	return AcoesGo.pode_usar_item_batalha(self, lado, item_id)
+
+
+func usar_item_batalha(lado: int, item_id: String) -> bool:
+	return AcoesGo.usar_item_batalha(self, lado, item_id)
+
+
+## --- Apoio aos itens segurados (ItensSegurados) ------------------------------
+
+
+func curar_membro(lado: int, quantidade: int) -> void:
+	_curar(_ativo(lado), quantidade, lado)
+
+
+func esta_confuso(lado: int) -> bool:
+	return _confusao[lado] > 0
+
+
+func curar_confusao(lado: int) -> void:
+	_confusao[lado] = 0
+	mensagens.append("%s não está mais confuso." % _nome(lado))
+
+
+func desfazer_quedas(lado: int) -> void:
+	for nome_stat: String in _estagios[lado].keys():
+		if int(_estagios[lado][nome_stat]) < 0:
+			_estagios[lado].erase(nome_stat)
+	mensagens.append("Os atributos de %s voltaram ao normal!" % _nome(lado))
+
+
 func _nome(lado: int) -> String:
 	var membro := _ativo(lado)
 	if lado == 1 and not de_treinador:
@@ -323,6 +477,13 @@ func _resetar_volateis(lado: int) -> void:
 	_confusao[lado] = 0
 	_toxico[lado] = 0
 	_protegeu_antes[lado] = false
+	recarga[lado] = 0
+	travado[lado] = ""
+	_ultimo_golpe[lado] = ""
+	_repeticoes[lado] = 0
+	critico_extra[lado] = 0
+	precisao_extra[lado] = false
+	age_primeiro[lado] = false
 
 
 func _executar_troca(lado: int, indice: int) -> void:
@@ -347,20 +508,40 @@ func _executar_cura(lado: int, cura: int) -> void:
 	)
 
 
-func _executar_golpe(lado: int, golpe_id: String) -> void:
+## Executa um golpe. gasta_pp = modo clássico (só golpes conhecidos com PP);
+## false = estilo GO (golpe equipado, sem PP). Devolve true se o golpe saiu.
+func executar_golpe(lado: int, golpe_id: String, gasta_pp: bool = true) -> bool:
 	var atacante := _ativo(lado)
 	var defensor_lado := 1 - lado
 	if not _pode_agir_neste_turno(lado):
-		return
+		return false
 	var golpe: AttackDef = null
-	if golpe_id == GOLPE_LUTA or not atacante.tem_pp():
+	if not gasta_pp:
+		golpe = AttackRegistry.get_ataque(golpe_id)
+		if golpe_id == GOLPE_LUTA or golpe == null:
+			golpe = _golpe_luta()
+	elif golpe_id == GOLPE_LUTA or not atacante.tem_pp():
 		golpe = _golpe_luta()
 	else:
 		if not atacante.ataques_conhecidos.has(golpe_id) or atacante.pp_de(golpe_id) <= 0:
-			return
+			return false
 		golpe = AttackRegistry.get_ataque(golpe_id)
 		atacante.gastar_pp(golpe_id)
+		ItensSegurados.verificar_pp(self, lado, golpe_id)
+	if not golpe.eh_dano() and ItensSegurados.segura(atacante, "colete_assalto"):
+		mensagens.append("%s não pode usar golpes de status com o Colete!" % _nome(lado))
+		return false
+	if _ultimo_golpe[lado] == golpe.ataque_id:
+		_repeticoes[lado] = mini(_repeticoes[lado] + 1, 5)
+	else:
+		_repeticoes[lado] = 0
+	_ultimo_golpe[lado] = golpe.ataque_id
 	mensagens.append("%s usou %s!" % [_nome(lado), golpe.nome])
+	_resolver_golpe(lado, golpe, defensor_lado)
+	return true
+
+
+func _resolver_golpe(lado: int, golpe: AttackDef, defensor_lado: int) -> void:
 	if golpe.efeito.contains("protecao"):
 		if _protegeu_antes[lado] and rng.randf() >= 1.0 / 3.0:
 			mensagens.append("Mas falhou!")
@@ -374,6 +555,9 @@ func _executar_golpe(lado: int, golpe_id: String) -> void:
 		return
 	if alvo_afetado and not _acertou(lado, golpe):
 		mensagens.append("O golpe de %s errou!" % _nome(lado))
+		if ItensSegurados.segura(_ativo(lado), "apolice_erro"):
+			ItensSegurados.consumir(self, lado)
+			mudar_estagio(lado, "spe", 2)
 		return
 	## Golpe de status que causa condição respeita imunidade de tipo
 	## (Thunder Wave não afeta Terrestre).
@@ -457,6 +641,10 @@ func _acertou(lado: int, golpe: AttackDef) -> bool:
 		return true
 	var ajuste := estagio(lado, "precisao") - estagio(1 - lado, "evasao")
 	var chance := golpe.precisao / 100.0 * multiplicador_estagio_precisao(clampi(ajuste, -6, 6))
+	chance *= ItensSegurados.mult_precisao(_ativo(lado), _ativo(1 - lado), _agiu[1 - lado])
+	if precisao_extra[lado]:
+		precisao_extra[lado] = false
+		chance *= 1.2
 	return rng.randf() < chance
 
 
@@ -476,21 +664,6 @@ func _mult_defesa(lado: int, golpe: AttackDef, critico: bool) -> float:
 	return multiplicador_estagio(valor)
 
 
-func _numero_de_golpes(golpe: AttackDef) -> int:
-	if golpe.efeito.contains("dois_golpes"):
-		return 2
-	if golpe.efeito.contains("multiplos_golpes"):
-		var sorteio := rng.randf()
-		if sorteio < 0.35:
-			return 2
-		if sorteio < 0.70:
-			return 3
-		if sorteio < 0.85:
-			return 4
-		return 5
-	return 1
-
-
 func _aplicar_dano_do_golpe(lado: int, golpe: AttackDef) -> void:
 	var atacante := _ativo(lado)
 	var alvo := _ativo(1 - lado)
@@ -501,13 +674,14 @@ func _aplicar_dano_do_golpe(lado: int, golpe: AttackDef) -> void:
 		return
 	var total := 0
 	var acertos := 0
-	for _i in range(_numero_de_golpes(golpe)):
+	var fator_fruta := ItensSegurados.fator_fruta_resistencia(self, 1 - lado, golpe, tipo_mult)
+	var mult_metronomo := 1.0
+	if ItensSegurados.segura(atacante, "metronomo"):
+		mult_metronomo = minf(2.0, 1.0 + 0.2 * _repeticoes[lado])
+	for _i in range(AcoesGo.numero_de_golpes(self, lado, golpe)):
 		if alvo.esta_desmaiado():
 			break
-		var chance_critico := (
-			CHANCE_CRITICO_ALTO if golpe.efeito.contains("critico_alto") else CHANCE_CRITICO
-		)
-		var critico := rng.randf() < chance_critico
+		var critico := rng.randf() < AcoesGo.chance_de_critico(self, lado, golpe)
 		var dano := calcular_dano(
 			atacante,
 			alvo,
@@ -516,8 +690,12 @@ func _aplicar_dano_do_golpe(lado: int, golpe: AttackDef) -> void:
 			_mult_defesa(1 - lado, golpe, critico),
 			clima,
 			critico,
-			rng.randf_range(0.85, 1.0)
+			rng.randf_range(0.85, 1.0),
+			mult_metronomo
 		)
+		dano = int(floor(dano * _fator_escudo * fator_fruta))
+		if dano > 0:
+			dano = ItensSegurados.dano_sobrevivido(self, 1 - lado, dano)
 		dano = mini(dano, alvo.vida_atual)
 		alvo.vida_atual -= dano
 		total += dano
@@ -531,7 +709,20 @@ func _aplicar_dano_do_golpe(lado: int, golpe: AttackDef) -> void:
 	if acertos > 1:
 		mensagens.append("Acertou %d vezes!" % acertos)
 	mensagens.append("%s perdeu %d de vida." % [_nome(1 - lado), total])
+	ItensSegurados.apos_receber_golpe(self, 1 - lado, golpe, total, tipo_mult)
+	ItensSegurados.apos_causar_dano(self, lado, golpe, total)
 	_aplicar_efeitos(lado, golpe, total, rng.randi_range(1, 100) <= golpe.chance)
+	if (
+		total > 0
+		and not golpe.efeito.contains("recuo")
+		and ItensSegurados.segura(atacante, "recuo10")
+		and not alvo.esta_desmaiado()
+		and not _agiu[1 - lado]
+		and rng.randf() < ItensSegurados.CHANCE_RECUO
+	):
+		_recuou[1 - lado] = true
+	ItensSegurados.verificar_frutas(self, 1 - lado)
+	ItensSegurados.verificar_frutas(self, lado)
 
 
 func _aplicar_efeitos(lado: int, golpe: AttackDef, dano_causado: int, sorteou: bool) -> void:
@@ -561,6 +752,13 @@ func _aplicar_efeitos(lado: int, golpe: AttackDef, dano_causado: int, sorteou: b
 					)
 				):
 					continue
+				if (
+					golpe.eh_dano()
+					and not efeito.begins_with("proprio:")
+					and not efeito.begins_with("clima:")
+					and ItensSegurados.protege_de_efeito_extra(alvo)
+				):
+					continue
 				_aplicar_efeito_secundario(lado, efeito, not golpe.eh_dano())
 	if golpe.efeito.contains("troca_saida") and lado == 0 and dano_causado > 0:
 		var proximo := _proximo_capaz_jogador()
@@ -583,7 +781,7 @@ func _aplicar_efeito_secundario(lado: int, efeito: String, golpe_de_status: bool
 			mensagens.append("%s ficou confuso!" % _nome(alvo_lado))
 	elif efeito.begins_with("clima:"):
 		clima = efeito.get_slice(":", 1)
-		turnos_clima = TURNOS_CLIMA
+		turnos_clima = ItensSegurados.turnos_de_clima(_ativo(lado), clima, TURNOS_CLIMA)
 		mensagens.append(_texto_clima_inicio())
 	elif efeito.begins_with("proprio:") or efeito.begins_with("alvo:"):
 		var partes := efeito.split(":")
@@ -591,7 +789,7 @@ func _aplicar_efeito_secundario(lado: int, efeito: String, golpe_de_status: bool
 			var lado_stat := lado if partes[0] == "proprio" else alvo_lado
 			if lado_stat == alvo_lado and alvo.esta_desmaiado():
 				return
-			mudar_estagio(lado_stat, partes[1], int(partes[2]))
+			mudar_estagio(lado_stat, partes[1], int(partes[2]), lado_stat != lado)
 
 
 func aplicar_status(lado: int, novo_status: String) -> bool:
@@ -607,12 +805,19 @@ func aplicar_status(lado: int, novo_status: String) -> bool:
 	if novo_status == "envenenado_grave":
 		_toxico[lado] = 0
 	mensagens.append("%s ficou %s!" % [_nome(lado), NOMES_STATUS[novo_status]])
+	ItensSegurados.verificar_frutas(self, lado)
 	return true
 
 
-func mudar_estagio(lado: int, nome_stat: String, delta: int) -> void:
+## por_oponente: a queda veio do outro lado (Amuleto Claro / Guarda Especial
+## bloqueiam; Erva Branca desfaz depois).
+func mudar_estagio(lado: int, nome_stat: String, delta: int, por_oponente: bool = false) -> void:
 	if not STATS_DE_ESTAGIO.has(nome_stat) or delta == 0:
 		return
+	if por_oponente and delta < 0:
+		if guarda[lado] > 0 or ItensSegurados.bloqueia_queda(_ativo(lado)):
+			mensagens.append("Os atributos de %s estão protegidos!" % _nome(lado))
+			return
 	var atual := estagio(lado, nome_stat)
 	var novo := clampi(atual + delta, -6, 6)
 	if novo == atual:
@@ -623,6 +828,8 @@ func mudar_estagio(lado: int, nome_stat: String, delta: int) -> void:
 	if absi(delta) >= 2:
 		verbo += " muito"
 	mensagens.append("%s de %s %s!" % [NOMES_STAT[nome_stat], _nome(lado), verbo])
+	if delta < 0:
+		ItensSegurados.depois_de_queda(self, lado)
 
 
 func _curar(membro: CreatureInstance, quantidade: int, lado: int) -> void:
@@ -656,6 +863,7 @@ func _fim_do_turno() -> void:
 			var protegido := false
 			for tipo: String in ["rock", "ground", "steel"]:
 				protegido = protegido or membro.tipos().has(tipo)
+			protegido = protegido or ItensSegurados.imune_a_areia(membro)
 			if not protegido:
 				_perder_fracao(lado, 16, "foi atingido pela areia")
 		match membro.status:
@@ -668,6 +876,9 @@ func _fim_do_turno() -> void:
 				var dano := maxi(1, int(membro.vida_maxima_efetiva() * _toxico[lado] / 16.0))
 				membro.vida_atual = maxi(0, membro.vida_atual - dano)
 				mensagens.append("%s sofreu com o veneno!" % _nome(lado))
+		ItensSegurados.fim_do_turno(self, lado)
+		if guarda[lado] > 0:
+			guarda[lado] -= 1
 	if clima != "":
 		turnos_clima -= 1
 		if turnos_clima <= 0:
@@ -711,6 +922,11 @@ func _dar_experiencia(derrotado: CreatureInstance) -> void:
 	if ativo == null or ativo.esta_desmaiado():
 		return
 	var ganho := maxi(1, roundi(derrotado.xp_ao_ser_derrotado(de_treinador) * bonus_xp))
+	if ItensSegurados.segura(ativo, "ovo_sorte"):
+		ganho = roundi(ganho * 1.5)
+	AcoesGo.dar_experiencia_compartilhada(self, ativo, ganho)
+	if ItensSegurados.chave(ativo) == "treino":
+		ativo.somar_treino(ItensSegurados.parte(ativo, 1), 8)
 	var nivel_antes := ativo.nivel
 	var especie_antes := ativo.especie_id
 	var nome_antes := ativo.nome_exibido()
@@ -760,7 +976,7 @@ func chance_de_fuga() -> float:
 func tentar_fugir(sorteio: float) -> bool:
 	if resultado != Resultado.EM_ANDAMENTO or de_treinador:
 		return false
-	if sorteio < chance_de_fuga():
+	if ItensSegurados.segura(jogador_ativo(), "esfera_fumaca") or sorteio < chance_de_fuga():
 		resultado = Resultado.FUGIU
 		return true
 	return false

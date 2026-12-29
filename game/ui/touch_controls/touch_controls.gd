@@ -67,6 +67,7 @@ var _botao_descer: Button
 var _botao_mochila: Button
 var _botao_menu: Button
 var _botao_pausa: Button
+var _botao_montar: Button  ## W16: só aparece com montaria na equipe
 var _indicador: Label
 var _menu: MenuToque
 var _equipe: PainelEquipe
@@ -112,7 +113,9 @@ func _criar_interface() -> void:
 	_botao_mochila = _novo_botao("BotaoMochila", "Mochila")
 	_botao_menu = _novo_botao("BotaoMenu", "Menu")
 	_botao_pausa = _novo_botao("BotaoPausa", "||")
+	_botao_montar = _novo_botao("BotaoMontar", "Montar")
 	_botao_descer.visible = false
+	_botao_montar.visible = false
 	_indicador = Label.new()
 	_indicador.name = "Indicador"
 	_indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -143,7 +146,15 @@ func _novo_botao(nome: String, texto: String) -> Button:
 
 
 func botoes() -> Array[Button]:
-	return [_botao_pular, _botao_acao, _botao_descer, _botao_mochila, _botao_menu, _botao_pausa]
+	return [
+		_botao_pular,
+		_botao_acao,
+		_botao_descer,
+		_botao_mochila,
+		_botao_menu,
+		_botao_pausa,
+		_botao_montar,
+	]
 
 
 func layout() -> Dictionary:
@@ -163,6 +174,7 @@ func _arrumar() -> void:
 	_posicionar(_botao_mochila, _layout["mochila"])
 	_posicionar(_botao_menu, _layout["menu"])
 	_posicionar(_botao_pausa, _layout["pausa"])
+	_posicionar(_botao_montar, _layout["montar"])
 	var indicador: Rect2 = _layout["indicador"]
 	_indicador.position = indicador.position
 	_indicador.size = indicador.size
@@ -279,9 +291,15 @@ func _atualizar_botoes() -> void:
 	_acao_atual = _jogador.acao_contextual() if _jogador != null else ""
 	_botao_acao.text = TEXTO_ACAO.get(_acao_atual, "Usar")
 	_botao_acao.disabled = _acao_atual == ""
-	var voando := _jogador != null and _jogador.poderes.voando
+	var montado := _montado()
+	var voando := (
+		_jogador != null
+		and (_jogador.poderes.voando or (montado and _jogador.montaria.modo == Montaria.AR))
+	)
 	_botao_descer.visible = voando
-	_botao_descer.text = "Descer" if ModoCriativo.ativo() else "Pousar"
+	_botao_descer.text = "Descer" if ModoCriativo.ativo() or montado else "Pousar"
+	_botao_montar.visible = montado or _tem_montaria_na_equipe()
+	_botao_montar.text = "Descer" if montado else "Montar"
 	var texto := ""
 	if voando:
 		texto = "Voando"
@@ -472,7 +490,7 @@ func _apertar(botao: Button) -> void:
 		_botao_acao:
 			_apertar_acao()
 		_botao_descer:
-			if ModoCriativo.ativo():
+			if ModoCriativo.ativo() or _montado():
 				_segurar("agachar")
 			elif _jogador != null:
 				_jogador.poderes.tocar_baixo()  ## Aventura: pousa
@@ -482,6 +500,8 @@ func _apertar(botao: Button) -> void:
 			abrir_menu()
 		_botao_pausa:
 			_evento("pausar")
+		_botao_montar:
+			_pulso("montar")
 
 
 func _soltar_botao(botao: Button) -> void:
@@ -495,6 +515,18 @@ func _soltar_botao(botao: Button) -> void:
 			_soltar("quebrar")
 		_botao_descer:
 			_soltar("agachar")
+
+
+func _montado() -> bool:
+	return _jogador != null and _jogador.montaria != null and _jogador.montaria.montado
+
+
+## Sem alocar: só olha se alguém da equipe tem montaria no catálogo.
+func _tem_montaria_na_equipe() -> bool:
+	for criatura: CreatureInstance in GameState.equipe_cubelins:
+		if not criatura.especie_def().montaria.is_empty():
+			return true
+	return false
 
 
 func _apertar_pular() -> void:
@@ -531,6 +563,7 @@ func abrir_menu() -> void:
 		{"texto": "Caderno", "acao": _evento.bind("caderno")},
 		{"texto": "Mochila", "acao": _evento.bind("inventario")},
 		{"texto": "Ginásios", "acao": _evento.bind("ginasios")},
+		{"texto": "Insígnias", "acao": _evento.bind("insignias")},
 		{"texto": "Mapa", "acao": _alternar_mapa},
 		{"texto": "Controles", "acao": _tela_controles.abrir},
 	]

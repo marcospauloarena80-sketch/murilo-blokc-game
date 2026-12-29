@@ -1,0 +1,113 @@
+{
+ "nome": "politoed",
+ "especie": "politoed",
+ "numero": 186,
+ "data": "2026-11-08T03:44:57.425Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0186_politoed/politoed_male.geo.json",
+  "textura": "textures/pokemon/0186_politoed/politoed.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0186_politoed/politoed.animation.json"
+  ],
+  "grupo_animacao": "politoed",
+  "cobblemon_id": "cobblemon:politoed"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.85,
+ "tamanho_glb": 143048,
+ "ossos": 73,
+ "vertices": 1656,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada water_idle=1 (pose)",
+   "duracao estimada water_swim=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=69 grupos=73 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.053,
+  "max_y": 1.722,
+  "largura": 1.336,
+  "profundidade": 0.893
+ }
+}

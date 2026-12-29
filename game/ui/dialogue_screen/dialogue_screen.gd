@@ -3,6 +3,11 @@ extends CanvasLayer
 ## Tela de diálogo (F9): linhas sequenciais + escolha ocasional de aceitar/
 ## recusar missão. Abre via EventBus.dialogue_started. Ver docs/01-GDD.md §12
 ## e docs/07-DECISOES.md ADR-022.
+## UI-DETALHE (08/nov): caixa larga embaixo da tela (estilo dos jogos de
+## Pokémon), placa de madeira com o nome do NPC, texto maior, seta piscando
+## quando há mais falas e botões em bloco (Aceitar/Desafiar em verde).
+
+const LARGURA_MAX_CAIXA: float = 820.0
 
 var _npc_def: NpcDef
 var _indice_linha: int = 0
@@ -10,6 +15,8 @@ var _aberto: bool = false
 ## Aceitar a missão nova descartaria progresso da atual: pede o segundo toque.
 var _confirmando_substituicao: bool = false
 var _botao_loja: Button
+var _seta: Label
+var _tween_seta: Tween
 
 @onready var _label_nome: Label = $Control/Painel/Margem/VBox/LabelNome
 @onready var _label_texto: Label = $Control/Painel/Margem/VBox/LabelTexto
@@ -41,6 +48,61 @@ func _ready() -> void:
 	_botao_fechar.get_parent().add_child(_botao_loja)
 	_botao_fechar.get_parent().move_child(_botao_loja, _botao_fechar.get_index())
 	EventBus.dialogue_started.connect(_abrir)
+	_vestir()
+
+
+func _vestir() -> void:
+	EstiloMurilo.desfocar_fundo($Control as ColorRect, 0.3)
+	var painel := $Control/Painel as PanelContainer
+	painel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	painel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var vbox := _label_nome.get_parent() as VBoxContainer
+	## Nome numa plaquinha de madeira com balão (o mesmo Label, só muda de pai).
+	var placa := PanelContainer.new()
+	placa.name = "PlacaNome"
+	placa.theme_type_variation = &"Cabecalho"
+	placa.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	vbox.add_child(placa)
+	vbox.move_child(placa, 0)
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 8)
+	placa.add_child(linha)
+	linha.add_child(EstiloMurilo.imagem(EstiloMurilo.icone("balao"), 20.0))
+	_label_nome.reparent(linha)
+	_label_nome.theme_type_variation = &"Subtitulo"
+	_label_nome.add_theme_color_override("font_color", EstiloMurilo.CREME)
+	_label_texto.add_theme_font_size_override("font_size", 20)
+	_label_texto.custom_minimum_size.y = 56.0
+	(_botao_avancar.get_parent() as HBoxContainer).alignment = BoxContainer.ALIGNMENT_END
+	(_botao_avancar.get_parent() as HBoxContainer).add_theme_constant_override("separation", 8)
+	_botao_avancar.icon = EstiloMurilo.icone("jogar")
+	_botao_avancar.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	for botao: Button in [_botao_aceitar, _botao_desafiar]:
+		botao.theme_type_variation = &"BotaoPrimario"
+	_botao_recusar.theme_type_variation = &"BotaoPerigo"
+	_seta = Label.new()
+	_seta.name = "SetaMais"
+	_seta.text = "»"
+	_seta.add_theme_color_override("font_color", EstiloMurilo.OURO)
+	_seta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	## Filho do texto (Label não é contêiner): fica preso no canto de baixo.
+	_label_texto.add_child(_seta)
+	_seta.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
+	get_viewport().size_changed.connect(_ajustar_caixa)
+	_ajustar_caixa()
+
+
+## Caixa centrada embaixo: largura da tela menos margens, até LARGURA_MAX_CAIXA.
+func _ajustar_caixa() -> void:
+	if not is_inside_tree():
+		return
+	var tela := get_viewport().get_visible_rect().size
+	var largura := minf(LARGURA_MAX_CAIXA, tela.x - 24.0)
+	var painel := $Control/Painel as PanelContainer
+	painel.offset_left = -largura / 2.0
+	painel.offset_right = largura / 2.0
+	painel.offset_bottom = -12.0
+	painel.offset_top = painel.offset_bottom - 10.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -59,6 +121,8 @@ func _abrir(npc: Npc) -> void:
 	if _npc_def.cura_ao_interagir:
 		GameState.curar_no_refugio()
 	_atualizar()
+	_ajustar_caixa()
+	EstiloMurilo.entrar($Control/Painel as Control)
 
 
 func _fechar() -> void:
@@ -67,6 +131,7 @@ func _fechar() -> void:
 	visible = false
 	_npc_def = null
 	GameState.fechar_tela("dialogo")
+	EventBus.dialogue_ended.emit()
 
 
 func _ao_avancar() -> void:
@@ -112,7 +177,7 @@ func _ao_abrir_laboratorio() -> void:
 
 
 func _ao_abrir_loja() -> void:
-	EventBus.loja_requested.emit()
+	EventBus.loja_requested.emit(_npc_def.nome_da_loja)
 	_fechar()
 
 
@@ -261,6 +326,7 @@ func _atualizar() -> void:
 		_label_texto.text = ""
 
 	_botao_avancar.visible = not fim_das_linhas
+	_piscar_seta(not fim_das_linhas)
 	_botao_aceitar.visible = mostra_oferta
 	_botao_aceitar.text = "Substituir" if _confirmando_substituicao else "Aceitar"
 	_botao_recusar.visible = mostra_oferta
@@ -288,3 +354,19 @@ func _focar_botao_principal() -> void:
 		principal = _botao_fechar
 	if principal != null and principal.is_inside_tree():
 		principal.grab_focus()
+
+
+## Seta "tem mais" piscando no canto da caixa enquanto há falas pela frente.
+func _piscar_seta(ligada: bool) -> void:
+	if _seta == null:
+		return
+	if _tween_seta != null:
+		_tween_seta.kill()
+		_tween_seta = null
+	_seta.visible = ligada
+	if not ligada or not _seta.is_inside_tree():
+		return
+	_tween_seta = _seta.create_tween().set_loops()
+	_tween_seta.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_tween_seta.tween_property(_seta, "modulate:a", 0.2, 0.45)
+	_tween_seta.tween_property(_seta, "modulate:a", 1.0, 0.45)

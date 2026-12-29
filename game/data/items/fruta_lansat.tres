@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_lansat"
+nome = "Fruta Lansat"
+stack_maximo = 32
+cor = Color(0.878, 0.188, 0.165, 1)
+bloco_id = 0
+descricao = "Segurada: aumenta muito a chance de acerto crítico quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome)."
+raridade = "raro"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+efeito_segurado = "fruta_critico"
+categoria_fixa = "Berries"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:lansat_berry"
+efeito_implementado = true

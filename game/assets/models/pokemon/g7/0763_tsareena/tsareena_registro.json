@@ -1,0 +1,65 @@
+{
+ "nome": "tsareena",
+ "especie": "tsareena",
+ "numero": 763,
+ "data": "2026-11-08T03:50:19.637Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0763_tsareena/tsareena.geo.json",
+  "textura": "textures/pokemon/0763_tsareena/tsareena.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0763_tsareena/tsareena.animation.json"
+  ],
+  "grupo_animacao": "tsareena",
+  "cobblemon_id": "cobblemon:tsareena"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.9,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 106068,
+ "ossos": 46,
+ "vertices": 1344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=56 grupos=46 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.562,
+  "largura": 1.981,
+  "profundidade": 1.441
+ }
+}

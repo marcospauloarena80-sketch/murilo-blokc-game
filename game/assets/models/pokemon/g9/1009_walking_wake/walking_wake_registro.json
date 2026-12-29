@@ -1,0 +1,110 @@
+{
+ "nome": "walking_wake",
+ "especie": "walking_wake",
+ "numero": 1009,
+ "data": "2026-11-08T03:52:00.864Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/1009_walkingwake/walkingwake.geo.json",
+  "textura": "textures/pokemon/1009_walkingwake/walkingwake.png",
+  "emissiva": "textures/pokemon/1009_walkingwake/walkingwake_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/1009_walkingwake/walkingwake.animation.json"
+  ],
+  "grupo_animacao": "walkingwake",
+  "cobblemon_id": "cobblemon:walkingwake"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.9,
+  "height": 3.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.31,
+ "tamanho_glb": 586048,
+ "ossos": 159,
+ "vertices": 4176,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 89,
+   "trilhas_que_variam": 57,
+   "canais_molang": 57,
+   "canais_molang_animados": 57,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 87,
+   "trilhas_que_variam": 77,
+   "canais_molang": 57,
+   "canais_molang_animados": 57,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.875,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 102,
+   "trilhas_que_variam": 90,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 97,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=174 grupos=159 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.037,
+  "max_y": 4.095,
+  "largura": 3.338,
+  "profundidade": 7.538
+ }
+}

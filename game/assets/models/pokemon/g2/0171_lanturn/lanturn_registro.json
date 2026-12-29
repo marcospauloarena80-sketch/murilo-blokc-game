@@ -1,0 +1,166 @@
+{
+ "nome": "lanturn",
+ "especie": "lanturn",
+ "numero": 171,
+ "data": "2026-11-08T03:53:40.961Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0171_lanturn/lanturn.geo.json",
+  "textura": "textures/pokemon/0171_lanturn/lanturn.png",
+  "emissiva": "textures/pokemon/0171_lanturn/lanturn_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0171_lanturn/lanturn.animation.json"
+  ],
+  "grupo_animacao": "lanturn",
+  "cobblemon_id": "cobblemon:lanturn"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.5,
+  "height": 0.85,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.42,
+ "tamanho_glb": 372820,
+ "ossos": 45,
+ "vertices": 624,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 9,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 24,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_battle_idle",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada water_idle=4 (aprox)",
+   "duracao estimada water_battle_idle=4 (aprox)",
+   "duracao estimada water_swim=4 (aprox)",
+   "duracao estimada water_sleep=8",
+   "duracao estimada sleep=4",
+   "cubos=26 grupos=45 texturas=1 animacoes=9"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_battle_idle",
+  "boiar": "water_battle_idle",
+  "idle": "water_swim",
+  "walk": "water_swim",
+  "nado": "water_swim",
+  "dormir": "water_sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.215,
+  "max_y": 1.853,
+  "largura": 1.733,
+  "profundidade": 3.473
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "nome": "barboach",
+ "especie": "barboach",
+ "numero": 339,
+ "data": "2026-11-08T03:46:20.100Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0339_barboach/barboach.geo.json",
+  "textura": "textures/pokemon/0339_barboach/barboach.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0339_barboach/barboach.animation.json"
+  ],
+  "grupo_animacao": "barboach",
+  "cobblemon_id": "cobblemon:barboach"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1,
+  "height": 0.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 153284,
+ "ossos": 28,
+ "vertices": 600,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "water_swim",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_swim=2",
+   "duracao estimada water_idle=4",
+   "duracao estimada battle_idle=4 (aprox)",
+   "cubos=25 grupos=28 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.516,
+  "max_y": 1.79,
+  "largura": 1.025,
+  "profundidade": 1.948
+ }
+}

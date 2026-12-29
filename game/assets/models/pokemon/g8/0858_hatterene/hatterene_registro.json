@@ -1,0 +1,65 @@
+{
+ "nome": "hatterene",
+ "especie": "hatterene",
+ "numero": 858,
+ "data": "2026-11-08T03:50:53.425Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0858_hatterene/hatterene.geo.json",
+  "textura": "textures/pokemon/0858_hatterene/hatterene.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0858_hatterene/hatterene.animation.json"
+  ],
+  "grupo_animacao": "hatterene",
+  "cobblemon_id": "cobblemon:hatterene"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.5,
+  "height": 4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 255268,
+ "ossos": 73,
+ "vertices": 3312,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=138 grupos=73 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.019,
+  "max_y": 4.875,
+  "largura": 3.315,
+  "profundidade": 2.076
+ }
+}

@@ -18,3 +18,4 @@ troca_pede_quantidade = 5
 troca_oferece_item = "ferrite"
 troca_oferece_quantidade = 1
 abre_loja = true
+modelo = "res://entities/characters/corpo_comerciante.tscn"

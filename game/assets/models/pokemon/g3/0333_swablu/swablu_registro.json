@@ -1,0 +1,129 @@
+{
+ "nome": "swablu",
+ "especie": "swablu",
+ "numero": 333,
+ "data": "2026-11-08T03:53:49.860Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0333_swablu/swablu.geo.json",
+  "textura": "textures/pokemon/0333_swablu/swablu.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0333_swablu/swablu.animation.json"
+  ],
+  "grupo_animacao": "swablu",
+  "cobblemon_id": "cobblemon:swablu"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 328888,
+ "ossos": 57,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 28,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 30,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 11.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "wild_sleep",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 6,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada wild_sleep=4 (aprox)",
+   "cubos=46 grupos=57 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "boiar": "ground_idle",
+  "walk": "ground_walk",
+  "nado": "ground_walk",
+  "voo_parado": "air_idle",
+  "voo": "air_fly",
+  "dormir": "wild_sleep"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.073,
+  "largura": 1.783,
+  "profundidade": 1.111
+ }
+}

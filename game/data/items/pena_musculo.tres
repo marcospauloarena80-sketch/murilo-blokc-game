@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pena_musculo"
+nome = "Pena do Músculo"
+stack_maximo = 32
+cor = Color(0.878, 0.282, 0.235, 1)
+bloco_id = 0
+descricao = "Pena leve que soma 1 ao treino de Ataque (até 252)."
+raridade = "comum"
+eh_remedio = true
+treino_stat = "atk"
+treino_pontos = 1
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 3
+valor_venda = 10
+origem_cobblemon = "cobblemon:muscle_feather"
+efeito_implementado = true

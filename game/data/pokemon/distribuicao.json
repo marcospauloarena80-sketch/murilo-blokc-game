@@ -1,0 +1,4797 @@
+{
+	"_leia": "Gerado por tools/pokemon/gerar_distribuicao.py (não editar à mão). Cada espécie selvagem de 1º estágio tem um ginásio (tipo) dono da sua zona. 'zona'/'nivel_liberacao' seguem a ordem padrão de data/campanha/mundo.json; no jogo a zona efetiva é a posição do tipo na sequência sorteada da campanha (+1) e abre quando o ginásio anterior dá a insígnia (Zonas.zona_liberada). 'curada' = uma das 86 originais, que nascem desde o começo como antes; 'comum_global' = neutra que aparece em toda a jornada. Ver docs/14-DISTRIBUICAO-POKEMON.md.",
+	"ordem_padrao": [
+		"normal",
+		"rock",
+		"water",
+		"electric",
+		"fire",
+		"grass",
+		"flying",
+		"ice",
+		"bug",
+		"ground",
+		"psychic",
+		"ghost",
+		"dragon",
+		"dark",
+		"fairy",
+		"fighting",
+		"poison",
+		"steel"
+	],
+	"especies": {
+		"bulbasaur": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"charmander": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"squirtle": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"caterpie": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			]
+		},
+		"weedle": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			]
+		},
+		"pidgey": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"rattata": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"rattata_alola": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"spearow": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"ekans": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar",
+				"caverna"
+			]
+		},
+		"sandshrew": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"sandshrew_alola": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"nidoran_f": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"nidoran_m": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"vulpix": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"vulpix_alola": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"zubat": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"oddish": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"paras": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"venonat": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"diglett": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"diglett_alola": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"meowth": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true,
+			"comum_global": true
+		},
+		"meowth_alola": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"meowth_galar": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"picos_gelados"
+			]
+		},
+		"psyduck": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"mankey": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"growlithe": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"deserto_de_ambar",
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"poliwag": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"abra": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"machop": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"caverna"
+			],
+			"curada": true
+		},
+		"bellsprout": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"tentacool": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"geodude": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"caverna"
+			],
+			"curada": true
+		},
+		"geodude_alola": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"ponyta": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"ponyta_galar": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"slowpoke": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"slowpoke_galar": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"magnemite": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"farfetchd": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"farfetchd_galar": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"doduo": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"seel": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			]
+		},
+		"grimer": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"grimer_alola": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"shellder": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"picos_gelados"
+			]
+		},
+		"gastly": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"onix": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"drowzee": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"krabby": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"voltorb": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"voltorb_hisui": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"exeggcute": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"cubone": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"lickitung": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"koffing": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"rhyhorn": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"deserto_de_ambar"
+			],
+			"curada": true
+		},
+		"tangela": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"kangaskhan": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"horsea": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"goldeen": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"staryu": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"scyther": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"pinsir": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"tauros": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"tauros_paldea_aqua": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"tauros_paldea_blaze": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"tauros_paldea_combat": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"magikarp": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"lapras": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"picos_gelados"
+			],
+			"curada": true
+		},
+		"ditto": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"eevee": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"porygon": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"omanyte": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"kabuto": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"aerodactyl": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"dratini": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"chikorita": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"cyndaquil": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"totodile": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"sentret": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			],
+			"curada": true,
+			"comum_global": true
+		},
+		"hoothoot": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"ledyba": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"spinarak": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"chinchou": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"pichu": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"cleffa": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"igglybuff": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"togepi": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"natu": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"mareep": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"hoppip": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"aipom": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"sunkern": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"yanma": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"wooper": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"wooper_paldea": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			],
+			"curada": true
+		},
+		"murkrow": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"misdreavus": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"unown": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"girafarig": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"pineco": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"dunsparce": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"gligar": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"deserto_de_ambar",
+				"floresta_cubica"
+			]
+		},
+		"snubbull": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"qwilfish": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"qwilfish_hisui": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"shuckle": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"heracross": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"sneasel": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"picos_gelados"
+			],
+			"curada": true
+		},
+		"sneasel_hisui": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"teddiursa": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"slugma": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"swinub": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			],
+			"curada": true
+		},
+		"corsola": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"corsola_galar": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"remoraid": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"delibird": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"picos_gelados"
+			]
+		},
+		"skarmory": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar",
+				"colinas_de_pedra"
+			]
+		},
+		"houndour": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"phanpy": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"stantler": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"picos_gelados"
+			]
+		},
+		"smeargle": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"tyrogue": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"smoochum": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"elekid": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"magby": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"miltank": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"larvitar": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"treecko": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"torchic": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"mudkip": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"poochyena": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"zigzagoon": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"zigzagoon_galar": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"wurmple": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"lotad": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"seedot": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"taillow": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"wingull": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"ralts": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"surskit": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"shroomish": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			]
+		},
+		"slakoth": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"nincada": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"whismur": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"makuhita": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"azurill": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"nosepass": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"skitty": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"sableye": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"mawile": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"aron": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"meditite": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"picos_gelados"
+			]
+		},
+		"electrike": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"plusle": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"minun": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"volbeat": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"illumise": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"gulpin": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"carvanha": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"wailmer": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"numel": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar",
+				"caverna"
+			]
+		},
+		"torkoal": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"spoink": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"spinda": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"trapinch": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			],
+			"curada": true
+		},
+		"cacnea": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"swablu": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"picos_gelados"
+			]
+		},
+		"zangoose": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"seviper": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"lunatone": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"solrock": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"barboach": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"corphish": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"baltoy": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"lileep": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"anorith": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"feebas": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"castform": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"kecleon": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"shuppet": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"duskull": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"tropius": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"absol": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "rara",
+			"habitat": [
+				"picos_gelados",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"wynaut": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"snorunt": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			],
+			"curada": true
+		},
+		"spheal": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			]
+		},
+		"clamperl": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"relicanth": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"luvdisc": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"bagon": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"beldum": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"caverna"
+			],
+			"curada": true
+		},
+		"turtwig": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"chimchar": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"piplup": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			]
+		},
+		"starly": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			],
+			"curada": true,
+			"comum_global": true
+		},
+		"bidoof": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"kricketot": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"shinx": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"budew": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"cranidos": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"shieldon": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"caverna"
+			],
+			"curada": true
+		},
+		"burmy": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"combee": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"pachirisu": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"buizel": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"cherubi": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"shellos": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"drifloon": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"buneary": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"picos_gelados"
+			]
+		},
+		"glameow": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"chingling": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"stunky": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"bronzor": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"bonsly": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"mime_jr": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"picos_gelados"
+			]
+		},
+		"happiny": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"chatot": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"spiritomb": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"gible": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar",
+				"caverna"
+			],
+			"curada": true
+		},
+		"munchlax": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"riolu": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"hippopotas": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"skorupi": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"croagunk": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"carnivine": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"finneon": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"mantyke": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"snover": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"colinas_de_pedra"
+			]
+		},
+		"rotom": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"snivy": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"tepig": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"oshawott": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"picos_gelados"
+			]
+		},
+		"patrat": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"lillipup": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"purrloin": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"pansage": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			]
+		},
+		"pansear": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"deserto_de_ambar"
+			]
+		},
+		"panpour": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"munna": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"pidove": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"blitzle": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"roggenrola": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"woobat": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"drilbur": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			],
+			"curada": true
+		},
+		"audino": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"timburr": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"tympole": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"throh": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"sawk": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"sewaddle": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"venipede": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"cottonee": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"petilil": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"basculin": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"sandile": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			],
+			"curada": true
+		},
+		"darumaka": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar",
+				"floresta_cubica"
+			]
+		},
+		"maractus": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"dwebble": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"scraggy": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"sigilyph": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"yamask": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"yamask_galar": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"tirtouga": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"archen": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"trubbish": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"zorua": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"zorua_hisui": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"picos_gelados"
+			]
+		},
+		"minccino": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"gothita": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"solosis": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"ducklett": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"vanillite": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			]
+		},
+		"deerling": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"emolga": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"karrablast": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"foongus": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"frillish": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"alomomola": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"joltik": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"ferroseed": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"klink": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"tynamo": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"elgyem": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"litwick": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"axew": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"cubchoo": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"cryogonal": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"shelmet": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"stunfisk": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"stunfisk_galar": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"mienfoo": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"druddigon": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"golett": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"pawniard": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"bouffalant": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"rufflet": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"deserto_de_ambar"
+			]
+		},
+		"vullaby": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"heatmor": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"deserto_de_ambar"
+			]
+		},
+		"durant": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"deino": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"larvesta": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar"
+			],
+			"curada": true
+		},
+		"chespin": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"fennekin": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"froakie": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"bunnelby": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"fletchling": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			],
+			"curada": true,
+			"comum_global": true
+		},
+		"scatterbug": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"litleo": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"flabebe": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"skiddo": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"pancham": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"furfrou": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"espurr": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"honedge": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"spritzee": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"swirlix": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"inkay": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"binacle": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"skrelp": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"clauncher": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"helioptile": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"tyrunt": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"amaura": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"hawlucha": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"dedenne": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"carbink": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"goomy": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"klefki": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"phantump": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"pumpkaboo": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"bergmite": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			]
+		},
+		"noibat": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"rowlet": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"floresta_cubica"
+			]
+		},
+		"litten": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"popplio": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"pikipek": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"colinas_de_pedra"
+			]
+		},
+		"yungoos": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"grubbin": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"crabrawler": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"oricorio": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"cutiefly": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"rockruff": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"wishiwashi": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"mareanie": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"mudbray": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"dewpider": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"fomantis": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"morelull": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"salandit": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"stufful": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"bounsweet": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"comfey": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"oranguru": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"passimian": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"wimpod": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"sandygast": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"pyukumuku": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"minior": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"komala": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"turtonator": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"togedemaru": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra"
+			]
+		},
+		"mimikyu": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "noite",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"bruxish": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"drampa": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"colinas_de_pedra",
+				"picos_gelados"
+			]
+		},
+		"dhelmise": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"jangmo_o": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"grookey": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"scorbunny": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"sobble": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"skwovet": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"rookidee": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"blipbug": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"nickit": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"gossifleur": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"wooloo": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra",
+				"campos_dourados"
+			]
+		},
+		"chewtle": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"yamper": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"rolycoly": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna"
+			]
+		},
+		"applin": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"silicobra": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"cramorant": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"arrokuda": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"toxel": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "noite",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna"
+			],
+			"curada": true
+		},
+		"sizzlipede": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"clobbopus": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"sinistea": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"hatenna": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"impidimp": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"milcery": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"falinks": {
+			"ginasio": "fighting",
+			"zona": 16,
+			"nivel_liberacao": 15,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"pincurchin": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"snom": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"stonjourner": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"eiscue": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"indeedee": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"morpeko": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"cufant": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"duraludon": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"colinas_de_pedra"
+			]
+		},
+		"dreepy": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "noite",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			],
+			"curada": true
+		},
+		"sprigatito": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"fuecoco": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"quaxly": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"floresta_cubica"
+			]
+		},
+		"lechonk": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"tarountula": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"nymble": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			],
+			"curada": true
+		},
+		"pawmi": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"tandemaus": {
+			"ginasio": "normal",
+			"zona": 1,
+			"nivel_liberacao": 0,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"fidough": {
+			"ginasio": "fairy",
+			"zona": 15,
+			"nivel_liberacao": 14,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"smoliv": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"squawkabilly": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"nacli": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"charcadet": {
+			"ginasio": "fire",
+			"zona": 5,
+			"nivel_liberacao": 4,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"deserto_de_ambar",
+				"caverna"
+			],
+			"curada": true
+		},
+		"tadbulb": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"wattrel": {
+			"ginasio": "electric",
+			"zona": 4,
+			"nivel_liberacao": 3,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"colinas_de_pedra"
+			]
+		},
+		"maschiff": {
+			"ginasio": "dark",
+			"zona": 14,
+			"nivel_liberacao": 13,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"shroodle": {
+			"ginasio": "poison",
+			"zona": 17,
+			"nivel_liberacao": 16,
+			"periodo": "noite",
+			"raridade": "comum",
+			"habitat": [
+				"floresta_cubica"
+			]
+		},
+		"bramblin": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar",
+				"caverna"
+			]
+		},
+		"toedscool": {
+			"ginasio": "ground",
+			"zona": 10,
+			"nivel_liberacao": 9,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"klawf": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"capsakid": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"rellor": {
+			"ginasio": "bug",
+			"zona": 9,
+			"nivel_liberacao": 8,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"flittle": {
+			"ginasio": "psychic",
+			"zona": 11,
+			"nivel_liberacao": 10,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"deserto_de_ambar"
+			]
+		},
+		"tinkatink": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"colinas_de_pedra"
+			],
+			"curada": true
+		},
+		"wiglett": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"bombirdier": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados"
+			]
+		},
+		"finizen": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"varoom": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"cyclizar": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"deserto_de_ambar"
+			]
+		},
+		"orthworm": {
+			"ginasio": "steel",
+			"zona": 18,
+			"nivel_liberacao": 17,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"deserto_de_ambar"
+			]
+		},
+		"glimmet": {
+			"ginasio": "rock",
+			"zona": 2,
+			"nivel_liberacao": 1,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"greavard": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "comum",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"flamigo": {
+			"ginasio": "flying",
+			"zona": 7,
+			"nivel_liberacao": 6,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"floresta_cubica",
+				"campos_dourados"
+			]
+		},
+		"cetoddle": {
+			"ginasio": "ice",
+			"zona": 8,
+			"nivel_liberacao": 7,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"picos_gelados"
+			]
+		},
+		"veluza": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"campos_dourados"
+			]
+		},
+		"dondozo": {
+			"ginasio": "water",
+			"zona": 3,
+			"nivel_liberacao": 2,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		},
+		"tatsugiri": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"floresta_cubica",
+				"caverna"
+			]
+		},
+		"frigibax": {
+			"ginasio": "dragon",
+			"zona": 13,
+			"nivel_liberacao": 12,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"picos_gelados",
+				"caverna"
+			],
+			"curada": true
+		},
+		"gimmighoul": {
+			"ginasio": "ghost",
+			"zona": 12,
+			"nivel_liberacao": 11,
+			"periodo": "dia",
+			"raridade": "rara",
+			"habitat": [
+				"campos_dourados",
+				"caverna"
+			]
+		},
+		"poltchageist": {
+			"ginasio": "grass",
+			"zona": 6,
+			"nivel_liberacao": 5,
+			"periodo": "dia",
+			"raridade": "incomum",
+			"habitat": [
+				"caverna",
+				"floresta_cubica"
+			]
+		}
+	}
+}

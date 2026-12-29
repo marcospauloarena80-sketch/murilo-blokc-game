@@ -1,0 +1,110 @@
+{
+ "nome": "meganium",
+ "especie": "meganium",
+ "numero": 154,
+ "data": "2026-11-08T03:44:41.243Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0154_meganium/meganium.geo.json",
+  "textura": "textures/pokemon/0154_meganium/meganium.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0154_meganium/meganium.animation.json"
+  ],
+  "grupo_animacao": "meganium",
+  "cobblemon_id": "cobblemon:meganium"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.6,
+  "height": 3.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.02,
+ "tamanho_glb": 493872,
+ "ossos": 76,
+ "vertices": 1704,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 44,
+   "canais_molang": 44,
+   "canais_molang_animados": 44,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 10.625,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 58,
+   "trilhas_que_variam": 44,
+   "canais_molang": 44,
+   "canais_molang_animados": 44,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 50,
+   "canais_molang": 46,
+   "canais_molang_animados": 46,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 36,
+   "canais_molang": 36,
+   "canais_molang_animados": 36,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada sleep=4",
+   "cubos=71 grupos=76 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 3.809,
+  "largura": 2.191,
+  "profundidade": 3.816
+ }
+}

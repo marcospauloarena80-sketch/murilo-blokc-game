@@ -1,0 +1,96 @@
+{
+ "nome": "haxorus",
+ "especie": "haxorus",
+ "numero": 612,
+ "data": "2026-11-08T03:54:12.860Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0612_haxorus/haxorus.geo.json",
+  "textura": "textures/pokemon/0612_haxorus/haxorus.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0612_haxorus/haxorus.animation.json"
+  ],
+  "grupo_animacao": "haxorus",
+  "cobblemon_id": "cobblemon:haxorus"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2,
+  "height": 2.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.46,
+ "tamanho_glb": 272596,
+ "ossos": 107,
+ "vertices": 2712,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 21,
+   "canais_molang": 25,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=113 grupos=107 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle_placeholder",
+  "boiar": "ground_idle_placeholder",
+  "voo_parado": "ground_idle_placeholder",
+  "walk": "ground_walk_placeholder",
+  "nado": "ground_walk_placeholder",
+  "voo": "ground_walk_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": 0.062,
+  "max_y": 3.265,
+  "largura": 2.331,
+  "profundidade": 3.814
+ }
+}

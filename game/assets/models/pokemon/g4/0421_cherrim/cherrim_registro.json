@@ -1,0 +1,83 @@
+{
+ "nome": "cherrim",
+ "especie": "cherrim",
+ "numero": 421,
+ "data": "2026-11-08T03:55:07.199Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0421_cherrim/cherrim_overcast.geo.json",
+  "textura": "textures/pokemon/0421_cherrim/cherrim_overcast.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0421_cherrim/cherrim_overcast.animation.json"
+  ],
+  "grupo_animacao": "cherrim_overcast",
+  "cobblemon_id": "cobblemon:cherrim"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.13,
+ "tamanho_glb": 119876,
+ "ossos": 46,
+ "vertices": 744,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 13,
+   "canais_molang": 20,
+   "canais_molang_animados": 13,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 19,
+   "canais_molang": 44,
+   "canais_molang_animados": 19,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=8",
+   "duracao estimada ground_walk_placeholder=1",
+   "cubos=31 grupos=46 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle_placeholder",
+  "boiar": "ground_idle_placeholder",
+  "walk": "ground_walk_placeholder",
+  "nado": "ground_walk_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.594,
+  "largura": 1.179,
+  "profundidade": 1.063
+ }
+}

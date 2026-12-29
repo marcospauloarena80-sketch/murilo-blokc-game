@@ -1,0 +1,66 @@
+{
+ "nome": "zygarde_10_percent_c",
+ "especie": "zygarde_10_percent_c",
+ "numero": 718,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-14T12:16:05.006Z",
+ "glb": "res://assets/models/pokemon/g6/0718_zygarde_10_percent_c/zygarde_10_percent_c.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 1.1903,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 0.521,
+ "caixa_unidades": {
+  "min": [
+   -3.5,
+   0,
+   -18.525
+  ],
+  "max": [
+   3.5,
+   22.489,
+   21.19
+  ]
+ },
+ "cubos": 130,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 220416,
+ "tempo_s": 8.9,
+ "blockbench": {
+  "log": [
+   "cubos=130 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 220416,
+  "erros": []
+ }
+}

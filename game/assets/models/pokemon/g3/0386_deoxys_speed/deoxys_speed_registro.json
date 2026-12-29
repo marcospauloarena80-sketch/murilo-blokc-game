@@ -1,0 +1,66 @@
+{
+ "nome": "deoxys_speed",
+ "especie": "deoxys_speed",
+ "numero": 386,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T12:25:57.151Z",
+ "glb": "res://assets/models/pokemon/g3/0386_deoxys_speed/deoxys_speed.glb",
+ "altura_oficial_m": 1.7,
+ "base_scale": 0.9493,
+ "altura_m": 2.143,
+ "chao_y": -0.004,
+ "largura_m": 1.519,
+ "caixa_unidades": {
+  "min": [
+   -12.8,
+   -0.072,
+   -2.7
+  ],
+  "max": [
+   12.8,
+   36.046,
+   11.35
+  ]
+ },
+ "cubos": 121,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 216088,
+ "tempo_s": 15.7,
+ "blockbench": {
+  "log": [
+   "cubos=121 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 216088,
+  "erros": []
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "nome": "cryogonal",
+ "especie": "cryogonal",
+ "numero": 615,
+ "data": "2026-11-08T03:49:04.280Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0615_cryogonal/cryogonal.geo.json",
+  "textura": "textures/pokemon/0615_cryogonal/cryogonal.png",
+  "emissiva": "textures/pokemon/0615_cryogonal/cryogonal_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0615_cryogonal/cryogonal.animation.json"
+  ],
+  "grupo_animacao": "cryogonal",
+  "cobblemon_id": "cobblemon:cryogonal"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.03,
+ "tamanho_glb": 131948,
+ "ossos": 26,
+ "vertices": 1392,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.625,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_walk=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=58 grupos=26 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.37,
+  "max_y": 2.525,
+  "largura": 2.009,
+  "profundidade": 0.651
+ }
+}

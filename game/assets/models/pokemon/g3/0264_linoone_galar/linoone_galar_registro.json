@@ -1,0 +1,76 @@
+{
+ "nome": "linoone_galar",
+ "especie": "linoone_galar",
+ "numero": 264,
+ "data": "2026-11-08T03:45:42.115Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0264_linoone/linoone_galarian.geo.json",
+  "textura": "textures/pokemon/0264_linoone/linoone_galarian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0264_linoone/linoone_galarian.animation.json"
+  ],
+  "grupo_animacao": "linoone_galarian",
+  "cobblemon_id": "cobblemon:linoone galarian"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.64,
+ "tamanho_glb": 136368,
+ "ossos": 35,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.042,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=80 grupos=35 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.037,
+  "max_y": 0.831,
+  "largura": 0.712,
+  "profundidade": 2.187
+ }
+}

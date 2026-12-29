@@ -1,0 +1,135 @@
+{
+ "nome": "slowking_galar",
+ "especie": "slowking_galar",
+ "numero": 199,
+ "data": "2026-11-08T03:45:05.257Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0199_slowking/slowking_galarian.geo.json",
+  "textura": "textures/pokemon/0199_slowking/slowking_galarian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0199_slowking/slowking_galarian.animation.json"
+  ],
+  "grupo_animacao": "slowking_galarian",
+  "cobblemon_id": "cobblemon:slowking galarian"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 1.2,
+ "hitbox": {
+  "width": 0.8,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 332440,
+ "ossos": 65,
+ "vertices": 1656,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.667,
+   "duracao_estimada": "2.667",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 22,
+   "canais_molang": 23,
+   "canais_molang_animados": 22,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 2.667,
+   "duracao_estimada": "2.667",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 19,
+   "canais_molang": 20,
+   "canais_molang_animados": 19,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 27,
+   "canais_molang": 28,
+   "canais_molang_animados": 27,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 2.667,
+   "duracao_estimada": "2.667",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 22,
+   "canais_molang": 23,
+   "canais_molang_animados": 22,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 23,
+   "canais_molang": 24,
+   "canais_molang_animados": 23,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 18,
+   "canais_molang": 19,
+   "canais_molang_animados": 18,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.75,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2.667",
+   "duracao estimada battle_idle=2.667",
+   "duracao estimada water_idle=2.667",
+   "duracao estimada water_swim=4 (aprox)",
+   "duracao estimada sleep=4",
+   "cubos=69 grupos=65 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.313,
+  "largura": 1.508,
+  "profundidade": 1.58
+ }
+}

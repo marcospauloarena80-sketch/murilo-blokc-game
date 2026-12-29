@@ -1,0 +1,108 @@
+{
+ "nome": "sunkern",
+ "especie": "sunkern",
+ "numero": 191,
+ "data": "2026-11-08T03:45:00.420Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0191_sunkern/sunkern.geo.json",
+  "textura": "textures/pokemon/0191_sunkern/sunkern.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0191_sunkern/sunkern.animation.json"
+  ],
+  "grupo_animacao": "sunkern",
+  "cobblemon_id": "cobblemon:sunkern"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.4,
+  "height": 0.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.09,
+ "tamanho_glb": 111028,
+ "ossos": 35,
+ "vertices": 816,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.708,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=34 grupos=35 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 0.645,
+  "largura": 0.614,
+  "profundidade": 0.315
+ }
+}

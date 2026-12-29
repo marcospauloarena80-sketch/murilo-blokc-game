@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "dark",
+	"nome": "Beco Noturno",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "bone_aba_reta",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "jaqueta_couro_preta",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "oculos_escuros",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "calca_rasgada",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

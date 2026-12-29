@@ -1,0 +1,66 @@
+{
+ "nome": "miraidon",
+ "especie": "miraidon",
+ "numero": 1008,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:08:41.198Z",
+ "glb": "res://assets/models/pokemon/g9/1008_miraidon/miraidon.glb",
+ "altura_oficial_m": 3.5,
+ "base_scale": 1.4119,
+ "altura_m": 4.2,
+ "chao_y": 0,
+ "largura_m": 2.347,
+ "caixa_unidades": {
+  "min": [
+   -13.301,
+   0,
+   -11.372
+  ],
+  "max": [
+   13.301,
+   47.596,
+   25.195
+  ]
+ },
+ "cubos": 240,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 412076,
+ "tempo_s": 250.3,
+ "blockbench": {
+  "log": [
+   "cubos=240 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 412076,
+  "erros": []
+ }
+}

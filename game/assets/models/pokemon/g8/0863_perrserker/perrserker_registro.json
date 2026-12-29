@@ -1,0 +1,76 @@
+{
+ "nome": "perrserker",
+ "especie": "perrserker",
+ "numero": 863,
+ "data": "2026-11-08T03:50:56.649Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0863_perrserker/perrserker.geo.json",
+  "textura": "textures/pokemon/0863_perrserker/perrserker.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0863_perrserker/perrserker.animation.json"
+  ],
+  "grupo_animacao": "perrserker",
+  "cobblemon_id": "cobblemon:perrserker"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.53,
+ "tamanho_glb": 186236,
+ "ossos": 75,
+ "vertices": 2688,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=112 grupos=75 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.676,
+  "largura": 1.704,
+  "profundidade": 1.032
+ }
+}

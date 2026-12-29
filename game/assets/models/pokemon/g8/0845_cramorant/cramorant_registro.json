@@ -1,0 +1,65 @@
+{
+ "nome": "cramorant",
+ "especie": "cramorant",
+ "numero": 845,
+ "data": "2026-11-08T03:50:47.738Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0845_cramorant/cramorant.geo.json",
+  "textura": "textures/pokemon/0845_cramorant/cramorant.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0845_cramorant/cramorant.animation.json"
+  ],
+  "grupo_animacao": "cramorant",
+  "cobblemon_id": "cobblemon:cramorant"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 111484,
+ "ossos": 55,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=61 grupos=55 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.071,
+  "largura": 2.764,
+  "profundidade": 1.985
+ }
+}

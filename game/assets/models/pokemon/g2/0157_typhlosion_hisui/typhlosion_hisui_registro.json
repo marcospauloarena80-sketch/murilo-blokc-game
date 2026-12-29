@@ -1,0 +1,110 @@
+{
+ "nome": "typhlosion_hisui",
+ "especie": "typhlosion_hisui",
+ "numero": 157,
+ "data": "2026-11-08T03:44:43.848Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0157_typhlosion/typhlosion_hisuian.geo.json",
+  "textura": "textures/pokemon/0157_typhlosion/typhlosion_hisuian.png",
+  "emissiva": "textures/pokemon/0157_typhlosion/typhlosion_hisuian_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0157_typhlosion/typhlosion_hisuian.animation.json"
+  ],
+  "grupo_animacao": "typhlosion_hisuian",
+  "cobblemon_id": "cobblemon:typhlosion hisuian"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.35,
+  "height": 2.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.57,
+ "tamanho_glb": 412656,
+ "ossos": 95,
+ "vertices": 2016,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 59,
+   "trilhas_que_variam": 47,
+   "canais_molang": 47,
+   "canais_molang_animados": 47,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 22,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada sleep=2",
+   "cubos=84 grupos=95 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 3.923,
+  "largura": 2.436,
+  "profundidade": 2.946
+ }
+}

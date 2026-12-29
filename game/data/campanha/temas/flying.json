@@ -1,0 +1,243 @@
+{
+	"_leia": "Tema do Ginásio Voador (F-028). A chave 'tema' vai para monumentais/ginasio_flying.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py flying); as outras são referência. Templo branco e azul com asas gigantes sobre ilhas flutuantes: cenografia, emblema de ave e percurso M1+M2 (ilhas de mármore sobre um mar de nuvens, elevadores verticais; cair devolve à largada) em core/campanha/temas/tema_flying.gd ('cenografia': 'auto'). 'ajustes_ambientes' põe os elevadores (M2) e o piso_de_retorno (M1) nas duas etapas do percurso.",
+	"tipo": "flying",
+	"nome": "Voador",
+	"referencia": "Ginásio Voador_ Guia Celeste em Minecraft.png",
+	"sem_referencia": false,
+	"conceito": "Templo branco/azul com asas gigantes sobre ilhas flutuantes; percurso M1+M2: ilhas de mármore sobre um mar de nuvens ligadas por elevadores verticais (pisou na nuvem, volta à largada)",
+	"mecanica": "M1+M2",
+	"paleta_prancha": [
+		[
+			"#4386e6",
+			0.081
+		],
+		[
+			"#c4c3dc",
+			0.076
+		],
+		[
+			"#383640",
+			0.073
+		],
+		[
+			"#796669",
+			0.072
+		],
+		[
+			"#8db6f4",
+			0.071
+		],
+		[
+			"#ca936e",
+			0.067
+		],
+		[
+			"#f7ebd9",
+			0.063
+		],
+		[
+			"#42557c",
+			0.061
+		]
+	],
+	"blocos_sugeridos": [
+		81,
+		78,
+		33,
+		75,
+		11,
+		35,
+		82
+	],
+	"tema": {
+		"tipo": "flying",
+		"materiais": {
+			"31": 77,
+			"34": 69,
+			"36": 82,
+			"40": 69,
+			"51": 69,
+			"44": 113,
+			"45": 89,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"54": 35,
+			"60": 35
+		},
+		"emblema": {
+			"vermelho": 69,
+			"branco": 70,
+			"preto": 86,
+			"aro": 46,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"BBB",
+				"RBR",
+				"RPR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRRBRRR",
+				"BRRBRRB",
+				"BBBBBBB",
+				"RBBBBBR",
+				"RRBBBRR",
+				"RRRBRRR",
+				"RRBBBRR",
+				"RRPPPRR",
+				"RRRPRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "cupula",
+			"torre_monumental": "agulha"
+		},
+		"muro": 77,
+		"cenografia": "auto"
+	},
+	"blocos_do_tema": {
+		"telao": 69,
+		"telao_claro": 70,
+		"marmore": 77,
+		"nuvem": 84,
+		"gelo": 14,
+		"cascata": 43,
+		"vidro": 24,
+		"lanterna": 37,
+		"faixa_luminosa": 46,
+		"la_amarela": 86,
+		"ardosia": 82,
+		"telha_preta": [
+			89,
+			90,
+			91,
+			92,
+			93,
+			94
+		],
+		"flores_rosas": 113
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1+M2 do Voador (F-028): pisar numa nuvem (84) devolve à largada; 4 elevadores verticais (PlataformaMovel com altura_ate) ligam as ilhas. O gerador aplica estes ajustes aos ambientes do JSON gerado (null remove; 'novos' insere antes do primeiro ambiente do tipo 'antes_de'). As plataformas e piscinas do Normal saem: a cenografia desenha as ilhas.",
+		"percurso": {
+			"moveis": [
+				{
+					"de": [
+						20,
+						132
+					],
+					"ate": [
+						20,
+						132
+					],
+					"altura": 2,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						15,
+						106
+					],
+					"ate": [
+						15,
+						106
+					],
+					"altura": 6,
+					"altura_ate": 0,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						53,
+						136
+					],
+					"ate": [
+						53,
+						136
+					],
+					"altura": 2,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						64,
+						107
+					],
+					"ate": [
+						64,
+						107
+					],
+					"altura": 8,
+					"altura_ate": 0,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 14.0
+				}
+			],
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					84
+				],
+				"largada": [
+					8,
+					144
+				],
+				"altura": 0,
+				"aviso": "Você caiu das nuvens! Voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							84
+						],
+						"largada": [
+							39,
+							140
+						],
+						"altura": 0,
+						"aviso": "Você caiu das nuvens! Voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	}
+}

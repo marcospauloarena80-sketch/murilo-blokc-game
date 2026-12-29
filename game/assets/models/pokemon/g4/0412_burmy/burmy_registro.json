@@ -1,0 +1,65 @@
+{
+ "nome": "burmy",
+ "especie": "burmy",
+ "numero": 412,
+ "data": "2026-11-08T03:47:05.114Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0412_burmy/burmy_plant.geo.json",
+  "textura": "textures/pokemon/0412_burmy/burmy_plant.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0412_burmy/burmy_plant.animation.json"
+  ],
+  "grupo_animacao": "burmy_plant",
+  "cobblemon_id": "cobblemon:burmy"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 0.5,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 80620,
+ "ossos": 58,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=43 grupos=58 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.373,
+  "max_y": 1.585,
+  "largura": 0.499,
+  "profundidade": 0.535
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "nome": "palafin_hero",
+ "especie": "palafin_hero",
+ "numero": 964,
+ "data": "2026-11-08T03:51:46.385Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0964_palafin/palafin_hero.geo.json",
+  "textura": "textures/pokemon/0964_palafin/palafin_hero.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0964_palafin/palafin_hero.animation.json"
+  ],
+  "grupo_animacao": "palafin_hero",
+  "cobblemon_id": "cobblemon:palafin hero-form"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.65,
+ "tamanho_glb": 132260,
+ "ossos": 74,
+ "vertices": 1608,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=67 grupos=74 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 3.1,
+  "largura": 2.01,
+  "profundidade": 1.64
+ }
+}

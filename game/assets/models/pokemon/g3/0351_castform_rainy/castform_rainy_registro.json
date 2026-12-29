@@ -1,0 +1,66 @@
+{
+ "nome": "castform_rainy",
+ "especie": "castform_rainy",
+ "numero": 351,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-08T18:01:19.773Z",
+ "glb": "res://assets/models/pokemon/g3/0351_castform_rainy/castform_rainy.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.313,
+ "altura_m": 0.625,
+ "chao_y": 0,
+ "largura_m": 0.338,
+ "caixa_unidades": {
+  "min": [
+   -8.674,
+   0,
+   -9.146
+  ],
+  "max": [
+   8.591,
+   31.95,
+   8.229
+  ]
+ },
+ "cubos": 368,
+ "grupos": 3,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 761748,
+ "tempo_s": 10.2,
+ "blockbench": {
+  "log": [
+   "cubos=368 grupos=3 texturas=1 animacoes=5"
+  ],
+  "bytes": 761748,
+  "erros": []
+ }
+}

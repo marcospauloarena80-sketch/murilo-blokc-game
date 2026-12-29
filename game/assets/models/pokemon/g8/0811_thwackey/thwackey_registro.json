@@ -1,0 +1,87 @@
+{
+ "nome": "thwackey",
+ "especie": "thwackey",
+ "numero": 811,
+ "data": "2026-11-08T03:50:31.210Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0811_thwackey/thwackey.geo.json",
+  "textura": "textures/pokemon/0811_thwackey/thwackey.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0811_thwackey/thwackey.animation.json"
+  ],
+  "grupo_animacao": "thwackey",
+  "cobblemon_id": "cobblemon:thwackey"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.85,
+  "height": 1.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 158756,
+ "ossos": 57,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 18,
+   "canais_molang": 18,
+   "canais_molang_animados": 18,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.083,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "cubos=59 grupos=57 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.005,
+  "max_y": 2.095,
+  "largura": 1.298,
+  "profundidade": 1.334
+ }
+}

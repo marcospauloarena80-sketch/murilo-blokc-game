@@ -15,3 +15,4 @@ cor_calca = Color(0.271, 0.353, 0.392, 1)
 linhas_dialogo = PackedStringArray("Sou a Guardiã da Arena de Gota.", "A calma da água esconde uma força e tanto.")
 oferece_quest_id = ""
 abre_arena = "gota"
+modelo = "res://entities/characters/corpo_guardiao_gota.tscn"

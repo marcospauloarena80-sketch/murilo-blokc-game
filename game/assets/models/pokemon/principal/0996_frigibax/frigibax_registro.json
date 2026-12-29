@@ -1,0 +1,66 @@
+{
+ "nome": "frigibax",
+ "especie": "frigibax",
+ "numero": 996,
+ "geracao": 9,
+ "pacote": "principal",
+ "origem": "proprio",
+ "data": "2026-11-08T12:19:30.510Z",
+ "glb": "res://assets/models/pokemon/principal/0996_frigibax/frigibax.glb",
+ "altura_oficial_m": 0.5,
+ "base_scale": 0.7903,
+ "altura_m": 0.899,
+ "chao_y": 0,
+ "largura_m": 1.167,
+ "caixa_unidades": {
+  "min": [
+   -11.631,
+   0,
+   -9.942
+  ],
+  "max": [
+   12.004,
+   18.2,
+   8.878
+  ]
+ },
+ "cubos": 101,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 183908,
+ "tempo_s": 130.1,
+ "blockbench": {
+  "log": [
+   "cubos=101 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 183908,
+  "erros": []
+ }
+}

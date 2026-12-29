@@ -1,0 +1,89 @@
+{
+ "nome": "espurr",
+ "especie": "espurr",
+ "numero": 677,
+ "data": "2026-11-08T03:49:34.541Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0677_espurr/espurr.geo.json",
+  "textura": "textures/pokemon/0677_espurr/espurr.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0677_espurr/espurr.animation.json"
+  ],
+  "grupo_animacao": "espurr",
+  "cobblemon_id": "cobblemon:espurr"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.55,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.93,
+ "tamanho_glb": 126808,
+ "ossos": 74,
+ "vertices": 1512,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=63 grupos=74 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 1.096,
+  "largura": 1.007,
+  "profundidade": 0.746
+ }
+}

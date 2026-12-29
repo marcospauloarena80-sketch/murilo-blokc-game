@@ -1,0 +1,185 @@
+{
+	"_leia": "Tema do Ginásio Psíquico (F-032). A chave 'tema' vai para monumentais/ginasio_psychic.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py psychic). Cenografia, emblema de espiral e percurso M1 (cristais sobre o vazio): core/campanha/temas/tema_psychic.gd. 'ajustes_ambientes' põe o piso_de_retorno (perigo = lodo 75, o vazio) nas duas etapas.",
+	"tipo": "psychic",
+	"nome": "Psíquico",
+	"referencia": "Ginásio Psíquico_ Santuário Flutuante.png",
+	"sem_referencia": false,
+	"conceito": "Santuário de pedra escura e cristal, roxo e magenta, emblema de espiral, cristais e ilhas flutuantes, árvores magenta, cascatas de energia; percurso M1: trilhas de cristal sobre o vazio roxo (pisou no vazio, volta à largada), pads com espiral e uma escada de cristal até a plataforma do Vicente",
+	"mecanica": "M1",
+	"paleta_prancha": [
+		[
+			"#47173b",
+			0.1
+		],
+		[
+			"#e26ec8",
+			0.092
+		],
+		[
+			"#fcb7db",
+			0.078
+		],
+		[
+			"#866bb2",
+			0.076
+		],
+		[
+			"#74157f",
+			0.066
+		],
+		[
+			"#a24094",
+			0.064
+		],
+		[
+			"#dc44bf",
+			0.061
+		],
+		[
+			"#4e137c",
+			0.058
+		]
+	],
+	"blocos_sugeridos": [
+		75,
+		77,
+		80,
+		81,
+		82,
+		33,
+		105,
+		46,
+		37,
+		13
+	],
+	"tema": {
+		"tipo": "psychic",
+		"materiais": {
+			"1": 75,
+			"4": 13,
+			"5": 81,
+			"23": 33,
+			"31": 75,
+			"32": 33,
+			"34": 81,
+			"35": 77,
+			"38": 75,
+			"40": 75,
+			"44": 113,
+			"45": 89,
+			"51": 75,
+			"54": 80,
+			"60": 81,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 90,
+			"67": 82,
+			"68": 82,
+			"43": 105
+		},
+		"emblema": {
+			"vermelho": 75,
+			"branco": 80,
+			"preto": 33,
+			"aro": 81,
+			"estandarte": [
+				"RRR",
+				"BBB",
+				"RRB",
+				"BRB",
+				"BBB",
+				"RRR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RBBBBBR",
+				"BRRRRRB",
+				"BRBBBRB",
+				"BRBRRRB",
+				"BRBBBBR",
+				"RBRRRRR",
+				"RRBBBRR",
+				"RRRRRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "agulha",
+			"torre_monumental": "agulha"
+		},
+		"muro": 82,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1 do Psíquico (F-032): pisar no vazio (lodo roxo, 75) devolve à largada, em duas etapas. As piscinas e balsas do Normal saem: o percurso é de trilhas de cristal sobre o vazio. 'novos' insere a 2ª etapa antes do percurso.",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					75
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Você caiu no vazio! Voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							75
+						],
+						"largada": [
+							37,
+							102
+						],
+						"altura": 0,
+						"aviso": "Você caiu no vazio! Voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	},
+	"blocos_do_tema": {
+		"vazio": 75,
+		"marmore": 77,
+		"cristal_rosa": 80,
+		"cristal_ametista": 81,
+		"ardosia": 82,
+		"pedra_escura": 33,
+		"cascata_energia": 105,
+		"faixa_luminosa": 46,
+		"lanterna": 37,
+		"tronco_raro": 13,
+		"telha_preta": [
+			89,
+			90,
+			91,
+			92,
+			93,
+			94
+		]
+	}
+}

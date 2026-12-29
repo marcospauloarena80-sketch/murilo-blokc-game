@@ -7,14 +7,64 @@ extends RefCounted
 ##   media   — prefere o golpe de maior dano esperado (às vezes sorteia);
 ##   dificil — maior dano, finaliza quando pode, usa golpe de status com vida
 ##             cheia e troca quando o ativo está em clara desvantagem.
+## Estilo Pokémon GO (frente MOTOR, 08/nov/2026): escolher_acao devolve
+## {"tipo": "rapido"} ou {"tipo": "super"} — os mesmos 2 golpes equipados que o
+## jogador tem, com a mesma barra de energia:
+##   facil   — super assim que tiver energia, metade das vezes;
+##   media   — super sempre que tiver energia (status só se for útil);
+##   dificil — finaliza com o rápido quando ele basta (guarda energia), troca em
+##             clara desvantagem e usa o super quando pode.
+## A IA clássica (4 golpes com PP) continua em escolher_acao_classica.
 
 const FACIL: String = "facil"
 const MEDIA: String = "media"
 const DIFICIL: String = "dificil"
 const PERFIS: Array[String] = [FACIL, MEDIA, DIFICIL]
 
+const RAPIDO: Dictionary = {"tipo": "rapido"}
+const SUPER: Dictionary = {"tipo": "super"}
+
 
 static func escolher_acao(batalha: BattleService, perfil: String) -> Dictionary:
+	var super_util := _super_vale_a_pena(batalha)
+	match perfil:
+		DIFICIL:
+			return _acao_dificil_go(batalha, super_util)
+		MEDIA:
+			return SUPER.duplicate() if super_util else RAPIDO.duplicate()
+	if super_util and batalha.rng.randf() < 0.5:
+		return SUPER.duplicate()
+	return RAPIDO.duplicate()
+
+
+static func _super_vale_a_pena(batalha: BattleService) -> bool:
+	if not batalha.pode_usar_super(1):
+		return false
+	var golpe := AttackRegistry.get_ataque(batalha.golpe_super_do_lado(1))
+	if golpe.eh_dano():
+		return true
+	var lista: Array[String] = [golpe.ataque_id]
+	return _golpe_de_status_util(batalha, lista) != ""
+
+
+static func _acao_dificil_go(batalha: BattleService, super_util: bool) -> Dictionary:
+	var ativo := batalha.oponente_ativo()
+	var alvo := batalha.jogador_ativo()
+	var rapido := AttackRegistry.get_ataque(batalha.golpe_rapido_do_lado(1))
+	if alvo != null and rapido != null and batalha.dano_esperado(1, rapido) >= alvo.vida_atual:
+		return RAPIDO.duplicate()
+	if batalha.de_treinador and alvo != null:
+		var nota_atual := _nota_de_confronto(ativo, alvo)
+		var reserva := _melhor_reserva(batalha)
+		if reserva != -1 and nota_atual <= -1.0:
+			var nota_reserva := _nota_de_confronto(batalha.equipe_oponente[reserva], alvo)
+			if nota_reserva >= nota_atual + 1.5:
+				return {"tipo": "troca", "indice": reserva}
+	return SUPER.duplicate() if super_util else RAPIDO.duplicate()
+
+
+## IA clássica: 4 golpes conhecidos, com PP ({"tipo": "golpe", "golpe": id}).
+static func escolher_acao_classica(batalha: BattleService, perfil: String) -> Dictionary:
 	var ativo := batalha.oponente_ativo()
 	var golpes := _golpes_com_pp(ativo)
 	if golpes.is_empty():

@@ -1,0 +1,112 @@
+{
+ "nome": "sigilyph",
+ "especie": "sigilyph",
+ "numero": 561,
+ "data": "2026-11-08T03:48:30.395Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0561_sigilyph/sigilyph.geo.json",
+  "textura": "textures/pokemon/0561_sigilyph/sigilyph.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0561_sigilyph/sigilyph.animation.json"
+  ],
+  "grupo_animacao": "sigilyph",
+  "cobblemon_id": "cobblemon:sigilyph"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 1,
+  "height": 2.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.79,
+ "tamanho_glb": 180888,
+ "ossos": 82,
+ "vertices": 1440,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "air_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 17,
+   "canais_molang": 25,
+   "canais_molang_animados": 17,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 17,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 1,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada air_idle=1",
+   "duracao estimada air_fly=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=60 grupos=82 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.095,
+  "max_y": 2.576,
+  "largura": 2.742,
+  "profundidade": 0.768
+ }
+}

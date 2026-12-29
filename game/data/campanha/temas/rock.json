@@ -1,0 +1,114 @@
+{
+	"_leia": "Tema do Ginásio Pedra (F-021). A chave 'tema' vai para monumentais/ginasio_rock.json (python3 tools/campanha/gerar_ginasios_monumentais.py rock); as outras são referência. Cenografia (serras, cascatas, pedreira M3, emblema de rocha): core/campanha/temas/tema_rock.gd ('cenografia': 'auto').",
+	"tipo": "rock",
+	"nome": "Pedra",
+	"referencia": "Ginásio Pedra_ Fortaleza nas Montanhas.png",
+	"sem_referencia": false,
+	"conceito": "Fortaleza cinza encravada na montanha, cascatas, pedreira, plataformas suspensas por correntes, cristais",
+	"mecanica": "M3",
+	"paleta_prancha": [
+		[
+			"#c78b57",
+			0.085
+		],
+		[
+			"#36261e",
+			0.076
+		],
+		[
+			"#6c89be",
+			0.073
+		],
+		[
+			"#6b3923",
+			0.073
+		],
+		[
+			"#3a373a",
+			0.07
+		],
+		[
+			"#4d372e",
+			0.069
+		],
+		[
+			"#6d5a52",
+			0.063
+		],
+		[
+			"#a66a3d",
+			0.062
+		]
+	],
+	"blocos_sugeridos": [
+		3,
+		31,
+		33,
+		82,
+		76,
+		10,
+		11,
+		12,
+		43,
+		48,
+		80,
+		81,
+		89
+	],
+	"tema": {
+		"tipo": "rock",
+		"materiais": {
+			"23": 38,
+			"34": 82,
+			"35": 3,
+			"45": 89,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"32": 3
+		},
+		"emblema": {
+			"vermelho": 36,
+			"branco": 86,
+			"preto": 85,
+			"aro": 46,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"BPB",
+				"BBP",
+				"RBR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRBBBRR",
+				"RBBBBBR",
+				"BBBPBBB",
+				"BBPPBBB",
+				"BBBPPBB",
+				"BBBBPBB",
+				"RBBBBBR",
+				"RRBBBRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "ameias",
+			"torre_monumental": "ameias"
+		},
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M3 da Pedra (F-021): a pedreira é só de blocos; sem plataformas móveis nem piscinas no percurso (null remove a chave).",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null
+		}
+	}
+}

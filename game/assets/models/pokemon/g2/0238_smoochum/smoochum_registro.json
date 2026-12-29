@@ -1,0 +1,76 @@
+{
+ "nome": "smoochum",
+ "especie": "smoochum",
+ "numero": 238,
+ "data": "2026-11-08T03:45:30.168Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0238_smoochum/smoochum.geo.json",
+  "textura": "textures/pokemon/0238_smoochum/smoochum.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0238_smoochum/smoochum.animation.json"
+  ],
+  "grupo_animacao": "smoochum",
+  "cobblemon_id": "cobblemon:smoochum"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 0.9,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.93,
+ "tamanho_glb": 127832,
+ "ossos": 78,
+ "vertices": 1488,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=62 grupos=78 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.395,
+  "largura": 1.007,
+  "profundidade": 0.824
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "nome": "heatmor",
+ "especie": "heatmor",
+ "numero": 631,
+ "data": "2026-11-08T03:49:13.550Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0631_heatmor/heatmor.geo.json",
+  "textura": "textures/pokemon/0631_heatmor/heatmor.png",
+  "emissiva": "textures/pokemon/0631_heatmor/heatmor_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0631_heatmor/heatmor.animation.json"
+  ],
+  "grupo_animacao": "heatmor",
+  "cobblemon_id": "cobblemon:heatmor"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.12,
+ "tamanho_glb": 251864,
+ "ossos": 81,
+ "vertices": 1896,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 25,
+   "canais_molang": 27,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 9,
+   "canais_molang": 11,
+   "canais_molang_animados": 9,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=79 grupos=81 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.012,
+  "max_y": 1.694,
+  "largura": 1.702,
+  "profundidade": 2.168
+ }
+}

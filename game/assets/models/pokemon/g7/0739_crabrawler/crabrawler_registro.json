@@ -1,0 +1,87 @@
+{
+ "nome": "crabrawler",
+ "especie": "crabrawler",
+ "numero": 739,
+ "data": "2026-11-08T03:50:07.352Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0739_crabrawler/crabrawler.geo.json",
+  "textura": "textures/pokemon/0739_crabrawler/crabrawler.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0739_crabrawler/crabrawler.animation.json"
+  ],
+  "grupo_animacao": "crabrawler",
+  "cobblemon_id": "cobblemon:crabrawler"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 74320,
+ "ossos": 35,
+ "vertices": 864,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 8,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=36 grupos=35 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.055,
+  "max_y": 1.623,
+  "largura": 2.264,
+  "profundidade": 1.823
+ }
+}

@@ -23,6 +23,10 @@ extends Resource
 @export var troca_oferece_quantidade: int = 0
 @export var abre_arena: String = ""  ## Guardião de Arena (F10) — "" = não é Guardião
 @export var abre_loja: bool = false  ## Comerciante com loja de moedas (ADR-043)
+## Título da loja na tela (ADR-054); "" = "Loja do Comerciante".
+@export var nome_da_loja: String = ""
+## Cena do corpo (ADR-057): "" = corpo_blocos.tscn; o Theo usa corpo_theo.tscn.
+@export var modelo: String = ""
 
 
 func aparencia() -> CharacterAppearance:

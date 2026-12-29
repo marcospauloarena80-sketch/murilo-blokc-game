@@ -1,5 +1,5 @@
 {
-	"_leia": "Planta do Ginásio Normal monumental (ADR-053, expansão; antes ADR-043, 045, 046 e 052), a partir das referências do hall até a recepção, da loja, do Centro Pokémon, da sala de desafios e do vestiário. Formato 'ambientes': cada ambiente tem tipo e retângulo (x e z relativos, inclusivos; z 0 = frente voltada ao vilarejo; y 0 = chão da praça). Praça e embasamento ficam no chão; o resto sobe 'elevacao' blocos. As salas (SalasNormal.SALAS) são volumes com as paredes e pé-direito livre 'altura'; as passagens abrem as paredes depois do mobiliário. Quem entra olha para +z: o Centro Pokémon fica à esquerda (+x) e a Loja à direita (-x). Rota: praça -> hall -> recepção (Lia) -> corredor (Theo) -> Percurso de Desafios, 1ª etapa (Marina na ilha) -> 2ª etapa (Rafael no alto) -> vestiário (Helena) -> área do Portal da Arena (André, provisório). A arena fica para a próxima missão: atrás do Portal, a 'reserva'.",
+	"_leia": "Planta do Ginásio Normal monumental (ADR-053, expansão; antes ADR-043, 045, 046 e 052), a partir das referências do hall até a recepção, da loja, do Centro Pokémon, da sala de desafios e do vestiário. Formato 'ambientes': cada ambiente tem tipo e retângulo (x e z relativos, inclusivos; z 0 = frente voltada ao vilarejo; y 0 = chão da praça). Praça e embasamento ficam no chão; o resto sobe 'elevacao' blocos. As salas (SalasNormal.SALAS) são volumes com as paredes e pé-direito livre 'altura'; as passagens abrem as paredes depois do mobiliário. Quem entra olha para +z: o Centro Pokémon fica à esquerda (+x) e a Loja à direita (-x). Rota: praça -> hall -> recepção (Lia) -> corredor (Theo) -> Percurso de Desafios, 1ª etapa (Marina na ilha) -> 2ª etapa (Rafael no alto) -> vestiário (Helena) -> Portal da Arena (grade erguida) -> arena monumental (ADR-055), com o André no estrado do fundo. A 'reserva' fica só no terraço a oeste da arena.",
 	"tipo": "normal",
 	"origem": [5, 85],
 	"largura": 119,
@@ -20,11 +20,6 @@
 		{
 			"texto": "Líder: André",
 			"pos": [59.5, 26.0, 7.0],
-			"tamanho": 60
-		},
-		{
-			"texto": "Arena: próxima etapa",
-			"pos": [91.5, 6.0, 165.0],
 			"tamanho": 60
 		}
 	],
@@ -153,13 +148,17 @@
 			"x": [2, 33],
 			"z": [10, 50],
 			"caminho": 17,
-			"bau": [33, 49]
+			"bau": [33, 49],
+			"ala": {"x": [9, 25], "z": [10, 13], "portao": [15, 19], "escada": [12, 19]},
+			"espelho": {"x": [20, 23], "z": [15, 26], "cascata": [21, 22]}
 		},
 		{
 			"tipo": "patio",
 			"x": [85, 116],
 			"z": [10, 50],
-			"caminho": 100
+			"caminho": 100,
+			"ala": {"x": [93, 109], "z": [10, 13], "portao": [98, 102], "escada": [104, 19]},
+			"espelho": {"x": [94, 97], "z": [15, 26], "cascata": [95, 96]}
 		},
 		{
 			"tipo": "hall",
@@ -248,6 +247,10 @@
 			"placa": [8, 102],
 			"altura": 18,
 			"divisoria": 34,
+			"moveis": [
+				{"de": [29, 137], "ate": [29, 119], "altura": 1, "tam": [3, 3], "periodo": 16.0},
+				{"de": [44, 114], "ate": [51, 114], "altura": 2, "tam": [3, 3], "periodo": 12.0}
+			],
 			"claraboias": [
 				{
 					"x": [8, 28],
@@ -383,7 +386,8 @@
 				"z": [147, 151],
 				"vao": [85, 97],
 				"altura_vao": 12,
-				"topo": 17
+				"topo": 17,
+				"grade": "erguida"
 			},
 			"claraboias": [
 				{
@@ -391,6 +395,29 @@
 					"z": [131, 143]
 				}
 			]
+		},
+		{
+			"tipo": "arena_monumental",
+			"x": [66, 116],
+			"z": [152, 179],
+			"nome": "Arena",
+			"altura": 28,
+			"eixo": 91,
+			"campo": {
+				"x": [79, 103],
+				"z": [155, 175]
+			},
+			"vao": [85, 97, 12],
+			"corredores": [153, 154, 159, 165, 166, 172, 177, 178],
+			"teloes": [
+				{"x": 67, "z": 165, "face": "+x"},
+				{"x": 115, "z": 165, "face": "-x"}
+			],
+			"batalha": {
+				"arena": "ginasio_normal",
+				"centro": [91, 165],
+				"desafiante": [91, 154]
+			}
 		},
 		{
 			"tipo": "reserva",
@@ -424,6 +451,16 @@
 			"z": [44, 50],
 			"base": 1,
 			"topo": 17
+		},
+		{
+			"tipo": "torre_monumental",
+			"x": [26, 32],
+			"z": [10, 16]
+		},
+		{
+			"tipo": "torre_monumental",
+			"x": [86, 92],
+			"z": [10, 16]
 		},
 		{
 			"tipo": "passagem",
@@ -528,6 +565,7 @@
 			"id": "normal_recepcao",
 			"nome": "Recepcionista Lia",
 			"pos": [59, 80],
+			"modelo": "res://entities/characters/corpo_lia.tscn",
 			"cores": ["#f1c27d", "#3b2a1a", "#e8e8ee", "#4a4a55"],
 			"falas": [
 				"Bem-vindo ao Ginásio Normal! Aqui a força vem do equilíbrio, não do tipo.",
@@ -541,6 +579,7 @@
 			"id": "normal_enfermeira",
 			"nome": "Enfermeira Dora",
 			"pos": [113, 68],
+			"modelo": "res://entities/characters/corpo_dora.tscn",
 			"cura": true,
 			"cores": ["#e0ac69", "#7a3b1a", "#ffffff", "#d8d8e0"],
 			"falas": [
@@ -552,6 +591,7 @@
 			"id": "normal_vendedor",
 			"nome": "Vendedor Bento",
 			"pos": [5, 68],
+			"modelo": "res://entities/characters/corpo_bento.tscn",
 			"loja": true,
 			"cores": ["#c68642", "#1b1b1b", "#9a9aa8", "#2c2c35"],
 			"falas": [
@@ -564,7 +604,8 @@
 			"nome": "Theo",
 			"pos": [14, 91],
 			"arena": "intermediario_theo",
-			"cores": ["#f1c27d", "#d9a441", "#7ec850", "#3a5a8c"],
+			"modelo": "res://entities/characters/corpo_theo.tscn",
+			"cores": ["#f1c27d", "#8a4a1f", "#bdbdbd", "#6b4a2a"],
 			"falas": [
 				"Oi! Eu sou o Theo, cuido do jardim e treino aqui há pouco tempo.",
 				"Meus Pokémon são bem tranquilos, mas não vou pegar leve. Bora?"
@@ -579,7 +620,8 @@
 			"nome": "Marina",
 			"pos": [12, 113],
 			"arena": "intermediario_marina",
-			"cores": ["#8d5524", "#2b1a10", "#4f7fd0", "#2c2c35"],
+			"modelo": "res://entities/characters/corpo_marina.tscn",
+			"cores": ["#e8b48a", "#5a3218", "#efe8e8", "#2a2a2e"],
 			"falas": [
 				"Sou a Marina. Eu estudo cada adversário antes de escolher um golpe.",
 				"Já vi como você venceu o Theo. Vamos ver se funciona comigo."
@@ -595,7 +637,8 @@
 			"pos": [62, 102],
 			"altura": 10,
 			"arena": "intermediario_rafael_normal",
-			"cores": ["#e0ac69", "#111111", "#d04f4f", "#1f1f28"],
+			"modelo": "res://entities/characters/corpo_rafael.tscn",
+			"cores": ["#e8c39e", "#4a2c1a", "#262626", "#6b4a2e"],
 			"falas": [
 				"Chegou até aqui em cima? Eu sou o Rafael, e eu gosto de ganhar.",
 				"Nada de defesa: é ataque do começo ao fim!"
@@ -609,7 +652,8 @@
 			"nome": "Helena",
 			"pos": [91, 121],
 			"arena": "intermediario_helena",
-			"cores": ["#c68642", "#d8d8d8", "#6a4c93", "#2c2c35"],
+			"modelo": "res://entities/characters/corpo_helena.tscn",
+			"cores": ["#efc9a0", "#e9c77a", "#f1e9e4", "#2b2328"],
 			"falas": [
 				"Eu sou a Helena. Treino neste ginásio desde antes do André virar líder.",
 				"Equilíbrio é tudo: saber a hora de atacar e a hora de aguentar. Mostre o que aprendeu."
@@ -622,9 +666,10 @@
 		{
 			"id": "normal_andre",
 			"nome": "Líder André",
-			"pos": [91, 140],
+			"pos": [91, 177],
 			"arena": "ginasio_normal",
-			"cores": ["#f1c27d", "#1b1b1b", "#f2f2f2", "#5a5a66"],
+			"modelo": "res://entities/characters/corpo_andre.tscn",
+			"cores": ["#e3b58b", "#4a3526", "#ece8e4", "#1f1f1f"],
 			"falas": [
 				"Então você é quem passou pelos quatro. Eu sou o André, líder do Ginásio Normal.",
 				"Pokémon Normal não têm truques: têm resistência, versatilidade e coração. Seis deles vão te mostrar isso."
@@ -636,7 +681,7 @@
 			"falas_vencido": [
 				"Você tem a Insígnia Normal. Quando quiser treinar, aceito uma revanche."
 			],
-			"altura": 2
+			"altura": 3
 		}
 	],
 	"baus": [
@@ -645,7 +690,9 @@
 			"pos": [40, 54],
 			"itens": {
 				"poke_bola": 5,
-				"pocao_cura": 2
+				"pocao_cura": 2,
+				"bola_citrina": 2,
+				"pocao_evolucao": 1
 			},
 			"altura": 2
 		},
@@ -654,7 +701,9 @@
 			"pos": [33, 49],
 			"itens": {
 				"grande_bola": 3,
-				"moedas": 150
+				"moedas": 150,
+				"bola_verdejante": 2,
+				"bola_premier": 1
 			},
 			"altura": 2
 		},
@@ -682,7 +731,8 @@
 			"pos": [101, 143],
 			"itens": {
 				"pocao_maior": 2,
-				"moedas": 300
+				"moedas": 300,
+				"pocao_evolucao": 2
 			},
 			"altura": 2
 		}

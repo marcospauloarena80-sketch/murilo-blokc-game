@@ -1,0 +1,89 @@
+{
+ "nome": "shiftry",
+ "especie": "shiftry",
+ "numero": 275,
+ "data": "2026-11-08T03:45:47.380Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0275_shiftry/shiftry_male.geo.json",
+  "textura": "textures/pokemon/0275_shiftry/shiftry.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0275_shiftry/shiftry.animation.json"
+  ],
+  "grupo_animacao": "shiftry",
+  "cobblemon_id": "cobblemon:shiftry"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.15,
+  "height": 1.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 140472,
+ "ossos": 63,
+ "vertices": 1752,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=73 grupos=63 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.048,
+  "max_y": 2.04,
+  "largura": 4.105,
+  "profundidade": 2.229
+ }
+}

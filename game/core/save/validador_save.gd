@@ -33,7 +33,7 @@ const NUMEROS: Array[String] = ["tempo_de_jogo_seg", "ciclo_dia_noite_seg"]
 const LIMITE_INT64: float = 9.2e18
 const TEXTOS: Array[String] = ["quest_atual_id", "modo"]
 const OBJETOS: Array[String] = [
-	"aparencia", "delta_blocos", "baus", "treinadores_vencidos", "campanha"
+	"aparencia", "delta_blocos", "baus", "treinadores_vencidos", "campanha", "medalhas"
 ]
 const LISTAS_DE_OBJETOS: Array[String] = [
 	"hotbar", "mochila", "equipe_cubelins", "deposito_cubelins"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "doce_xp_m"
+nome = "Doce de Experiência M"
+stack_maximo = 32
+cor = Color(0.949, 0.757, 0.180, 1)
+bloco_id = 0
+descricao = "Dá 3000 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens."
+raridade = "incomum"
+eh_remedio = true
+xp_concedido = 3000
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 6
+valor_venda = 200
+origem_cobblemon = "cobblemon:exp_candy_m"
+efeito_implementado = true

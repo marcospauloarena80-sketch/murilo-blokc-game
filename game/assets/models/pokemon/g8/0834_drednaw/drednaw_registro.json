@@ -1,0 +1,65 @@
+{
+ "nome": "drednaw",
+ "especie": "drednaw",
+ "numero": 834,
+ "data": "2026-11-08T03:50:40.981Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0834_drednaw/drednaw.geo.json",
+  "textura": "textures/pokemon/0834_drednaw/drednaw.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0834_drednaw/drednaw.animation.json"
+  ],
+  "grupo_animacao": "drednaw",
+  "cobblemon_id": "cobblemon:drednaw"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 2,
+  "height": 1.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 142440,
+ "ossos": 82,
+ "vertices": 1800,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=75 grupos=82 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 1.933,
+  "largura": 2.178,
+  "profundidade": 4.039
+ }
+}

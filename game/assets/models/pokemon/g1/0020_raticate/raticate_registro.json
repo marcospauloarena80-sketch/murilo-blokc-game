@@ -1,0 +1,112 @@
+{
+ "nome": "raticate",
+ "especie": "raticate",
+ "numero": 20,
+ "data": "2026-11-08T03:43:13.165Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0020_raticate/raticate_male.geo.json",
+  "textura": "textures/pokemon/0020_raticate/raticate.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0020_raticate/raticate.animation.json",
+   "bedrock/pokemon/animations/0020_raticate/raticate_alolan.animation.json"
+  ],
+  "grupo_animacao": "raticate",
+  "cobblemon_id": "cobblemon:raticate"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 162096,
+ "ossos": 63,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 22,
+   "canais_molang": 24,
+   "canais_molang_animados": 22,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 23,
+   "canais_molang": 17,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.792,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1",
+   "duracao estimada ground_walk=1",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=46 grupos=63 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.004,
+  "max_y": 1.317,
+  "largura": 1.283,
+  "profundidade": 2.523
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "nome": "miltank",
+ "especie": "miltank",
+ "numero": 241,
+ "data": "2026-11-08T03:45:31.118Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0241_miltank/miltank.geo.json",
+  "textura": "textures/pokemon/0241_miltank/miltank.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0241_miltank/miltank.animation.json"
+  ],
+  "grupo_animacao": "miltank",
+  "cobblemon_id": "cobblemon:miltank"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.1,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 183656,
+ "ossos": 59,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 10,
+   "trilhas_que_variam": 10,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ground_walk=1",
+   "duracao estimada sleep=4",
+   "cubos=43 grupos=59 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.076,
+  "largura": 2.141,
+  "profundidade": 2.325
+ }
+}

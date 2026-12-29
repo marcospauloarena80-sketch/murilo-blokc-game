@@ -1,0 +1,161 @@
+{
+	"_leia": "Tema do Ginásio Fogo (piloto F-011). A chave 'tema' vai para monumentais/ginasio_fire.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py fire). Cenografia: core/campanha/temas/tema_fire.gd, que também aplica tema.ajustes_ambientes (M1: lava devolve à largada, em duas etapas).",
+	"tipo": "fire",
+	"nome": "Fogo",
+	"referencia": "Ginásio Fogo_ Projeto Vulcânico em Minecraft.png",
+	"sem_referencia": false,
+	"conceito": "Castelo preto/vermelho, quedas de lava, tochas, plataformas sobre lava (exterior industrial: Projeto do Ginásio Fogo em Minecraft.png)",
+	"mecanica": "M1",
+	"paleta_prancha": [
+		[
+			"#e97724",
+			0.109
+		],
+		[
+			"#6877a5",
+			0.09
+		],
+		[
+			"#811b0e",
+			0.077
+		],
+		[
+			"#55271c",
+			0.076
+		],
+		[
+			"#a14624",
+			0.074
+		],
+		[
+			"#dc4d17",
+			0.064
+		],
+		[
+			"#4f150e",
+			0.058
+		],
+		[
+			"#ca1609",
+			0.053
+		]
+	],
+	"blocos_sugeridos": [
+		108,
+		109,
+		71,
+		36,
+		34,
+		72,
+		103,
+		107,
+		89,
+		101
+	],
+	"ajustes_ambientes": {
+		"_leia": "M1 do Fogo (F-011). O gerador (F0a parte 3) aplica estes ajustes aos ambientes do JSON gerado: tipo de ambiente -> chaves (null remove); 'novos' insere um ambiente antes do primeiro do tipo 'antes_de'.",
+		"percurso": {
+			"piso_de_retorno": {
+				"perigo": [
+					72,
+					103
+				],
+				"largada": [
+					8,
+					144
+				],
+				"altura": 0,
+				"aviso": "Lava! Você voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							72,
+							103
+						],
+						"largada": [
+							39,
+							140
+						],
+						"altura": 0,
+						"aviso": "Lava! Você voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	},
+	"tema": {
+		"tipo": "fire",
+		"materiais": {
+			"1": 109,
+			"16": 72,
+			"23": 38,
+			"31": 108,
+			"32": 82,
+			"33": 71,
+			"35": 71,
+			"42": 108,
+			"43": 103,
+			"44": 107,
+			"45": 89,
+			"46": 101,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 90,
+			"67": 108,
+			"68": 71
+		},
+		"emblema": {
+			"vermelho": 34,
+			"branco": 86,
+			"preto": 85,
+			"aro": 101,
+			"estandarte": [
+				"RRR",
+				"RPR",
+				"RPR",
+				"PBP",
+				"PBP",
+				"RPR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRRPRRR",
+				"RRPPRRR",
+				"RRPPPRR",
+				"RPPBPPR",
+				"RPBBPPR",
+				"PPBBBPP",
+				"PPBBBPP",
+				"RPPBPPR",
+				"RRPPPRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "agulha",
+			"torre_monumental": "chamine"
+		},
+		"muro": 108,
+		"cenografia": "auto"
+	}
+}

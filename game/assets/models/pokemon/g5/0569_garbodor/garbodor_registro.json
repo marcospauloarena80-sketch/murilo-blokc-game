@@ -1,0 +1,90 @@
+{
+ "nome": "garbodor",
+ "especie": "garbodor",
+ "numero": 569,
+ "data": "2026-11-08T03:48:37.334Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0569_garbodor/garbodor.geo.json",
+  "textura": "textures/pokemon/0569_garbodor/garbodor.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0569_garbodor/garbodor.animation.json"
+  ],
+  "grupo_animacao": "garbodor",
+  "cobblemon_id": "cobblemon:garbodor"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2.15,
+  "height": 2.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.84,
+ "tamanho_glb": 174200,
+ "ossos": 91,
+ "vertices": 2064,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "duracao estimada recoil=1 (pose)",
+   "duracao estimada cry=1 (pose)",
+   "cubos=86 grupos=91 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.92,
+  "largura": 3.419,
+  "profundidade": 3.648
+ }
+}

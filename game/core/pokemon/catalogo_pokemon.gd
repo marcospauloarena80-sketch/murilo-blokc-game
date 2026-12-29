@@ -5,10 +5,17 @@ extends RefCounted
 ## AttackRegistry (ADR-040). Carrega uma vez, na primeira consulta.
 
 const ARQUIVO_GOLPES: String = "res://data/pokemon/golpes.json"
+## Um arquivo por geração, gerados por tools/pokemon/gerar_catalogo.py (plano W2, D5).
 const ARQUIVOS_ESPECIES: Array[String] = [
-	"res://data/pokemon/especies_1.json",
-	"res://data/pokemon/especies_2.json",
-	"res://data/pokemon/especies_3.json",
+	"res://data/pokemon/especies_g1.json",
+	"res://data/pokemon/especies_g2.json",
+	"res://data/pokemon/especies_g3.json",
+	"res://data/pokemon/especies_g4.json",
+	"res://data/pokemon/especies_g5.json",
+	"res://data/pokemon/especies_g6.json",
+	"res://data/pokemon/especies_g7.json",
+	"res://data/pokemon/especies_g8.json",
+	"res://data/pokemon/especies_g9.json",
 ]
 
 static var _especies: Dictionary = {}
@@ -61,6 +68,7 @@ static func _carregar_golpes() -> void:
 		def.pp = int(g.get("pp", 10))
 		def.efeito = String(g.get("efeito", ""))
 		def.chance = int(g.get("chance", 0))
+		def.aplicar_go(g)  ## campos do estilo GO (AttackDef.regra_go)
 		_golpes[id] = def
 
 
@@ -101,9 +109,37 @@ static func montar_especie(id: String, e: Dictionary) -> CreatureDef:
 	def.cor = Color.html(String(e.get("cor", "#ffffff")))
 	def.cor_secundaria = TabelaTipos.cor(def.tipos[0])
 	def.formato = String(e.get("formato", "cubo"))
+	_montar_universo(def, e)
 	## Comportamento no mundo, derivado dos atributos oficiais.
 	def.vida_maxima = maxi(4, int(def.base["hp"] / 5))
 	def.velocidade = 1.5 + float(def.base["spe"]) / 60.0
 	def.eh_agressivo = bool(e.get("agressivo", false))
 	def.dano_contato = 1 + int(def.base["atk"] / 50)
 	return def
+
+
+## Campos do universo Pokémon (plano §4.1): identidade, forma, linha evolutiva,
+## Cobblemon, distribuição e montaria. Só leitura; ninguém depende deles ainda.
+static func _montar_universo(def: CreatureDef, e: Dictionary) -> void:
+	def.geracao = int(e.get("geracao", 0))
+	def.especie_base = String(e.get("especie_base", def.especie_id))
+	def.forma_nome = String(e.get("forma_nome", ""))
+	def.categoria = String(e.get("categoria", ""))
+	for habilidade: Variant in e.get("habilidades", []):
+		def.habilidades.append(String(habilidade))
+	def.altura = float(e.get("altura", 0.0))
+	def.peso = float(e.get("peso", 0.0))
+	def.cobblemon_id = String(e.get("cobblemon_id", ""))
+	def.cobblemon_implementado = bool(e.get("cobblemon_implementado", false))
+	def.modelo = String(e.get("modelo", ""))
+	def.modelo_origem = String(e.get("modelo_origem", "caixa"))
+	def.estagio = int(e.get("estagio", 1))
+	def.pre_evolucao = String(e.get("pre_evolucao", ""))
+	for ginasio: Variant in e.get("ginasios", []):
+		def.ginasios.append(String(ginasio))
+	def.disponibilidade = String(e.get("disponibilidade", "indisponivel"))
+	def.montaria = e.get("montaria", {})
+	def.selvagem_candidato = bool(e.get("selvagem_candidato", false))
+	def.status_implementacao = String(e.get("status_implementacao", "A"))
+	for variante: Variant in e.get("variantes_visuais", []):
+		def.variantes_visuais.append(variante as Dictionary)

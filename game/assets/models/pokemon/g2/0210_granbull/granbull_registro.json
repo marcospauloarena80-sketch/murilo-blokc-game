@@ -1,0 +1,111 @@
+{
+ "nome": "granbull",
+ "especie": "granbull",
+ "numero": 210,
+ "data": "2026-11-08T03:45:09.835Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0210_granbull/granbull.geo.json",
+  "textura": "textures/pokemon/0210_granbull/granbull.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0210_granbull/granbull.animation.json"
+  ],
+  "grupo_animacao": "granbull",
+  "cobblemon_id": "cobblemon:granbull"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 268080,
+ "ossos": 63,
+ "vertices": 1344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 17,
+   "canais_molang": 19,
+   "canais_molang_animados": 17,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 28,
+   "canais_molang": 20,
+   "canais_molang_animados": 18,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 18,
+   "canais_molang": 20,
+   "canais_molang_animados": 18,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 24,
+   "canais_molang": 26,
+   "canais_molang_animados": 24,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada sleep=4",
+   "cubos=56 grupos=63 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 2.068,
+  "largura": 1.984,
+  "profundidade": 1.344
+ }
+}

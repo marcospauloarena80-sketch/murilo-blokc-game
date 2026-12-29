@@ -1,0 +1,121 @@
+{
+ "nome": "donphan",
+ "especie": "donphan",
+ "numero": 232,
+ "data": "2026-11-08T03:45:27.538Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0232_donphan/donphan_male.geo.json",
+  "textura": "textures/pokemon/0232_donphan/donphan.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0232_donphan/donphan.animation.json"
+  ],
+  "grupo_animacao": "donphan",
+  "cobblemon_id": "cobblemon:donphan"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.3,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.24,
+ "tamanho_glb": 375780,
+ "ossos": 80,
+ "vertices": 1512,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 26,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 21,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.583,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada ground_run=4 (aprox)",
+   "cubos=63 grupos=80 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.01,
+  "max_y": 1.654,
+  "largura": 2.693,
+  "profundidade": 3.065
+ }
+}

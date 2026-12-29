@@ -1,0 +1,100 @@
+{
+ "nome": "sharpedo",
+ "especie": "sharpedo",
+ "numero": 319,
+ "data": "2026-11-08T03:46:09.753Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0319_sharpedo/sharpedo.geo.json",
+  "textura": "textures/pokemon/0319_sharpedo/sharpedo.png",
+  "emissiva": "textures/pokemon/0319_sharpedo/sharpedo_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0319_sharpedo/sharpedo.animation.json"
+  ],
+  "grupo_animacao": "sharpedo",
+  "cobblemon_id": "cobblemon:sharpedo"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1,
+  "fixed": false,
+  "width": 1.2
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 124516,
+ "ossos": 27,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 11,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada water_idle=1 (pose)",
+   "duracao estimada water_swim=1 (pose)",
+   "cubos=61 grupos=27 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.071,
+  "max_y": 1.636,
+  "largura": 2.321,
+  "profundidade": 1.795
+ }
+}

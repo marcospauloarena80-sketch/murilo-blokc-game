@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 extends GutTest
 ## Campanha (ADR-041): 18 ginásios, Normal primeiro, sequência salva e nunca
 ## ressorteada, níveis por posição e dificuldade, desbloqueio em ordem e
@@ -130,7 +131,10 @@ func test_motivo_do_lider_diz_quem_ainda_falta_vencer() -> void:
 
 func test_cada_ginasio_exige_o_anterior_da_sequencia() -> void:
 	var campanha := _campanha()
-	campanha.intermediarios_vencidos.assign(["theo", "marina", "rafael_normal", "helena"])
+	## O 2º é sempre o Pedra (ADR-060), que tem treinadores próprios antes do líder.
+	campanha.intermediarios_vencidos.assign(
+		["theo", "marina", "rafael_normal", "helena", "rock_mineira", "rock_alpinista"]
+	)
 	var segundo := campanha.sequencia[1]
 	assert_false(campanha.disponivel(segundo))
 	assert_ne(campanha.motivo_bloqueio(segundo), "")
@@ -188,3 +192,32 @@ func test_arena_do_intermediario_soma_bonus_da_dificuldade() -> void:
 func test_perfil_da_ia_acompanha_a_dificuldade() -> void:
 	assert_eq(_campanha(Campanha.FACIL).perfil_ia(), IaBatalha.FACIL)
 	assert_eq(_campanha(Campanha.DIFICIL).perfil_ia(), IaBatalha.DIFICIL)
+
+
+func test_jornada_linear_o_segundo_ginasio_e_sempre_o_pedra() -> void:
+	## ADR-060: Normal (zona 1) e Pedra (zona 2, atrás do Muro das Colinas).
+	for semente: int in [1, 7, 99, 12345]:
+		var sequencia := Campanha.gerar_sequencia(semente)
+		assert_eq(sequencia[0], "normal")
+		assert_eq(sequencia[1], "rock")
+
+
+## Consolidação 08/nov: save antigo com semente de campanha diferente da do mundo.
+func test_save_antigo_alinha_a_ordem_das_zonas_sem_perder_vitorias() -> void:
+	var c := Campanha.new()
+	c.iniciar(Campanha.FACIL, 111)
+	c.ginasios_vencidos = ["normal"] as Array[String]
+	assert_true(c.alinhar_ao_mundo(222))
+	assert_eq(c.semente, 222)
+	assert_eq(c.sequencia, Campanha.gerar_sequencia(222))
+	assert_false(c.alinhar_ao_mundo(222), "já alinhado")
+
+
+func test_save_com_vitoria_fora_da_ordem_do_mundo_mantem_a_sequencia() -> void:
+	var c := Campanha.new()
+	c.iniciar(Campanha.FACIL, 111)
+	var nova := Campanha.gerar_sequencia(222)
+	c.ginasios_vencidos = ["normal", nova[5]] as Array[String]
+	var antes := c.sequencia.duplicate()
+	assert_false(c.alinhar_ao_mundo(222))
+	assert_eq(c.sequencia, antes)

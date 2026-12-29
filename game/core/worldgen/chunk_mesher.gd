@@ -256,6 +256,21 @@ static func _caixas_da_forma(forma_id: int, id: int, id_abaixo: int) -> Array:
 		BlockRegistry.FORMA_ESCADA:
 			caixas.append([Vector3(0, 0, 0), Vector3(1, 0.5, 1), 0])
 			caixas.append([Vector3(0, 0.5, 0), Vector3(1, 1, 0.5), 1 << 1])  # degrau alto ao norte
+		## ADR-054: escadas orientadas (telhados e cúpulas), balaústre e laje alta.
+		BlockRegistry.FORMA_ESCADA_L:
+			caixas.append([Vector3(0, 0, 0), Vector3(1, 0.5, 1), 0])
+			caixas.append([Vector3(0.5, 0.5, 0), Vector3(1, 1, 1), 1 << 1])
+		BlockRegistry.FORMA_ESCADA_S:
+			caixas.append([Vector3(0, 0, 0), Vector3(1, 0.5, 1), 0])
+			caixas.append([Vector3(0, 0.5, 0.5), Vector3(1, 1, 1), 1 << 1])
+		BlockRegistry.FORMA_ESCADA_O:
+			caixas.append([Vector3(0, 0, 0), Vector3(1, 0.5, 1), 0])
+			caixas.append([Vector3(0, 0.5, 0), Vector3(0.5, 1, 1), 1 << 1])
+		BlockRegistry.FORMA_BALAUSTRE:
+			caixas.append([Vector3(0.375, 0, 0.375), Vector3(0.625, 0.85, 0.625), 1 << 0])
+			caixas.append([Vector3(0, 0.85, 0), Vector3(1, 1, 1), 0])
+		BlockRegistry.FORMA_LAJE_ALTA:
+			caixas.append([Vector3(0, 0.5, 0), Vector3(1, 1, 1), 0])
 		BlockRegistry.FORMA_PORTA:
 			## O topo acompanha o estado do bloco de baixo.
 			var estado: int = id_abaixo if id == BlockRegistry.PORTA_TOPO_ID else id

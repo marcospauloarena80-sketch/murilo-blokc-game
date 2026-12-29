@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zinco"
+nome = "Zinco"
+stack_maximo = 32
+cor = Color(0.941, 0.478, 0.706, 1)
+bloco_id = 0
+descricao = "Vitamina que soma 10 ao treino de Defesa Especial (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100)."
+raridade = "incomum"
+eh_remedio = true
+treino_stat = "spd"
+treino_pontos = 10
+treino_teto = 100
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 6
+valor_venda = 250
+origem_cobblemon = "cobblemon:zinc"
+efeito_implementado = true

@@ -21,7 +21,7 @@ const LARGURA_MOEDAS: float = 160.0
 const ALTURA_MOEDAS: float = 20.0
 ## Peças que espelham na mão esquerda (joystick passa para a direita).
 const ESPELHADAS: PackedStringArray = [
-	"joystick", "zona_joystick", "pular", "acao", "descer", "mochila"
+	"joystick", "zona_joystick", "pular", "acao", "descer", "mochila", "montar"
 ]
 
 
@@ -75,6 +75,9 @@ static func calcular(tela: Vector2, tamanho: float = 1.0, mao_esquerda: bool = f
 	## Largura do botão de baixo: "Mochila" e "Pousar" não cabem num quadrado de 44.
 	r["descer"] = Rect2(pular.position.x, pular.position.y - ESPACO - secundario, lado, secundario)
 	r["mochila"] = Rect2(acao.position.x, acao.position.y - ESPACO - secundario, lado, secundario)
+	## W16: Montar/Descer da montaria, acima da Mochila (só com montaria na equipe).
+	var mochila: Rect2 = r["mochila"]
+	r["montar"] = Rect2(acao.position.x, mochila.position.y - ESPACO - secundario, lado, secundario)
 	r["joystick"] = Rect2(m, base - 2.0 * raio, 2.0 * raio, 2.0 * raio)
 	## Joystick flutuante: nasce onde o dedo toca nesta área (embaixo, do lado da mão).
 	r["zona_joystick"] = Rect2(0.0, tela.y * 0.3, tela.x * 0.45, tela.y * 0.7)

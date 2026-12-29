@@ -1,0 +1,123 @@
+{
+ "nome": "glimmora",
+ "especie": "glimmora",
+ "numero": 970,
+ "data": "2026-11-08T03:51:51.429Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0970_glimmora/glimmora.geo.json",
+  "textura": "textures/pokemon/0970_glimmora/glimmora.png",
+  "emissiva": "textures/pokemon/0970_glimmora/glimmora_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0970_glimmora/glimmora.animation.json"
+  ],
+  "grupo_animacao": "glimmora",
+  "cobblemon_id": "cobblemon:glimmora"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 290972,
+ "ossos": 95,
+ "vertices": 1680,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 52,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 52,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 52,
+   "trilhas_que_variam": 15,
+   "canais_molang": 18,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.792,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 57,
+   "trilhas_que_variam": 28,
+   "canais_molang": 17,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 14,
+   "trilhas_que_variam": 14,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_walk=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=70 grupos=95 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.204,
+  "max_y": 1.734,
+  "largura": 1.65,
+  "profundidade": 2.143
+ }
+}

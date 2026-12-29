@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 69
+nome = "Telão"
+dureza = 0.8
+drop_id = ""
+cor = Color(0.2, 0.5, 0.95, 1)
+solido = true
+textura_lado = "telao"
+textura_topo = "tabuas_escuras"
+brilho = 0.75

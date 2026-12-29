@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "flying",
+	"nome": "Hangar do Aviador",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "touca_aviador",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "oculos_aviador",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "jaqueta_aviador",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "cachecol_vento",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

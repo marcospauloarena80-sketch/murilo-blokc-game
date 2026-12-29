@@ -1,0 +1,11560 @@
+{
+ "chespin": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 56,
+   "atk": 61,
+   "def": 65,
+   "spa": 48,
+   "spd": 45,
+   "spe": 38
+  },
+  "captura": 45,
+  "categoria": "Noz Espinhosa",
+  "cobblemon_id": "cobblemon:chespin",
+  "cobblemon_implementado": true,
+  "cor": "#70c050",
+  "crescimento": "medio_lento",
+  "descricao": "Tem uma casca de madeira tão grossa na cabeça e nas costas que nem um caminhão o incomoda.",
+  "disponibilidade": "selvagem",
+  "especie_base": "chespin",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "quilladin",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/chespin.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    8,
+    "rollout"
+   ],
+   [
+    11,
+    "bite"
+   ],
+   [
+    15,
+    "leech_seed"
+   ],
+   [
+    18,
+    "pin_missile"
+   ],
+   [
+    27,
+    "take_down"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    35,
+    "mud_shot"
+   ],
+   [
+    42,
+    "body_slam"
+   ],
+   [
+    45,
+    "pain_split"
+   ],
+   [
+    48,
+    "wood_hammer"
+   ]
+  ],
+  "habilidades": [
+   "overgrow",
+   "bulletproof"
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0650_chespin/chespin.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Chespin",
+  "num": 650,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 9.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 63
+ },
+ "quilladin": {
+  "agressivo": false,
+  "altura": 0.7,
+  "base": {
+   "hp": 61,
+   "atk": 78,
+   "def": 95,
+   "spa": 56,
+   "spd": 58,
+   "spe": 57
+  },
+  "captura": 45,
+  "categoria": "Armadura Espinhosa",
+  "cobblemon_id": "cobblemon:quilladin",
+  "cobblemon_implementado": true,
+  "cor": "#70c050",
+  "crescimento": "medio_lento",
+  "descricao": "Corre e esbarra nos amigos para ficar forte, mas é gentil e não gosta de brigas.",
+  "disponibilidade": "evolucao",
+  "especie_base": "quilladin",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "para": "chesnaught",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/quilladin.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "needle_arm"
+   ],
+   [
+    8,
+    "rollout"
+   ],
+   [
+    11,
+    "bite"
+   ],
+   [
+    15,
+    "leech_seed"
+   ],
+   [
+    20,
+    "seed_bomb"
+   ],
+   [
+    24,
+    "pin_missile"
+   ],
+   [
+    29,
+    "take_down"
+   ],
+   [
+    34,
+    "mud_shot"
+   ],
+   [
+    38,
+    "bulk_up"
+   ],
+   [
+    43,
+    "body_slam"
+   ],
+   [
+    47,
+    "pain_split"
+   ],
+   [
+    53,
+    "wood_hammer"
+   ]
+  ],
+  "habilidades": [
+   "overgrow",
+   "bulletproof"
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0651_quilladin/quilladin.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Quilladin",
+  "num": 651,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 29.0,
+  "pre_evolucao": "chespin",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.9,
+  "tipos": [
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 142
+ },
+ "chesnaught": {
+  "agressivo": false,
+  "altura": 1.6,
+  "base": {
+   "hp": 88,
+   "atk": 107,
+   "def": 122,
+   "spa": 74,
+   "spd": 75,
+   "spe": 64
+  },
+  "captura": 45,
+  "categoria": "Armadura Espinhosa",
+  "cobblemon_id": "cobblemon:chesnaught",
+  "cobblemon_implementado": true,
+  "cor": "#70c050",
+  "crescimento": "medio_lento",
+  "descricao": "Quando protege o rosto com os punhos, fica firme como uma muralha.",
+  "disponibilidade": "evolucao",
+  "especie_base": "chesnaught",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/chesnaught.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "grass",
+   "fighting"
+  ],
+  "golpes": [
+   [
+    1,
+    "feint"
+   ],
+   [
+    1,
+    "hammer_arm"
+   ],
+   [
+    1,
+    "belly_drum"
+   ],
+   [
+    1,
+    "needle_arm"
+   ],
+   [
+    11,
+    "bite"
+   ],
+   [
+    15,
+    "leech_seed"
+   ],
+   [
+    19,
+    "pin_missile"
+   ],
+   [
+    29,
+    "take_down"
+   ],
+   [
+    35,
+    "seed_bomb"
+   ],
+   [
+    41,
+    "mud_shot"
+   ],
+   [
+    48,
+    "bulk_up"
+   ],
+   [
+    54,
+    "body_slam"
+   ],
+   [
+    60,
+    "pain_split"
+   ],
+   [
+    66,
+    "wood_hammer"
+   ],
+   [
+    78,
+    "giga_impact"
+   ]
+  ],
+  "habilidades": [
+   "overgrow",
+   "bulletproof"
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0652_chesnaught/chesnaught.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Chesnaught",
+  "num": 652,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 90.0,
+  "pre_evolucao": "quilladin",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.5,
+  "tipos": [
+   "grass",
+   "fighting"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 265
+ },
+ "fennekin": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 40,
+   "atk": 45,
+   "def": 40,
+   "spa": 62,
+   "spd": 60,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Raposa",
+  "cobblemon_id": "cobblemon:fennekin",
+  "cobblemon_implementado": true,
+  "cor": "#d04030",
+  "crescimento": "medio_lento",
+  "descricao": "Mordisca um graveto como se fosse lanchinho e solta ar quentinho pelas orelhas.",
+  "disponibilidade": "selvagem",
+  "especie_base": "fennekin",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "braixen",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/fennekin.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "fire"
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    5,
+    "ember"
+   ],
+   [
+    11,
+    "howl"
+   ],
+   [
+    14,
+    "flame_charge"
+   ],
+   [
+    17,
+    "psybeam"
+   ],
+   [
+    20,
+    "fire_spin"
+   ],
+   [
+    25,
+    "lucky_chant"
+   ],
+   [
+    31,
+    "psyshock"
+   ],
+   [
+    35,
+    "flamethrower"
+   ],
+   [
+    38,
+    "will_o_wisp"
+   ],
+   [
+    41,
+    "psychic"
+   ],
+   [
+    43,
+    "sunny_day"
+   ],
+   [
+    48,
+    "fire_blast"
+   ]
+  ],
+  "habilidades": [
+   "blaze",
+   "magician"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0653_fennekin/fennekin.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Fennekin",
+  "num": 653,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 9.4,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "fire"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 61
+ },
+ "braixen": {
+  "agressivo": false,
+  "altura": 1.0,
+  "base": {
+   "hp": 59,
+   "atk": 59,
+   "def": 58,
+   "spa": 90,
+   "spd": 70,
+   "spe": 73
+  },
+  "captura": 45,
+  "categoria": "Raposa",
+  "cobblemon_id": "cobblemon:braixen",
+  "cobblemon_implementado": true,
+  "cor": "#d04030",
+  "crescimento": "medio_lento",
+  "descricao": "Seu graveto pega fogo e vira uma tocha para mandar sinais aos amigos.",
+  "disponibilidade": "evolucao",
+  "especie_base": "braixen",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "para": "delphox",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/braixen.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fire"
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    11,
+    "howl"
+   ],
+   [
+    14,
+    "flame_charge"
+   ],
+   [
+    18,
+    "psybeam"
+   ],
+   [
+    22,
+    "fire_spin"
+   ],
+   [
+    28,
+    "lucky_chant"
+   ],
+   [
+    36,
+    "psyshock"
+   ],
+   [
+    41,
+    "flamethrower"
+   ],
+   [
+    45,
+    "will_o_wisp"
+   ],
+   [
+    49,
+    "psychic"
+   ],
+   [
+    52,
+    "sunny_day"
+   ],
+   [
+    56,
+    "magic_room"
+   ],
+   [
+    59,
+    "fire_blast"
+   ]
+  ],
+  "habilidades": [
+   "blaze",
+   "magician"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0654_braixen/braixen.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Braixen",
+  "num": 654,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 14.5,
+  "pre_evolucao": "fennekin",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.1,
+  "tipos": [
+   "fire"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 143
+ },
+ "delphox": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 75,
+   "atk": 69,
+   "def": 72,
+   "spa": 114,
+   "spd": 100,
+   "spe": 104
+  },
+  "captura": 45,
+  "categoria": "Raposa",
+  "cobblemon_id": "cobblemon:delphox",
+  "cobblemon_implementado": true,
+  "cor": "#d04030",
+  "crescimento": "medio_lento",
+  "descricao": "Com a força da mente, cria um redemoinho de fogo girando bem quente.",
+  "disponibilidade": "evolucao",
+  "especie_base": "delphox",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/delphox.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "psychic"
+  ],
+  "golpes": [
+   [
+    1,
+    "future_sight"
+   ],
+   [
+    1,
+    "role_play"
+   ],
+   [
+    1,
+    "switcheroo"
+   ],
+   [
+    1,
+    "mystical_fire"
+   ],
+   [
+    14,
+    "flame_charge"
+   ],
+   [
+    18,
+    "psybeam"
+   ],
+   [
+    22,
+    "fire_spin"
+   ],
+   [
+    28,
+    "light_screen"
+   ],
+   [
+    38,
+    "psyshock"
+   ],
+   [
+    45,
+    "flamethrower"
+   ],
+   [
+    51,
+    "will_o_wisp"
+   ],
+   [
+    57,
+    "psychic"
+   ],
+   [
+    62,
+    "sunny_day"
+   ],
+   [
+    68,
+    "magic_room"
+   ],
+   [
+    74,
+    "fire_blast"
+   ]
+  ],
+  "habilidades": [
+   "blaze",
+   "magician"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0655_delphox/delphox.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Delphox",
+  "num": 655,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 39.0,
+  "pre_evolucao": "braixen",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "fire",
+   "psychic"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 267
+ },
+ "froakie": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 41,
+   "atk": 56,
+   "def": 40,
+   "spa": 62,
+   "spd": 44,
+   "spe": 71
+  },
+  "captura": 45,
+  "categoria": "Rã Bolha",
+  "cobblemon_id": "cobblemon:froakie",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_lento",
+  "descricao": "Cobre a pele com bolhas macias e, mesmo parecendo tranquilo, fica de olho em tudo.",
+  "disponibilidade": "selvagem",
+  "especie_base": "froakie",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "frogadier",
+    "metodo": "nivel",
+    "valor": 16
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/froakie.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "pound"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "bubble"
+   ],
+   [
+    5,
+    "water_gun"
+   ],
+   [
+    8,
+    "quick_attack"
+   ],
+   [
+    10,
+    "lick"
+   ],
+   [
+    14,
+    "water_pulse"
+   ],
+   [
+    18,
+    "smokescreen"
+   ],
+   [
+    21,
+    "round"
+   ],
+   [
+    25,
+    "fling"
+   ],
+   [
+    29,
+    "smack_down"
+   ],
+   [
+    35,
+    "substitute"
+   ],
+   [
+    39,
+    "bounce"
+   ],
+   [
+    43,
+    "double_team"
+   ],
+   [
+    48,
+    "hydro_pump"
+   ]
+  ],
+  "habilidades": [
+   "torrent",
+   "protean"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0656_froakie/froakie.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Froakie",
+  "num": 656,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 7.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 63
+ },
+ "frogadier": {
+  "agressivo": false,
+  "altura": 0.6,
+  "base": {
+   "hp": 54,
+   "atk": 63,
+   "def": 52,
+   "spa": 83,
+   "spd": 56,
+   "spe": 97
+  },
+  "captura": 45,
+  "categoria": "Rã Bolha",
+  "cobblemon_id": "cobblemon:frogadier",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_lento",
+  "descricao": "É tão veloz que sobe uma torre altíssima em apenas um minuto.",
+  "disponibilidade": "evolucao",
+  "especie_base": "frogadier",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "para": "greninja",
+    "metodo": "nivel",
+    "valor": 36
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/frogadier.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "pound"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "bubble"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    8,
+    "quick_attack"
+   ],
+   [
+    10,
+    "lick"
+   ],
+   [
+    14,
+    "water_pulse"
+   ],
+   [
+    19,
+    "smokescreen"
+   ],
+   [
+    23,
+    "round"
+   ],
+   [
+    28,
+    "fling"
+   ],
+   [
+    33,
+    "smack_down"
+   ],
+   [
+    40,
+    "substitute"
+   ],
+   [
+    45,
+    "bounce"
+   ],
+   [
+    50,
+    "double_team"
+   ],
+   [
+    56,
+    "hydro_pump"
+   ]
+  ],
+  "habilidades": [
+   "torrent",
+   "protean"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0657_frogadier/frogadier.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Frogadier",
+  "num": 657,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 10.9,
+  "pre_evolucao": "froakie",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 142
+ },
+ "greninja": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 72,
+   "atk": 95,
+   "def": 67,
+   "spa": 103,
+   "spd": 71,
+   "spe": 122
+  },
+  "captura": 45,
+  "categoria": "Ninja",
+  "cobblemon_id": "cobblemon:greninja",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_lento",
+  "descricao": "Aparece e some como um ninja, dando saltos rápidos e lançando estrelas de água.",
+  "disponibilidade": "evolucao",
+  "especie_base": "greninja",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/greninja.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "water",
+   "dark"
+  ],
+  "golpes": [
+   [
+    1,
+    "night_slash"
+   ],
+   [
+    1,
+    "role_play"
+   ],
+   [
+    1,
+    "mat_block"
+   ],
+   [
+    1,
+    "round"
+   ],
+   [
+    10,
+    "lick"
+   ],
+   [
+    14,
+    "water_pulse"
+   ],
+   [
+    19,
+    "smokescreen"
+   ],
+   [
+    23,
+    "shadow_sneak"
+   ],
+   [
+    28,
+    "spikes"
+   ],
+   [
+    33,
+    "aerial_ace"
+   ],
+   [
+    42,
+    "substitute"
+   ],
+   [
+    49,
+    "extrasensory"
+   ],
+   [
+    56,
+    "double_team"
+   ],
+   [
+    68,
+    "hydro_pump"
+   ]
+  ],
+  "habilidades": [
+   "torrent",
+   "protean"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0658_greninja/greninja.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Greninja",
+  "num": 658,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 40.0,
+  "pre_evolucao": "frogadier",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "water",
+   "dark"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Bond",
+    "aspectos": [
+     "bond"
+    ]
+   }
+  ],
+  "xp_base": 265
+ },
+ "greninja_ash": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 72,
+   "atk": 145,
+   "def": 67,
+   "spa": 153,
+   "spd": 71,
+   "spe": 132
+  },
+  "captura": 45,
+  "categoria": "Ninja",
+  "cobblemon_id": "cobblemon:greninja ash",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_lento",
+  "descricao": "Forma Ash de Greninja, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "greninja",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/greninja.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "ash",
+  "forma_nome": "Ash",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "water",
+   "dark"
+  ],
+  "golpes": [
+   [
+    1,
+    "night_slash"
+   ],
+   [
+    1,
+    "role_play"
+   ],
+   [
+    1,
+    "mat_block"
+   ],
+   [
+    1,
+    "round"
+   ],
+   [
+    10,
+    "lick"
+   ],
+   [
+    14,
+    "water_pulse"
+   ],
+   [
+    19,
+    "smokescreen"
+   ],
+   [
+    23,
+    "shadow_sneak"
+   ],
+   [
+    28,
+    "spikes"
+   ],
+   [
+    33,
+    "aerial_ace"
+   ],
+   [
+    42,
+    "substitute"
+   ],
+   [
+    49,
+    "extrasensory"
+   ],
+   [
+    56,
+    "double_team"
+   ],
+   [
+    68,
+    "hydro_pump"
+   ]
+  ],
+  "habilidades": [
+   "battlebond",
+   "battlebond"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0658_greninja_ash/greninja_ash.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Greninja (Ash)",
+  "num": 658,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 40.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.4,
+  "tipos": [
+   "water",
+   "dark"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 320
+ },
+ "bunnelby": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 38,
+   "atk": 36,
+   "def": 38,
+   "spa": 32,
+   "spd": 36,
+   "spe": 57
+  },
+  "captura": 255,
+  "categoria": "Escavador",
+  "cobblemon_id": "cobblemon:bunnelby",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Quando ouve o barulho de asas de um pássaro grande, cava um buraco e se esconde.",
+  "disponibilidade": "selvagem",
+  "especie_base": "bunnelby",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "diggersby",
+    "metodo": "nivel",
+    "valor": 20
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/bunnelby.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "double_slap"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    3,
+    "tackle"
+   ],
+   [
+    6,
+    "laser_focus"
+   ],
+   [
+    9,
+    "quick_attack"
+   ],
+   [
+    12,
+    "mud_shot"
+   ],
+   [
+    15,
+    "flail"
+   ],
+   [
+    18,
+    "double_kick"
+   ],
+   [
+    21,
+    "bulldoze"
+   ],
+   [
+    24,
+    "dig"
+   ],
+   [
+    27,
+    "bounce"
+   ],
+   [
+    30,
+    "take_down"
+   ],
+   [
+    33,
+    "swords_dance"
+   ],
+   [
+    36,
+    "earthquake"
+   ],
+   [
+    39,
+    "super_fang"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "cheekpouch",
+   "hugepower"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0659_bunnelby/bunnelby.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Bunnelby",
+  "num": 659,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 5.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "normal"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 47
+ },
+ "diggersby": {
+  "agressivo": false,
+  "altura": 1.0,
+  "base": {
+   "hp": 85,
+   "atk": 56,
+   "def": 77,
+   "spa": 50,
+   "spd": 77,
+   "spe": 78
+  },
+  "captura": 127,
+  "categoria": "Escavador",
+  "cobblemon_id": "cobblemon:diggersby",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "O pelo da barriga é tão quentinho que já serviu para fazer casacos de inverno.",
+  "disponibilidade": "evolucao",
+  "especie_base": "diggersby",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/diggersby.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "normal",
+   "ground"
+  ],
+  "golpes": [
+   [
+    1,
+    "rototiller"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "double_slap"
+   ],
+   [
+    9,
+    "quick_attack"
+   ],
+   [
+    12,
+    "mud_shot"
+   ],
+   [
+    15,
+    "flail"
+   ],
+   [
+    18,
+    "double_kick"
+   ],
+   [
+    23,
+    "bulldoze"
+   ],
+   [
+    28,
+    "dig"
+   ],
+   [
+    33,
+    "bounce"
+   ],
+   [
+    38,
+    "take_down"
+   ],
+   [
+    43,
+    "swords_dance"
+   ],
+   [
+    48,
+    "earthquake"
+   ],
+   [
+    53,
+    "super_fang"
+   ],
+   [
+    58,
+    "hammer_arm"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "cheekpouch",
+   "hugepower"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0660_diggersby/diggersby.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Diggersby",
+  "num": 660,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 42.4,
+  "pre_evolucao": "bunnelby",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.1,
+  "tipos": [
+   "normal",
+   "ground"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 148
+ },
+ "fletchling": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "atk": 50,
+   "def": 43,
+   "hp": 45,
+   "spa": 40,
+   "spd": 38,
+   "spe": 62
+  },
+  "captura": 255,
+  "categoria": "Pintarroxo Minúsculo",
+  "cobblemon_id": "cobblemon:fletchling",
+  "cobblemon_implementado": true,
+  "cor": "#e05040",
+  "crescimento": "medio_lento",
+  "descricao": "Passarinho que canta bonito, mas defende seu ninho com bicadas fortes.",
+  "disponibilidade": "selvagem",
+  "especie_base": "fletchling",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "fletchinder",
+    "valor": 17
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/fletchling.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "normal",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    5,
+    "quick_attack"
+   ],
+   [
+    10,
+    "peck"
+   ],
+   [
+    15,
+    "agility"
+   ],
+   [
+    20,
+    "roost"
+   ],
+   [
+    25,
+    "aerial_ace"
+   ],
+   [
+    30,
+    "acrobatics"
+   ],
+   [
+    35,
+    "steel_wing"
+   ],
+   [
+    40,
+    "brave_bird"
+   ]
+  ],
+  "habilidades": [
+   "bigpecks",
+   "galewings"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0661_fletchling/fletchling.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Fletchling",
+  "num": 661,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 1.7,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.5,
+  "tipos": [
+   "normal",
+   "flying"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 56
+ },
+ "fletchinder": {
+  "agressivo": false,
+  "altura": 0.7,
+  "base": {
+   "atk": 73,
+   "def": 55,
+   "hp": 62,
+   "spa": 56,
+   "spd": 52,
+   "spe": 84
+  },
+  "captura": 120,
+  "categoria": "Brasa",
+  "cobblemon_id": "cobblemon:fletchinder",
+  "cobblemon_implementado": true,
+  "cor": "#e06030",
+  "crescimento": "medio_lento",
+  "descricao": "O saco de fogo no peito esquenta e faz ele voar mais rápido.",
+  "disponibilidade": "evolucao",
+  "especie_base": "fletchinder",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "talonflame",
+    "valor": 35
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/fletchinder.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    17,
+    "ember"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    25,
+    "roost"
+   ],
+   [
+    30,
+    "aerial_ace"
+   ],
+   [
+    34,
+    "acrobatics"
+   ],
+   [
+    38,
+    "steel_wing"
+   ],
+   [
+    45,
+    "brave_bird"
+   ]
+  ],
+  "habilidades": [
+   "flamebody",
+   "galewings"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0662_fletchinder/fletchinder.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Fletchinder",
+  "num": 662,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 16.0,
+  "pre_evolucao": "fletchling",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "fire",
+   "flying"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 134
+ },
+ "talonflame": {
+  "agressivo": false,
+  "altura": 1.2,
+  "base": {
+   "atk": 81,
+   "def": 71,
+   "hp": 78,
+   "spa": 74,
+   "spd": 69,
+   "spe": 126
+  },
+  "captura": 45,
+  "categoria": "Ardente",
+  "cobblemon_id": "cobblemon:talonflame",
+  "cobblemon_implementado": true,
+  "cor": "#d04830",
+  "crescimento": "medio_lento",
+  "descricao": "Mergulha do céu em altíssima velocidade com as penas em chamas.",
+  "disponibilidade": "evolucao",
+  "especie_base": "talonflame",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/talonflame.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "quick_attack"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    17,
+    "ember"
+   ],
+   [
+    20,
+    "flame_charge"
+   ],
+   [
+    25,
+    "roost"
+   ],
+   [
+    31,
+    "aerial_ace"
+   ],
+   [
+    35,
+    "acrobatics"
+   ],
+   [
+    39,
+    "steel_wing"
+   ],
+   [
+    45,
+    "fly"
+   ],
+   [
+    49,
+    "flare_blitz"
+   ],
+   [
+    55,
+    "brave_bird"
+   ]
+  ],
+  "habilidades": [
+   "flamebody",
+   "galewings"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0663_talonflame/talonflame.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Talonflame",
+  "num": 663,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 24.5,
+  "pre_evolucao": "fletchinder",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.2,
+  "tipos": [
+   "fire",
+   "flying"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 175
+ },
+ "scatterbug": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 38,
+   "atk": 35,
+   "def": 40,
+   "spa": 27,
+   "spd": 25,
+   "spe": 35
+  },
+  "captura": 255,
+  "categoria": "Poeira Espalhada",
+  "cobblemon_id": "cobblemon:scatterbug",
+  "cobblemon_implementado": true,
+  "cor": "#3a3a4a",
+  "crescimento": "medio_rapido",
+  "descricao": "O pó que cobre seu corpo mantém a temperatura certa, então vive em qualquer clima.",
+  "disponibilidade": "selvagem",
+  "especie_base": "scatterbug",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "spewpa",
+    "metodo": "nivel",
+    "valor": 9
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/scatterbug.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "bug"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "string_shot"
+   ],
+   [
+    6,
+    "stun_spore"
+   ],
+   [
+    15,
+    "bug_bite"
+   ]
+  ],
+  "habilidades": [
+   "shielddust",
+   "compoundeyes",
+   "friendguard"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0664_scatterbug/scatterbug.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Scatterbug",
+  "num": 664,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 2.5,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "bug"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 40
+ },
+ "spewpa": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 45,
+   "atk": 22,
+   "def": 60,
+   "spa": 27,
+   "spd": 30,
+   "spe": 29
+  },
+  "captura": 120,
+  "categoria": "Poeira Espalhada",
+  "cobblemon_id": "cobblemon:spewpa",
+  "cobblemon_implementado": true,
+  "cor": "#3a3a4a",
+  "crescimento": "medio_rapido",
+  "descricao": "Seu corpo é tão durinho que bico de pássaro nem arranha, e ainda solta pó para se proteger.",
+  "disponibilidade": "evolucao",
+  "especie_base": "spewpa",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "para": "vivillon",
+    "metodo": "especial",
+    "valor": 12
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/spewpa.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "bug"
+  ],
+  "golpes": [
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "protect"
+   ],
+   [
+    1,
+    "stun_spore"
+   ],
+   [
+    1,
+    "tackle"
+   ]
+  ],
+  "habilidades": [
+   "shedskin",
+   "friendguard"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0665_spewpa/spewpa.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Spewpa",
+  "num": 665,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 8.4,
+  "pre_evolucao": "scatterbug",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "bug"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 75
+ },
+ "vivillon": {
+  "agressivo": false,
+  "altura": 1.2,
+  "base": {
+   "hp": 80,
+   "atk": 52,
+   "def": 50,
+   "spa": 90,
+   "spd": 50,
+   "spe": 89
+  },
+  "captura": 45,
+  "categoria": "Escamas",
+  "cobblemon_id": "cobblemon:vivillon",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0f0",
+  "crescimento": "medio_rapido",
+  "descricao": "O desenho das asas muda conforme o lugar onde vive e espalha escamas coloridas.",
+  "disponibilidade": "evolucao",
+  "especie_base": "vivillon",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/vivillon.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "bug",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "powder"
+   ],
+   [
+    1,
+    "sleep_powder"
+   ],
+   [
+    1,
+    "poison_powder"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    12,
+    "light_screen"
+   ],
+   [
+    17,
+    "psybeam"
+   ],
+   [
+    21,
+    "supersonic"
+   ],
+   [
+    25,
+    "draining_kiss"
+   ],
+   [
+    31,
+    "safeguard"
+   ],
+   [
+    35,
+    "bug_buzz"
+   ],
+   [
+    45,
+    "quiver_dance"
+   ],
+   [
+    50,
+    "hurricane"
+   ]
+  ],
+  "habilidades": [
+   "shielddust",
+   "compoundeyes",
+   "friendguard"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0666_vivillon/vivillon.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Vivillon",
+  "num": 666,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 17.0,
+  "pre_evolucao": "spewpa",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.2,
+  "tipos": [
+   "bug",
+   "flying"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Icy Snow",
+    "aspectos": [
+     "vivillon-wings-icy-snow"
+    ]
+   },
+   {
+    "nome": "Polar",
+    "aspectos": [
+     "vivillon-wings-polar"
+    ]
+   },
+   {
+    "nome": "Tundra",
+    "aspectos": [
+     "vivillon-wings-tundra"
+    ]
+   },
+   {
+    "nome": "Continental",
+    "aspectos": [
+     "vivillon-wings-continental"
+    ]
+   },
+   {
+    "nome": "Garden",
+    "aspectos": [
+     "vivillon-wings-garden"
+    ]
+   },
+   {
+    "nome": "Elegant",
+    "aspectos": [
+     "vivillon-wings-elegant"
+    ]
+   },
+   {
+    "nome": "Meadow",
+    "aspectos": [
+     "vivillon-wings-meadow"
+    ]
+   },
+   {
+    "nome": "Modern",
+    "aspectos": [
+     "vivillon-wings-modern"
+    ]
+   },
+   {
+    "nome": "Marine",
+    "aspectos": [
+     "vivillon-wings-marine"
+    ]
+   },
+   {
+    "nome": "Archipelago",
+    "aspectos": [
+     "vivillon-wings-archipelago"
+    ]
+   },
+   {
+    "nome": "High Plains",
+    "aspectos": [
+     "vivillon-wings-high-plains"
+    ]
+   },
+   {
+    "nome": "Sandstorm",
+    "aspectos": [
+     "vivillon-wings-sandstorm"
+    ]
+   },
+   {
+    "nome": "River",
+    "aspectos": [
+     "vivillon-wings-river"
+    ]
+   },
+   {
+    "nome": "Monsoon",
+    "aspectos": [
+     "vivillon-wings-monsoon"
+    ]
+   },
+   {
+    "nome": "Savanna",
+    "aspectos": [
+     "vivillon-wings-savanna"
+    ]
+   },
+   {
+    "nome": "Sun",
+    "aspectos": [
+     "vivillon-wings-sun"
+    ]
+   },
+   {
+    "nome": "Ocean",
+    "aspectos": [
+     "vivillon-wings-ocean"
+    ]
+   },
+   {
+    "nome": "Jungle",
+    "aspectos": [
+     "vivillon-wings-jungle"
+    ]
+   },
+   {
+    "nome": "Fancy",
+    "aspectos": [
+     "vivillon-wings-fancy"
+    ]
+   },
+   {
+    "nome": "Pokeball",
+    "aspectos": [
+     "vivillon-wings-poke-ball"
+    ]
+   },
+   {
+    "nome": "Inferno",
+    "aspectos": [
+     "vivillon-wings-inferno"
+    ]
+   },
+   {
+    "nome": "Void",
+    "aspectos": [
+     "vivillon-wings-void"
+    ]
+   },
+   {
+    "nome": "Forsaken",
+    "aspectos": [
+     "vivillon-wings-forsaken"
+    ]
+   }
+  ],
+  "xp_base": 206
+ },
+ "litleo": {
+  "agressivo": false,
+  "altura": 0.6,
+  "base": {
+   "hp": 62,
+   "atk": 50,
+   "def": 58,
+   "spa": 73,
+   "spd": 54,
+   "spe": 72
+  },
+  "captura": 220,
+  "categoria": "Leãozinho",
+  "cobblemon_id": "cobblemon:litleo",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_lento",
+  "descricao": "Curioso e animado, esquenta a juba curtinha quando fica bravo.",
+  "disponibilidade": "selvagem",
+  "especie_base": "litleo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "pyroar",
+    "metodo": "nivel",
+    "valor": 35
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/litleo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    5,
+    "ember"
+   ],
+   [
+    8,
+    "work_up"
+   ],
+   [
+    11,
+    "headbutt"
+   ],
+   [
+    15,
+    "noble_roar"
+   ],
+   [
+    20,
+    "take_down"
+   ],
+   [
+    23,
+    "fire_fang"
+   ],
+   [
+    28,
+    "endeavor"
+   ],
+   [
+    33,
+    "echoed_voice"
+   ],
+   [
+    36,
+    "flamethrower"
+   ],
+   [
+    39,
+    "crunch"
+   ],
+   [
+    43,
+    "hyper_voice"
+   ],
+   [
+    46,
+    "incinerate"
+   ],
+   [
+    50,
+    "overheat"
+   ]
+  ],
+  "habilidades": [
+   "rivalry",
+   "unnerve",
+   "moxie"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0667_litleo/litleo.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Litleo",
+  "num": 667,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 13.5,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "fire",
+   "normal"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 74
+ },
+ "pyroar": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 86,
+   "atk": 68,
+   "def": 72,
+   "spa": 109,
+   "spd": 66,
+   "spe": 106
+  },
+  "captura": 65,
+  "categoria": "Real",
+  "cobblemon_id": "cobblemon:pyroar",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_lento",
+  "descricao": "Seu sopro é quentíssimo, mas ele prefere não usar para comer.",
+  "disponibilidade": "evolucao",
+  "especie_base": "pyroar",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pyroar.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "hyper_beam"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "ember"
+   ],
+   [
+    11,
+    "headbutt"
+   ],
+   [
+    15,
+    "noble_roar"
+   ],
+   [
+    20,
+    "take_down"
+   ],
+   [
+    23,
+    "fire_fang"
+   ],
+   [
+    28,
+    "endeavor"
+   ],
+   [
+    33,
+    "echoed_voice"
+   ],
+   [
+    38,
+    "flamethrower"
+   ],
+   [
+    42,
+    "crunch"
+   ],
+   [
+    48,
+    "hyper_voice"
+   ],
+   [
+    51,
+    "incinerate"
+   ],
+   [
+    57,
+    "overheat"
+   ]
+  ],
+  "habilidades": [
+   "rivalry",
+   "unnerve",
+   "moxie"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0668_pyroar/pyroar.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Pyroar",
+  "num": 668,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 81.5,
+  "pre_evolucao": "litleo",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "fire",
+   "normal"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 177
+ },
+ "flabebe": {
+  "agressivo": false,
+  "altura": 0.1,
+  "base": {
+   "atk": 38,
+   "def": 39,
+   "hp": 44,
+   "spa": 61,
+   "spd": 79,
+   "spe": 42
+  },
+  "captura": 225,
+  "categoria": "Flor Única",
+  "cobblemon_id": "cobblemon:flabebe",
+  "cobblemon_implementado": true,
+  "cor": "#e04858",
+  "crescimento": "medio_rapido",
+  "descricao": "Escolhe uma flor favorita e passa a vida inteira cuidando dela.",
+  "disponibilidade": "selvagem",
+  "especie_base": "flabebe",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "floette",
+    "valor": 19
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/flabebe.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    4,
+    "fairy_wind"
+   ],
+   [
+    10,
+    "razor_leaf"
+   ],
+   [
+    18,
+    "magical_leaf"
+   ],
+   [
+    24,
+    "draining_kiss"
+   ],
+   [
+    28,
+    "charm"
+   ],
+   [
+    34,
+    "moonblast"
+   ],
+   [
+    38,
+    "petal_dance"
+   ],
+   [
+    44,
+    "solar_beam"
+   ]
+  ],
+  "habilidades": [
+   "flowerveil",
+   "symbiosis"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0669_flabebe/flabebe.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Flabébé",
+  "num": 669,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 0.1,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.5,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Yellow",
+    "aspectos": [
+     "flower-yellow"
+    ]
+   },
+   {
+    "nome": "Orange",
+    "aspectos": [
+     "flower-orange"
+    ]
+   },
+   {
+    "nome": "Blue",
+    "aspectos": [
+     "flower-blue"
+    ]
+   },
+   {
+    "nome": "White",
+    "aspectos": [
+     "flower-white"
+    ]
+   }
+  ],
+  "xp_base": 61
+ },
+ "floette": {
+  "agressivo": false,
+  "altura": 0.2,
+  "base": {
+   "atk": 45,
+   "def": 47,
+   "hp": 54,
+   "spa": 75,
+   "spd": 98,
+   "spe": 52
+  },
+  "captura": 120,
+  "categoria": "Flor Única",
+  "cobblemon_id": "cobblemon:floette",
+  "cobblemon_implementado": true,
+  "cor": "#e05868",
+  "crescimento": "medio_rapido",
+  "descricao": "Cuida dos canteiros e faz brotar flores onde as plantas murcharam.",
+  "disponibilidade": "evolucao",
+  "especie_base": "floette",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "metodo": "pedra",
+    "para": "florges",
+    "valor": "pedra_brilho"
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/floette.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    10,
+    "razor_leaf"
+   ],
+   [
+    18,
+    "magical_leaf"
+   ],
+   [
+    25,
+    "draining_kiss"
+   ],
+   [
+    30,
+    "charm"
+   ],
+   [
+    38,
+    "moonblast"
+   ],
+   [
+    43,
+    "petal_dance"
+   ],
+   [
+    51,
+    "solar_beam"
+   ]
+  ],
+  "habilidades": [
+   "flowerveil",
+   "symbiosis"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0670_floette/floette.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Floette",
+  "num": 670,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 0.9,
+  "pre_evolucao": "flabebe",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Yellow",
+    "aspectos": [
+     "flower-yellow"
+    ]
+   },
+   {
+    "nome": "Orange",
+    "aspectos": [
+     "flower-orange"
+    ]
+   },
+   {
+    "nome": "Blue",
+    "aspectos": [
+     "flower-blue"
+    ]
+   },
+   {
+    "nome": "White",
+    "aspectos": [
+     "flower-white"
+    ]
+   }
+  ],
+  "xp_base": 130
+ },
+ "floette_eternal": {
+  "agressivo": false,
+  "altura": 0.2,
+  "base": {
+   "hp": 74,
+   "atk": 65,
+   "def": 67,
+   "spa": 125,
+   "spd": 128,
+   "spe": 92
+  },
+  "captura": 120,
+  "categoria": "Flor Única",
+  "cobblemon_id": "cobblemon:floette flower-eternal",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0f0",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Eterna de Floette, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "floette",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/floette.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "eternal",
+  "forma_nome": "Eterna",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "lucky_chant"
+   ],
+   [
+    10,
+    "safeguard"
+   ],
+   [
+    15,
+    "razor_leaf"
+   ],
+   [
+    20,
+    "wish"
+   ],
+   [
+    25,
+    "magical_leaf"
+   ],
+   [
+    27,
+    "grassy_terrain"
+   ],
+   [
+    33,
+    "petal_blizzard"
+   ],
+   [
+    38,
+    "aromatherapy"
+   ],
+   [
+    43,
+    "misty_terrain"
+   ],
+   [
+    46,
+    "moonblast"
+   ],
+   [
+    50,
+    "light_of_ruin"
+   ],
+   [
+    51,
+    "petal_dance"
+   ],
+   [
+    58,
+    "solar_beam"
+   ]
+  ],
+  "habilidades": [
+   "flowerveil",
+   "symbiosis"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0670_floette/floette.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Floette (Eterna)",
+  "num": 670,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 0.9,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 0.6,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 193
+ },
+ "florges": {
+  "agressivo": false,
+  "altura": 1.1,
+  "base": {
+   "atk": 65,
+   "def": 68,
+   "hp": 78,
+   "spa": 112,
+   "spd": 154,
+   "spe": 75
+  },
+  "captura": 45,
+  "categoria": "Jardim",
+  "cobblemon_id": "cobblemon:florges",
+  "cobblemon_implementado": true,
+  "cor": "#e8e0e8",
+  "crescimento": "medio_rapido",
+  "descricao": "Cria jardins enormes e protege cada flor como se fosse um tesouro.",
+  "disponibilidade": "evolucao",
+  "especie_base": "florges",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/florges.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "vine_whip"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "magical_leaf"
+   ],
+   [
+    20,
+    "draining_kiss"
+   ],
+   [
+    28,
+    "charm"
+   ],
+   [
+    34,
+    "dazzling_gleam"
+   ],
+   [
+    40,
+    "moonblast"
+   ],
+   [
+    46,
+    "petal_dance"
+   ],
+   [
+    52,
+    "solar_beam"
+   ]
+  ],
+  "habilidades": [
+   "flowerveil",
+   "symbiosis"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0671_florges/florges.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Florges",
+  "num": 671,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 10.0,
+  "pre_evolucao": "floette",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.2,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Yellow",
+    "aspectos": [
+     "flower-yellow"
+    ]
+   },
+   {
+    "nome": "Orange",
+    "aspectos": [
+     "flower-orange"
+    ]
+   },
+   {
+    "nome": "Blue",
+    "aspectos": [
+     "flower-blue"
+    ]
+   },
+   {
+    "nome": "White",
+    "aspectos": [
+     "flower-white"
+    ]
+   }
+  ],
+  "xp_base": 248
+ },
+ "skiddo": {
+  "agressivo": false,
+  "altura": 0.9,
+  "base": {
+   "hp": 66,
+   "atk": 65,
+   "def": 48,
+   "spa": 62,
+   "spd": 57,
+   "spe": 52
+  },
+  "captura": 200,
+  "categoria": "Montanha",
+  "cobblemon_id": "cobblemon:skiddo",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Com sol e água, nem precisa comer, porque as folhas das costas fazem energia.",
+  "disponibilidade": "selvagem",
+  "especie_base": "skiddo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "gogoat",
+    "metodo": "nivel",
+    "valor": 32
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/skiddo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growth"
+   ],
+   [
+    7,
+    "vine_whip"
+   ],
+   [
+    9,
+    "tail_whip"
+   ],
+   [
+    12,
+    "leech_seed"
+   ],
+   [
+    13,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "worry_seed"
+   ],
+   [
+    20,
+    "synthesis"
+   ],
+   [
+    22,
+    "take_down"
+   ],
+   [
+    26,
+    "bulldoze"
+   ],
+   [
+    30,
+    "seed_bomb"
+   ],
+   [
+    34,
+    "bulk_up"
+   ],
+   [
+    38,
+    "double_edge"
+   ],
+   [
+    42,
+    "horn_leech"
+   ],
+   [
+    45,
+    "leaf_blade"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "grasspelt"
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0672_skiddo/skiddo.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "terra",
+   "tipos": [
+    "terra"
+   ],
+   "assentos": 1,
+   "velocidade": 37
+  },
+  "nome": "Skiddo",
+  "num": 672,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 31.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 70
+ },
+ "gogoat": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "hp": 123,
+   "atk": 100,
+   "def": 62,
+   "spa": 97,
+   "spd": 81,
+   "spe": 68
+  },
+  "captura": 45,
+  "categoria": "Montanha",
+  "cobblemon_id": "cobblemon:gogoat",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Vive nas montanhas, e o líder do rebanho é escolhido num duelo de chifres.",
+  "disponibilidade": "evolucao",
+  "especie_base": "gogoat",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/gogoat.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "aerial_ace"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growth"
+   ],
+   [
+    1,
+    "earthquake"
+   ],
+   [
+    12,
+    "leech_seed"
+   ],
+   [
+    13,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "worry_seed"
+   ],
+   [
+    20,
+    "synthesis"
+   ],
+   [
+    22,
+    "take_down"
+   ],
+   [
+    26,
+    "bulldoze"
+   ],
+   [
+    30,
+    "seed_bomb"
+   ],
+   [
+    34,
+    "bulk_up"
+   ],
+   [
+    40,
+    "double_edge"
+   ],
+   [
+    47,
+    "horn_leech"
+   ],
+   [
+    55,
+    "leaf_blade"
+   ],
+   [
+    58,
+    "milk_drink"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "grasspelt"
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0673_gogoat/gogoat.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "terra",
+   "tipos": [
+    "terra"
+   ],
+   "assentos": 1,
+   "velocidade": 55
+  },
+  "nome": "Gogoat",
+  "num": 673,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 91.0,
+  "pre_evolucao": "skiddo",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.6,
+  "tipos": [
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 186
+ },
+ "pancham": {
+  "agressivo": false,
+  "altura": 0.6,
+  "base": {
+   "atk": 82,
+   "def": 62,
+   "hp": 67,
+   "spa": 46,
+   "spd": 48,
+   "spe": 43
+  },
+  "captura": 220,
+  "categoria": "Brincalhão",
+  "cobblemon_id": "cobblemon:pancham",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0e8",
+  "crescimento": "medio_rapido",
+  "descricao": "Tenta parecer durão com a cara fechada, mas sempre acaba sorrindo.",
+  "disponibilidade": "selvagem",
+  "especie_base": "pancham",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "pangoro",
+    "valor": 32
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pancham.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fighting"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    4,
+    "karate_chop"
+   ],
+   [
+    8,
+    "focus_energy"
+   ],
+   [
+    12,
+    "low_sweep"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "seismic_toss"
+   ],
+   [
+    28,
+    "body_slam"
+   ],
+   [
+    33,
+    "crunch"
+   ],
+   [
+    36,
+    "sky_uppercut"
+   ]
+  ],
+  "habilidades": [
+   "ironfist",
+   "moldbreaker",
+   "scrappy"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0674_pancham/pancham.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Pancham",
+  "num": 674,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 8.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "fighting"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 70
+ },
+ "pangoro": {
+  "agressivo": false,
+  "altura": 2.1,
+  "base": {
+   "atk": 124,
+   "def": 78,
+   "hp": 95,
+   "spa": 69,
+   "spd": 71,
+   "spe": 58
+  },
+  "captura": 65,
+  "categoria": "Imponente",
+  "cobblemon_id": "cobblemon:pangoro",
+  "cobblemon_implementado": true,
+  "cor": "#e8e8e0",
+  "crescimento": "medio_rapido",
+  "descricao": "Grandão de coração mole, protege os menores com seus braços fortes.",
+  "disponibilidade": "evolucao",
+  "especie_base": "pangoro",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pangoro.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fighting",
+   "dark"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "karate_chop"
+   ],
+   [
+    1,
+    "bullet_punch"
+   ],
+   [
+    1,
+    "night_slash"
+   ],
+   [
+    8,
+    "focus_energy"
+   ],
+   [
+    12,
+    "low_sweep"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "seismic_toss"
+   ],
+   [
+    28,
+    "body_slam"
+   ],
+   [
+    35,
+    "crunch"
+   ],
+   [
+    40,
+    "sky_uppercut"
+   ],
+   [
+    46,
+    "knock_off"
+   ],
+   [
+    52,
+    "superpower"
+   ]
+  ],
+  "habilidades": [
+   "ironfist",
+   "moldbreaker",
+   "scrappy"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0675_pangoro/pangoro.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Pangoro",
+  "num": 675,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 136.0,
+  "pre_evolucao": "pancham",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.5,
+  "tipos": [
+   "fighting",
+   "dark"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "furfrou": {
+  "agressivo": false,
+  "altura": 1.2,
+  "base": {
+   "hp": 75,
+   "atk": 80,
+   "def": 60,
+   "spa": 65,
+   "spd": 90,
+   "spe": 102
+  },
+  "captura": 160,
+  "categoria": "Poodle",
+  "cobblemon_id": "cobblemon:furfrou",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0f0",
+  "crescimento": "medio_rapido",
+  "descricao": "Seu pelo cresce sem parar, mas só deixa cortar quem ele ama e confia.",
+  "disponibilidade": "selvagem",
+  "especie_base": "furfrou",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/furfrou.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    5,
+    "sand_attack"
+   ],
+   [
+    9,
+    "baby_doll_eyes"
+   ],
+   [
+    12,
+    "headbutt"
+   ],
+   [
+    15,
+    "tail_whip"
+   ],
+   [
+    22,
+    "bite"
+   ],
+   [
+    27,
+    "odor_sleuth"
+   ],
+   [
+    33,
+    "retaliate"
+   ],
+   [
+    35,
+    "take_down"
+   ],
+   [
+    38,
+    "charm"
+   ],
+   [
+    42,
+    "sucker_punch"
+   ],
+   [
+    48,
+    "cotton_guard"
+   ]
+  ],
+  "habilidades": [
+   "furcoat",
+   "furcoat"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0676_furfrou/furfrou.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Furfrou",
+  "num": 676,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 28.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 1.2,
+  "tipos": [
+   "normal"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Heart",
+    "aspectos": [
+     "heart-trim"
+    ]
+   },
+   {
+    "nome": "Star",
+    "aspectos": [
+     "star-trim"
+    ]
+   },
+   {
+    "nome": "Diamond",
+    "aspectos": [
+     "diamond-trim"
+    ]
+   },
+   {
+    "nome": "Debutante",
+    "aspectos": [
+     "debutante-trim"
+    ]
+   },
+   {
+    "nome": "Matron",
+    "aspectos": [
+     "matron-trim"
+    ]
+   },
+   {
+    "nome": "Dandy",
+    "aspectos": [
+     "dandy-trim"
+    ]
+   },
+   {
+    "nome": "La-Reine",
+    "aspectos": [
+     "la_reine-trim"
+    ]
+   },
+   {
+    "nome": "Kabuki",
+    "aspectos": [
+     "kabuki-trim"
+    ]
+   },
+   {
+    "nome": "Pharaoh",
+    "aspectos": [
+     "pharaoh-trim"
+    ]
+   },
+   {
+    "nome": "Matcha",
+    "aspectos": [
+     "matcha-trim"
+    ]
+   },
+   {
+    "nome": "Lavender",
+    "aspectos": [
+     "lavender-trim"
+    ]
+   },
+   {
+    "nome": "Cinnamon",
+    "aspectos": [
+     "cinnamon-trim"
+    ]
+   },
+   {
+    "nome": "Crusader",
+    "aspectos": [
+     "crusader-trim"
+    ]
+   },
+   {
+    "nome": "Rocker",
+    "aspectos": [
+     "rocker-trim"
+    ]
+   },
+   {
+    "nome": "Mourner",
+    "aspectos": [
+     "mourner-trim"
+    ]
+   }
+  ],
+  "xp_base": 165
+ },
+ "espurr": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 62,
+   "atk": 48,
+   "def": 54,
+   "spa": 63,
+   "spd": 60,
+   "spe": 68
+  },
+  "captura": 190,
+  "categoria": "Contenção",
+  "cobblemon_id": "cobblemon:espurr",
+  "cobblemon_implementado": true,
+  "cor": "#808890",
+  "crescimento": "medio_rapido",
+  "descricao": "Tem tanto poder da mente que nem consegue controlar, e isso o deixa preocupado.",
+  "disponibilidade": "selvagem",
+  "especie_base": "espurr",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "meowstic",
+    "metodo": "nivel",
+    "valor": 25
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/espurr.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "psychic"
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    3,
+    "fake_out"
+   ],
+   [
+    6,
+    "disarming_voice"
+   ],
+   [
+    9,
+    "confusion"
+   ],
+   [
+    18,
+    "covet"
+   ],
+   [
+    21,
+    "psybeam"
+   ],
+   [
+    30,
+    "light_screen"
+   ],
+   [
+    30,
+    "reflect"
+   ],
+   [
+    33,
+    "psyshock"
+   ]
+  ],
+  "habilidades": [
+   "keeneye",
+   "infiltrator",
+   "owntempo"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0677_espurr/espurr.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Espurr",
+  "num": 677,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 3.5,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "psychic"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 71
+ },
+ "meowstic": {
+  "agressivo": false,
+  "altura": 0.6,
+  "base": {
+   "hp": 74,
+   "atk": 48,
+   "def": 76,
+   "spa": 83,
+   "spd": 81,
+   "spe": 104
+  },
+  "captura": 75,
+  "categoria": "Restrição",
+  "cobblemon_id": "cobblemon:meowstic",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Protege com muito cuidado quem ama e só mostra toda a sua força para defender os amigos.",
+  "disponibilidade": "evolucao",
+  "especie_base": "meowstic",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/meowstic.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "psychic"
+  ],
+  "golpes": [
+   [
+    1,
+    "mean_look"
+   ],
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "leer"
+   ],
+   [
+    1,
+    "disarming_voice"
+   ],
+   [
+    9,
+    "confusion"
+   ],
+   [
+    12,
+    "helping_hand"
+   ],
+   [
+    15,
+    "charm"
+   ],
+   [
+    18,
+    "covet"
+   ],
+   [
+    21,
+    "psybeam"
+   ],
+   [
+    24,
+    "sucker_punch"
+   ],
+   [
+    29,
+    "role_play"
+   ],
+   [
+    34,
+    "light_screen"
+   ],
+   [
+    34,
+    "reflect"
+   ],
+   [
+    39,
+    "psyshock"
+   ],
+   [
+    44,
+    "imprison"
+   ],
+   [
+    49,
+    "quick_guard"
+   ],
+   [
+    54,
+    "psychic"
+   ],
+   [
+    59,
+    "misty_terrain"
+   ]
+  ],
+  "habilidades": [
+   "keeneye",
+   "infiltrator",
+   "prankster"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0678_meowstic/meowstic.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Meowstic",
+  "num": 678,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 8.5,
+  "pre_evolucao": "espurr",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "psychic"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "F",
+    "aspectos": [
+     "female"
+    ]
+   }
+  ],
+  "xp_base": 163
+ },
+ "honedge": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "atk": 80,
+   "def": 100,
+   "hp": 45,
+   "spa": 35,
+   "spd": 37,
+   "spe": 28
+  },
+  "captura": 180,
+  "categoria": "Espada",
+  "cobblemon_id": "cobblemon:honedge",
+  "cobblemon_implementado": true,
+  "cor": "#8a8a9a",
+  "crescimento": "medio_rapido",
+  "descricao": "Espada assombrada que se enrola no braço de quem a toca.",
+  "disponibilidade": "selvagem",
+  "especie_base": "honedge",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "doublade",
+    "valor": 35
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/honedge.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "ghost"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "swords_dance"
+   ],
+   [
+    4,
+    "fury_cutter"
+   ],
+   [
+    8,
+    "metal_sound"
+   ],
+   [
+    12,
+    "shadow_sneak"
+   ],
+   [
+    16,
+    "aerial_ace"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "night_slash"
+   ],
+   [
+    28,
+    "iron_head"
+   ],
+   [
+    32,
+    "shadow_claw"
+   ],
+   [
+    36,
+    "sacred_sword"
+   ],
+   [
+    40,
+    "iron_defense"
+   ]
+  ],
+  "habilidades": [
+   "noguard",
+   "noguard"
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0679_honedge/honedge.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Honedge",
+  "num": 679,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 2.0,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "steel",
+   "ghost"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 65
+ },
+ "doublade": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "atk": 110,
+   "def": 150,
+   "hp": 59,
+   "spa": 45,
+   "spd": 49,
+   "spe": 35
+  },
+  "captura": 90,
+  "categoria": "Espada",
+  "cobblemon_id": "cobblemon:doublade",
+  "cobblemon_implementado": true,
+  "cor": "#8a8a9a",
+  "crescimento": "medio_rapido",
+  "descricao": "Duas espadas que lutam juntas em perfeita sintonia.",
+  "disponibilidade": "evolucao",
+  "especie_base": "doublade",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "metodo": "pedra",
+    "para": "aegislash",
+    "valor": "pedra_crepusculo"
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/doublade.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "ghost"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "swords_dance"
+   ],
+   [
+    4,
+    "fury_cutter"
+   ],
+   [
+    8,
+    "metal_sound"
+   ],
+   [
+    12,
+    "shadow_sneak"
+   ],
+   [
+    16,
+    "aerial_ace"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "night_slash"
+   ],
+   [
+    28,
+    "iron_head"
+   ],
+   [
+    32,
+    "shadow_claw"
+   ],
+   [
+    36,
+    "sacred_sword"
+   ],
+   [
+    44,
+    "iron_defense"
+   ]
+  ],
+  "habilidades": [
+   "noguard",
+   "noguard"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0680_doublade/doublade.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Doublade",
+  "num": 680,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 4.5,
+  "pre_evolucao": "honedge",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.9,
+  "tipos": [
+   "steel",
+   "ghost"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 157
+ },
+ "aegislash": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "atk": 50,
+   "def": 140,
+   "hp": 60,
+   "spa": 50,
+   "spd": 140,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Espada Real",
+  "cobblemon_id": "cobblemon:aegislash",
+  "cobblemon_implementado": true,
+  "cor": "#c0a040",
+  "crescimento": "medio_rapido",
+  "descricao": "Usa o escudo para se proteger e a lâmina para atacar.",
+  "disponibilidade": "evolucao",
+  "especie_base": "aegislash",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/aegislash.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "ghost"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "swords_dance"
+   ],
+   [
+    1,
+    "fury_cutter"
+   ],
+   [
+    1,
+    "metal_sound"
+   ],
+   [
+    1,
+    "shadow_sneak"
+   ],
+   [
+    1,
+    "protect"
+   ],
+   [
+    16,
+    "aerial_ace"
+   ],
+   [
+    20,
+    "slash"
+   ],
+   [
+    24,
+    "night_slash"
+   ],
+   [
+    28,
+    "iron_head"
+   ],
+   [
+    32,
+    "shadow_claw"
+   ],
+   [
+    36,
+    "sacred_sword"
+   ],
+   [
+    44,
+    "shadow_ball"
+   ],
+   [
+    50,
+    "flash_cannon"
+   ]
+  ],
+  "habilidades": [
+   "stancechange",
+   "stancechange"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0681_aegislash/aegislash.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Aegislash",
+  "num": 681,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 53.0,
+  "pre_evolucao": "doublade",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.5,
+  "tipos": [
+   "steel",
+   "ghost"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 250
+ },
+ "aegislash_blade": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "hp": 60,
+   "atk": 140,
+   "def": 50,
+   "spa": 140,
+   "spd": 50,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Espada Real",
+  "cobblemon_id": "cobblemon:aegislash blade-forme",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Lâmina de Aegislash, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "aegislash",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/aegislash.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "blade",
+  "forma_nome": "Lâmina",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "ghost"
+  ],
+  "golpes": [
+   [
+    1,
+    "fury_cutter"
+   ],
+   [
+    1,
+    "pursuit"
+   ],
+   [
+    1,
+    "autotomize"
+   ],
+   [
+    1,
+    "tackle"
+   ]
+  ],
+  "habilidades": [
+   "stancechange",
+   "stancechange"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0681_aegislash/aegislash.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Aegislash (Lâmina)",
+  "num": 681,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "noite",
+  "peso": 53.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.6,
+  "tipos": [
+   "steel",
+   "ghost"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 250
+ },
+ "spritzee": {
+  "agressivo": false,
+  "altura": 0.2,
+  "base": {
+   "hp": 78,
+   "atk": 52,
+   "def": 60,
+   "spa": 63,
+   "spd": 65,
+   "spe": 23
+  },
+  "captura": 200,
+  "categoria": "Perfume",
+  "cobblemon_id": "cobblemon:spritzee",
+  "cobblemon_implementado": true,
+  "cor": "#f0b0c0",
+  "crescimento": "medio_rapido",
+  "descricao": "Seu cheirinho encanta quem sente, e as damas da corte eram apaixonadas por ele.",
+  "disponibilidade": "selvagem",
+  "especie_base": "spritzee",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "aromatisse",
+    "metodo": "troca",
+    "valor": "sache"
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/spritzee.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "sweet_scent"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "odor_sleuth"
+   ],
+   [
+    3,
+    "sweet_kiss"
+   ],
+   [
+    6,
+    "echoed_voice"
+   ],
+   [
+    9,
+    "draining_kiss"
+   ],
+   [
+    12,
+    "aromatherapy"
+   ],
+   [
+    18,
+    "attract"
+   ],
+   [
+    21,
+    "flail"
+   ],
+   [
+    24,
+    "misty_terrain"
+   ],
+   [
+    27,
+    "psychic"
+   ],
+   [
+    30,
+    "charm"
+   ],
+   [
+    33,
+    "calm_mind"
+   ],
+   [
+    36,
+    "moonblast"
+   ],
+   [
+    39,
+    "skill_swap"
+   ]
+  ],
+  "habilidades": [
+   "healer",
+   "aromaveil"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0682_spritzee/spritzee.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Spritzee",
+  "num": 682,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 0.5,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 68
+ },
+ "aromatisse": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "hp": 101,
+   "atk": 72,
+   "def": 72,
+   "spa": 99,
+   "spd": 89,
+   "spe": 29
+  },
+  "captura": 140,
+  "categoria": "Fragrância",
+  "cobblemon_id": "cobblemon:aromatisse",
+  "cobblemon_implementado": true,
+  "cor": "#f0b0c0",
+  "crescimento": "medio_rapido",
+  "descricao": "Cria aromas doces que animam os amigos e cheiros fortes que tiram a vontade de brigar.",
+  "disponibilidade": "evolucao",
+  "especie_base": "aromatisse",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/aromatisse.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "aromatic_mist"
+   ],
+   [
+    1,
+    "heal_pulse"
+   ],
+   [
+    1,
+    "sweet_scent"
+   ],
+   [
+    1,
+    "echoed_voice"
+   ],
+   [
+    9,
+    "disarming_voice"
+   ],
+   [
+    12,
+    "aromatherapy"
+   ],
+   [
+    15,
+    "draining_kiss"
+   ],
+   [
+    18,
+    "attract"
+   ],
+   [
+    21,
+    "flail"
+   ],
+   [
+    24,
+    "misty_terrain"
+   ],
+   [
+    27,
+    "psychic"
+   ],
+   [
+    30,
+    "charm"
+   ],
+   [
+    33,
+    "calm_mind"
+   ],
+   [
+    36,
+    "moonblast"
+   ],
+   [
+    39,
+    "skill_swap"
+   ],
+   [
+    42,
+    "psych_up"
+   ]
+  ],
+  "habilidades": [
+   "healer",
+   "aromaveil"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0683_aromatisse/aromatisse.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Aromatisse",
+  "num": 683,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 15.5,
+  "pre_evolucao": "spritzee",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 162
+ },
+ "swirlix": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 62,
+   "atk": 48,
+   "def": 66,
+   "spa": 59,
+   "spd": 57,
+   "spe": 49
+  },
+  "captura": 200,
+  "categoria": "Algodão-Doce",
+  "cobblemon_id": "cobblemon:swirlix",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0f0",
+  "crescimento": "medio_rapido",
+  "descricao": "O pelo fofinho tem cheiro de algodão-doce e solta fios grudentos para enrolar os rivais.",
+  "disponibilidade": "selvagem",
+  "especie_base": "swirlix",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "slurpuff",
+    "metodo": "troca",
+    "valor": "sonho_chantili"
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/swirlix.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "sweet_scent"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    3,
+    "play_nice"
+   ],
+   [
+    6,
+    "fairy_wind"
+   ],
+   [
+    9,
+    "aromatherapy"
+   ],
+   [
+    12,
+    "draining_kiss"
+   ],
+   [
+    15,
+    "fake_tears"
+   ],
+   [
+    18,
+    "round"
+   ],
+   [
+    21,
+    "string_shot"
+   ],
+   [
+    24,
+    "cotton_spore"
+   ],
+   [
+    27,
+    "energy_ball"
+   ],
+   [
+    30,
+    "wish"
+   ],
+   [
+    33,
+    "play_rough"
+   ],
+   [
+    36,
+    "cotton_guard"
+   ],
+   [
+    39,
+    "endeavor"
+   ]
+  ],
+  "habilidades": [
+   "sweetveil",
+   "unburden"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0684_swirlix/swirlix.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Swirlix",
+  "num": 684,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 3.5,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 68
+ },
+ "slurpuff": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "hp": 82,
+   "atk": 80,
+   "def": 86,
+   "spa": 85,
+   "spd": 75,
+   "spe": 72
+  },
+  "captura": 140,
+  "categoria": "Merengue",
+  "cobblemon_id": "cobblemon:slurpuff",
+  "cobblemon_implementado": true,
+  "cor": "#f0f0f0",
+  "crescimento": "medio_rapido",
+  "descricao": "Seu pelo tem muito ar dentro, por isso é macio e mais leve do que parece.",
+  "disponibilidade": "evolucao",
+  "especie_base": "slurpuff",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/slurpuff.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "sweet_scent"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "play_nice"
+   ],
+   [
+    9,
+    "aromatherapy"
+   ],
+   [
+    12,
+    "draining_kiss"
+   ],
+   [
+    15,
+    "fake_tears"
+   ],
+   [
+    18,
+    "round"
+   ],
+   [
+    21,
+    "string_shot"
+   ],
+   [
+    24,
+    "cotton_spore"
+   ],
+   [
+    27,
+    "energy_ball"
+   ],
+   [
+    30,
+    "wish"
+   ],
+   [
+    33,
+    "play_rough"
+   ],
+   [
+    36,
+    "cotton_guard"
+   ],
+   [
+    39,
+    "endeavor"
+   ],
+   [
+    42,
+    "sticky_web"
+   ]
+  ],
+  "habilidades": [
+   "sweetveil",
+   "unburden"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0685_slurpuff/slurpuff.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Slurpuff",
+  "num": 685,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 5.0,
+  "pre_evolucao": "swirlix",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 168
+ },
+ "inkay": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 53,
+   "atk": 54,
+   "def": 53,
+   "spa": 37,
+   "spd": 46,
+   "spe": 45
+  },
+  "captura": 190,
+  "categoria": "Giratório",
+  "cobblemon_id": "cobblemon:inkay",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Pisca as luzinhas do corpo para desanimar os rivais e aproveita para escapar.",
+  "disponibilidade": "selvagem",
+  "especie_base": "inkay",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "malamar",
+    "metodo": "especial",
+    "valor": 30
+   },
+   {
+    "para": "malamar",
+    "metodo": "nivel",
+    "valor": 30
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/inkay.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dark",
+   "psychic"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    1,
+    "constrict"
+   ],
+   [
+    1,
+    "psywave"
+   ],
+   [
+    3,
+    "hypnosis"
+   ],
+   [
+    6,
+    "wrap"
+   ],
+   [
+    9,
+    "payback"
+   ],
+   [
+    12,
+    "pluck"
+   ],
+   [
+    15,
+    "psybeam"
+   ],
+   [
+    18,
+    "swagger"
+   ],
+   [
+    21,
+    "slash"
+   ],
+   [
+    24,
+    "night_slash"
+   ],
+   [
+    27,
+    "psycho_cut"
+   ],
+   [
+    31,
+    "switcheroo"
+   ],
+   [
+    33,
+    "foul_play"
+   ],
+   [
+    36,
+    "topsy_turvy"
+   ],
+   [
+    39,
+    "superpower"
+   ]
+  ],
+  "habilidades": [
+   "contrary",
+   "suctioncups",
+   "infiltrator"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0686_inkay/inkay.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Inkay",
+  "num": 686,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 3.5,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "dark",
+   "psychic"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 58
+ },
+ "malamar": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 86,
+   "atk": 92,
+   "def": 88,
+   "spa": 68,
+   "spd": 75,
+   "spe": 73
+  },
+  "captura": 80,
+  "categoria": "Virador",
+  "cobblemon_id": "cobblemon:malamar",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Dizem que seu poder de hipnose já mudou acontecimentos importantes da história.",
+  "disponibilidade": "evolucao",
+  "especie_base": "malamar",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/malamar.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dark",
+   "psychic"
+  ],
+  "golpes": [
+   [
+    1,
+    "reversal"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "peck"
+   ],
+   [
+    1,
+    "wrap"
+   ],
+   [
+    9,
+    "payback"
+   ],
+   [
+    12,
+    "pluck"
+   ],
+   [
+    15,
+    "psybeam"
+   ],
+   [
+    18,
+    "swagger"
+   ],
+   [
+    21,
+    "slash"
+   ],
+   [
+    24,
+    "night_slash"
+   ],
+   [
+    27,
+    "psycho_cut"
+   ],
+   [
+    33,
+    "switcheroo"
+   ],
+   [
+    37,
+    "foul_play"
+   ],
+   [
+    42,
+    "topsy_turvy"
+   ],
+   [
+    47,
+    "superpower"
+   ]
+  ],
+  "habilidades": [
+   "contrary",
+   "suctioncups",
+   "infiltrator"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0687_malamar/malamar.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Malamar",
+  "num": 687,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 47.0,
+  "pre_evolucao": "inkay",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "dark",
+   "psychic"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 169
+ },
+ "binacle": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 42,
+   "atk": 52,
+   "def": 67,
+   "spa": 39,
+   "spd": 56,
+   "spe": 50
+  },
+  "captura": 120,
+  "categoria": "Duas Mãos",
+  "cobblemon_id": "cobblemon:binacle",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "As duas metades precisam trabalhar juntas, senão perdem a força. Trabalho em equipe é tudo!",
+  "disponibilidade": "selvagem",
+  "especie_base": "binacle",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "barbaracle",
+    "metodo": "nivel",
+    "valor": 39
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/binacle.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    4,
+    "withdraw"
+   ],
+   [
+    8,
+    "water_gun"
+   ],
+   [
+    12,
+    "fury_cutter"
+   ],
+   [
+    16,
+    "fury_swipes"
+   ],
+   [
+    20,
+    "clamp"
+   ],
+   [
+    24,
+    "rock_polish"
+   ],
+   [
+    28,
+    "slash"
+   ],
+   [
+    32,
+    "hone_claws"
+   ],
+   [
+    36,
+    "razor_shell"
+   ],
+   [
+    40,
+    "shell_smash"
+   ],
+   [
+    44,
+    "cross_chop"
+   ]
+  ],
+  "habilidades": [
+   "toughclaws",
+   "sniper",
+   "pickpocket"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0688_binacle/binacle.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Binacle",
+  "num": 688,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 31.0,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "rock",
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 61
+ },
+ "barbaracle": {
+  "agressivo": false,
+  "altura": 1.3,
+  "base": {
+   "hp": 72,
+   "atk": 105,
+   "def": 115,
+   "spa": 54,
+   "spd": 86,
+   "spe": 68
+  },
+  "captura": 45,
+  "categoria": "Coletivo",
+  "cobblemon_id": "cobblemon:barbaracle",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Tem um olho em cada palma e vigia todos os lados. Nos apertos, os braços agem sozinhos.",
+  "disponibilidade": "evolucao",
+  "especie_base": "barbaracle",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/barbaracle.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "skull_bash"
+   ],
+   [
+    1,
+    "scratch"
+   ],
+   [
+    1,
+    "sand_attack"
+   ],
+   [
+    1,
+    "night_slash"
+   ],
+   [
+    12,
+    "fury_cutter"
+   ],
+   [
+    16,
+    "fury_swipes"
+   ],
+   [
+    20,
+    "ancient_power"
+   ],
+   [
+    24,
+    "rock_polish"
+   ],
+   [
+    28,
+    "slash"
+   ],
+   [
+    32,
+    "hone_claws"
+   ],
+   [
+    36,
+    "razor_shell"
+   ],
+   [
+    42,
+    "shell_smash"
+   ],
+   [
+    48,
+    "cross_chop"
+   ],
+   [
+    54,
+    "stone_edge"
+   ]
+  ],
+  "habilidades": [
+   "toughclaws",
+   "sniper",
+   "pickpocket"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0689_barbaracle/barbaracle.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Barbaracle",
+  "num": 689,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 96.0,
+  "pre_evolucao": "binacle",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.3,
+  "tipos": [
+   "rock",
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 175
+ },
+ "skrelp": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 50,
+   "atk": 60,
+   "def": 60,
+   "spa": 60,
+   "spd": 60,
+   "spe": 30
+  },
+  "captura": 225,
+  "categoria": "Falsa Alga",
+  "cobblemon_id": "cobblemon:skrelp",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Parece um pedaço de alga velha, então se mistura às algas do mar e passa despercebido.",
+  "disponibilidade": "selvagem",
+  "especie_base": "skrelp",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "dragalge",
+    "metodo": "nivel",
+    "valor": 48
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/skrelp.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "poison",
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "smokescreen"
+   ],
+   [
+    1,
+    "feint_attack"
+   ],
+   [
+    1,
+    "bubble"
+   ],
+   [
+    5,
+    "acid"
+   ],
+   [
+    10,
+    "water_gun"
+   ],
+   [
+    15,
+    "tail_whip"
+   ],
+   [
+    20,
+    "double_team"
+   ],
+   [
+    25,
+    "poison_tail"
+   ],
+   [
+    30,
+    "water_pulse"
+   ],
+   [
+    35,
+    "toxic"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    45,
+    "aqua_tail"
+   ],
+   [
+    50,
+    "sludge_bomb"
+   ],
+   [
+    55,
+    "hydro_pump"
+   ]
+  ],
+  "habilidades": [
+   "poisonpoint",
+   "poisontouch",
+   "adaptability"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0690_skrelp/skrelp.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Skrelp",
+  "num": 690,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 7.3,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "poison",
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 64
+ },
+ "dragalge": {
+  "agressivo": false,
+  "altura": 1.8,
+  "base": {
+   "hp": 65,
+   "atk": 75,
+   "def": 90,
+   "spa": 97,
+   "spd": 123,
+   "spe": 44
+  },
+  "captura": 55,
+  "categoria": "Falsa Alga",
+  "cobblemon_id": "cobblemon:dragalge",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Põe o penacho da cabeça para fora d'água para tomar sol e juntar energia de dragão.",
+  "disponibilidade": "evolucao",
+  "especie_base": "dragalge",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/dragalge.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "poison",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "smokescreen"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    1,
+    "acid"
+   ],
+   [
+    15,
+    "tail_whip"
+   ],
+   [
+    20,
+    "double_team"
+   ],
+   [
+    25,
+    "poison_tail"
+   ],
+   [
+    30,
+    "water_pulse"
+   ],
+   [
+    35,
+    "toxic"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    45,
+    "aqua_tail"
+   ],
+   [
+    52,
+    "sludge_bomb"
+   ],
+   [
+    59,
+    "hydro_pump"
+   ],
+   [
+    66,
+    "outrage"
+   ]
+  ],
+  "habilidades": [
+   "poisonpoint",
+   "poisontouch",
+   "adaptability"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0691_dragalge/dragalge.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Dragalge",
+  "num": 691,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 81.5,
+  "pre_evolucao": "skrelp",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.6,
+  "tipos": [
+   "poison",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "clauncher": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 50,
+   "atk": 53,
+   "def": 62,
+   "spa": 58,
+   "spd": 63,
+   "spe": 44
+  },
+  "captura": 225,
+  "categoria": "Revólver de Água",
+  "cobblemon_id": "cobblemon:clauncher",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "lento",
+  "descricao": "Junta gás na garra direita e a estoura para lançar água como um tiro.",
+  "disponibilidade": "selvagem",
+  "especie_base": "clauncher",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "clawitzer",
+    "metodo": "nivel",
+    "valor": 37
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/clauncher.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "splash"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    1,
+    "water_sport"
+   ],
+   [
+    1,
+    "bubble"
+   ],
+   [
+    10,
+    "flail"
+   ],
+   [
+    15,
+    "aqua_jet"
+   ],
+   [
+    20,
+    "bubble_beam"
+   ],
+   [
+    25,
+    "hone_claws"
+   ],
+   [
+    30,
+    "water_pulse"
+   ],
+   [
+    35,
+    "swords_dance"
+   ],
+   [
+    40,
+    "aura_sphere"
+   ],
+   [
+    45,
+    "bounce"
+   ],
+   [
+    50,
+    "muddy_water"
+   ],
+   [
+    55,
+    "crabhammer"
+   ]
+  ],
+  "habilidades": [
+   "megalauncher",
+   "megalauncher"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0692_clauncher/clauncher.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Clauncher",
+  "num": 692,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 8.3,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 66
+ },
+ "clawitzer": {
+  "agressivo": false,
+  "altura": 1.3,
+  "base": {
+   "hp": 71,
+   "atk": 73,
+   "def": 88,
+   "spa": 120,
+   "spd": 89,
+   "spe": 59
+  },
+  "captura": 55,
+  "categoria": "Obus",
+  "cobblemon_id": "cobblemon:clawitzer",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "lento",
+  "descricao": "Seu braço direito é um canhão que dispara jatos de água do mar bem fortes.",
+  "disponibilidade": "evolucao",
+  "especie_base": "clawitzer",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/clawitzer.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "heal_pulse"
+   ],
+   [
+    1,
+    "dark_pulse"
+   ],
+   [
+    1,
+    "dragon_pulse"
+   ],
+   [
+    1,
+    "bubble_beam"
+   ],
+   [
+    15,
+    "aqua_jet"
+   ],
+   [
+    20,
+    "smack_down"
+   ],
+   [
+    25,
+    "hone_claws"
+   ],
+   [
+    30,
+    "water_pulse"
+   ],
+   [
+    35,
+    "swords_dance"
+   ],
+   [
+    42,
+    "aura_sphere"
+   ],
+   [
+    49,
+    "bounce"
+   ],
+   [
+    55,
+    "focus_blast"
+   ],
+   [
+    56,
+    "muddy_water"
+   ],
+   [
+    63,
+    "crabhammer"
+   ]
+  ],
+  "habilidades": [
+   "megalauncher",
+   "megalauncher"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0693_clawitzer/clawitzer.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Clawitzer",
+  "num": 693,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 35.3,
+  "pre_evolucao": "clauncher",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.3,
+  "tipos": [
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 100
+ },
+ "helioptile": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 44,
+   "atk": 38,
+   "def": 33,
+   "spa": 61,
+   "spd": 43,
+   "spe": 70
+  },
+  "captura": 190,
+  "categoria": "Gerador",
+  "cobblemon_id": "cobblemon:helioptile",
+  "cobblemon_implementado": true,
+  "cor": "#f8d030",
+  "crescimento": "medio_rapido",
+  "descricao": "Faz eletricidade com a luz do sol e fica fraquinho se ficar sem ela.",
+  "disponibilidade": "selvagem",
+  "especie_base": "helioptile",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "heliolisk",
+    "metodo": "pedra",
+    "valor": "pedra_sol"
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/helioptile.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "electric",
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "mud_slap"
+   ],
+   [
+    4,
+    "pound"
+   ],
+   [
+    8,
+    "thunder_shock"
+   ],
+   [
+    12,
+    "quick_attack"
+   ],
+   [
+    16,
+    "charge"
+   ],
+   [
+    20,
+    "bulldoze"
+   ],
+   [
+    24,
+    "volt_switch"
+   ],
+   [
+    28,
+    "parabolic_charge"
+   ],
+   [
+    32,
+    "thunder_wave"
+   ],
+   [
+    36,
+    "thunderbolt"
+   ],
+   [
+    40,
+    "electrify"
+   ],
+   [
+    44,
+    "thunder"
+   ]
+  ],
+  "habilidades": [
+   "dryskin",
+   "sandveil",
+   "solarpower"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0694_helioptile/helioptile.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Helioptile",
+  "num": 694,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 6.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "electric",
+   "normal"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 58
+ },
+ "heliolisk": {
+  "agressivo": false,
+  "altura": 1.0,
+  "base": {
+   "hp": 62,
+   "atk": 55,
+   "def": 52,
+   "spa": 109,
+   "spd": 94,
+   "spe": 109
+  },
+  "captura": 75,
+  "categoria": "Gerador",
+  "cobblemon_id": "cobblemon:heliolisk",
+  "cobblemon_implementado": true,
+  "cor": "#f8d030",
+  "crescimento": "medio_rapido",
+  "descricao": "Abrindo a gola ao sol, ele sozinho faz eletricidade suficiente para iluminar uma cidade.",
+  "disponibilidade": "evolucao",
+  "especie_base": "heliolisk",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/heliolisk.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "electric",
+   "normal"
+  ],
+  "golpes": [
+   [
+    1,
+    "eerie_impulse"
+   ],
+   [
+    1,
+    "electrify"
+   ],
+   [
+    1,
+    "razor_wind"
+   ],
+   [
+    1,
+    "thunder_shock"
+   ]
+  ],
+  "habilidades": [
+   "dryskin",
+   "sandveil",
+   "solarpower"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0695_heliolisk/heliolisk.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Heliolisk",
+  "num": 695,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 21.0,
+  "pre_evolucao": "helioptile",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.1,
+  "tipos": [
+   "electric",
+   "normal"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 168
+ },
+ "tyrunt": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "hp": 58,
+   "atk": 89,
+   "def": 77,
+   "spa": 45,
+   "spd": 45,
+   "spe": 48
+  },
+  "captura": 45,
+  "categoria": "Príncipe Herdeiro",
+  "cobblemon_id": "cobblemon:tyrunt",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "É mimado e adora carinho, e até brincando pode machucar sem querer.",
+  "disponibilidade": "selvagem",
+  "especie_base": "tyrunt",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "tyrantrum",
+    "metodo": "nivel",
+    "valor": 39
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/tyrunt.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "bide"
+   ],
+   [
+    4,
+    "roar"
+   ],
+   [
+    8,
+    "ancient_power"
+   ],
+   [
+    12,
+    "charm"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "dragon_tail"
+   ],
+   [
+    24,
+    "stomp"
+   ],
+   [
+    28,
+    "rock_slide"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    36,
+    "dragon_claw"
+   ],
+   [
+    40,
+    "thrash"
+   ],
+   [
+    44,
+    "earthquake"
+   ],
+   [
+    48,
+    "horn_drill"
+   ]
+  ],
+  "habilidades": [
+   "strongjaw",
+   "sturdy"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0696_tyrunt/tyrunt.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Tyrunt",
+  "num": 696,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 26.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "rock",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 72
+ },
+ "tyrantrum": {
+  "agressivo": false,
+  "altura": 2.5,
+  "base": {
+   "hp": 82,
+   "atk": 121,
+   "def": 119,
+   "spa": 69,
+   "spd": 59,
+   "spe": 71
+  },
+  "captura": 45,
+  "categoria": "Déspota",
+  "cobblemon_id": "cobblemon:tyrantrum",
+  "cobblemon_implementado": true,
+  "cor": "#d04030",
+  "crescimento": "medio_rapido",
+  "descricao": "Com uma mordida de suas mandíbulas enormes amassa um carro. Foi o rei do mundo antigo.",
+  "disponibilidade": "evolucao",
+  "especie_base": "tyrantrum",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/tyrantrum.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "roar"
+   ],
+   [
+    1,
+    "ancient_power"
+   ],
+   [
+    12,
+    "charm"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "dragon_tail"
+   ],
+   [
+    24,
+    "stomp"
+   ],
+   [
+    28,
+    "rock_slide"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    36,
+    "dragon_claw"
+   ],
+   [
+    42,
+    "thrash"
+   ],
+   [
+    48,
+    "earthquake"
+   ],
+   [
+    54,
+    "horn_drill"
+   ],
+   [
+    60,
+    "giga_impact"
+   ],
+   [
+    66,
+    "head_smash"
+   ]
+  ],
+  "habilidades": [
+   "strongjaw",
+   "rockhead"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0697_tyrantrum/tyrantrum.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "terra",
+   "tipos": [
+    "terra"
+   ],
+   "assentos": 2,
+   "velocidade": 25
+  },
+  "nome": "Tyrantrum",
+  "num": 697,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 270.0,
+  "pre_evolucao": "tyrunt",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 2.0,
+  "tipos": [
+   "rock",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 182
+ },
+ "amaura": {
+  "agressivo": false,
+  "altura": 1.3,
+  "base": {
+   "hp": 77,
+   "atk": 59,
+   "def": 50,
+   "spa": 67,
+   "spd": 63,
+   "spe": 46
+  },
+  "captura": 45,
+  "categoria": "Tundra",
+  "cobblemon_id": "cobblemon:amaura",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Pokémon antigo que não existe mais, às vezes encontrado congelado no gelo.",
+  "disponibilidade": "selvagem",
+  "especie_base": "amaura",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "aurorus",
+    "metodo": "nivel",
+    "valor": 39
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/amaura.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "ice"
+  ],
+  "golpes": [
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "powder_snow"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    4,
+    "encore"
+   ],
+   [
+    8,
+    "ancient_power"
+   ],
+   [
+    12,
+    "icy_wind"
+   ],
+   [
+    16,
+    "round"
+   ],
+   [
+    20,
+    "mist"
+   ],
+   [
+    24,
+    "aurora_beam"
+   ],
+   [
+    28,
+    "thunder_wave"
+   ],
+   [
+    32,
+    "nature_power"
+   ],
+   [
+    36,
+    "freeze_dry"
+   ],
+   [
+    40,
+    "ice_beam"
+   ],
+   [
+    44,
+    "light_screen"
+   ],
+   [
+    48,
+    "hail"
+   ],
+   [
+    52,
+    "blizzard"
+   ],
+   [
+    56,
+    "hyper_beam"
+   ]
+  ],
+  "habilidades": [
+   "refrigerate",
+   "snowwarning"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0698_amaura/amaura.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Amaura",
+  "num": 698,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 25.2,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 1.3,
+  "tipos": [
+   "rock",
+   "ice"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 72
+ },
+ "aurorus": {
+  "agressivo": false,
+  "altura": 2.7,
+  "base": {
+   "hp": 123,
+   "atk": 77,
+   "def": 72,
+   "spa": 99,
+   "spd": 92,
+   "spe": 58
+  },
+  "captura": 45,
+  "categoria": "Tundra",
+  "cobblemon_id": "cobblemon:aurorus",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Quando fica bravo, solta um ar gelado que cobre tudo ao redor com gelo.",
+  "disponibilidade": "evolucao",
+  "especie_base": "aurorus",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/aurorus.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "ice"
+  ],
+  "golpes": [
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "powder_snow"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    1,
+    "ancient_power"
+   ],
+   [
+    12,
+    "icy_wind"
+   ],
+   [
+    16,
+    "round"
+   ],
+   [
+    20,
+    "mist"
+   ],
+   [
+    24,
+    "aurora_beam"
+   ],
+   [
+    28,
+    "thunder_wave"
+   ],
+   [
+    32,
+    "nature_power"
+   ],
+   [
+    36,
+    "freeze_dry"
+   ],
+   [
+    42,
+    "ice_beam"
+   ],
+   [
+    48,
+    "light_screen"
+   ],
+   [
+    54,
+    "hail"
+   ],
+   [
+    60,
+    "blizzard"
+   ],
+   [
+    66,
+    "hyper_beam"
+   ]
+  ],
+  "habilidades": [
+   "refrigerate",
+   "snowwarning"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0699_aurorus/aurorus.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Aurorus",
+  "num": 699,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 225.0,
+  "pre_evolucao": "amaura",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 2.0,
+  "tipos": [
+   "rock",
+   "ice"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 104
+ },
+ "sylveon": {
+  "agressivo": false,
+  "altura": 1.0,
+  "base": {
+   "atk": 65,
+   "def": 65,
+   "hp": 95,
+   "spa": 110,
+   "spd": 130,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Entrelaçado",
+  "cobblemon_id": "cobblemon:sylveon",
+  "cobblemon_implementado": true,
+  "cor": "#f8c0d8",
+  "crescimento": "medio_rapido",
+  "descricao": "Usa fitas macias para acalmar quem está brigando.",
+  "disponibilidade": "evolucao",
+  "especie_base": "sylveon",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/sylveon.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "growl"
+   ],
+   [
+    1,
+    "fairy_wind"
+   ],
+   [
+    1,
+    "disarming_voice"
+   ],
+   [
+    5,
+    "sand_attack"
+   ],
+   [
+    10,
+    "quick_attack"
+   ],
+   [
+    15,
+    "baby_doll_eyes"
+   ],
+   [
+    20,
+    "draining_kiss"
+   ],
+   [
+    25,
+    "swift"
+   ],
+   [
+    30,
+    "dazzling_gleam"
+   ],
+   [
+    35,
+    "charm"
+   ],
+   [
+    40,
+    "moonblast"
+   ],
+   [
+    45,
+    "hyper_voice"
+   ]
+  ],
+  "habilidades": [
+   "cutecharm",
+   "pixilate"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0700_sylveon/sylveon.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Sylveon",
+  "num": 700,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 23.5,
+  "pre_evolucao": "eevee",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 184
+ },
+ "hawlucha": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "atk": 92,
+   "def": 75,
+   "hp": 78,
+   "spa": 74,
+   "spd": 63,
+   "spe": 118
+  },
+  "captura": 100,
+  "categoria": "Lutador",
+  "cobblemon_id": "cobblemon:hawlucha",
+  "cobblemon_implementado": true,
+  "cor": "#40a060",
+  "crescimento": "medio_rapido",
+  "descricao": "Pula do alto das árvores fazendo poses de lutador mascarado.",
+  "disponibilidade": "selvagem",
+  "especie_base": "hawlucha",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/hawlucha.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "fighting",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "detect"
+   ],
+   [
+    4,
+    "wing_attack"
+   ],
+   [
+    8,
+    "karate_chop"
+   ],
+   [
+    12,
+    "roost"
+   ],
+   [
+    16,
+    "aerial_ace"
+   ],
+   [
+    20,
+    "acrobatics"
+   ],
+   [
+    24,
+    "swords_dance"
+   ],
+   [
+    28,
+    "brick_break"
+   ],
+   [
+    32,
+    "sky_uppercut"
+   ],
+   [
+    40,
+    "drain_punch"
+   ],
+   [
+    44,
+    "brave_bird"
+   ],
+   [
+    48,
+    "close_combat"
+   ]
+  ],
+  "habilidades": [
+   "limber",
+   "unburden",
+   "moldbreaker"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0701_hawlucha/hawlucha.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Hawlucha",
+  "num": 701,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 21.5,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "fighting",
+   "flying"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 175
+ },
+ "dedenne": {
+  "agressivo": false,
+  "altura": 0.2,
+  "base": {
+   "hp": 67,
+   "atk": 58,
+   "def": 57,
+   "spa": 81,
+   "spd": 67,
+   "spe": 101
+  },
+  "captura": 180,
+  "categoria": "Antena",
+  "cobblemon_id": "cobblemon:dedenne",
+  "cobblemon_implementado": true,
+  "cor": "#f8d030",
+  "crescimento": "medio_rapido",
+  "descricao": "Como faz pouca eletricidade sozinho, pega um pouco das tomadas e de outros Pokémon elétricos.",
+  "disponibilidade": "selvagem",
+  "especie_base": "dedenne",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/dedenne.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "electric",
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tail_whip"
+   ],
+   [
+    1,
+    "nuzzle"
+   ],
+   [
+    5,
+    "tackle"
+   ],
+   [
+    10,
+    "charge"
+   ],
+   [
+    15,
+    "thunder_shock"
+   ],
+   [
+    20,
+    "charm"
+   ],
+   [
+    25,
+    "parabolic_charge"
+   ],
+   [
+    30,
+    "volt_switch"
+   ],
+   [
+    35,
+    "rest"
+   ],
+   [
+    35,
+    "snore"
+   ],
+   [
+    40,
+    "discharge"
+   ],
+   [
+    45,
+    "play_rough"
+   ],
+   [
+    50,
+    "super_fang"
+   ],
+   [
+    55,
+    "entrainment"
+   ],
+   [
+    60,
+    "thunder"
+   ]
+  ],
+  "habilidades": [
+   "cheekpouch",
+   "pickup",
+   "plus"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0702_dedenne/dedenne.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Dedenne",
+  "num": 702,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 2.2,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "electric",
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 151
+ },
+ "carbink": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 50,
+   "atk": 50,
+   "def": 150,
+   "spa": 50,
+   "spd": 150,
+   "spe": 50
+  },
+  "captura": 60,
+  "categoria": "Joia",
+  "cobblemon_id": "cobblemon:carbink",
+  "cobblemon_implementado": true,
+  "cor": "#808890",
+  "crescimento": "lento",
+  "descricao": "Dizem que existe uma mina com um grupo enorme deles dormindo, com uma rainha.",
+  "disponibilidade": "selvagem",
+  "especie_base": "carbink",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/carbink.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    1,
+    "sharpen"
+   ],
+   [
+    5,
+    "guard_split"
+   ],
+   [
+    10,
+    "smack_down"
+   ],
+   [
+    15,
+    "flail"
+   ],
+   [
+    20,
+    "ancient_power"
+   ],
+   [
+    25,
+    "rock_polish"
+   ],
+   [
+    30,
+    "light_screen"
+   ],
+   [
+    35,
+    "rock_slide"
+   ],
+   [
+    40,
+    "skill_swap"
+   ],
+   [
+    45,
+    "power_gem"
+   ],
+   [
+    50,
+    "stealth_rock"
+   ],
+   [
+    55,
+    "moonblast"
+   ],
+   [
+    60,
+    "stone_edge"
+   ]
+  ],
+  "habilidades": [
+   "clearbody",
+   "sturdy"
+  ],
+  "habitat": [
+   "caverna",
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0703_carbink/carbink.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Carbink",
+  "num": 703,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 5.7,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "rock",
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 100
+ },
+ "goomy": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "atk": 50,
+   "def": 35,
+   "hp": 45,
+   "spa": 55,
+   "spd": 75,
+   "spe": 40
+  },
+  "captura": 45,
+  "categoria": "Tecido Mole",
+  "cobblemon_id": "cobblemon:goomy",
+  "cobblemon_implementado": true,
+  "cor": "#b080d0",
+  "crescimento": "lento",
+  "descricao": "Pequeno e gosmento, adora dias de chuva.",
+  "disponibilidade": "selvagem",
+  "especie_base": "goomy",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "sliggoo",
+    "valor": 40
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/goomy.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "absorb"
+   ],
+   [
+    5,
+    "protect"
+   ],
+   [
+    10,
+    "water_pulse"
+   ],
+   [
+    15,
+    "dragon_breath"
+   ],
+   [
+    20,
+    "rain_dance"
+   ],
+   [
+    25,
+    "body_slam"
+   ],
+   [
+    30,
+    "muddy_water"
+   ],
+   [
+    35,
+    "dragon_pulse"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "hydration",
+   "gooey"
+  ],
+  "habitat": [
+   "floresta_cubica"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0704_goomy/goomy.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Goomy",
+  "num": 704,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 2.8,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.5,
+  "tipos": [
+   "dragon"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Hisui-Bias",
+    "aspectos": [
+     "region-bias-hisui"
+    ]
+   }
+  ],
+  "xp_base": 60
+ },
+ "sliggoo": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "atk": 75,
+   "def": 53,
+   "hp": 68,
+   "spa": 83,
+   "spd": 113,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Tecido Mole",
+  "cobblemon_id": "cobblemon:sliggoo",
+  "cobblemon_implementado": true,
+  "cor": "#a070c8",
+  "crescimento": "lento",
+  "descricao": "Tem chifres sensíveis e escorrega devagar pela floresta.",
+  "disponibilidade": "evolucao",
+  "especie_base": "sliggoo",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "goodra",
+    "valor": 50
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/sliggoo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "acid_armor"
+   ],
+   [
+    5,
+    "protect"
+   ],
+   [
+    10,
+    "water_pulse"
+   ],
+   [
+    15,
+    "dragon_breath"
+   ],
+   [
+    20,
+    "rain_dance"
+   ],
+   [
+    25,
+    "body_slam"
+   ],
+   [
+    30,
+    "muddy_water"
+   ],
+   [
+    38,
+    "dragon_pulse"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "hydration",
+   "gooey"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0705_sliggoo/sliggoo.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Sliggoo",
+  "num": 705,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 17.5,
+  "pre_evolucao": "goomy",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 158
+ },
+ "sliggoo_hisui": {
+  "agressivo": false,
+  "altura": 0.7,
+  "base": {
+   "hp": 58,
+   "atk": 75,
+   "def": 83,
+   "spa": 83,
+   "spd": 113,
+   "spe": 40
+  },
+  "captura": 45,
+  "categoria": "Tecido Mole",
+  "cobblemon_id": "cobblemon:sliggoo hisuian",
+  "cobblemon_implementado": true,
+  "cor": "#8a5ab0",
+  "crescimento": "lento",
+  "descricao": "Variante de Hisui de Sliggoo, adaptada ao ambiente de lá.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "sliggoo",
+  "estagio": 2,
+  "evolucoes": [
+   {
+    "para": "goodra_hisui",
+    "metodo": "especial",
+    "valor": 50
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/sliggoo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "hisui",
+  "forma_nome": "Forma de Hisui",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "bubble"
+   ],
+   [
+    1,
+    "shelter"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "bide"
+   ],
+   [
+    15,
+    "protect"
+   ],
+   [
+    20,
+    "flail"
+   ],
+   [
+    25,
+    "water_pulse"
+   ],
+   [
+    30,
+    "rain_dance"
+   ],
+   [
+    35,
+    "dragon_pulse"
+   ],
+   [
+    43,
+    "curse"
+   ],
+   [
+    49,
+    "iron_head"
+   ],
+   [
+    56,
+    "muddy_water"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "shellarmor",
+   "gooey"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0705_sliggoo_hisui/sliggoo_hisui.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Sliggoo (Hisui)",
+  "num": 705,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 68.5,
+  "pre_evolucao": "goomy",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 0.9,
+  "tipos": [
+   "steel",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 158
+ },
+ "goodra": {
+  "agressivo": false,
+  "altura": 2.0,
+  "base": {
+   "atk": 100,
+   "def": 70,
+   "hp": 90,
+   "spa": 110,
+   "spd": 150,
+   "spe": 80
+  },
+  "captura": 45,
+  "categoria": "Dragão",
+  "cobblemon_id": "cobblemon:goodra",
+  "cobblemon_implementado": true,
+  "cor": "#9a70c8",
+  "crescimento": "lento",
+  "descricao": "Dragão carinhoso que adora abraçar seus amigos.",
+  "disponibilidade": "evolucao",
+  "especie_base": "goodra",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/goodra.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "acid_armor"
+   ],
+   [
+    1,
+    "thunder_punch"
+   ],
+   [
+    5,
+    "protect"
+   ],
+   [
+    10,
+    "water_pulse"
+   ],
+   [
+    15,
+    "dragon_breath"
+   ],
+   [
+    20,
+    "rain_dance"
+   ],
+   [
+    25,
+    "body_slam"
+   ],
+   [
+    30,
+    "muddy_water"
+   ],
+   [
+    38,
+    "dragon_pulse"
+   ],
+   [
+    50,
+    "aqua_tail"
+   ],
+   [
+    55,
+    "outrage"
+   ],
+   [
+    60,
+    "draco_meteor"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "hydration",
+   "gooey"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0706_goodra/goodra.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "terra",
+   "tipos": [
+    "terra"
+   ],
+   "assentos": 1,
+   "velocidade": 27
+  },
+  "nome": "Goodra",
+  "num": 706,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 150.5,
+  "pre_evolucao": "sliggoo",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.6,
+  "tipos": [
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 300
+ },
+ "goodra_hisui": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "hp": 80,
+   "atk": 100,
+   "def": 100,
+   "spa": 110,
+   "spd": 150,
+   "spe": 60
+  },
+  "captura": 45,
+  "categoria": "Dragão",
+  "cobblemon_id": "cobblemon:goodra hisuian",
+  "cobblemon_implementado": true,
+  "cor": "#8a5ab0",
+  "crescimento": "lento",
+  "descricao": "Variante de Hisui de Goodra, adaptada ao ambiente de lá.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "goodra",
+  "estagio": 3,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/goodra.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "hisui",
+  "forma_nome": "Forma de Hisui",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "bubble"
+   ],
+   [
+    1,
+    "iron_tail"
+   ],
+   [
+    1,
+    "shelter"
+   ],
+   [
+    1,
+    "bide"
+   ],
+   [
+    15,
+    "protect"
+   ],
+   [
+    20,
+    "flail"
+   ],
+   [
+    25,
+    "water_pulse"
+   ],
+   [
+    30,
+    "rain_dance"
+   ],
+   [
+    35,
+    "dragon_pulse"
+   ],
+   [
+    43,
+    "curse"
+   ],
+   [
+    49,
+    "iron_head"
+   ],
+   [
+    49,
+    "body_slam"
+   ],
+   [
+    58,
+    "muddy_water"
+   ],
+   [
+    67,
+    "heavy_slam"
+   ]
+  ],
+  "habilidades": [
+   "sapsipper",
+   "shellarmor",
+   "gooey"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0706_goodra_hisui/goodra_hisui.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "terra",
+   "tipos": [
+    "terra"
+   ],
+   "assentos": 1,
+   "velocidade": 17
+  },
+  "nome": "Goodra (Hisui)",
+  "num": 706,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 334.1,
+  "pre_evolucao": "sliggoo_hisui",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.6,
+  "tipos": [
+   "steel",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 300
+ },
+ "klefki": {
+  "agressivo": false,
+  "altura": 0.2,
+  "base": {
+   "hp": 57,
+   "atk": 80,
+   "def": 91,
+   "spa": 80,
+   "spd": 87,
+   "spe": 75
+  },
+  "captura": 75,
+  "categoria": "Chaveiro",
+  "cobblemon_id": "cobblemon:klefki",
+  "cobblemon_implementado": true,
+  "cor": "#808890",
+  "crescimento": "rapido",
+  "descricao": "Adora tanto chaves que até a cabeça dele tem formato de chave.",
+  "disponibilidade": "selvagem",
+  "especie_base": "klefki",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/klefki.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "steel",
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "crafty_shield"
+   ],
+   [
+    1,
+    "mirror_shot"
+   ],
+   [
+    1,
+    "heal_block"
+   ],
+   [
+    4,
+    "tackle"
+   ],
+   [
+    8,
+    "fairy_wind"
+   ],
+   [
+    12,
+    "torment"
+   ],
+   [
+    16,
+    "fairy_lock"
+   ],
+   [
+    20,
+    "metal_sound"
+   ],
+   [
+    24,
+    "draining_kiss"
+   ],
+   [
+    28,
+    "recycle"
+   ],
+   [
+    32,
+    "imprison"
+   ],
+   [
+    36,
+    "flash_cannon"
+   ],
+   [
+    40,
+    "play_rough"
+   ],
+   [
+    44,
+    "magic_room"
+   ],
+   [
+    48,
+    "foul_play"
+   ],
+   [
+    52,
+    "last_resort"
+   ]
+  ],
+  "habilidades": [
+   "prankster",
+   "magician"
+  ],
+  "habitat": [
+   "campos_dourados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0707_klefki/klefki.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Klefki",
+  "num": 707,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 3.0,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "steel",
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 165
+ },
+ "phantump": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 43,
+   "atk": 70,
+   "def": 48,
+   "spa": 50,
+   "spd": 60,
+   "spe": 38
+  },
+  "captura": 120,
+  "categoria": "Toco",
+  "cobblemon_id": "cobblemon:phantump",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Imita a voz de uma criança para atrair os adultos para a floresta e fazê-los se perder.",
+  "disponibilidade": "selvagem",
+  "especie_base": "phantump",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "trevenant",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/phantump.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    4,
+    "branch_poke"
+   ],
+   [
+    8,
+    "leech_seed"
+   ],
+   [
+    12,
+    "confuse_ray"
+   ],
+   [
+    16,
+    "will_o_wisp"
+   ],
+   [
+    20,
+    "hex"
+   ],
+   [
+    24,
+    "growth"
+   ],
+   [
+    28,
+    "horn_leech"
+   ],
+   [
+    32,
+    "curse"
+   ],
+   [
+    36,
+    "phantom_force"
+   ],
+   [
+    40,
+    "ingrain"
+   ],
+   [
+    44,
+    "wood_hammer"
+   ],
+   [
+    48,
+    "destiny_bond"
+   ],
+   [
+    52,
+    "forests_curse"
+   ]
+  ],
+  "habilidades": [
+   "naturalcure",
+   "frisk",
+   "harvest"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0708_phantump/phantump.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Phantump",
+  "num": 708,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 7.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 62
+ },
+ "trevenant": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "hp": 85,
+   "atk": 110,
+   "def": 76,
+   "spa": 65,
+   "spd": 82,
+   "spe": 56
+  },
+  "captura": 60,
+  "categoria": "Árvore Anciã",
+  "cobblemon_id": "cobblemon:trevenant",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "As raízes dos pés se ligam às árvores da floresta e ele consegue controlá-las.",
+  "disponibilidade": "evolucao",
+  "especie_base": "trevenant",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/trevenant.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "feint_attack"
+   ],
+   [
+    1,
+    "branch_poke"
+   ],
+   [
+    12,
+    "confuse_ray"
+   ],
+   [
+    16,
+    "will_o_wisp"
+   ],
+   [
+    20,
+    "hex"
+   ],
+   [
+    24,
+    "growth"
+   ],
+   [
+    28,
+    "horn_leech"
+   ],
+   [
+    32,
+    "curse"
+   ],
+   [
+    36,
+    "phantom_force"
+   ],
+   [
+    40,
+    "ingrain"
+   ],
+   [
+    44,
+    "wood_hammer"
+   ],
+   [
+    48,
+    "destiny_bond"
+   ],
+   [
+    52,
+    "forests_curse"
+   ]
+  ],
+  "habilidades": [
+   "naturalcure",
+   "frisk",
+   "harvest"
+  ],
+  "habitat": [
+   "floresta_cubica",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0709_trevenant/trevenant.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Trevenant",
+  "num": 709,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 71.0,
+  "pre_evolucao": "phantump",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 166
+ },
+ "pumpkaboo": {
+  "agressivo": false,
+  "altura": 0.4,
+  "base": {
+   "hp": 49,
+   "atk": 66,
+   "def": 70,
+   "spa": 44,
+   "spd": 55,
+   "spe": 51
+  },
+  "captura": 120,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:pumpkaboo",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "A luz que sai dos buraquinhos da abóbora deixa quem a vê meio hipnotizado.",
+  "disponibilidade": "selvagem",
+  "especie_base": "pumpkaboo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "gourgeist",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pumpkaboo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "trick_or_treat"
+   ],
+   [
+    4,
+    "shadow_sneak"
+   ],
+   [
+    8,
+    "confuse_ray"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0710_pumpkaboo/pumpkaboo.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Pumpkaboo",
+  "num": 710,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 5.0,
+  "pre_evolucao": "",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.7,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 67
+ },
+ "pumpkaboo_large": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 54,
+   "atk": 66,
+   "def": 70,
+   "spa": 44,
+   "spd": 55,
+   "spe": 46
+  },
+  "captura": 120,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:pumpkaboo pumpkin-size-large",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Grande de Pumpkaboo, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "pumpkaboo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "gourgeist",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pumpkaboo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "large",
+  "forma_nome": "Grande",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "trick_or_treat"
+   ],
+   [
+    4,
+    "shadow_sneak"
+   ],
+   [
+    8,
+    "confuse_ray"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0710_pumpkaboo/pumpkaboo.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Pumpkaboo (Grande)",
+  "num": 710,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 7.5,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 0.8,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 67
+ },
+ "pumpkaboo_small": {
+  "agressivo": false,
+  "altura": 0.3,
+  "base": {
+   "hp": 44,
+   "atk": 66,
+   "def": 70,
+   "spa": 44,
+   "spd": 55,
+   "spe": 56
+  },
+  "captura": 120,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:pumpkaboo pumpkin-size-small",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Pequeno de Pumpkaboo, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "pumpkaboo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "gourgeist",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pumpkaboo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "small",
+  "forma_nome": "Pequeno",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "trick_or_treat"
+   ],
+   [
+    4,
+    "shadow_sneak"
+   ],
+   [
+    8,
+    "confuse_ray"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0710_pumpkaboo/pumpkaboo.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Pumpkaboo (Pequeno)",
+  "num": 710,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 3.5,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 0.6,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 67
+ },
+ "pumpkaboo_super": {
+  "agressivo": false,
+  "altura": 0.8,
+  "base": {
+   "hp": 59,
+   "atk": 66,
+   "def": 70,
+   "spa": 44,
+   "spd": 55,
+   "spe": 41
+  },
+  "captura": 120,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:pumpkaboo pumpkin-size-super",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Super de Pumpkaboo, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "pumpkaboo",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "gourgeist",
+    "metodo": "troca",
+    "valor": ""
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/pumpkaboo.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "super",
+  "forma_nome": "Super",
+  "formato": "cubo",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "trick_or_treat"
+   ],
+   [
+    4,
+    "shadow_sneak"
+   ],
+   [
+    8,
+    "confuse_ray"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0710_pumpkaboo/pumpkaboo.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Pumpkaboo (Super)",
+  "num": 710,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 15.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.0,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 67
+ },
+ "gourgeist": {
+  "agressivo": false,
+  "altura": 0.9,
+  "base": {
+   "hp": 65,
+   "atk": 90,
+   "def": 122,
+   "spa": 58,
+   "spd": 75,
+   "spe": 84
+  },
+  "captura": 60,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:gourgeist",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Em noites escuras de lua nova, bate à porta para assustar quem atender.",
+  "disponibilidade": "evolucao",
+  "especie_base": "gourgeist",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/gourgeist.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "explosion"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "confuse_ray"
+   ],
+   [
+    1,
+    "moonblast"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ],
+   [
+    48,
+    "phantom_force"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0711_gourgeist/gourgeist.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Gourgeist",
+  "num": 711,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 12.5,
+  "pre_evolucao": "pumpkaboo",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.0,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "gourgeist_large": {
+  "agressivo": false,
+  "altura": 1.1,
+  "base": {
+   "hp": 75,
+   "atk": 95,
+   "def": 122,
+   "spa": 58,
+   "spd": 75,
+   "spe": 69
+  },
+  "captura": 60,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:gourgeist pumpkin-size-large",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Grande de Gourgeist, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "gourgeist",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/gourgeist.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "large",
+  "forma_nome": "Grande",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "explosion"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "confuse_ray"
+   ],
+   [
+    1,
+    "moonblast"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ],
+   [
+    48,
+    "phantom_force"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0711_gourgeist/gourgeist.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Gourgeist (Grande)",
+  "num": 711,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 14.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.2,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "gourgeist_small": {
+  "agressivo": false,
+  "altura": 0.7,
+  "base": {
+   "hp": 55,
+   "atk": 85,
+   "def": 122,
+   "spa": 58,
+   "spd": 75,
+   "spe": 99
+  },
+  "captura": 60,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:gourgeist pumpkin-size-small",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Pequeno de Gourgeist, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "gourgeist",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/gourgeist.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "small",
+  "forma_nome": "Pequeno",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "explosion"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "confuse_ray"
+   ],
+   [
+    1,
+    "moonblast"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ],
+   [
+    48,
+    "phantom_force"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0711_gourgeist/gourgeist.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Gourgeist (Pequeno)",
+  "num": 711,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 9.5,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 0.9,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "gourgeist_super": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "hp": 85,
+   "atk": 100,
+   "def": 122,
+   "spa": 58,
+   "spd": 75,
+   "spe": 54
+  },
+  "captura": 60,
+  "categoria": "Abóbora",
+  "cobblemon_id": "cobblemon:gourgeist pumpkin-size-super",
+  "cobblemon_implementado": true,
+  "cor": "#a08860",
+  "crescimento": "medio_rapido",
+  "descricao": "Forma Super de Gourgeist, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "gourgeist",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/gourgeist.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "super",
+  "forma_nome": "Super",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "ghost",
+   "grass"
+  ],
+  "golpes": [
+   [
+    1,
+    "explosion"
+   ],
+   [
+    1,
+    "astonish"
+   ],
+   [
+    1,
+    "confuse_ray"
+   ],
+   [
+    1,
+    "moonblast"
+   ],
+   [
+    12,
+    "razor_leaf"
+   ],
+   [
+    16,
+    "leech_seed"
+   ],
+   [
+    20,
+    "bullet_seed"
+   ],
+   [
+    24,
+    "scary_face"
+   ],
+   [
+    28,
+    "worry_seed"
+   ],
+   [
+    32,
+    "seed_bomb"
+   ],
+   [
+    36,
+    "shadow_ball"
+   ],
+   [
+    40,
+    "trick"
+   ],
+   [
+    44,
+    "pain_split"
+   ],
+   [
+    48,
+    "phantom_force"
+   ]
+  ],
+  "habilidades": [
+   "pickup",
+   "frisk",
+   "insomnia"
+  ],
+  "habitat": [
+   "caverna",
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0711_gourgeist/gourgeist.glb",
+  "modelo_origem": "cobblemon_base",
+  "nome": "Gourgeist (Super)",
+  "num": 711,
+  "pendencia": [
+   "modelo_da_forma",
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 39.0,
+  "pre_evolucao": "",
+  "raridade": "rara",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "B",
+  "tamanho": 1.6,
+  "tipos": [
+   "ghost",
+   "grass"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 173
+ },
+ "bergmite": {
+  "agressivo": false,
+  "altura": 1.0,
+  "base": {
+   "hp": 55,
+   "atk": 69,
+   "def": 85,
+   "spa": 32,
+   "spd": 35,
+   "spe": 28
+  },
+  "captura": 190,
+  "categoria": "Bloco de Gelo",
+  "cobblemon_id": "cobblemon:bergmite",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Vive em montanhas nevadas e congela o ar para fazer o capacete de gelo que usa.",
+  "disponibilidade": "selvagem",
+  "especie_base": "bergmite",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "para": "avalugg",
+    "metodo": "nivel",
+    "valor": 37
+   },
+   {
+    "para": "avalugg_hisui",
+    "metodo": "especial",
+    "valor": 37
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/bergmite.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "ice"
+  ],
+  "golpes": [
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rapid_spin"
+   ],
+   [
+    3,
+    "tackle"
+   ],
+   [
+    6,
+    "powder_snow"
+   ],
+   [
+    9,
+    "curse"
+   ],
+   [
+    12,
+    "icy_wind"
+   ],
+   [
+    15,
+    "protect"
+   ],
+   [
+    18,
+    "avalanche"
+   ],
+   [
+    21,
+    "bite"
+   ],
+   [
+    24,
+    "ice_fang"
+   ],
+   [
+    27,
+    "iron_defense"
+   ],
+   [
+    30,
+    "recover"
+   ],
+   [
+    33,
+    "crunch"
+   ],
+   [
+    36,
+    "take_down"
+   ],
+   [
+    39,
+    "blizzard"
+   ],
+   [
+    42,
+    "double_edge"
+   ]
+  ],
+  "habilidades": [
+   "owntempo",
+   "icebody",
+   "sturdy"
+  ],
+  "habitat": [
+   "picos_gelados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0712_bergmite/bergmite.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Bergmite",
+  "num": 712,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 99.5,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 1.1,
+  "tipos": [
+   "ice"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Hisui-Bias",
+    "aspectos": [
+     "region-bias-hisui"
+    ]
+   }
+  ],
+  "xp_base": 61
+ },
+ "avalugg": {
+  "agressivo": false,
+  "altura": 2.0,
+  "base": {
+   "hp": 95,
+   "atk": 117,
+   "def": 184,
+   "spa": 44,
+   "spd": 46,
+   "spe": 28
+  },
+  "captura": 55,
+  "categoria": "Iceberg",
+  "cobblemon_id": "cobblemon:avalugg",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "A armadura de gelo do queixo quebra pedras, e ele desce a montanha abrindo caminho na neve.",
+  "disponibilidade": "evolucao",
+  "especie_base": "avalugg",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/avalugg.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "ice"
+  ],
+  "golpes": [
+   [
+    1,
+    "skull_bash"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "body_slam"
+   ],
+   [
+    9,
+    "curse"
+   ],
+   [
+    12,
+    "icy_wind"
+   ],
+   [
+    15,
+    "protect"
+   ],
+   [
+    18,
+    "avalanche"
+   ],
+   [
+    21,
+    "bite"
+   ],
+   [
+    24,
+    "ice_fang"
+   ],
+   [
+    27,
+    "iron_defense"
+   ],
+   [
+    30,
+    "recover"
+   ],
+   [
+    33,
+    "crunch"
+   ],
+   [
+    36,
+    "take_down"
+   ],
+   [
+    41,
+    "blizzard"
+   ],
+   [
+    46,
+    "double_edge"
+   ],
+   [
+    51,
+    "icicle_crash"
+   ]
+  ],
+  "habilidades": [
+   "owntempo",
+   "icebody",
+   "sturdy"
+  ],
+  "habitat": [
+   "picos_gelados",
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0713_avalugg/avalugg.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Avalugg",
+  "num": 713,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 505.0,
+  "pre_evolucao": "bergmite",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.8,
+  "tipos": [
+   "ice"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 180
+ },
+ "avalugg_hisui": {
+  "agressivo": false,
+  "altura": 1.4,
+  "base": {
+   "hp": 95,
+   "atk": 127,
+   "def": 184,
+   "spa": 34,
+   "spd": 36,
+   "spe": 38
+  },
+  "captura": 55,
+  "categoria": "Iceberg",
+  "cobblemon_id": "cobblemon:avalugg hisuian",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "medio_rapido",
+  "descricao": "Variante de Hisui de Avalugg, adaptada ao ambiente de lá.",
+  "disponibilidade": "evolucao",
+  "especie_base": "avalugg",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/avalugg.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "cobblemon 99e7233 spawn_pool_world (habitat/período/raridade)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "hisui",
+  "forma_nome": "Forma de Hisui",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "ice",
+   "rock"
+  ],
+  "golpes": [
+   [
+    1,
+    "rock_slide"
+   ],
+   [
+    1,
+    "powder_snow"
+   ],
+   [
+    1,
+    "rapid_spin"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    9,
+    "curse"
+   ],
+   [
+    12,
+    "icy_wind"
+   ],
+   [
+    15,
+    "protect"
+   ],
+   [
+    18,
+    "avalanche"
+   ],
+   [
+    21,
+    "bite"
+   ],
+   [
+    24,
+    "ice_fang"
+   ],
+   [
+    27,
+    "iron_defense"
+   ],
+   [
+    30,
+    "recover"
+   ],
+   [
+    33,
+    "crunch"
+   ],
+   [
+    36,
+    "take_down"
+   ],
+   [
+    41,
+    "blizzard"
+   ],
+   [
+    46,
+    "double_edge"
+   ],
+   [
+    51,
+    "stone_edge"
+   ],
+   [
+    61,
+    "mountain_gale"
+   ]
+  ],
+  "habilidades": [
+   "strongjaw",
+   "icebody",
+   "sturdy"
+  ],
+  "habitat": [
+   "picos_gelados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0713_avalugg_hisui/avalugg_hisui.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Avalugg (Hisui)",
+  "num": 713,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 262.4,
+  "pre_evolucao": "bergmite",
+  "raridade": "comum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.4,
+  "tipos": [
+   "ice",
+   "rock"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 180
+ },
+ "noibat": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "atk": 30,
+   "def": 35,
+   "hp": 40,
+   "spa": 45,
+   "spd": 40,
+   "spe": 55
+  },
+  "captura": 190,
+  "categoria": "Onda Sonora",
+  "cobblemon_id": "cobblemon:noibat",
+  "cobblemon_implementado": true,
+  "cor": "#8a5ab0",
+  "crescimento": "medio_rapido",
+  "descricao": "Morcego que solta ondas sonoras fortes para se orientar.",
+  "disponibilidade": "selvagem",
+  "especie_base": "noibat",
+  "estagio": 1,
+  "evolucoes": [
+   {
+    "metodo": "nivel",
+    "para": "noivern",
+    "valor": 48
+   }
+  ],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/noibat.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "flying",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "gust"
+   ],
+   [
+    4,
+    "supersonic"
+   ],
+   [
+    8,
+    "double_team"
+   ],
+   [
+    12,
+    "wing_attack"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "air_cutter"
+   ],
+   [
+    24,
+    "twister"
+   ],
+   [
+    32,
+    "air_slash"
+   ],
+   [
+    36,
+    "screech"
+   ],
+   [
+    40,
+    "roost"
+   ],
+   [
+    44,
+    "dragon_pulse"
+   ],
+   [
+    48,
+    "hurricane"
+   ],
+   [
+    52,
+    "boomburst"
+   ]
+  ],
+  "habilidades": [
+   "frisk",
+   "infiltrator",
+   "telepathy"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/principal/0714_noibat/noibat.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Noibat",
+  "num": 714,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 8.0,
+  "pre_evolucao": "",
+  "raridade": "comum",
+  "selvagem": true,
+  "selvagem_candidato": true,
+  "status_implementacao": "C",
+  "tamanho": 0.6,
+  "tipos": [
+   "flying",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 49
+ },
+ "noivern": {
+  "agressivo": false,
+  "altura": 1.5,
+  "base": {
+   "atk": 70,
+   "def": 80,
+   "hp": 85,
+   "spa": 97,
+   "spd": 80,
+   "spe": 123
+  },
+  "captura": 45,
+  "categoria": "Onda Sonora",
+  "cobblemon_id": "cobblemon:noivern",
+  "cobblemon_implementado": true,
+  "cor": "#4a3a60",
+  "crescimento": "medio_rapido",
+  "descricao": "Voa pela escuridão e ataca com rajadas de som poderosas.",
+  "disponibilidade": "evolucao",
+  "especie_base": "noivern",
+  "estagio": 2,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/noivern.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "curadoria do jogo (214 originais, ADR-040)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "flying",
+   "dragon"
+  ],
+  "golpes": [
+   [
+    1,
+    "absorb"
+   ],
+   [
+    1,
+    "gust"
+   ],
+   [
+    1,
+    "moonlight"
+   ],
+   [
+    1,
+    "dragon_pulse"
+   ],
+   [
+    12,
+    "wing_attack"
+   ],
+   [
+    16,
+    "bite"
+   ],
+   [
+    20,
+    "air_cutter"
+   ],
+   [
+    32,
+    "air_slash"
+   ],
+   [
+    36,
+    "screech"
+   ],
+   [
+    40,
+    "roost"
+   ],
+   [
+    48,
+    "hurricane"
+   ],
+   [
+    56,
+    "boomburst"
+   ]
+  ],
+  "habilidades": [
+   "frisk",
+   "infiltrator",
+   "telepathy"
+  ],
+  "habitat": [],
+  "modelo": "res://assets/models/pokemon/g6/0715_noivern/noivern.glb",
+  "modelo_origem": "cobblemon",
+  "montaria": {
+   "tipo": "ar",
+   "tipos": [
+    "ar",
+    "terra"
+   ],
+   "assentos": 1,
+   "velocidade": 72
+  },
+  "nome": "Noivern",
+  "num": 715,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 85.0,
+  "pre_evolucao": "noibat",
+  "raridade": "incomum",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.5,
+  "tipos": [
+   "flying",
+   "dragon"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 187
+ },
+ "xerneas": {
+  "agressivo": false,
+  "altura": 3.0,
+  "base": {
+   "hp": 126,
+   "atk": 131,
+   "def": 95,
+   "spa": 131,
+   "spd": 98,
+   "spe": 99
+  },
+  "captura": 45,
+  "categoria": "Vida",
+  "cobblemon_id": "cobblemon:xerneas",
+  "cobblemon_implementado": true,
+  "cor": "#4a90c8",
+  "crescimento": "lento",
+  "descricao": "Quando os chifres brilham em sete cores, dizem que ele divide vida longa com o mundo.",
+  "disponibilidade": "lendario",
+  "especie_base": "xerneas",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/xerneas.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "gravity"
+   ],
+   [
+    1,
+    "tackle"
+   ],
+   [
+    5,
+    "light_screen"
+   ],
+   [
+    10,
+    "aurora_beam"
+   ],
+   [
+    15,
+    "nature_power"
+   ],
+   [
+    20,
+    "night_slash"
+   ],
+   [
+    25,
+    "aromatherapy"
+   ],
+   [
+    30,
+    "psych_up"
+   ],
+   [
+    35,
+    "horn_leech"
+   ],
+   [
+    40,
+    "misty_terrain"
+   ],
+   [
+    45,
+    "ingrain"
+   ],
+   [
+    50,
+    "take_down"
+   ],
+   [
+    55,
+    "geomancy"
+   ],
+   [
+    60,
+    "moonblast"
+   ],
+   [
+    65,
+    "heal_pulse"
+   ],
+   [
+    70,
+    "megahorn"
+   ],
+   [
+    75,
+    "close_combat"
+   ],
+   [
+    80,
+    "outrage"
+   ],
+   [
+    85,
+    "giga_impact"
+   ]
+  ],
+  "habilidades": [
+   "fairyaura",
+   "fairyaura"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0716_xerneas/xerneas.glb",
+  "modelo_origem": "cobblemon",
+  "nome": "Xerneas",
+  "num": 716,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 215.0,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 2.0,
+  "tipos": [
+   "fairy"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "Active",
+    "aspectos": [
+     "active-mode"
+    ]
+   }
+  ],
+  "xp_base": 340
+ },
+ "yveltal": {
+  "agressivo": false,
+  "altura": 5.8,
+  "base": {
+   "hp": 126,
+   "atk": 131,
+   "def": 95,
+   "spa": 131,
+   "spd": 98,
+   "spe": 99
+  },
+  "captura": 45,
+  "categoria": "Destruição",
+  "cobblemon_id": "cobblemon:yveltal",
+  "cobblemon_implementado": false,
+  "cor": "#d04030",
+  "crescimento": "lento",
+  "descricao": "Quando seu ciclo termina, recolhe a energia da vida ao redor e vira um casulo de novo.",
+  "disponibilidade": "lendario",
+  "especie_base": "yveltal",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/yveltal.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dark",
+   "flying"
+  ],
+  "golpes": [
+   [
+    1,
+    "razor_wind"
+   ],
+   [
+    1,
+    "gust"
+   ],
+   [
+    1,
+    "double_team"
+   ],
+   [
+    5,
+    "taunt"
+   ],
+   [
+    10,
+    "snarl"
+   ],
+   [
+    15,
+    "disable"
+   ],
+   [
+    20,
+    "sucker_punch"
+   ],
+   [
+    25,
+    "tailwind"
+   ],
+   [
+    30,
+    "roost"
+   ],
+   [
+    35,
+    "air_slash"
+   ],
+   [
+    40,
+    "dark_pulse"
+   ],
+   [
+    45,
+    "psychic"
+   ],
+   [
+    50,
+    "oblivion_wing"
+   ],
+   [
+    55,
+    "phantom_force"
+   ],
+   [
+    60,
+    "foul_play"
+   ],
+   [
+    65,
+    "dragon_rush"
+   ],
+   [
+    70,
+    "hurricane"
+   ],
+   [
+    75,
+    "focus_blast"
+   ],
+   [
+    80,
+    "sky_attack"
+   ],
+   [
+    85,
+    "hyper_beam"
+   ]
+  ],
+  "habilidades": [
+   "darkaura",
+   "darkaura"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0717_yveltal/yveltal.glb",
+  "modelo_origem": "proprio",
+  "nome": "Yveltal",
+  "num": 717,
+  "pendencia": [],
+  "periodo": "noite",
+  "peso": 203.0,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 2.0,
+  "tipos": [
+   "dark",
+   "flying"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 340
+ },
+ "zygarde": {
+  "agressivo": false,
+  "altura": 5.0,
+  "base": {
+   "hp": 108,
+   "atk": 100,
+   "def": 121,
+   "spa": 81,
+   "spd": 95,
+   "spe": 95
+  },
+  "captura": 3,
+  "categoria": "Ordem",
+  "cobblemon_id": "cobblemon:zygarde",
+  "cobblemon_implementado": false,
+  "cor": "#70c050",
+  "crescimento": "lento",
+  "descricao": "Dizem que ele muda para uma forma ainda mais forte quando o equilíbrio da natureza está em perigo.",
+  "disponibilidade": "lendario",
+  "especie_base": "zygarde",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/zygarde.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon",
+   "ground"
+  ],
+  "golpes": [
+   [
+    1,
+    "bulldoze"
+   ],
+   [
+    1,
+    "dragon_breath"
+   ],
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "core_enforcer"
+   ],
+   [
+    8,
+    "haze"
+   ],
+   [
+    16,
+    "dig"
+   ],
+   [
+    24,
+    "safeguard"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    48,
+    "lands_wrath"
+   ],
+   [
+    56,
+    "glare"
+   ],
+   [
+    64,
+    "sandstorm"
+   ],
+   [
+    72,
+    "coil"
+   ],
+   [
+    80,
+    "earthquake"
+   ],
+   [
+    88,
+    "extreme_speed"
+   ]
+  ],
+  "habilidades": [
+   "aurabreak",
+   "aurabreak"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0718_zygarde/zygarde.glb",
+  "modelo_origem": "proprio",
+  "nome": "Zygarde",
+  "num": 718,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 305.0,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 2.0,
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "variantes_visuais": [
+   {
+    "nome": "50%-C",
+    "aspectos": [
+     "50-percent",
+     "power-construct"
+    ]
+   }
+  ],
+  "xp_base": 300
+ },
+ "zygarde_10_percent": {
+  "agressivo": false,
+  "altura": 1.2,
+  "base": {
+   "hp": 54,
+   "atk": 100,
+   "def": 71,
+   "spa": 61,
+   "spd": 85,
+   "spe": 115
+  },
+  "captura": 3,
+  "categoria": "Ordem",
+  "cobblemon_id": "cobblemon:zygarde 10-percent",
+  "cobblemon_implementado": false,
+  "cor": "#70c050",
+  "crescimento": "lento",
+  "descricao": "Forma 10% de Zygarde, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "zygarde",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/zygarde.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "10_percent",
+  "forma_nome": "10%",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon",
+   "ground"
+  ],
+  "golpes": [
+   [
+    1,
+    "bulldoze"
+   ],
+   [
+    1,
+    "dragon_breath"
+   ],
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "core_enforcer"
+   ],
+   [
+    8,
+    "haze"
+   ],
+   [
+    16,
+    "dig"
+   ],
+   [
+    24,
+    "safeguard"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    48,
+    "lands_wrath"
+   ],
+   [
+    56,
+    "glare"
+   ],
+   [
+    64,
+    "sandstorm"
+   ],
+   [
+    72,
+    "coil"
+   ],
+   [
+    80,
+    "earthquake"
+   ],
+   [
+    88,
+    "outrage"
+   ]
+  ],
+  "habilidades": [
+   "aurabreak",
+   "aurabreak"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0718_zygarde_10_percent/zygarde_10_percent.glb",
+  "modelo_origem": "proprio",
+  "nome": "Zygarde (10%)",
+  "num": 718,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 33.5,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "A",
+  "tamanho": 1.2,
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 243
+ },
+ "zygarde_10_percent_c": {
+  "agressivo": false,
+  "altura": 1.2,
+  "base": {
+   "hp": 54,
+   "atk": 100,
+   "def": 71,
+   "spa": 61,
+   "spd": 85,
+   "spe": 115
+  },
+  "captura": 3,
+  "categoria": "Ordem",
+  "cobblemon_id": "cobblemon:zygarde power-construct 10-percent",
+  "cobblemon_implementado": false,
+  "cor": "#70c050",
+  "crescimento": "lento",
+  "descricao": "Forma 10%-C de Zygarde, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "zygarde",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/zygarde.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "10_percent_c",
+  "forma_nome": "10%-C",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon",
+   "ground"
+  ],
+  "golpes": [
+   [
+    1,
+    "bulldoze"
+   ],
+   [
+    1,
+    "dragon_breath"
+   ],
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "core_enforcer"
+   ],
+   [
+    8,
+    "haze"
+   ],
+   [
+    16,
+    "dig"
+   ],
+   [
+    24,
+    "safeguard"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    48,
+    "lands_wrath"
+   ],
+   [
+    56,
+    "glare"
+   ],
+   [
+    64,
+    "sandstorm"
+   ],
+   [
+    72,
+    "coil"
+   ],
+   [
+    80,
+    "earthquake"
+   ],
+   [
+    88,
+    "outrage"
+   ]
+  ],
+  "habilidades": [
+   "powerconstruct",
+   "powerconstruct"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0718_zygarde_10_percent_c/zygarde_10_percent_c.glb",
+  "modelo_origem": "proprio",
+  "nome": "Zygarde (10%-C)",
+  "num": 718,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 33.5,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "A",
+  "tamanho": 1.2,
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 243
+ },
+ "zygarde_complete": {
+  "agressivo": false,
+  "altura": 4.5,
+  "base": {
+   "hp": 216,
+   "atk": 100,
+   "def": 121,
+   "spa": 91,
+   "spd": 95,
+   "spe": 85
+  },
+  "captura": 3,
+  "categoria": "Ordem",
+  "cobblemon_id": "cobblemon:zygarde complete-percent",
+  "cobblemon_implementado": false,
+  "cor": "#70c050",
+  "crescimento": "lento",
+  "descricao": "Forma Completo de Zygarde, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "zygarde",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/zygarde.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "complete",
+  "forma_nome": "Completo",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "dragon",
+   "ground"
+  ],
+  "golpes": [
+   [
+    1,
+    "bulldoze"
+   ],
+   [
+    1,
+    "dragon_breath"
+   ],
+   [
+    1,
+    "bite"
+   ],
+   [
+    1,
+    "core_enforcer"
+   ],
+   [
+    8,
+    "haze"
+   ],
+   [
+    16,
+    "dig"
+   ],
+   [
+    24,
+    "safeguard"
+   ],
+   [
+    32,
+    "crunch"
+   ],
+   [
+    40,
+    "dragon_pulse"
+   ],
+   [
+    48,
+    "lands_wrath"
+   ],
+   [
+    56,
+    "glare"
+   ],
+   [
+    64,
+    "sandstorm"
+   ],
+   [
+    72,
+    "coil"
+   ],
+   [
+    80,
+    "earthquake"
+   ],
+   [
+    88,
+    "outrage"
+   ]
+  ],
+  "habilidades": [
+   "powerconstruct",
+   "powerconstruct"
+  ],
+  "habitat": [
+   "caverna"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0718_zygarde_complete/zygarde_complete.glb",
+  "modelo_origem": "proprio",
+  "nome": "Zygarde (Completo)",
+  "num": 718,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 610.0,
+  "pre_evolucao": "",
+  "raridade": "lendaria",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "A",
+  "tamanho": 2.0,
+  "tipos": [
+   "dragon",
+   "ground"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 354
+ },
+ "diancie": {
+  "agressivo": false,
+  "altura": 0.7,
+  "base": {
+   "hp": 50,
+   "atk": 100,
+   "def": 150,
+   "spa": 100,
+   "spd": 150,
+   "spe": 50
+  },
+  "captura": 3,
+  "categoria": "Joia",
+  "cobblemon_id": "cobblemon:diancie",
+  "cobblemon_implementado": false,
+  "cor": "#f0b0c0",
+  "crescimento": "lento",
+  "descricao": "Aperta o ar entre as mãos e faz aparecer vários diamantes num instante.",
+  "disponibilidade": "lendario",
+  "especie_base": "diancie",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/diancie.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    1,
+    "diamond_storm"
+   ],
+   [
+    7,
+    "guard_split"
+   ],
+   [
+    14,
+    "smack_down"
+   ],
+   [
+    21,
+    "flail"
+   ],
+   [
+    28,
+    "ancient_power"
+   ],
+   [
+    35,
+    "rock_polish"
+   ],
+   [
+    42,
+    "light_screen"
+   ],
+   [
+    49,
+    "rock_slide"
+   ],
+   [
+    56,
+    "skill_swap"
+   ],
+   [
+    63,
+    "power_gem"
+   ],
+   [
+    70,
+    "stealth_rock"
+   ],
+   [
+    77,
+    "moonblast"
+   ],
+   [
+    84,
+    "stone_edge"
+   ]
+  ],
+  "habilidades": [
+   "clearbody",
+   "clearbody"
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0719_diancie/diancie.glb",
+  "modelo_origem": "proprio",
+  "nome": "Diancie",
+  "num": 719,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 8.8,
+  "pre_evolucao": "",
+  "raridade": "mitica",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.9,
+  "tipos": [
+   "rock",
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 300
+ },
+ "diancie_mega": {
+  "agressivo": false,
+  "altura": 1.1,
+  "base": {
+   "hp": 50,
+   "atk": 160,
+   "def": 110,
+   "spa": 160,
+   "spd": 110,
+   "spe": 110
+  },
+  "captura": 3,
+  "categoria": "Joia",
+  "cobblemon_id": "cobblemon:diancie mega",
+  "cobblemon_implementado": false,
+  "cor": "#f0b0c0",
+  "crescimento": "lento",
+  "descricao": "Mega Evolução de Diancie: forma temporária de batalha, bem mais forte.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "diancie",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/diancie.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "mega",
+  "forma_nome": "Mega",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "rock",
+   "fairy"
+  ],
+  "golpes": [
+   [
+    1,
+    "tackle"
+   ],
+   [
+    1,
+    "harden"
+   ],
+   [
+    1,
+    "rock_throw"
+   ],
+   [
+    1,
+    "diamond_storm"
+   ],
+   [
+    7,
+    "guard_split"
+   ],
+   [
+    14,
+    "smack_down"
+   ],
+   [
+    21,
+    "flail"
+   ],
+   [
+    28,
+    "ancient_power"
+   ],
+   [
+    35,
+    "rock_polish"
+   ],
+   [
+    42,
+    "light_screen"
+   ],
+   [
+    49,
+    "rock_slide"
+   ],
+   [
+    56,
+    "skill_swap"
+   ],
+   [
+    63,
+    "power_gem"
+   ],
+   [
+    70,
+    "stealth_rock"
+   ],
+   [
+    77,
+    "moonblast"
+   ],
+   [
+    84,
+    "stone_edge"
+   ]
+  ],
+  "habilidades": [
+   "magicbounce",
+   "magicbounce"
+  ],
+  "habitat": [
+   "colinas_de_pedra"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0719_diancie_mega/diancie_mega.glb",
+  "modelo_origem": "proprio",
+  "nome": "Mega Diancie",
+  "num": 719,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 27.8,
+  "pre_evolucao": "",
+  "raridade": "mitica",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "A",
+  "tamanho": 1.2,
+  "tipos": [
+   "rock",
+   "fairy"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 350
+ },
+ "hoopa": {
+  "agressivo": false,
+  "altura": 0.5,
+  "base": {
+   "hp": 80,
+   "atk": 110,
+   "def": 60,
+   "spa": 150,
+   "spd": 130,
+   "spe": 70
+  },
+  "captura": 3,
+  "categoria": "Travessura",
+  "cobblemon_id": "cobblemon:hoopa",
+  "cobblemon_implementado": false,
+  "cor": "#8a5ab0",
+  "crescimento": "lento",
+  "descricao": "Com seus anéis e braços gigantes, pega o que quiser. Com o poder selado, fica bem pequenininho.",
+  "disponibilidade": "lendario",
+  "especie_base": "hoopa",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/hoopa.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "psychic",
+   "ghost"
+  ],
+  "golpes": [
+   [
+    1,
+    "destiny_bond"
+   ],
+   [
+    1,
+    "ally_switch"
+   ],
+   [
+    1,
+    "confusion"
+   ],
+   [
+    6,
+    "astonish"
+   ],
+   [
+    10,
+    "trick"
+   ],
+   [
+    15,
+    "light_screen"
+   ],
+   [
+    19,
+    "psybeam"
+   ],
+   [
+    25,
+    "skill_swap"
+   ],
+   [
+    29,
+    "power_split"
+   ],
+   [
+    29,
+    "guard_split"
+   ],
+   [
+    35,
+    "phantom_force"
+   ],
+   [
+    46,
+    "zen_headbutt"
+   ],
+   [
+    50,
+    "wonder_room"
+   ],
+   [
+    50,
+    "trick_room"
+   ],
+   [
+    55,
+    "shadow_ball"
+   ],
+   [
+    68,
+    "nasty_plot"
+   ],
+   [
+    75,
+    "psychic"
+   ],
+   [
+    85,
+    "hyperspace_hole"
+   ]
+  ],
+  "habilidades": [
+   "magician",
+   "magician"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0720_hoopa/hoopa.glb",
+  "modelo_origem": "proprio",
+  "nome": "Hoopa",
+  "num": 720,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 9.0,
+  "pre_evolucao": "",
+  "raridade": "mitica",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 0.8,
+  "tipos": [
+   "psychic",
+   "ghost"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 300
+ },
+ "hoopa_unbound": {
+  "agressivo": false,
+  "altura": 6.5,
+  "base": {
+   "hp": 80,
+   "atk": 160,
+   "def": 60,
+   "spa": 170,
+   "spd": 130,
+   "spe": 80
+  },
+  "captura": 3,
+  "categoria": "Travessura",
+  "cobblemon_id": "cobblemon:hoopa unbound",
+  "cobblemon_implementado": false,
+  "cor": "#8a5ab0",
+  "crescimento": "lento",
+  "descricao": "Forma Liberto de Hoopa, com tipo ou atributos próprios.",
+  "disponibilidade": "indisponivel",
+  "especie_base": "hoopa",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/hoopa.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: texto gerado para a forma",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "unbound",
+  "forma_nome": "Liberto",
+  "formato": "alto",
+  "geracao": 6,
+  "ginasios": [
+   "psychic",
+   "dark"
+  ],
+  "golpes": [
+   [
+    1,
+    "destiny_bond"
+   ],
+   [
+    1,
+    "ally_switch"
+   ],
+   [
+    1,
+    "confusion"
+   ],
+   [
+    6,
+    "astonish"
+   ],
+   [
+    10,
+    "trick"
+   ],
+   [
+    15,
+    "light_screen"
+   ],
+   [
+    19,
+    "psybeam"
+   ],
+   [
+    25,
+    "skill_swap"
+   ],
+   [
+    29,
+    "power_split"
+   ],
+   [
+    29,
+    "guard_split"
+   ],
+   [
+    46,
+    "knock_off"
+   ],
+   [
+    50,
+    "wonder_room"
+   ],
+   [
+    50,
+    "trick_room"
+   ],
+   [
+    55,
+    "dark_pulse"
+   ],
+   [
+    75,
+    "psychic"
+   ],
+   [
+    85,
+    "hyperspace_fury"
+   ]
+  ],
+  "habilidades": [
+   "magician",
+   "magician"
+  ],
+  "habitat": [
+   "campos_dourados"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0720_hoopa_unbound/hoopa_unbound.glb",
+  "modelo_origem": "proprio",
+  "nome": "Hoopa (Liberto)",
+  "num": 720,
+  "pendencia": [
+   "configuracao"
+  ],
+  "periodo": "dia",
+  "peso": 490.0,
+  "pre_evolucao": "",
+  "raridade": "mitica",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "A",
+  "tamanho": 2.0,
+  "tipos": [
+   "psychic",
+   "dark"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 340
+ },
+ "volcanion": {
+  "agressivo": false,
+  "altura": 1.7,
+  "base": {
+   "hp": 80,
+   "atk": 110,
+   "def": 120,
+   "spa": 130,
+   "spd": 90,
+   "spe": 70
+  },
+  "captura": 3,
+  "categoria": "Vapor",
+  "cobblemon_id": "cobblemon:volcanion",
+  "cobblemon_implementado": false,
+  "cor": "#a08860",
+  "crescimento": "lento",
+  "descricao": "Solta vapor pelos braços das costas, com força para derrubar uma montanha.",
+  "disponibilidade": "lendario",
+  "especie_base": "volcanion",
+  "estagio": 1,
+  "evolucoes": [],
+  "fontes": [
+   "cobblemon 99e7233 species/generation6/volcanion.json",
+   "pokemon.com/br api/pokedex (nome e número)",
+   "PokeAPI csv (geração, cor, formato, categoria)",
+   "descrição: adaptação própria (PokeAPI flavor text EN)",
+   "habitat derivado do tipo (sem spawn no Cobblemon)",
+   "categoria: adaptação própria (genus EN)"
+  ],
+  "forma": "",
+  "forma_nome": "",
+  "formato": "achatado",
+  "geracao": 6,
+  "ginasios": [
+   "fire",
+   "water"
+  ],
+  "golpes": [
+   [
+    1,
+    "steam_eruption"
+   ],
+   [
+    1,
+    "fire_spin"
+   ],
+   [
+    1,
+    "water_gun"
+   ],
+   [
+    6,
+    "leer"
+   ],
+   [
+    12,
+    "weather_ball"
+   ],
+   [
+    18,
+    "flame_charge"
+   ],
+   [
+    24,
+    "water_pulse"
+   ],
+   [
+    30,
+    "scary_face"
+   ],
+   [
+    36,
+    "incinerate"
+   ],
+   [
+    42,
+    "stomp"
+   ],
+   [
+    48,
+    "scald"
+   ],
+   [
+    54,
+    "take_down"
+   ],
+   [
+    60,
+    "mist"
+   ],
+   [
+    60,
+    "haze"
+   ],
+   [
+    66,
+    "hydro_pump"
+   ],
+   [
+    78,
+    "flare_blitz"
+   ],
+   [
+    84,
+    "overheat"
+   ],
+   [
+    90,
+    "explosion"
+   ]
+  ],
+  "habilidades": [
+   "waterabsorb",
+   "waterabsorb"
+  ],
+  "habitat": [
+   "deserto_de_ambar"
+  ],
+  "modelo": "res://assets/models/pokemon/g6/0721_volcanion/volcanion.glb",
+  "modelo_origem": "proprio",
+  "nome": "Volcanion",
+  "num": 721,
+  "pendencia": [],
+  "periodo": "dia",
+  "peso": 195.0,
+  "pre_evolucao": "",
+  "raridade": "mitica",
+  "selvagem": false,
+  "selvagem_candidato": false,
+  "status_implementacao": "C",
+  "tamanho": 1.6,
+  "tipos": [
+   "fire",
+   "water"
+  ],
+  "variantes_visuais": [],
+  "xp_base": 300
+ }
+}

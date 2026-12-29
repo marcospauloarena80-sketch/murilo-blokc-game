@@ -1,0 +1,88 @@
+{
+ "nome": "trumbeak",
+ "especie": "trumbeak",
+ "numero": 732,
+ "data": "2026-11-08T03:50:02.961Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0732_trumbeak/trumbeak.geo.json",
+  "textura": "textures/pokemon/0732_trumbeak/trumbeak.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0732_trumbeak/trumbeak.animation.json"
+  ],
+  "grupo_animacao": "trumbeak",
+  "cobblemon_id": "cobblemon:trumbeak"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.49,
+ "tamanho_glb": 120192,
+ "ossos": 52,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "cubos=61 grupos=52 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.002,
+  "max_y": 1.161,
+  "largura": 0.453,
+  "profundidade": 1.484
+ }
+}

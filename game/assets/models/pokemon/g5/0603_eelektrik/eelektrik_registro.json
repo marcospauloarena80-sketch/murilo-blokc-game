@@ -1,0 +1,101 @@
+{
+ "nome": "eelektrik",
+ "especie": "eelektrik",
+ "numero": 603,
+ "data": "2026-11-08T03:48:58.299Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0603_eelektrik/eelektrik.geo.json",
+  "textura": "textures/pokemon/0603_eelektrik/eelektrik.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0603_eelektrik/eelektrik.animation.json"
+  ],
+  "grupo_animacao": "eelektrik",
+  "cobblemon_id": "cobblemon:eelektrik"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 112752,
+ "ossos": 48,
+ "vertices": 984,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=4",
+   "duracao estimada water_idle=4",
+   "duracao estimada happy=1 (pose)",
+   "cubos=41 grupos=48 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.008,
+  "max_y": 1.761,
+  "largura": 0.619,
+  "profundidade": 1.654
+ }
+}

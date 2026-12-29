@@ -1,0 +1,111 @@
+{
+ "nome": "elekid",
+ "especie": "elekid",
+ "numero": 239,
+ "data": "2026-11-08T03:45:30.143Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0239_elekid/elekid.geo.json",
+  "textura": "textures/pokemon/0239_elekid/elekid.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0239_elekid/elekid.animation.json"
+  ],
+  "grupo_animacao": "elekid",
+  "cobblemon_id": "cobblemon:elekid"
+ },
+ "geracao": 2,
+ "pacote": "principal",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 137892,
+ "ossos": 45,
+ "vertices": 744,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 12,
+   "canais_molang": 16,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 12,
+   "canais_molang": 16,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 22,
+   "canais_molang_animados": 18,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 15,
+   "trilhas_que_variam": 14,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=31 grupos=45 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.181,
+  "largura": 1.315,
+  "profundidade": 0.539
+ }
+}

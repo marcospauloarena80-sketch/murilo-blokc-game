@@ -1,0 +1,66 @@
+{
+ "nome": "terrakion",
+ "especie": "terrakion",
+ "numero": 639,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:43:00.840Z",
+ "glb": "res://assets/models/pokemon/g5/0639_terrakion/terrakion.glb",
+ "altura_oficial_m": 1.9,
+ "base_scale": 1.315,
+ "altura_m": 2.319,
+ "chao_y": 0,
+ "largura_m": 2.805,
+ "caixa_unidades": {
+  "min": [
+   -17.067,
+   0,
+   -15.665
+  ],
+  "max": [
+   17.067,
+   28.217,
+   12.1
+  ]
+ },
+ "cubos": 178,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 395956,
+ "tempo_s": 19.9,
+ "blockbench": {
+  "log": [
+   "cubos=178 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 395956,
+  "erros": []
+ }
+}

@@ -137,3 +137,62 @@ Regras novas:
 - **Mobiliário.** Blocos 51 a 60, sem item, só na construção. Ficam fora da linha de circulação e da frente dos balcões.
 - **Desafio.** Pulo de no máximo 2 blocos de vão ou subida de 1. Queda de mais de 3 sempre na água. Guarda-corpo de vidro com 2 de altura.
 - **Luz.** O limite de 11 Tochas continua valendo. Pedestais e lustres usam Lanterna, e os frisos usam Faixa.
+
+## 14. Identidade visual monumental (ADR-054)
+
+Esta seção vale por cima da 13 onde as duas falam do mesmo elemento. A tabela da 13 fica como registro da expansão. O exterior passa a seguir as referências "Pôr do Sol", "Vista Lateral" e "Vista Superior". O código fica em `game/core/campanha/arquitetura_normal.gd` (exterior) e `game/core/campanha/interiores_normal.gd` (interiores).
+
+**Silhueta.** O corpo central (ático com a Pokébola emoldurada) é o ponto mais forte da fachada. As duas torres monumentais com cúpula ficam mais altas que ele, e as torres de canto, mais baixas, têm pirâmide escalonada. Nenhuma construção nova passa da altura das torres monumentais.
+
+**Telhados.** Usar telha em escada e em laje (61 a 65) para escalonar: em beirais onde o vizinho é mais baixo, em pirâmides de torre e em cúpulas. Telha cheia só no miolo de pirâmides e cúpulas.
+
+**Cornijas e guarda-corpos.** Usar Pedra Clara em laje (66) para cornijas e frisos e Balaústre (67) para terraços e sacadas, com Pedra Clara a cada 4 blocos e nas pontas.
+
+**Água.** Cascata sempre com espelho d'água embaixo, borda de Pedra Clara e lanternas nos pilares. Nada de partícula: a água e a cascata são blocos.
+
+**Neblina.** Dentro da pegada do ginásio ela recua (`Neblina`). Qualquer construção nova tem que funcionar vista de 90 a 260 blocos.
+
+**Um elemento marcante por sala.** Os elementos são estes:
+
+| Sala | Elemento |
+|---|---|
+| Hall | Pokébola suspensa por correntes |
+| Recepção | Núcleo Pokébola em volta da Lia: frente com 1 bloco de altura, para mirar a Lia por cima |
+| Loja | Balcão-vitrine com prateleiras e cabeceiras com Medalhão, diferente do da Recepção |
+| Centro Pokémon | Estação de cura atrás da Dora e cruz no piso |
+| Vestiário | Parede de troféus |
+| Portal | Pórtico em camadas |
+
+Corredores e galerias ficam como na seção 13.
+
+**Regra de interação.** Elemento novo perto de um NPC não pode ficar entre o NPC e o ponto onde o jogador para. Com alcance de 5,5, o balcão fica a no máximo 3,5 do NPC e com no máximo 1 bloco de altura na frente.
+
+**Balsas.** Plataforma móvel só como caminho opcional, sem atalho: as plataformas perto da balsa ficam pelo menos 2 acima do tampo. O ciclo deve ser lento o bastante para que um pulo em qualquer ponto pouse de novo na balsa (teste em `test_plataforma_movel.gd`).
+
+## 15. Arena monumental (ADR-055)
+
+A arena do André segue a referência enviada pelo dono na missão ARENA-01: arena Pokémon em voxel, vista de uma ponta do campo para a parede principal. O interior fica em `game/core/campanha/arena_normal.gd` (`ArenaNormal`). A casca (paredes, janelas, forro e telhado) é a das salas (`SalasNormal.casca`).
+
+**Planta.** Ambiente `arena_monumental` em x 66–116 e z 152–179 da planta, logo depois do Portal. São 49 × 26 de interior e 28 de pé-direito. Tudo é simétrico no eixo x 91, o meio do vão do Portal. O jogador entra pelo vão olhando para o André, que fica do lado oposto.
+
+**Paleta da arena.**
+
+| Uso | Bloco |
+|---|---|
+| Campo | Pedra Clara com juntas de Tijolo de Pedra a cada 4 |
+| Linhas, contorno e anel da Pokébola do piso | Preto |
+| Metade do líder da Pokébola, faixas e tapetes | Vermelho |
+| Assentos | Vermelho e Branco alternados |
+| Guarda-corpo do pódio, sacadas e claraboia | Vidro |
+| Treliças, sacadas, molduras e caixilhos | Madeira escura |
+| Luz | Lanterna, Friso aceso, Telão e Telão claro |
+
+**Luz.** Na arena não entra Tocha, porque cada Tocha vira uma OmniLight3D e o orçamento da Web é de 11 no ginásio inteiro. O brilho vem de Lanterna, Friso aceso e dos dois blocos de telão (69 e 70). Para dar mais calor, use mais friso, não luz dinâmica.
+
+**Elemento marcante.** A Pokébola monumental de raio 9 com aro aceso na parede do fundo, acima do túnel do líder. Nada na arena pode ficar na frente dela para quem entra pelo Portal.
+
+**Telões.** Painel azul aceso com a Pokébola em traço claro e moldura de madeira. O texto do placar (`PlacarArena`, Label3D) ocupa as três linhas de baixo e mostra só dados reais do jogo. Não escrever nos telões nada que o jogo não faça.
+
+**Circulação e quedas.** Do campo se chega ao alto das arquibancadas pelas escadarias dos corredores (z 153–154, 159, 165–166, 172 e 177–178). Fora dos corredores o pódio tem vidro. De qualquer ponto alcançável a pé a queda é de no máximo 3 blocos. Sacadas, telões e o túnel do líder são cenário e ficam fora do alcance (teste em `test_arena_normal.gd`).
+
+**Saves.** Qualquer mudança futura dentro da arena precisa manter o resgate por ponto de pouso (`PlantaGinasio.ponto_de_pouso`). Quem estiver dentro de um maciço novo volta para a entrada, e quem estiver num lugar alcançável fica onde está.

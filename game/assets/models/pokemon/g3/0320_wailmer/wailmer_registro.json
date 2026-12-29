@@ -1,0 +1,135 @@
+{
+ "nome": "wailmer",
+ "especie": "wailmer",
+ "numero": 320,
+ "data": "2026-11-08T03:46:10.968Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0320_wailmer/wailmer.geo.json",
+  "textura": "textures/pokemon/0320_wailmer/wailmer.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0320_wailmer/wailmer.animation.json"
+  ],
+  "grupo_animacao": "wailmer",
+  "cobblemon_id": "cobblemon:wailmer"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1.8,
+ "hitbox": {
+  "height": 1,
+  "fixed": false,
+  "width": 1
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.21,
+ "tamanho_glb": 239920,
+ "ossos": 34,
+ "vertices": 408,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 24,
+   "trilhas_que_variam": 12,
+   "canais_molang": 12,
+   "canais_molang_animados": 12,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.48,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 5,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 28,
+   "trilhas_que_variam": 28,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada ground_walk=2",
+   "duracao estimada water_idle=4",
+   "duracao estimada water_swim=4",
+   "duracao estimada sleep=8",
+   "cubos=17 grupos=34 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.033,
+  "max_y": 1.057,
+  "largura": 1.858,
+  "profundidade": 1.164
+ }
+}

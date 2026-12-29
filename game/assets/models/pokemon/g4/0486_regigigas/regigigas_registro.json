@@ -1,0 +1,77 @@
+{
+ "nome": "regigigas",
+ "especie": "regigigas",
+ "numero": 486,
+ "data": "2026-11-08T03:47:49.935Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0486_regigigas/regigigas.geo.json",
+  "textura": "textures/pokemon/0486_regigigas/regigigas.png",
+  "emissiva": "textures/pokemon/0486_regigigas/regigigas_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0486_regigigas/regigigas.animation.json"
+  ],
+  "grupo_animacao": "regigigas",
+  "cobblemon_id": "cobblemon:regigigas"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 4,
+  "height": 6.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.13,
+ "tamanho_glb": 307880,
+ "ossos": 65,
+ "vertices": 3408,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada battle_idle=1 (pose)",
+   "cubos=142 grupos=65 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.019,
+  "max_y": 6.657,
+  "largura": 10.952,
+  "profundidade": 3.822
+ }
+}

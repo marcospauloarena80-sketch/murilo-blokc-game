@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "remedio_caseiro"
+nome = "Remédio Caseiro"
+stack_maximo = 16
+cor = Color(0.659, 0.784, 0.416, 1)
+bloco_id = 0
+descricao = "Trouxinha de ervas amargas: recupera 20 de vida."
+raridade = "comum"
+eh_remedio = true
+cura_pontos = 20
+categoria_fixa = "Cura"
+nivel_liberacao = 0
+valor_venda = 15
+origem_cobblemon = "cobblemon:remedy"
+efeito_implementado = true

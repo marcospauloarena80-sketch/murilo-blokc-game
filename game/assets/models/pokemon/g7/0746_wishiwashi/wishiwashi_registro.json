@@ -1,0 +1,112 @@
+{
+ "nome": "wishiwashi",
+ "especie": "wishiwashi",
+ "numero": 746,
+ "data": "2026-11-08T03:50:10.814Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0746_wishiwashi/wishiwashi_solo.geo.json",
+  "textura": "textures/pokemon/0746_wishiwashi/wishiwashi_solo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0746_wishiwashi/wishiwashi_solo.animation.json"
+  ],
+  "grupo_animacao": "wishiwashi_solo",
+  "cobblemon_id": "cobblemon:wishiwashi"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.4,
+ "hitbox": {
+  "width": 0.6,
+  "height": 0.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.97,
+ "tamanho_glb": 76616,
+ "ossos": 15,
+ "vertices": 384,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0.458,
+   "duracao_estimada": "0.5",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=4 (aprox)",
+   "duracao estimada water_swim=4 (aprox)",
+   "duracao estimada ground_idle=0.5",
+   "duracao estimada ground_walk=4 (aprox)",
+   "cubos=16 grupos=15 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.023,
+  "max_y": 0.494,
+  "largura": 0.57,
+  "profundidade": 0.969
+ }
+}

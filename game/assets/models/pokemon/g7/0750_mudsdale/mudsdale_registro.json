@@ -1,0 +1,129 @@
+{
+ "nome": "mudsdale",
+ "especie": "mudsdale",
+ "numero": 750,
+ "data": "2026-11-08T03:54:19.058Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0750_mudsdale/mudsdale.geo.json",
+  "textura": "textures/pokemon/0750_mudsdale/mudsdale.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0750_mudsdale/mudsdale.animation.json"
+  ],
+  "grupo_animacao": "mudsdale",
+  "cobblemon_id": "cobblemon:mudsdale"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 2.6,
+  "fixed": false,
+  "width": 1.3
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 509480,
+ "ossos": 89,
+ "vertices": 2232,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 60,
+   "trilhas_que_variam": 54,
+   "canais_molang": 54,
+   "canais_molang_animados": 54,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 51,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 52,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 0.125,
+   "duracao_estimada": "0.2",
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 33,
+   "canais_molang": 34,
+   "canais_molang_animados": 33,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 69,
+   "trilhas_que_variam": 55,
+   "canais_molang": 55,
+   "canais_molang_animados": 55,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 22,
+   "trilhas_que_variam": 22,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada ride_jump=0.2",
+   "duracao estimada sleep=4",
+   "cubos=93 grupos=89 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ride_jump",
+  "walk": "ride_jump",
+  "boiar": "ground_idle",
+  "nado": "ground_run",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.01,
+  "max_y": 2.945,
+  "largura": 1.363,
+  "profundidade": 3.497
+ }
+}

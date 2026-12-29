@@ -53,16 +53,27 @@ func test_so_a_cor_escolhida_de_cada_paleta_fica_destacada() -> void:
 	var linhas: Array[HFlowContainer] = [
 		criador._linha_pele, criador._linha_cabelo, criador._linha_camisa, criador._linha_calca
 	]
-	for linha: HFlowContainer in linhas:
+	var padrao := CharacterAppearance.new()
+	var indices_padrao: Array[int] = [
+		CharacterAppearance.PALETA_PELE.find(padrao.cor_pele),
+		CharacterAppearance.PALETA_CABELO.find(padrao.cor_cabelo),
+		CharacterAppearance.PALETA_CAMISA.find(padrao.cor_camisa),
+		CharacterAppearance.PALETA_CALCA.find(padrao.cor_calca),
+	]
+	for i in linhas.size():
 		assert_eq(
-			_cores_destacadas(linha),
-			[0] as Array[int],
-			"começa na cor padrão " + linha.get_parent().name
+			_cores_destacadas(linhas[i]),
+			[indices_padrao[i]] as Array[int],
+			"começa na cor padrão " + linhas[i].get_parent().name
 		)
 	(criador._linha_camisa.get_child(3) as Button).pressed.emit()
 	assert_eq(GameState.aparencia_atual.cor_camisa, CharacterAppearance.PALETA_CAMISA[3])
 	assert_eq(_cores_destacadas(criador._linha_camisa), [3] as Array[int], "só a escolhida")
-	assert_eq(_cores_destacadas(criador._linha_pele), [0] as Array[int], "outras paletas não mudam")
+	assert_eq(
+		_cores_destacadas(criador._linha_pele),
+		[indices_padrao[0]] as Array[int],
+		"outras paletas não mudam"
+	)
 	var botao := criador._linha_camisa.get_child(3) as Button
 	var marcado := botao.get_theme_stylebox("pressed") as StyleBoxFlat
 	var solto := botao.get_theme_stylebox("normal") as StyleBoxFlat
@@ -109,7 +120,7 @@ func _conferir_boneco_livre(tamanhos: Array[Vector2i]) -> void:
 		var boneco := _retangulo_do_boneco(montagem[0] as Player)
 		var painel := (montagem[1].get_node("Control/Painel") as Control).get_global_rect()
 		var tela := Rect2(Vector2.ZERO, Vector2(tamanho))
-		assert_true(tela.encloses(boneco), "boneco na tela em %s" % tamanho)
+		assert_true(tela.encloses(boneco), "boneco %s na tela em %s" % [boneco, tamanho])
 		assert_false(
 			painel.intersects(boneco),
 			"painel %s cobre o boneco %s em %s" % [painel, boneco, tamanho]
@@ -214,20 +225,39 @@ func test_ao_jogar_o_boneco_volta_ao_enquadramento_do_jogo() -> void:
 	for tamanho: Vector2i in [Vector2i(375, 812), Vector2i(1280, 720), Vector2i(844, 390)]:
 		var sozinho := await _montar_na_tela(tamanho, false)
 		var no_jogo := _retangulo_do_boneco(sozinho[0] as Player)
+		## No criador o corpo fica virado de frente (ADR-056): a referência
+		## "deitado" é o mesmo Murilo virado, com a câmera do jogo.
+		var corpo_sozinho := sozinho[0].get_node("Corpo") as Node3D
+		corpo_sozinho.rotation.y = PI
+		var no_jogo_virado := _retangulo_do_boneco(sozinho[0] as Player)
 		sozinho[0].get_parent().free()  ## um Murilo só no mundo por vez
 		var montagem := await _montar_na_tela(tamanho)
 		var player := montagem[0] as Player
 		var no_criador := _retangulo_do_boneco(player)
 		if tamanho.x > tamanho.y:
-			assert_almost_eq(no_criador.position, no_jogo.position, Vector2.ONE, "deitado")
+			assert_almost_eq(no_criador.position, no_jogo_virado.position, Vector2.ONE, "deitado")
 		else:
-			assert_lt(no_criador.position.y, no_jogo.position.y, "em pé o boneco sobe")
+			assert_lt(no_criador.position.y, no_jogo_virado.position.y, "em pé o boneco sobe")
 		montagem[1]._ao_confirmar()
 		await wait_physics_frames(2)
 		var depois := _retangulo_do_boneco(player)
 		assert_almost_eq(depois.position, no_jogo.position, Vector2.ONE, "ao jogar em %s" % tamanho)
 		assert_almost_eq(depois.size, no_jogo.size, Vector2.ONE, "mesmo tamanho em %s" % tamanho)
 		player.get_parent().free()
+
+
+## ADR-056: no criador o Murilo vira de frente pra câmera (rosto, boné e
+## colete visíveis); ao confirmar, volta a olhar pra frente do jogo.
+func test_no_criador_o_boneco_fica_de_frente_e_volta_ao_jogar() -> void:
+	var montagem := await _montar_na_tela(Vector2i(1280, 720))
+	var corpo := (montagem[0] as Player).get_node("Corpo") as Node3D
+
+	assert_almost_eq(corpo.rotation.y, PI, 0.001, "de frente pra câmera de ombro")
+
+	(montagem[1] as CanvasLayer)._ao_confirmar()
+	await wait_physics_frames(2)
+
+	assert_almost_eq(corpo.rotation.y, 0.0, 0.001, "de volta pra frente do jogo")
 
 
 func test_movimento_do_player_fica_mudo_fora_do_estado_playing() -> void:

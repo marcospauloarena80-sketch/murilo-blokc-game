@@ -1,0 +1,119 @@
+{
+ "nome": "dhelmise",
+ "especie": "dhelmise",
+ "numero": 781,
+ "data": "2026-11-08T03:50:27.733Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0781_dhelmise/dhelmise.geo.json",
+  "textura": "textures/pokemon/0781_dhelmise/dhelmise.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0781_dhelmise/dhelmise.animation.json"
+  ],
+  "grupo_animacao": "dhelmise",
+  "cobblemon_id": "cobblemon:dhelmise"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 1.1,
+ "hitbox": {
+  "height": 4,
+  "fixed": false,
+  "width": 2.5
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.8,
+ "tamanho_glb": 478656,
+ "ossos": 51,
+ "vertices": 2112,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 51,
+   "trilhas_que_variam": 49,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=88 grupos=51 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.121,
+  "max_y": 4.638,
+  "largura": 3.637,
+  "profundidade": 1.147
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "nome": "scizor",
+ "especie": "scizor",
+ "numero": 212,
+ "data": "2026-11-08T03:45:16.488Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0212_scizor/scizor_male.geo.json",
+  "textura": "textures/pokemon/0212_scizor/scizor.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0212_scizor/scizor.animation.json"
+  ],
+  "grupo_animacao": "scizor",
+  "cobblemon_id": "cobblemon:scizor"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.1,
+  "height": 2.43,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.06,
+ "tamanho_glb": 350296,
+ "ossos": 85,
+ "vertices": 2136,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 28,
+   "canais_molang": 28,
+   "canais_molang_animados": 28,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 37,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.76,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=2",
+   "duracao estimada air_idle=4 (aprox)",
+   "duracao estimada air_fly=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=89 grupos=85 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.022,
+  "max_y": 2.852,
+  "largura": 2.143,
+  "profundidade": 2.113
+ }
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ensopado_alho_poro"
+nome = "Ensopado de Alho-Poró e Batata"
+stack_maximo = 16
+cor = Color(0.910, 0.878, 0.690, 1)
+bloco_id = 0
+descricao = "Ensopado quentinho de alho-poró e batata: recupera 8 de fome."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 8
+categoria_fixa = "Comida"
+nivel_liberacao = 3
+valor_venda = 10
+origem_cobblemon = "cobblemon:leek_and_potato_stew"
+efeito_implementado = true

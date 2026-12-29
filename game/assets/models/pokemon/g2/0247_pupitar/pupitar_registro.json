@@ -1,0 +1,53 @@
+{
+ "nome": "pupitar",
+ "especie": "pupitar",
+ "numero": 247,
+ "data": "2026-11-08T03:55:05.062Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0247_pupitar/pupitar.geo.json",
+  "textura": "textures/pokemon/0247_pupitar/pupitar.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0247_pupitar/pupitar.animation.json"
+  ],
+  "grupo_animacao": "pupitar",
+  "cobblemon_id": "cobblemon:pupitar"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1,
+  "height": 1.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.98,
+ "tamanho_glb": 44840,
+ "ossos": 34,
+ "vertices": 576,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 0,
+ "animacoes": [],
+ "blockbench": {
+  "log": [
+   "cubos=24 grupos=34 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.016,
+  "largura": 1.959,
+  "profundidade": 1.05
+ }
+}

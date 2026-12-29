@@ -1,0 +1,65 @@
+{
+ "nome": "finizen",
+ "especie": "finizen",
+ "numero": 963,
+ "data": "2026-11-08T03:51:45.737Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0963_finizen/finizen.geo.json",
+  "textura": "textures/pokemon/0963_finizen/finizen.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0963_finizen/finizen.animation.json"
+  ],
+  "grupo_animacao": "finizen",
+  "cobblemon_id": "cobblemon:finizen"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 1.25,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 65624,
+ "ossos": 29,
+ "vertices": 864,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=36 grupos=29 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.068,
+  "max_y": 1.24,
+  "largura": 1.586,
+  "profundidade": 2.311
+ }
+}

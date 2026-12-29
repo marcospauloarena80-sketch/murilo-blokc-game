@@ -1,0 +1,34 @@
+{
+	"_leia": "Montarias (plano §10.9, W16). Quem pode ser montado vem do catálogo (CreatureDef.montaria: tipo, tipos = modos que a espécie faz, assentos, velocidade do Cobblemon). Este arquivo diz QUANDO cada modo libera, lido por systems/montaria.gd. terra: liberada desde a zona 1, mas na zona 1 (Campos do Vilarejo) só espécies de até altura_max_m_por_zona['1'] metros (as pequenas); da zona 2 em diante, qualquer terrestre. ar (voar) e agua (nadar) dependem do número de insígnias (GameState.insignias_conquistadas). velocidade: a do catálogo vira fator = clamp(velocidade / referencia, fator_min, fator_max) sobre a base (passo do jogador a pé). voo: teto relativo ao chão abaixo e absoluto. visual: o corpo da montaria é escalado para caber entre altura_min_m e altura_max_m; o jogador senta a fracao_assento da altura. Enquanto o Muro das Colinas está fechado, montado não passa da linha da divisa nem voando (Zonas). assento_por_especie: fração da altura do assento por espécie ou forma (chave = especie_id da forma, depois especie_base), por cima de visual.fracao_assento; vazio = todas usam a padrão até alguém conferir cada modelo no jogo.",
+	"terra": {
+		"altura_max_m_por_zona": {
+			"1": 1.5
+		}
+	},
+	"ar": {
+		"insignias": 3
+	},
+	"agua": {
+		"insignias": 2
+	},
+	"velocidade": {
+		"base": 5.0,
+		"referencia": 35.0,
+		"fator_min": 1.1,
+		"fator_max": 2.2
+	},
+	"voo": {
+		"subida": 5.0,
+		"teto_acima_do_chao": 24.0,
+		"teto_absoluto": 90.0
+	},
+	"nado": {
+		"fracao_submersa": 0.3
+	},
+	"visual": {
+		"altura_min_m": 1.2,
+		"altura_max_m": 2.6,
+		"fracao_assento": 0.8
+	},
+	"assento_por_especie": {}
+}

@@ -1,0 +1,109 @@
+{
+ "nome": "venipede",
+ "especie": "venipede",
+ "numero": 543,
+ "data": "2026-11-08T03:48:19.690Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0543_venipede/venipede.geo.json",
+  "textura": "textures/pokemon/0543_venipede/venipede.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0543_venipede/venipede.animation.json"
+  ],
+  "grupo_animacao": "venipede",
+  "cobblemon_id": "cobblemon:venipede"
+ },
+ "geracao": 5,
+ "pacote": "principal",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.18,
+ "tamanho_glb": 188496,
+ "ossos": 68,
+ "vertices": 1008,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 35,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 19,
+   "canais_molang": 19,
+   "canais_molang_animados": 19,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 38,
+   "trilhas_que_variam": 24,
+   "canais_molang": 24,
+   "canais_molang_animados": 24,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada happy=1 (pose)",
+   "cubos=42 grupos=68 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.202,
+  "largura": 1.001,
+  "profundidade": 1.961
+ }
+}

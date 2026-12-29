@@ -89,3 +89,13 @@ func test_longe_do_vilarejo_agressivos_fortes_podem_nascer() -> void:
 	var ids := _ids(spawner._especies_do_periodo_e_bioma("dia", "deserto_de_ambar", false))
 	assert_true(ids.has("rhyhorn"), "Rhyhorn agressivo fora do anel central")
 	assert_true(ids.has("gible"), "Gible agressivo fora do anel central")
+
+
+## Playtest 08/nov: o inicial é Nv.4 e um Buneary Nv.8 nascido do lado do
+## vilarejo tirava 15 de 17 de vida num golpe. Perto do vilarejo: Nv.2–5.
+func test_perto_do_vilarejo_o_nivel_nao_passa_de_5() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in range(80):
+		var nivel := NivelPorRegiao.sortear("floresta_cubica", rng, true)
+		assert_between(nivel, 2, NivelPorRegiao.NIVEL_MAX_PERTO_DO_VILAREJO)

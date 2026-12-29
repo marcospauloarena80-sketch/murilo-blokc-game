@@ -1,0 +1,66 @@
+{
+ "nome": "iron_bundle",
+ "especie": "iron_bundle",
+ "numero": 991,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:39:29.072Z",
+ "glb": "res://assets/models/pokemon/g9/0991_iron_bundle/iron_bundle.glb",
+ "altura_oficial_m": 0.6,
+ "base_scale": 0.6651,
+ "altura_m": 1.023,
+ "chao_y": 0,
+ "largura_m": 0.952,
+ "caixa_unidades": {
+  "min": [
+   -14,
+   0,
+   -7.519
+  ],
+  "max": [
+   8.9,
+   24.611,
+   11.787
+  ]
+ },
+ "cubos": 144,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 369004,
+ "tempo_s": 10.8,
+ "blockbench": {
+  "log": [
+   "cubos=144 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 369004,
+  "erros": []
+ }
+}

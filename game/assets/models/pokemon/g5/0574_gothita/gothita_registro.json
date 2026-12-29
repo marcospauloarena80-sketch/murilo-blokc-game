@@ -1,0 +1,65 @@
+{
+ "nome": "gothita",
+ "especie": "gothita",
+ "numero": 574,
+ "data": "2026-11-08T03:48:41.450Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0574_gothita/gothita.geo.json",
+  "textura": "textures/pokemon/0574_gothita/gothita.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0574_gothita/gothita.animation.json"
+  ],
+  "grupo_animacao": "gothita",
+  "cobblemon_id": "cobblemon:gothita"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 69316,
+ "ossos": 64,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=38 grupos=64 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 0.871,
+  "largura": 0.651,
+  "profundidade": 0.422
+ }
+}

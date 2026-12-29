@@ -12,6 +12,11 @@ var _mapas: Dictionary = {}  ## tipo -> {Vector3i: id}, portões abertos
 
 
 func before_all() -> void:
+	## Estas provas são dos moldes antigos (um treinador por portão, 41 x 70). No
+	## mundo real os 17 viraram monumentais (F-036: test_implantacao_mundo_real,
+	## test_ginasios_monumentais); o molde fica como o caminho de volta (flag
+	## "implantado" desligado = geometria antiga), por isso roda aqui.
+	Zonas.usar_geometria(2)
 	for tipo: String in PlantaGinasio.FISICOS:
 		var mapa: Dictionary = {}
 		for bloco: Dictionary in PlantaGinasio.blocos(tipo):
@@ -328,7 +333,8 @@ func test_fora_do_mundo_longe_do_vilarejo_e_um_do_outro() -> void:
 	for tipo: String in PlantaGinasio.FISICOS:
 		var o := PlantaGinasio.origem(tipo)
 		var t := PlantaGinasio.tamanho(tipo)
-		assert_true(o.x >= 0 and o.y >= 0)
+		## Jornada (ADR-061): o mundo segue ao norte de z 0 até o muro do fim.
+		assert_true(o.x >= 0 and o.y >= Zonas.z_minimo(), "%s dentro do mundo" % tipo)
 		var lado := ChunkData.SIZE_H
 		assert_true(
 			(
@@ -383,3 +389,7 @@ func test_lugar_da_enfermeira_fica_ao_lado_dela() -> void:
 		assert_ne(lugar, alvo, "%s: não em cima dela" % tipo)
 		assert_lte(Vector3(lugar - alvo).length(), 1.5, "%s: ao lado dela" % tipo)
 		assert_true(PlantaGinasio.alcancaveis(tipo, []).has(lugar), "%s: alcançável" % tipo)
+
+
+func after_all() -> void:
+	Zonas.usar_geometria(0)

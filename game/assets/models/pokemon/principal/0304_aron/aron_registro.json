@@ -1,0 +1,88 @@
+{
+ "nome": "aron",
+ "especie": "aron",
+ "numero": 304,
+ "data": "2026-11-08T03:46:04.207Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0304_aron/aron.geo.json",
+  "textura": "textures/pokemon/0304_aron/aron.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0304_aron/aron.animation.json"
+  ],
+  "grupo_animacao": "aron",
+  "cobblemon_id": "cobblemon:aron"
+ },
+ "geracao": 3,
+ "pacote": "principal",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.82,
+ "tamanho_glb": 46492,
+ "ossos": 14,
+ "vertices": 288,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada ground_walk=4 (aprox)",
+   "cubos=12 grupos=14 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.904,
+  "largura": 0.564,
+  "profundidade": 1.049
+ }
+}

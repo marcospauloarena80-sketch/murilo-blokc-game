@@ -37,13 +37,16 @@ func _tela(arena_id: String) -> DialogueScreen:
 	return tela
 
 
-## Mundo de mentira: só guarda blocos num dicionário (sem gerar terreno).
+## Mundo de mentira: só guarda blocos num dicionário (sem gerar terreno). A
+## área inicial já está pronta; `pendentes` simula o resto do raio ainda gerando.
 class MundoFalso:
 	extends ChunkManager
 	var blocos: Dictionary = {}
+	var pendentes: bool = false
 
 	func _ready() -> void:
 		add_to_group("chunk_manager")
+		area_pronta = true
 
 	func _process(_delta: float) -> void:
 		pass
@@ -52,7 +55,7 @@ class MundoFalso:
 		return true
 
 	func tem_chunks_pendentes() -> bool:
-		return false
+		return pendentes
 
 	func get_block(pos: Vector3i) -> int:
 		return int(blocos.get(pos, BlockRegistry.AR_ID))
@@ -203,4 +206,4 @@ func test_npcs_da_pedra_no_predio_da_pedra() -> void:
 			achados += 1
 			var p := npc.global_position
 			assert_eq(PlantaGinasio.tipo_em(floori(p.x), floori(p.z)), "rock", npc.def.nome)
-	assert_eq(achados, 6)
+	assert_eq(achados, 7, "6 da planta + o laboratório do Pedra monumental (F-036)")

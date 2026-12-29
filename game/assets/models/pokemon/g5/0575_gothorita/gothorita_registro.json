@@ -1,0 +1,65 @@
+{
+ "nome": "gothorita",
+ "especie": "gothorita",
+ "numero": 575,
+ "data": "2026-11-08T03:48:41.472Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0575_gothorita/gothorita.geo.json",
+  "textura": "textures/pokemon/0575_gothorita/gothorita.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0575_gothorita/gothorita.animation.json"
+  ],
+  "grupo_animacao": "gothorita",
+  "cobblemon_id": "cobblemon:gothorita"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 135412,
+ "ossos": 98,
+ "vertices": 1896,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=79 grupos=98 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.511,
+  "largura": 1.422,
+  "profundidade": 0.547
+ }
+}

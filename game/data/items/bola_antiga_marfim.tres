@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_antiga_marfim"
+nome = "Bola Marfim Antiga"
+stack_maximo = 64
+cor = Color(0.925, 0.894, 0.800, 1)
+bloco_id = 0
+descricao = "Bola antiga cor de marfim (1x)."
+raridade = "incomum"
+eh_bola = true

@@ -1,0 +1,65 @@
+{
+ "nome": "samurott_hisui",
+ "especie": "samurott_hisui",
+ "numero": 503,
+ "data": "2026-11-08T03:47:55.696Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0503_samurott/samurott_hisuian.geo.json",
+  "textura": "textures/pokemon/0503_samurott/samurott_hisuian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0503_samurott/samurott_hisuian.animation.json"
+  ],
+  "grupo_animacao": "samurott_hisuian",
+  "cobblemon_id": "cobblemon:samurott hisuian"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.6,
+  "height": 2.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.16,
+ "tamanho_glb": 206840,
+ "ossos": 74,
+ "vertices": 2736,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 36,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=114 grupos=74 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.173,
+  "max_y": 2.865,
+  "largura": 3.046,
+  "profundidade": 4.662
+ }
+}

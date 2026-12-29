@@ -1,0 +1,66 @@
+{
+ "nome": "tornadus",
+ "especie": "tornadus",
+ "numero": 641,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:45:23.272Z",
+ "glb": "res://assets/models/pokemon/g5/0641_tornadus/tornadus.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.9709,
+ "altura_m": 1.96,
+ "chao_y": 0,
+ "largura_m": 1.565,
+ "caixa_unidades": {
+  "min": [
+   -9.558,
+   0,
+   -7.577
+  ],
+  "max": [
+   16.229,
+   32.3,
+   7.4
+  ]
+ },
+ "cubos": 354,
+ "grupos": 6,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 655888,
+ "tempo_s": 8.4,
+ "blockbench": {
+  "log": [
+   "cubos=354 grupos=6 texturas=1 animacoes=5"
+  ],
+  "bytes": 655888,
+  "erros": []
+ }
+}

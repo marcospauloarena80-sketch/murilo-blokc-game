@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hiper_pocao"
+nome = "Hiper Poção"
+stack_maximo = 16
+cor = Color(0.941, 0.290, 0.627, 1)
+bloco_id = 0
+descricao = "Recupera 120 de vida de um Pokémon."
+raridade = "incomum"
+eh_remedio = true
+cura_pontos = 120
+categoria_fixa = "Cura"
+nivel_liberacao = 4
+valor_venda = 125
+origem_cobblemon = "cobblemon:hyper_potion"
+efeito_implementado = true

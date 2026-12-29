@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_antiga_grande"
+nome = "Grande Bola Antiga"
+stack_maximo = 64
+cor = Color(0.184, 0.388, 0.827, 1)
+bloco_id = 0
+descricao = "Versão antiga da Grande Bola (1,5x)."
+raridade = "raro"
+eh_bola = true

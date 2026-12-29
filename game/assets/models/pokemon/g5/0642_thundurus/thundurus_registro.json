@@ -1,0 +1,66 @@
+{
+ "nome": "thundurus",
+ "especie": "thundurus",
+ "numero": 642,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:21:48.730Z",
+ "glb": "res://assets/models/pokemon/g5/0642_thundurus/thundurus.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.8984,
+ "altura_m": 1.96,
+ "chao_y": 0.005,
+ "largura_m": 1.347,
+ "caixa_unidades": {
+  "min": [
+   -10.84,
+   0.078,
+   -10.241
+  ],
+  "max": [
+   13.15,
+   34.908,
+   8.336
+  ]
+ },
+ "cubos": 551,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 876324,
+ "tempo_s": 12.5,
+ "blockbench": {
+  "log": [
+   "cubos=551 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 876324,
+  "erros": []
+ }
+}

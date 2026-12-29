@@ -1,0 +1,226 @@
+{
+	"_leia": "Tema do Ginásio Metal (F-029). A chave 'tema' vai para monumentais/ginasio_steel.json pelo gerador (python3 tools/campanha/gerar_ginasios_monumentais.py steel). Cenografia, emblema de engrenagem e percurso M1+M2 (esteiras sobre fosso de fluido azul, três elevadores): core/campanha/temas/tema_steel.gd. 'ajustes_ambientes' põe o piso_de_retorno (água = fluido de resfriamento) nas duas etapas e troca as balsas do Normal pelos elevadores (PlataformaMovel vertical, altura_ate).",
+	"tipo": "steel",
+	"nome": "Metal",
+	"referencia": "Apresentação do Ginásio Metal Industrial.png",
+	"sem_referencia": false,
+	"conceito": "Fortaleza industrial de aço, engrenagens, tubos de energia azul (cascatas), lanternas laranja; percurso M1+M2: esteiras e passarelas sobre um fosso de fluido azul (caiu, volta à largada) e três elevadores verticais (PlataformaMovel com altura_ate) que levam à plataforma da Vera, à passarela elevada e de volta ao chão",
+	"mecanica": "M1+M2",
+	"paleta_prancha": [
+		[
+			"#30333e",
+			0.079
+		],
+		[
+			"#cb864f",
+			0.078
+		],
+		[
+			"#483027",
+			0.069
+		],
+		[
+			"#5f565c",
+			0.068
+		],
+		[
+			"#6b83a8",
+			0.068
+		],
+		[
+			"#2b1d18",
+			0.067
+		],
+		[
+			"#b15e26",
+			0.062
+		],
+		[
+			"#7f5845",
+			0.061
+		]
+	],
+	"blocos_sugeridos": [
+		33,
+		76,
+		38,
+		82,
+		3,
+		36,
+		45
+	],
+	"tema": {
+		"tipo": "steel",
+		"materiais": {
+			"23": 82,
+			"31": 33,
+			"32": 78,
+			"34": 82,
+			"35": 78,
+			"38": 82,
+			"45": 89,
+			"51": 36,
+			"54": 82,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 90,
+			"67": 82,
+			"68": 82
+		},
+		"emblema": {
+			"vermelho": 36,
+			"branco": 77,
+			"preto": 33,
+			"aro": 46,
+			"estandarte": [
+				"RBR",
+				"BBB",
+				"BRB",
+				"BBB",
+				"RBR",
+				"RRR",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RBRBRBR",
+				"BBBBBBB",
+				"RBBRBBR",
+				"BBRRRBB",
+				"RBBRBBR",
+				"BBBBBBB",
+				"RBRBRBR",
+				"RRRRRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "ameias",
+			"torre_monumental": "agulha"
+		},
+		"muro": 82,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1+M2 do Metal (F-029): o fosso de fluido azul (água, 16) devolve à largada, em duas etapas; as duas balsas horizontais do Normal saem e entram três elevadores verticais (M2: 'altura_ate'): E1 sobe à plataforma da Vera (x 11..13, z 120..122), E2 e E3 sobem e descem da passarela elevada da 2ª etapa (x 49..51 e 59..61, z 138..140). Sem piscinas do Normal; 'novos' insere a 2ª etapa antes do percurso.",
+		"percurso": {
+			"moveis": [
+				{
+					"de": [
+						11,
+						120
+					],
+					"ate": [
+						11,
+						120
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						49,
+						138
+					],
+					"ate": [
+						49,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 12.0
+				},
+				{
+					"de": [
+						59,
+						138
+					],
+					"ate": [
+						59,
+						138
+					],
+					"altura": 0,
+					"altura_ate": 6,
+					"tam": [
+						3,
+						3
+					],
+					"periodo": 10.0
+				}
+			],
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					16
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Você caiu no fosso de fluido! Voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							16
+						],
+						"largada": [
+							37,
+							102
+						],
+						"altura": 0,
+						"aviso": "Você caiu no fosso de fluido! Voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	},
+	"blocos_do_tema": {
+		"fluido": 16,
+		"grelha": 79,
+		"placa_metal": 78,
+		"ardosia": 82,
+		"cascata_azul": 43,
+		"faixa_laranja": 46,
+		"corrente": 48,
+		"lanterna": 37,
+		"telha_preta": [
+			89,
+			90,
+			91,
+			92,
+			93,
+			94
+		],
+		"marmore": 77
+	}
+}

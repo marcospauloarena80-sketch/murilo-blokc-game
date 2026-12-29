@@ -1,0 +1,66 @@
+{
+ "nome": "type_null",
+ "especie": "type_null",
+ "numero": 772,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T17:33:46.868Z",
+ "glb": "res://assets/models/pokemon/g7/0772_type_null/type_null.glb",
+ "altura_oficial_m": 1.9,
+ "base_scale": 0.9287,
+ "altura_m": 2.319,
+ "chao_y": -0.001,
+ "largura_m": 1.117,
+ "caixa_unidades": {
+  "min": [
+   -9.625,
+   -0.018,
+   -16.093
+  ],
+  "max": [
+   9.625,
+   39.936,
+   29.12
+  ]
+ },
+ "cubos": 185,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 380256,
+ "tempo_s": 20,
+ "blockbench": {
+  "log": [
+   "cubos=185 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 380256,
+  "erros": []
+ }
+}

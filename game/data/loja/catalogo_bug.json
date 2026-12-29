@@ -1,0 +1,28 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "bug",
+	"nome": "Base do Safári",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "chapeu_safari",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "colete_explorador",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "oculos_lupa",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "rede_insetos",
+			"insignias": 0,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

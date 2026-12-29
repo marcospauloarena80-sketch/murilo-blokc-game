@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "casca_muda"
+nome = "Casca de Muda"
+stack_maximo = 1
+cor = Color(0.910, 0.878, 0.690, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: deixa o dono sair de campo sempre. Sem efeito no jogo: trocar de Pokémon já é sempre livre neste jogo. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:shed_shell"
+efeito_implementado = false

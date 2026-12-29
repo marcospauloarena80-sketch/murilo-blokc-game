@@ -1,0 +1,108 @@
+{
+ "nome": "conkeldurr",
+ "especie": "conkeldurr",
+ "numero": 534,
+ "data": "2026-11-08T03:48:15.651Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0534_conkeldurr/conkeldurr.geo.json",
+  "textura": "textures/pokemon/0534_conkeldurr/conkeldurr.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0534_conkeldurr/conkeldurr.animation.json"
+  ],
+  "grupo_animacao": "conkeldurr",
+  "cobblemon_id": "cobblemon:conkeldurr"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.24,
+ "tamanho_glb": 395428,
+ "ossos": 95,
+ "vertices": 1512,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 76,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 81,
+   "trilhas_que_variam": 50,
+   "canais_molang": 34,
+   "canais_molang_animados": 34,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 90,
+   "trilhas_que_variam": 38,
+   "canais_molang": 8,
+   "canais_molang_animados": 8,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=63 grupos=95 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.026,
+  "max_y": 2.181,
+  "largura": 3.535,
+  "profundidade": 2.221
+ }
+}

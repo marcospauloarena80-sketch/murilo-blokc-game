@@ -1,0 +1,71 @@
+{
+ "nome": "kyurem",
+ "especie": "kyurem",
+ "numero": 646,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-14T12:06:41.703Z",
+ "glb": "res://assets/models/pokemon/g5/0646_kyurem/kyurem.glb",
+ "altura_oficial_m": 3,
+ "base_scale": 1.4469,
+ "altura_m": 3.207,
+ "chao_y": 0,
+ "largura_m": 2.97,
+ "caixa_unidades": {
+  "min": [
+   -16.421,
+   -0.005,
+   -18.334
+  ],
+  "max": [
+   16.421,
+   35.459,
+   25.754
+  ]
+ },
+ "cubos": 274,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 473256,
+ "tempo_s": 155.8,
+ "blockbench": {
+  "log": [
+   "cubos=274 grupos=10 texturas=1 animacoes=6"
+  ],
+  "bytes": 473256,
+  "erros": []
+ }
+}

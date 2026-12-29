@@ -1,0 +1,76 @@
+{
+ "nome": "hakamo_o",
+ "especie": "hakamo_o",
+ "numero": 783,
+ "data": "2026-11-08T03:50:29.132Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0783_hakamoo/hakamo-o.geo.json",
+  "textura": "textures/pokemon/0783_hakamoo/hakamo-o.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0783_hakamoo/hakamo-o.animation.json"
+  ],
+  "grupo_animacao": "hakamo-o",
+  "cobblemon_id": "cobblemon:hakamoo"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.85,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.71,
+ "tamanho_glb": 135188,
+ "ossos": 71,
+ "vertices": 1680,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=70 grupos=71 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.009,
+  "max_y": 2.573,
+  "largura": 1.399,
+  "profundidade": 2.667
+ }
+}

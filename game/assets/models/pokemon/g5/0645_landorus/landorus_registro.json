@@ -1,0 +1,66 @@
+{
+ "nome": "landorus",
+ "especie": "landorus",
+ "numero": 645,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T11:54:59.673Z",
+ "glb": "res://assets/models/pokemon/g5/0645_landorus/landorus.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.7762,
+ "altura_m": 1.96,
+ "chao_y": 0.006,
+ "largura_m": 1.314,
+ "caixa_unidades": {
+  "min": [
+   -10.492,
+   0.091,
+   -9.647
+  ],
+  "max": [
+   16.6,
+   40.4,
+   11.2
+  ]
+ },
+ "cubos": 334,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 614512,
+ "tempo_s": 702.5,
+ "blockbench": {
+  "log": [
+   "cubos=334 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 614512,
+  "erros": []
+ }
+}

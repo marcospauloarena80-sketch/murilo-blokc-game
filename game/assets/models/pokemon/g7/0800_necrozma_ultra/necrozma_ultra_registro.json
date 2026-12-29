@@ -1,0 +1,71 @@
+{
+ "nome": "necrozma_ultra",
+ "especie": "necrozma_ultra",
+ "numero": 800,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-28T18:22:52.524Z",
+ "glb": "res://assets/models/pokemon/g7/0800_necrozma_ultra/necrozma_ultra.glb",
+ "altura_oficial_m": 7.5,
+ "base_scale": 2.949,
+ "altura_m": 9,
+ "chao_y": 0.017,
+ "largura_m": 11.533,
+ "caixa_unidades": {
+  "min": [
+   -31.286,
+   0.27,
+   -10.042
+  ],
+  "max": [
+   31.286,
+   48.831,
+   10.546
+  ]
+ },
+ "cubos": 296,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 547268,
+ "tempo_s": 22.9,
+ "blockbench": {
+  "log": [
+   "cubos=296 grupos=7 texturas=1 animacoes=6"
+  ],
+  "bytes": 547268,
+  "erros": []
+ }
+}

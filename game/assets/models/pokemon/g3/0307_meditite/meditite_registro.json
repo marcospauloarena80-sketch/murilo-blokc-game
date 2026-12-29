@@ -1,0 +1,97 @@
+{
+ "nome": "meditite",
+ "especie": "meditite",
+ "numero": 307,
+ "data": "2026-11-08T03:53:47.892Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0307_meditite/meditite_male.geo.json",
+  "textura": "textures/pokemon/0307_meditite/meditite.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0307_meditite/meditite.animation.json"
+  ],
+  "grupo_animacao": "meditite",
+  "cobblemon_id": "cobblemon:meditite"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 1,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.1,
+ "tamanho_glb": 129928,
+ "ossos": 71,
+ "vertices": 1248,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada ground_idle_placeholder=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "cubos=52 grupos=71 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ground_idle",
+  "boiar": "ground_idle",
+  "walk": "ground_idle_placeholder",
+  "nado": "ground_idle_placeholder",
+  "voo": "ground_idle_placeholder",
+  "voo_parado": "air_idle"
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 1.529,
+  "largura": 1.188,
+  "profundidade": 0.627
+ }
+}

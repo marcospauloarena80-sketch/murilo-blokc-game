@@ -44,6 +44,22 @@ func test_mostra_nome_da_criatura_com_a_dica_de_desafiar() -> void:
 	assert_eq(hud._label_alvo.text, "Brotinho  E desafiar")
 
 
+## I-003b (c): animal não luta; E só mostra o nome. A dica não pode prometer
+## "desafiar" (o jogador apertava E e nada acontecia).
+func test_animal_mostra_a_dica_de_ver_e_nao_a_de_desafiar() -> void:
+	_player = partial_double(PlayerScene).instantiate()
+	add_child_autofree(_player)
+	stub(_player, "acao_contextual").to_return("ver")
+	_player.alvo_mirado = "Saltitão"
+	_player.alvo_tipo = "criatura"
+	var hud: Hud = CENA_HUD.instantiate()
+	add_child_autofree(hud)
+
+	hud._process(0.0)
+
+	assert_eq(hud._label_alvo.text, "Saltitão  E ver")
+
+
 func test_dica_por_tipo_npc_e_bloco() -> void:
 	var hud := _montar("Professora Lina", "npc")
 	hud._process(0.0)

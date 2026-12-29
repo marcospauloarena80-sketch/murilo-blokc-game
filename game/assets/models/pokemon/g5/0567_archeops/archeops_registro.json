@@ -1,0 +1,176 @@
+{
+ "nome": "archeops",
+ "especie": "archeops",
+ "numero": 567,
+ "data": "2026-11-08T03:54:11.393Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0567_archeops/archeops.geo.json",
+  "textura": "textures/pokemon/0567_archeops/archeops.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0567_archeops/archeops.animation.json"
+  ],
+  "grupo_animacao": "archeops",
+  "cobblemon_id": "cobblemon:archeops"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "height": 2,
+  "fixed": false,
+  "width": 1.2
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 2.33,
+ "tamanho_glb": 1912532,
+ "ossos": 151,
+ "vertices": 4152,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 10,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 97,
+   "trilhas_que_variam": 68,
+   "canais_molang": 68,
+   "canais_molang_animados": 68,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 119,
+   "trilhas_que_variam": 102,
+   "canais_molang": 60,
+   "canais_molang_animados": 60,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.75,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 106,
+   "trilhas_que_variam": 82,
+   "canais_molang": 59,
+   "canais_molang_animados": 57,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 113,
+   "trilhas_que_variam": 55,
+   "canais_molang": 107,
+   "canais_molang_animados": 55,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 122,
+   "trilhas_que_variam": 90,
+   "canais_molang": 90,
+   "canais_molang_animados": 90,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 128,
+   "trilhas_que_variam": 90,
+   "canais_molang": 90,
+   "canais_molang_animados": 90,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 106,
+   "trilhas_que_variam": 76,
+   "canais_molang": 76,
+   "canais_molang_animados": 76,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 55,
+   "trilhas_que_variam": 49,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 111,
+   "trilhas_que_variam": 102,
+   "canais_molang": 102,
+   "canais_molang_animados": 102,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 131,
+   "trilhas_que_variam": 52,
+   "canais_molang": 52,
+   "canais_molang_animados": 52,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada ride_jump=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "cubos=173 grupos=151 texturas=1 animacoes=10"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "voo_parado": "air_idle",
+  "idle": "ride_jump",
+  "walk": "ride_jump",
+  "nado": "ground_run",
+  "voo": "air_fly",
+  "boiar": "surfacewater_idle",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.068,
+  "max_y": 2.07,
+  "largura": 3.016,
+  "profundidade": 5.429
+ }
+}

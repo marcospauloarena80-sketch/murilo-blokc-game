@@ -1,0 +1,87 @@
+{
+ "nome": "basculin",
+ "especie": "basculin",
+ "numero": 550,
+ "data": "2026-11-08T03:48:24.142Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0550_basculin/basculin_redstripe.geo.json",
+  "textura": "textures/pokemon/0550_basculin/basculin_redstripe.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0550_basculin/basculin.animation.json"
+  ],
+  "grupo_animacao": "basculin",
+  "cobblemon_id": "cobblemon:basculin"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.18,
+  "height": 0.95,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.89,
+ "tamanho_glb": 109004,
+ "ossos": 46,
+ "vertices": 1152,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "water_swim",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 17,
+   "canais_molang_animados": 7,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 3,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=1 (pose)",
+   "cubos=48 grupos=46 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.284,
+  "max_y": 1.204,
+  "largura": 1.489,
+  "profundidade": 1.96
+ }
+}

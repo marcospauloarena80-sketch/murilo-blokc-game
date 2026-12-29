@@ -1,0 +1,66 @@
+{
+ "nome": "enamorus_therian",
+ "especie": "enamorus_therian",
+ "numero": 905,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-14T12:06:14.687Z",
+ "glb": "res://assets/models/pokemon/g8/0905_enamorus_therian/enamorus_therian.glb",
+ "altura_oficial_m": 1.6,
+ "base_scale": 1.5342,
+ "altura_m": 2.052,
+ "chao_y": 0,
+ "largura_m": 1.918,
+ "caixa_unidades": {
+  "min": [
+   -10,
+   0,
+   -19.077
+  ],
+  "max": [
+   10,
+   21.4,
+   10.747
+  ]
+ },
+ "cubos": 320,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 536400,
+ "tempo_s": 150,
+ "blockbench": {
+  "log": [
+   "cubos=320 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 536400,
+  "erros": []
+ }
+}

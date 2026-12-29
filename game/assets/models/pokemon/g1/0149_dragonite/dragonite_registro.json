@@ -1,0 +1,175 @@
+{
+ "nome": "dragonite",
+ "especie": "dragonite",
+ "numero": 149,
+ "data": "2026-11-08T03:53:38.811Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0149_dragonite/dragonite.geo.json",
+  "textura": "textures/pokemon/0149_dragonite/dragonite.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0149_dragonite/dragonite.animation.json"
+  ],
+  "grupo_animacao": "dragonite",
+  "cobblemon_id": "cobblemon:dragonite"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.9,
+ "hitbox": {
+  "height": 3.2,
+  "fixed": false,
+  "width": 2
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.5,
+ "tamanho_glb": 1004852,
+ "ossos": 106,
+ "vertices": 1848,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 10,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 23,
+   "canais_molang": 30,
+   "canais_molang_animados": 23,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 53,
+   "trilhas_que_variam": 23,
+   "canais_molang": 30,
+   "canais_molang_animados": 23,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 38,
+   "canais_molang": 32,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 49,
+   "trilhas_que_variam": 22,
+   "canais_molang": 29,
+   "canais_molang_animados": 22,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 27,
+   "canais_molang": 34,
+   "canais_molang_animados": 27,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_glide",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 25,
+   "canais_molang": 32,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 29,
+   "canais_molang": 36,
+   "canais_molang_animados": 29,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 28,
+   "canais_molang": 35,
+   "canais_molang_animados": 28,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 56,
+   "trilhas_que_variam": 33,
+   "canais_molang": 40,
+   "canais_molang_animados": 33,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.458,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada air_glide=4",
+   "cubos=77 grupos=106 texturas=1 animacoes=10"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "boiar": "water_swim",
+  "nado": "water_swim",
+  "dormir": "sleep",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "battle_idle": "battle_idle",
+  "voo_parado": "air_idle",
+  "voo": "air_glide"
+ },
+ "caixa_pose": {
+  "min_y": 0.018,
+  "max_y": 3.554,
+  "largura": 2.789,
+  "profundidade": 3.864
+ }
+}

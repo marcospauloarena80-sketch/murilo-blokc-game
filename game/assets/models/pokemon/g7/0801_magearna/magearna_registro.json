@@ -1,0 +1,66 @@
+{
+ "nome": "magearna",
+ "especie": "magearna",
+ "numero": 801,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:05:33.896Z",
+ "glb": "res://assets/models/pokemon/g7/0801_magearna/magearna.glb",
+ "altura_oficial_m": 1,
+ "base_scale": 0.9711,
+ "altura_m": 1.47,
+ "chao_y": -0.003,
+ "largura_m": 1.179,
+ "caixa_unidades": {
+  "min": [
+   -9.716,
+   -0.051,
+   -6.85
+  ],
+  "max": [
+   9.716,
+   24.169,
+   6.5
+  ]
+ },
+ "cubos": 292,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 525824,
+ "tempo_s": 62.2,
+ "blockbench": {
+  "log": [
+   "cubos=292 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 525824,
+  "erros": []
+ }
+}

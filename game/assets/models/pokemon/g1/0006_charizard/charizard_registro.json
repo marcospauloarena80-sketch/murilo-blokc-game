@@ -1,0 +1,208 @@
+{
+ "nome": "charizard",
+ "especie": "charizard",
+ "numero": 6,
+ "data": "2026-11-08T03:53:20.811Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0006_charizard/charizard.geo.json",
+  "textura": "textures/pokemon/0006_charizard/charizard.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0006_charizard/charizard.animation.json"
+  ],
+  "grupo_animacao": "charizard",
+  "cobblemon_id": "cobblemon:charizard"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 2.65,
+  "fixed": false,
+  "width": 1.5
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 7.98,
+ "tamanho_glb": 2603484,
+ "ossos": 130,
+ "vertices": 2952,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 13,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 82,
+   "trilhas_que_variam": 61,
+   "canais_molang": 61,
+   "canais_molang_animados": 61,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 90,
+   "trilhas_que_variam": 69,
+   "canais_molang": 50,
+   "canais_molang_animados": 50,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 91,
+   "trilhas_que_variam": 45,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.417,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 18,
+   "trilhas_que_variam": 18,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 40,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 86,
+   "trilhas_que_variam": 67,
+   "canais_molang": 67,
+   "canais_molang_animados": 67,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 109,
+   "trilhas_que_variam": 95,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "special",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 113,
+   "trilhas_que_variam": 90,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 46,
+   "trilhas_que_variam": 46,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 95,
+   "trilhas_que_variam": 77,
+   "canais_molang": 45,
+   "canais_molang_animados": 45,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 99,
+   "trilhas_que_variam": 79,
+   "canais_molang": 45,
+   "canais_molang_animados": 45,
+   "molang": "animado"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 88,
+   "trilhas_que_variam": 63,
+   "canais_molang": 63,
+   "canais_molang_animados": 63,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 0.458,
+   "duracao_estimada": "0.5",
+   "loop": true,
+   "trilhas": 84,
+   "trilhas_que_variam": 25,
+   "canais_molang": 37,
+   "canais_molang_animados": 25,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 86,
+   "trilhas_que_variam": 42,
+   "canais_molang": 42,
+   "canais_molang_animados": 42,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada ride_jump=0.5",
+   "cubos=123 grupos=130 texturas=1 animacoes=13"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "voo_parado": "air_idle",
+  "idle": "ride_jump",
+  "walk": "ride_jump",
+  "nado": "ground_run",
+  "voo": "air_fly",
+  "boiar": "surfacewater_idle",
+  "dormir": "sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.835,
+  "largura": 3.111,
+  "profundidade": 4.555
+ }
+}

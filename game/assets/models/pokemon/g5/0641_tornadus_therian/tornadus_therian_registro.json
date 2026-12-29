@@ -1,0 +1,71 @@
+{
+ "nome": "tornadus_therian",
+ "especie": "tornadus_therian",
+ "numero": 641,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:45:46.942Z",
+ "glb": "res://assets/models/pokemon/g5/0641_tornadus_therian/tornadus_therian.glb",
+ "altura_oficial_m": 1.4,
+ "base_scale": 0.8898,
+ "altura_m": 1.867,
+ "chao_y": 0,
+ "largura_m": 1.88,
+ "caixa_unidades": {
+  "min": [
+   -16.899,
+   0,
+   -5.935
+  ],
+  "max": [
+   16.899,
+   33.571,
+   7.2
+  ]
+ },
+ "cubos": 272,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 501628,
+ "tempo_s": 7.9,
+ "blockbench": {
+  "log": [
+   "cubos=272 grupos=8 texturas=1 animacoes=6"
+  ],
+  "bytes": 501628,
+  "erros": []
+ }
+}

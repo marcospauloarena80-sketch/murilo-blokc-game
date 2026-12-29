@@ -1,0 +1,65 @@
+{
+ "nome": "grimmsnarl",
+ "especie": "grimmsnarl",
+ "numero": 861,
+ "data": "2026-11-08T03:50:55.112Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0861_grimmsnarl/grimmsnarl.geo.json",
+  "textura": "textures/pokemon/0861_grimmsnarl/grimmsnarl.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0861_grimmsnarl/grimmsnarl.animation.json"
+  ],
+  "grupo_animacao": "grimmsnarl",
+  "cobblemon_id": "cobblemon:grimmsnarl"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.58,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 344360,
+ "ossos": 185,
+ "vertices": 4416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 62,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=184 grupos=185 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.822,
+  "largura": 3.465,
+  "profundidade": 1.224
+ }
+}

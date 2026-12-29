@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_enigma"
+nome = "Fruta Enigma"
+stack_maximo = 32
+cor = Color(0.227, 0.165, 0.290, 1)
+bloco_id = 0
+descricao = "Segurada: recupera 1/4 da vida ao levar um golpe super efetivo. Pode ser comida (recupera 2 de fome)."
+raridade = "raro"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = false
+efeito_segurado = "fruta_enigma"
+categoria_fixa = "Berries"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:enigma_berry"
+efeito_implementado = true

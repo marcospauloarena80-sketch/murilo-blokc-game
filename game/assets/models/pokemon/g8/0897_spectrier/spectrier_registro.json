@@ -1,0 +1,66 @@
+{
+ "nome": "spectrier",
+ "especie": "spectrier",
+ "numero": 897,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T12:38:53.900Z",
+ "glb": "res://assets/models/pokemon/g8/0897_spectrier/spectrier.glb",
+ "altura_oficial_m": 2,
+ "base_scale": 1.2732,
+ "altura_m": 2.405,
+ "chao_y": 0,
+ "largura_m": 0.787,
+ "caixa_unidades": {
+  "min": [
+   -4.874,
+   0,
+   -16.785
+  ],
+  "max": [
+   5.012,
+   30.224,
+   13.819
+  ]
+ },
+ "cubos": 130,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 237636,
+ "tempo_s": 7.9,
+ "blockbench": {
+  "log": [
+   "cubos=130 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 237636,
+  "erros": []
+ }
+}

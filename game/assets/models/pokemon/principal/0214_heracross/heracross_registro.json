@@ -1,0 +1,131 @@
+{
+ "nome": "heracross",
+ "especie": "heracross",
+ "numero": 214,
+ "data": "2026-11-08T03:53:43.831Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0214_heracross/heracross_male.geo.json",
+  "textura": "textures/pokemon/0214_heracross/heracross.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0214_heracross/heracross.animation.json"
+  ],
+  "grupo_animacao": "heracross",
+  "cobblemon_id": "cobblemon:heracross"
+ },
+ "geracao": 2,
+ "pacote": "principal",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1.55,
+  "fixed": false,
+  "width": 1.05
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 278576,
+ "ossos": 63,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 17,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.75,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 17,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.417,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 19,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "ride_jump",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 14,
+   "canais_molang": 20,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 14,
+   "canais_molang": 16,
+   "canais_molang_animados": 14,
+   "molang": "parcial"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "duracao estimada ride_jump=1 (pose)",
+   "duracao estimada air_idle=4 (aprox)",
+   "duracao estimada air_fly=1 (pose)",
+   "cubos=80 grupos=63 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "ride_jump",
+  "walk": "ride_jump",
+  "boiar": "ground_idle",
+  "nado": "ground_walk",
+  "voo_parado": "air_idle",
+  "voo": "air_fly"
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.165,
+  "largura": 2.251,
+  "profundidade": 1.258
+ }
+}

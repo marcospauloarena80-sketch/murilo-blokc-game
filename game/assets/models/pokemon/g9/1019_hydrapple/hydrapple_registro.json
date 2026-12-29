@@ -1,0 +1,100 @@
+{
+ "nome": "hydrapple",
+ "especie": "hydrapple",
+ "numero": 1019,
+ "data": "2026-11-08T03:52:03.415Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/1019_hydrapple/hydrapple.geo.json",
+  "textura": "textures/pokemon/1019_hydrapple/hydrapple.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/1019_hydrapple/hydrapple.animation.json"
+  ],
+  "grupo_animacao": "hydrapple",
+  "cobblemon_id": "cobblemon:hydrapple"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 2.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 455032,
+ "ossos": 158,
+ "vertices": 4800,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 29,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 84,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.125,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 12,
+   "trilhas_que_variam": 12,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "duracao estimada pose=1 (pose)",
+   "cubos=200 grupos=158 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.702,
+  "largura": 1,
+  "profundidade": 1.835
+ }
+}

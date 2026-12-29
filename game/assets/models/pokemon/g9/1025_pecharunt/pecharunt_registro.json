@@ -1,0 +1,66 @@
+{
+ "nome": "pecharunt",
+ "especie": "pecharunt",
+ "numero": 1025,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-28T18:11:41.390Z",
+ "glb": "res://assets/models/pokemon/g9/1025_pecharunt/pecharunt.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.4323,
+ "altura_m": 0.625,
+ "chao_y": -0.028,
+ "largura_m": 0.976,
+ "caixa_unidades": {
+  "min": [
+   -18.053,
+   -0.453,
+   -4.677
+  ],
+  "max": [
+   18.053,
+   22.679,
+   7.1
+  ]
+ },
+ "cubos": 343,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 596360,
+ "tempo_s": 14.4,
+ "blockbench": {
+  "log": [
+   "cubos=343 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 596360,
+  "erros": []
+ }
+}

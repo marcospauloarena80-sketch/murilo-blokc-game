@@ -1,0 +1,66 @@
+{
+ "nome": "iron_boulder",
+ "especie": "iron_boulder",
+ "numero": 1022,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-28T18:23:37.512Z",
+ "glb": "res://assets/models/pokemon/g9/1022_iron_boulder/iron_boulder.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 1.2475,
+ "altura_m": 1.96,
+ "chao_y": 0,
+ "largura_m": 1.655,
+ "caixa_unidades": {
+  "min": [
+   -10.611,
+   0,
+   -17.676
+  ],
+  "max": [
+   10.611,
+   25.138,
+   12.691
+  ]
+ },
+ "cubos": 120,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 254680,
+ "tempo_s": 20.9,
+ "blockbench": {
+  "log": [
+   "cubos=120 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 254680,
+  "erros": []
+ }
+}

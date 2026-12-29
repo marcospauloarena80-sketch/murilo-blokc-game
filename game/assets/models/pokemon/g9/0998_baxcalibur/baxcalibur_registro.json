@@ -1,0 +1,66 @@
+{
+ "nome": "baxcalibur",
+ "especie": "baxcalibur",
+ "numero": 998,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:12:57.747Z",
+ "glb": "res://assets/models/pokemon/g9/0998_baxcalibur/baxcalibur.glb",
+ "altura_oficial_m": 2.1,
+ "base_scale": 1.0702,
+ "altura_m": 2.489,
+ "chao_y": 0,
+ "largura_m": 2.105,
+ "caixa_unidades": {
+  "min": [
+   -15.733,
+   0,
+   -8.461
+  ],
+  "max": [
+   15.733,
+   37.21,
+   20.99
+  ]
+ },
+ "cubos": 216,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 410376,
+ "tempo_s": 69.9,
+ "blockbench": {
+  "log": [
+   "cubos=216 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 410376,
+  "erros": []
+ }
+}

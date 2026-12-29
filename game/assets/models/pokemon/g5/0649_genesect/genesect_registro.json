@@ -1,0 +1,66 @@
+{
+ "nome": "genesect",
+ "especie": "genesect",
+ "numero": 649,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-28T18:09:47.116Z",
+ "glb": "res://assets/models/pokemon/g5/0649_genesect/genesect.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 1.0621,
+ "altura_m": 1.96,
+ "chao_y": -0.008,
+ "largura_m": 1.183,
+ "caixa_unidades": {
+  "min": [
+   -8.913,
+   -0.127,
+   -14.279
+  ],
+  "max": [
+   8.913,
+   29.4,
+   4.688
+  ]
+ },
+ "cubos": 177,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 308612,
+ "tempo_s": 17.6,
+ "blockbench": {
+  "log": [
+   "cubos=177 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 308612,
+  "erros": []
+ }
+}

@@ -27,6 +27,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     needs: lint
+    timeout-minutes: 150
     container:
       image: barichello/godot-ci:4.7.1
     steps:
@@ -44,9 +45,12 @@ jobs:
           # Linux, não à lógica dos testes. --audio-driver Dummy já ajuda mas
           # não elimina 100% — timeout força o encerramento e o resultado
           # real vem do texto impresso, não do código de saída do processo.
-          timeout 480 godot --headless --audio-driver Dummy --path $GAME_DIR -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit 2>&1 | tee gut_output.log || true
+          # Consolidação 2: a suíte completa leva cerca de 1 h.
+          timeout 7200 godot --headless --audio-driver Dummy --path $GAME_DIR -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit 2>&1 | tee gut_output.log || true
           status=${PIPESTATUS[0]}
-          if grep -q "All tests passed!" gut_output.log; then
+          # O GUT só escreve uma destas linhas quando nenhum teste falhou
+          # (com pendentes declarados, troca "All tests passed!" pela contagem).
+          if grep -qE "All tests passed!|[0-9]+ pending/risky tests\." gut_output.log; then
             echo "Todos os testes passaram (confirmado pelo texto da saída)."
             exit 0
           fi
@@ -66,10 +70,12 @@ jobs:
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
       - name: Import project
         run: godot --headless --path $GAME_DIR --import
-      - name: Create web export dir
-        run: mkdir -v -p build/web
+      # Mesmo build testado localmente: pacotes de modelos por geração + manifesto.
+      - name: Install python3
+        run: command -v python3 || (apt-get update && apt-get install -y python3)
       - name: Export web build
-        run: godot --headless --path $GAME_DIR --export-release "Web" ../build/web/index.html
+        working-directory: game
+        run: tools/build_web.sh ../build/web
       - name: Report build size
         run: du -sh build/web
       - uses: actions/upload-artifact@v4

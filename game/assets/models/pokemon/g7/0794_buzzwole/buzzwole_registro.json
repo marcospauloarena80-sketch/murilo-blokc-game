@@ -1,0 +1,66 @@
+{
+ "nome": "buzzwole",
+ "especie": "buzzwole",
+ "numero": 794,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T12:32:50.578Z",
+ "glb": "res://assets/models/pokemon/g7/0794_buzzwole/buzzwole.glb",
+ "altura_oficial_m": 2.4,
+ "base_scale": 0.9414,
+ "altura_m": 2.737,
+ "chao_y": -0.021,
+ "largura_m": 2.64,
+ "caixa_unidades": {
+  "min": [
+   -22.438,
+   -0.333,
+   -9.977
+  ],
+  "max": [
+   22.438,
+   46.186,
+   7.926
+  ]
+ },
+ "cubos": 460,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 742444,
+ "tempo_s": 12.3,
+ "blockbench": {
+  "log": [
+   "cubos=460 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 742444,
+  "erros": []
+ }
+}

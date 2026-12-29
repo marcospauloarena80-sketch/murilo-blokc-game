@@ -55,10 +55,23 @@ static func equipe(tipo: String) -> Array[String]:
 	return lista
 
 
+## Treinadores "extra" (2 por ginásio sem intermediários aprovados, plano D12)
+## só valem com "intermediarios_extras": true no ginásio — false os desliga.
 static func intermediarios(tipo: String) -> Array[Dictionary]:
 	var lista: Array[Dictionary] = []
+	var extras := bool(ginasio(tipo).get("intermediarios_extras", false))
 	for treinador: Variant in ginasio(tipo).get("intermediarios", []):
+		if bool((treinador as Dictionary).get("extra", false)) and not extras:
+			continue
 		lista.append(treinador as Dictionary)
+	return lista
+
+
+## Itens do prêmio do líder (cada id vale 1; plano D8).
+static func itens_do_lider(tipo: String) -> Array[String]:
+	var lista: Array[String] = []
+	for item: Variant in ginasio(tipo).get("itens", []):
+		lista.append(String(item))
 	return lista
 
 

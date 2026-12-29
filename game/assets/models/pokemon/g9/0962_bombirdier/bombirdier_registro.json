@@ -1,0 +1,71 @@
+{
+ "nome": "bombirdier",
+ "especie": "bombirdier",
+ "numero": 962,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:42:48.753Z",
+ "glb": "res://assets/models/pokemon/g9/0962_bombirdier/bombirdier.glb",
+ "altura_oficial_m": 1.5,
+ "base_scale": 0.6325,
+ "altura_m": 1.96,
+ "chao_y": 0,
+ "largura_m": 1.432,
+ "caixa_unidades": {
+  "min": [
+   -30.321,
+   0,
+   -17.952
+  ],
+  "max": [
+   5.9,
+   49.583,
+   16.283
+  ]
+ },
+ "cubos": 241,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.8,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 429924,
+ "tempo_s": 21.6,
+ "blockbench": {
+  "log": [
+   "cubos=241 grupos=7 texturas=1 animacoes=6"
+  ],
+  "bytes": 429924,
+  "erros": []
+ }
+}

@@ -1,0 +1,480 @@
+{
+	"_leia": "Jornada linear por zonas (ADR-060, plano §10.2). A ordem das zonas é a sequência de ginásios da campanha: a zona do 1º ginásio (sempre Normal) é onde o jogador nasce; a do 2º (sempre Pedra, o único outro prédio construído) fica atrás do Muro das Colinas, cujo portão abre quando o líder do ginásio anterior é vencido. As zonas 3-18 (ADR-061) seguem em 'jornada'; cada uma tem 'tema' (bioma e blocos) e prédio próprio (data/campanha/ginasio_<tipo>.json).",
+	"segundo_ginasio": "rock",
+	"divisa": {
+		"z": 44,
+		"portao_x": [
+			61,
+			65
+		],
+		"altura": 4,
+		"bloco_muro": 31,
+		"bloco_portao": 30,
+		"zona_norte": "rock",
+		"abre_ao_vencer": "normal",
+		"placa": "Muro das Colinas — o portão abre quando você vencer o Ginásio Normal."
+	},
+	"zonas": [
+		{
+			"tipo": "normal",
+			"ambiente": "Campos do Vilarejo",
+			"habitat": "campos_dourados",
+			"descricao": "Pradarias e bosques em volta do vilarejo onde a jornada começa.",
+			"construida": true
+		},
+		{
+			"tipo": "rock",
+			"ambiente": "Colinas de Pedra",
+			"habitat": "colinas_de_pedra",
+			"descricao": "Encostas de pedra exposta ao norte do vilarejo, atrás do Muro das Colinas.",
+			"construida": true
+		},
+		{
+			"tipo": "water",
+			"ambiente": "Lagos Azuis",
+			"habitat": "floresta_cubica",
+			"descricao": "Lagos, rios e praias de água doce.",
+			"construida": true,
+			"tema": {
+				"bioma": "floresta_cubica",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 31,
+				"arvore": "comum",
+				"chance_arvore": 0.03,
+				"relevo": 1.0,
+				"enfeites": [
+					[
+						44,
+						0.03
+					]
+				]
+			}
+		},
+		{
+			"tipo": "electric",
+			"ambiente": "Planície dos Raios",
+			"habitat": "campos_dourados",
+			"descricao": "Campo aberto de tempestades frequentes e torres de energia.",
+			"construida": true,
+			"tema": {
+				"bioma": "campos_dourados",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 25,
+				"arvore": "comum",
+				"chance_arvore": 0.008,
+				"relevo": 0.5,
+				"enfeites": [
+					[
+						44,
+						0.01
+					]
+				],
+				"torres": {
+					"chance": 0.45,
+					"corpo": 78,
+					"topo": 79,
+					"altura": 7
+				}
+			}
+		},
+		{
+			"tipo": "fire",
+			"ambiente": "Encosta Vulcânica",
+			"habitat": "deserto_de_ambar",
+			"descricao": "Rochas quentes, fumarolas e areia escura.",
+			"construida": true,
+			"tema": {
+				"bioma": "deserto_de_ambar",
+				"superficie": 71,
+				"subsolo": 71,
+				"lago": 72,
+				"nivel_agua": 28,
+				"arvore": "nenhuma",
+				"chance_arvore": 0.0,
+				"relevo": 1.4,
+				"manchas": [
+					6,
+					0.25
+				],
+				"rochas": {
+					"chance": 0.012,
+					"bloco": 71
+				}
+			}
+		},
+		{
+			"tipo": "grass",
+			"ambiente": "Mata Fechada",
+			"habitat": "floresta_cubica",
+			"descricao": "Floresta densa com clareiras floridas.",
+			"construida": true,
+			"tema": {
+				"bioma": "floresta_cubica",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 27,
+				"arvore": "rara",
+				"chance_arvore": 0.09,
+				"relevo": 1.0,
+				"enfeites": [
+					[
+						44,
+						0.04
+					],
+					[
+						18,
+						0.01
+					]
+				]
+			}
+		},
+		{
+			"tipo": "flying",
+			"ambiente": "Penhascos dos Ventos",
+			"habitat": "colinas_de_pedra",
+			"descricao": "Picos altos com correntes de vento e ninhos.",
+			"construida": true,
+			"tema": {
+				"bioma": "colinas_de_pedra",
+				"superficie": 1,
+				"subsolo": 3,
+				"lago": 16,
+				"nivel_agua": 22,
+				"arvore": "comum",
+				"chance_arvore": 0.015,
+				"relevo": 2.2,
+				"nuvens": {
+					"chance": 0.5,
+					"bloco": 84,
+					"altura": 52
+				}
+			}
+		},
+		{
+			"tipo": "ice",
+			"ambiente": "Picos Gelados",
+			"habitat": "picos_gelados",
+			"descricao": "Montanhas nevadas e lagos congelados.",
+			"construida": true,
+			"tema": {
+				"bioma": "picos_gelados",
+				"superficie": 73,
+				"subsolo": 2,
+				"lago": 14,
+				"nivel_agua": 28,
+				"arvore": "pinheiro",
+				"chance_arvore": 0.025,
+				"relevo": 1.7
+			}
+		},
+		{
+			"tipo": "bug",
+			"ambiente": "Bosque dos Insetos",
+			"habitat": "floresta_cubica",
+			"descricao": "Bosque úmido de troncos ocos e cogumelos.",
+			"construida": true,
+			"tema": {
+				"bioma": "floresta_cubica",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 27,
+				"arvore": "comum",
+				"chance_arvore": 0.07,
+				"relevo": 0.9,
+				"enfeites": [
+					[
+						18,
+						0.04
+					],
+					[
+						44,
+						0.02
+					]
+				]
+			}
+		},
+		{
+			"tipo": "ground",
+			"ambiente": "Deserto de Âmbar",
+			"habitat": "deserto_de_ambar",
+			"descricao": "Dunas, cânions e âmbar à vista.",
+			"construida": true,
+			"tema": {
+				"bioma": "deserto_de_ambar",
+				"superficie": 6,
+				"subsolo": 76,
+				"lago": 0,
+				"nivel_agua": 0,
+				"arvore": "nenhuma",
+				"chance_arvore": 0.0,
+				"relevo": 1.3,
+				"manchas": [
+					76,
+					0.3
+				],
+				"rochas": {
+					"chance": 0.01,
+					"bloco": 76
+				},
+				"ambar": 0.03
+			}
+		},
+		{
+			"tipo": "psychic",
+			"ambiente": "Jardim dos Sonhos",
+			"habitat": "campos_dourados",
+			"descricao": "Jardim de flores raras e ruínas antigas.",
+			"construida": true,
+			"tema": {
+				"bioma": "campos_dourados",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 27,
+				"arvore": "comum",
+				"chance_arvore": 0.015,
+				"relevo": 0.8,
+				"enfeites": [
+					[
+						44,
+						0.06
+					]
+				],
+				"rochas": {
+					"chance": 0.006,
+					"bloco": 77
+				}
+			}
+		},
+		{
+			"tipo": "ghost",
+			"ambiente": "Vale das Névoas",
+			"habitat": "caverna",
+			"descricao": "Vale enevoado com torres em ruínas, ativo à noite.",
+			"construida": true,
+			"tema": {
+				"bioma": "colinas_de_pedra",
+				"superficie": 74,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 26,
+				"arvore": "seca",
+				"chance_arvore": 0.03,
+				"relevo": 1.1,
+				"manchas": [
+					82,
+					0.2
+				],
+				"enfeites": [
+					[
+						18,
+						0.02
+					]
+				],
+				"rochas": {
+					"chance": 0.008,
+					"bloco": 82
+				}
+			}
+		},
+		{
+			"tipo": "dragon",
+			"ambiente": "Ninho dos Dragões",
+			"habitat": "colinas_de_pedra",
+			"descricao": "Desfiladeiro profundo com cavernas de cristal.",
+			"construida": true,
+			"tema": {
+				"bioma": "colinas_de_pedra",
+				"superficie": 3,
+				"subsolo": 3,
+				"lago": 16,
+				"nivel_agua": 24,
+				"arvore": "nenhuma",
+				"chance_arvore": 0.0,
+				"relevo": 2.0,
+				"manchas": [
+					1,
+					0.25
+				],
+				"rochas": {
+					"chance": 0.01,
+					"bloco": 81
+				}
+			}
+		},
+		{
+			"tipo": "dark",
+			"ambiente": "Floresta Sombria",
+			"habitat": "floresta_cubica",
+			"descricao": "Floresta escura onde a lua mal entra.",
+			"construida": true,
+			"tema": {
+				"bioma": "floresta_cubica",
+				"superficie": 74,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 26,
+				"arvore": "escura",
+				"chance_arvore": 0.08,
+				"relevo": 1.0,
+				"enfeites": [
+					[
+						18,
+						0.03
+					]
+				]
+			}
+		},
+		{
+			"tipo": "fairy",
+			"ambiente": "Bosque Encantado",
+			"habitat": "campos_dourados",
+			"descricao": "Clareiras de flores brilhantes e cogumelos coloridos.",
+			"construida": true,
+			"tema": {
+				"bioma": "campos_dourados",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 16,
+				"nivel_agua": 27,
+				"arvore": "comum",
+				"chance_arvore": 0.02,
+				"relevo": 0.8,
+				"enfeites": [
+					[
+						44,
+						0.05
+					],
+					[
+						18,
+						0.03
+					]
+				],
+				"rochas": {
+					"chance": 0.008,
+					"bloco": 80
+				}
+			}
+		},
+		{
+			"tipo": "fighting",
+			"ambiente": "Trilha dos Desafios",
+			"habitat": "colinas_de_pedra",
+			"descricao": "Trilha de montanha com dojos ao ar livre.",
+			"construida": true,
+			"tema": {
+				"bioma": "colinas_de_pedra",
+				"superficie": 3,
+				"subsolo": 3,
+				"lago": 16,
+				"nivel_agua": 24,
+				"arvore": "comum",
+				"chance_arvore": 0.01,
+				"relevo": 1.5,
+				"manchas": [
+					2,
+					0.3
+				],
+				"dojos": {
+					"chance": 0.25,
+					"piso": 83,
+					"poste": 38
+				}
+			}
+		},
+		{
+			"tipo": "poison",
+			"ambiente": "Pântano Tóxico",
+			"habitat": "floresta_cubica",
+			"descricao": "Pântano de águas roxas e névoa ácida.",
+			"construida": true,
+			"tema": {
+				"bioma": "floresta_cubica",
+				"superficie": 1,
+				"subsolo": 2,
+				"lago": 75,
+				"nivel_agua": 29,
+				"arvore": "seca",
+				"chance_arvore": 0.03,
+				"relevo": 0.7,
+				"manchas": [
+					75,
+					0.25
+				],
+				"enfeites": [
+					[
+						18,
+						0.04
+					]
+				]
+			}
+		},
+		{
+			"tipo": "steel",
+			"ambiente": "Minas de Ferrite",
+			"habitat": "caverna",
+			"descricao": "Galerias de mineração com trilhos e máquinas.",
+			"construida": true,
+			"tema": {
+				"bioma": "colinas_de_pedra",
+				"superficie": 3,
+				"subsolo": 3,
+				"lago": 16,
+				"nivel_agua": 24,
+				"arvore": "nenhuma",
+				"chance_arvore": 0.0,
+				"relevo": 1.2,
+				"manchas": [
+					11,
+					0.12
+				],
+				"rochas": {
+					"chance": 0.01,
+					"bloco": 78
+				},
+				"torres": {
+					"chance": 0.3,
+					"corpo": 78,
+					"topo": 37,
+					"altura": 5
+				}
+			}
+		}
+	],
+	"jornada": {
+		"_leia": "ADR-061 (frente MUNDO): as zonas 3 a 18 continuam para o norte em faixas de 'profundidade' blocos, na ordem da sequência da campanha sorteada pela semente do mundo (Campanha.gerar_sequencia). Entre a zona N e a N+1 há um muro em z fixo (o da zona 1->2 é 'divisa'); o portão abre quando o líder da zona N é vencido. O ginásio da zona fica no fundo dela (norte), de frente para o sul, a 'recuo_ginasio' blocos do muro seguinte. 'tema' de cada zona (em 'zonas') diz o bioma usado pela captura/luz e os blocos do terreno.",
+		"geometria": 3,
+		"_geometria": "F-016, Proposta A (extensão sem perda): cada zona de 2 a 18 ganha 'extensao_norte' blocos de terreno novo ao norte para o prédio monumental. Derivação: pegada 119 x 182 + recuo 16 + margem 8 = 206, arredondada para 208 (13 chunks). Profundidade 160 + 208 = 368. Muro n (n >= 2) = -48 - 208 - 368 (n - 2). O conteúdo antigo da zona n >= 3 desloca 208 (n - 2) ao norte; a costura (início do terreno preservado) é o muro novo n + 208. A geometria 2 (valores em 'legado') só existe para migrar saves e comparar terreno.",
+		"z_divisa_2": -256,
+		"profundidade": 368,
+		"extensao_norte": 208,
+		"recuo_ginasio": 16,
+		"x_ginasio": 43,
+		"bloco_muro": 31,
+		"bloco_portao": 30,
+		"monumental": {
+			"_leia": "Origem do prédio monumental de cada zona 2..18 (canto x, z mínimos): x_origem centra os 119 de largura no portão (x 61..65); z = muro norte da zona + recuo. O molde antigo (41 x 70) e o Pedra pequeno continuam sendo gerados em Zonas.origem_ginasio, já na faixa nova, até o monumental de cada zona entrar (F-036). F-036: 'implantado' liga os 17 monumentais (data/campanha/monumentais) no mundo real, nas origens de Zonas.origem_monumental, com o portal temático (PortalZona) no muro de entrada de cada zona 2..18; false volta aos moldes antigos.",
+			"largura": 119,
+			"profundidade": 182,
+			"recuo": 16,
+			"margem": 8,
+			"x_origem": 5,
+			"implantado": true
+		},
+		"legado": {
+			"_leia": "Geometria 2 (antes da Proposta A), usada só pela migração do save (v2 -> v3) e pelos testes de comparação.",
+			"z_divisa_2": -48,
+			"profundidade": 160,
+			"extensao_norte": 0,
+			"realocados": {
+				"rock": {"origem": [51, 6], "x": 51}
+			}
+		}
+	}
+}

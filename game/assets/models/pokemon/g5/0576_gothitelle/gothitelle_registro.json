@@ -1,0 +1,65 @@
+{
+ "nome": "gothitelle",
+ "especie": "gothitelle",
+ "numero": 576,
+ "data": "2026-11-08T03:48:42.405Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0576_gothitelle/gothitelle.geo.json",
+  "textura": "textures/pokemon/0576_gothitelle/gothitelle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0576_gothitelle/gothitelle.animation.json"
+  ],
+  "grupo_animacao": "gothitelle",
+  "cobblemon_id": "cobblemon:gothitelle"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 0.8,
+  "height": 2.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 141276,
+ "ossos": 107,
+ "vertices": 1896,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=79 grupos=107 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 2.407,
+  "largura": 1.674,
+  "profundidade": 1.208
+ }
+}

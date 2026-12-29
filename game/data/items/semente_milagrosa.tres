@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "semente_milagrosa"
+nome = "Semente Milagrosa"
+stack_maximo = 1
+cor = Color(0.353, 0.722, 0.227, 1)
+bloco_id = 0
+descricao = "Item para o Pokémon segurar: golpes do tipo Planta saem 20% mais fortes."
+raridade = "raro"
+efeito_segurado = "tipo:grass"
+categoria_fixa = "Itens Segurados"
+nivel_liberacao = 7
+valor_venda = 120
+origem_cobblemon = "cobblemon:miracle_seed"
+efeito_implementado = true

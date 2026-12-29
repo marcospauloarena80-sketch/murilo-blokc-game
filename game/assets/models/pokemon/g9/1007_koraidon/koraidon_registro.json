@@ -1,0 +1,66 @@
+{
+ "nome": "koraidon",
+ "especie": "koraidon",
+ "numero": 1007,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:35:37.934Z",
+ "glb": "res://assets/models/pokemon/g9/1007_koraidon/koraidon.glb",
+ "altura_oficial_m": 2.5,
+ "base_scale": 1.0836,
+ "altura_m": 2.817,
+ "chao_y": 0,
+ "largura_m": 1.702,
+ "caixa_unidades": {
+  "min": [
+   -12.563,
+   0,
+   -11.032
+  ],
+  "max": [
+   12.563,
+   41.596,
+   26.399
+  ]
+ },
+ "cubos": 235,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 420060,
+ "tempo_s": 20,
+ "blockbench": {
+  "log": [
+   "cubos=235 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 420060,
+  "erros": []
+ }
+}

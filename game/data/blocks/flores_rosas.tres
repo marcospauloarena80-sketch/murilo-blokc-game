@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/worldgen/block_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 113
+nome = "Flores Rosas"
+dureza = 0.05
+drop_id = ""
+cor = Color(1.0, 0.56, 0.77, 1)
+solido = false
+textura_lado = "flor_rosa"
+forma = "cruz"
+oclui = false
+altura_cruz = 0.7

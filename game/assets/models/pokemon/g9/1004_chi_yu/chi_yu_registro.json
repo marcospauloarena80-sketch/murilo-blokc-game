@@ -1,0 +1,66 @@
+{
+ "nome": "chi_yu",
+ "especie": "chi_yu",
+ "numero": 1004,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:23:06.839Z",
+ "glb": "res://assets/models/pokemon/g9/1004_chi_yu/chi_yu.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.6277,
+ "altura_m": 0.767,
+ "chao_y": 0.125,
+ "largura_m": 0.634,
+ "caixa_unidades": {
+  "min": [
+   -8.077,
+   2,
+   -6.4
+  ],
+  "max": [
+   8.077,
+   19.55,
+   20.75
+  ]
+ },
+ "cubos": 184,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 306640,
+ "tempo_s": 25.7,
+ "blockbench": {
+  "log": [
+   "cubos=184 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 306640,
+  "erros": []
+ }
+}

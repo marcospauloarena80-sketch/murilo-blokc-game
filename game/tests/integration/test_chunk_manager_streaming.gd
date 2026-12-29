@@ -27,6 +27,30 @@ func test_chunk_central_e_o_primeiro_a_ficar_pronto() -> void:
 	assert_eq(prontos[0], Vector2i(4, 4), "sem jogador, o centro do mundo é o primeiro da fila")
 
 
+## ADR-055: o resgate do ginásio leva o jogador de uma vez para longe (da arena
+## para a entrada). O que falta gerar passa a sair de perto da posição nova, em
+## vez de ele esperar parado, no céu, o resto do mundo.
+func test_reordenar_fila_prioriza_a_posicao_nova_do_jogador() -> void:
+	var jogador := Node3D.new()
+	jogador.add_to_group("player")
+	add_child_autofree(jogador)
+	jogador.global_position = Vector3(8, 40, 8)
+	var cm := ChunkManager.new()
+	cm.world_seed = 1
+	add_child_autofree(cm)
+	var prontos: Array[Vector2i] = []
+	cm.chunk_pronto.connect(func(coord: Vector2i) -> void: prontos.append(coord))
+	while prontos.is_empty():
+		cm._process(0.0)
+	assert_eq(prontos[0], Vector2i(0, 0), "começa pelo chunk do jogador")
+	jogador.global_position = Vector3(120, 40, 264)
+	cm.reordenar_fila()
+	prontos.clear()
+	while prontos.is_empty():
+		cm._process(0.0)
+	assert_eq(prontos[0], Vector2i(7, 16), "depois do salto, o chunk novo sai na frente")
+
+
 func test_area_inicial_fica_pronta_antes_do_mundo_inteiro() -> void:
 	var cm := ChunkManager.new()
 	cm.world_seed = 1

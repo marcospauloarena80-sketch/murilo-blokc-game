@@ -1,0 +1,111 @@
+{
+ "nome": "meowth_galar",
+ "especie": "meowth_galar",
+ "numero": 52,
+ "data": "2026-11-08T03:43:33.522Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0052_meowth/meowth_galarian.geo.json",
+  "textura": "textures/pokemon/0052_meowth/meowth_galarian.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0052_meowth/meowth_galarian.animation.json"
+  ],
+  "grupo_animacao": "meowth_galarian",
+  "cobblemon_id": "cobblemon:meowth galarian"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.6,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.18,
+ "tamanho_glb": 367600,
+ "ossos": 70,
+ "vertices": 1440,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 44,
+   "trilhas_que_variam": 31,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 41,
+   "canais_molang": 35,
+   "canais_molang_animados": 34,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 40,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 17,
+   "trilhas_que_variam": 15,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 37,
+   "canais_molang": 37,
+   "canais_molang_animados": 37,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada sleep=8",
+   "duracao estimada battle_idle=4 (aprox)",
+   "cubos=60 grupos=70 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.31,
+  "largura": 1,
+  "profundidade": 0.884
+ }
+}

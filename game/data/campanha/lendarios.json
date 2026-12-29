@@ -1,0 +1,1942 @@
+{
+ "_doc": "Desafios lendários (docs/15-LENDARIOS.md). Cada espécie lendária ou mítica oficial (Cobblemon labels legendary/mythical) aparece uma vez no jogo inteiro: grupo da dificuldade, mundo = ginásio. Conquista: vencer o líder do mundo nessa dificuldade abre a batalha contra o lendário; vencer = captura garantida. Ultra Beasts e Paradoxos ficam fora (não são lendários oficiais).",
+ "versao": 1,
+ "limite_usos": 3,
+ "bonus_nivel": 5,
+ "grupos": {
+  "facil": {
+   "id": "inicial",
+   "nome": "Grupo Inicial",
+   "dificuldade": "facil"
+  },
+  "media": {
+   "id": "intermediario",
+   "nome": "Grupo Intermediário",
+   "dificuldade": "media"
+  },
+  "dificil": {
+   "id": "avancado",
+   "nome": "Grupo Avançado",
+   "dificuldade": "dificil"
+  }
+ },
+ "fora_dos_grupos": {
+  "ultra_beast": [
+   "nihilego",
+   "buzzwole",
+   "pheromosa",
+   "xurkitree",
+   "celesteela",
+   "kartana",
+   "guzzlord",
+   "poipole",
+   "naganadel",
+   "stakataka",
+   "blacephalon"
+  ],
+  "paradox": [
+   "great_tusk",
+   "scream_tail",
+   "brute_bonnet",
+   "flutter_mane",
+   "slither_wing",
+   "sandy_shocks",
+   "iron_treads",
+   "iron_bundle",
+   "iron_hands",
+   "iron_jugulis",
+   "iron_moth",
+   "iron_thorns",
+   "roaring_moon",
+   "iron_valiant",
+   "walking_wake",
+   "iron_leaves",
+   "gouging_fire",
+   "raging_bolt",
+   "iron_boulder",
+   "iron_crown"
+  ]
+ },
+ "entradas": [
+  {
+   "especie": "regigigas",
+   "nome": "Regigigas",
+   "num": 486,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "type_null",
+   "nome": "Type: Null",
+   "num": 772,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "kyogre",
+   "nome": "Kyogre",
+   "num": 382,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "suicune",
+   "nome": "Suicune",
+   "num": 245,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "regieleki",
+   "nome": "Regieleki",
+   "num": 894,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "tapu_koko",
+   "nome": "Tapu Koko",
+   "num": 785,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "victini",
+   "nome": "Victini",
+   "num": 494,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "volcanion",
+   "nome": "Volcanion",
+   "num": 721,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "virizion",
+   "nome": "Virizion",
+   "num": 640,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "grass",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "grass",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Planta na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "enamorus",
+   "nome": "Enamorus",
+   "num": 905,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "zapdos",
+   "nome": "Zapdos",
+   "num": 145,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "diancie",
+   "nome": "Diancie",
+   "num": 719,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "rock",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "rock",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Pedra na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "chien_pao",
+   "nome": "Chien-Pao",
+   "num": 1002,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "ice",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ice",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Gelo na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "glastrier",
+   "nome": "Glastrier",
+   "num": 896,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "ice",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ice",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Gelo na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "ogerpon",
+   "nome": "Ogerpon",
+   "num": 1017,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "bug",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "bug",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Inseto na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Planta sem tipo Inseto: o mundo do Inseto é de floresta."
+  },
+  {
+   "especie": "ting_lu",
+   "nome": "Ting-Lu",
+   "num": 1003,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "ground",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ground",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Terrestre na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "azelf",
+   "nome": "Azelf",
+   "num": 482,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "cresselia",
+   "nome": "Cresselia",
+   "num": 488,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "giratina",
+   "nome": "Giratina",
+   "num": 487,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "ghost",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ghost",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fantasma na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "lunala",
+   "nome": "Lunala",
+   "num": 792,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "ghost",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ghost",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fantasma na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "dialga",
+   "nome": "Dialga",
+   "num": 483,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "reshiram",
+   "nome": "Reshiram",
+   "num": 643,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "darkrai",
+   "nome": "Darkrai",
+   "num": 491,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "dark",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dark",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Sombrio na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "yveltal",
+   "nome": "Yveltal",
+   "num": 717,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "dark",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dark",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Sombrio na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "cosmoem",
+   "nome": "Cosmoem",
+   "num": 790,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Casulo de nebulosa (sem tipo Fada): mundo da Fada pelo tema das estrelas."
+  },
+  {
+   "especie": "zacian",
+   "nome": "Zacian",
+   "num": 888,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "koraidon",
+   "nome": "Koraidon",
+   "num": 1007,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "fighting",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fighting",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Lutador na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "okidogi",
+   "nome": "Okidogi",
+   "num": 1014,
+   "classe": "lendario",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "poison",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "poison",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Venenoso na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "pecharunt",
+   "nome": "Pecharunt",
+   "num": 1025,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "poison",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "poison",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Venenoso na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "magearna",
+   "nome": "Magearna",
+   "num": 801,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "meltan",
+   "nome": "Meltan",
+   "num": 808,
+   "classe": "mitico",
+   "dificuldade": "facil",
+   "grupo": "inicial",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "facil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Fácil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "arceus",
+   "nome": "Arceus",
+   "num": 493,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "silvally",
+   "nome": "Silvally",
+   "num": 773,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "manaphy",
+   "nome": "Manaphy",
+   "num": 490,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "uxie",
+   "nome": "Uxie",
+   "num": 480,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Trio dos Lagos: guardião de um lago, por isso no mundo da Água."
+  },
+  {
+   "especie": "miraidon",
+   "nome": "Miraidon",
+   "num": 1008,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "zekrom",
+   "nome": "Zekrom",
+   "num": 644,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "entei",
+   "nome": "Entei",
+   "num": 244,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "ho_oh",
+   "nome": "Ho-Oh",
+   "num": 250,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "tapu_bulu",
+   "nome": "Tapu Bulu",
+   "num": 787,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "grass",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "grass",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Planta na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "wo_chien",
+   "nome": "Wo-Chien",
+   "num": 1001,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "grass",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "grass",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Planta na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "rayquaza",
+   "nome": "Rayquaza",
+   "num": 384,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "thundurus",
+   "nome": "Thundurus",
+   "num": 642,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "regirock",
+   "nome": "Regirock",
+   "num": 377,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "rock",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "rock",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Pedra na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "articuno",
+   "nome": "Articuno",
+   "num": 144,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "ice",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ice",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Gelo na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "regice",
+   "nome": "Regice",
+   "num": 378,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "ice",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ice",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Gelo na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "celebi",
+   "nome": "Celebi",
+   "num": 251,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "bug",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "bug",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Inseto na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Planta sem tipo Inseto: o mundo do Inseto é de floresta."
+  },
+  {
+   "especie": "zygarde",
+   "nome": "Zygarde",
+   "num": 718,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "ground",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ground",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Terrestre na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "deoxys",
+   "nome": "Deoxys",
+   "num": 386,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "mew",
+   "nome": "Mew",
+   "num": 151,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "marshadow",
+   "nome": "Marshadow",
+   "num": 802,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "ghost",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ghost",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fantasma na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "spectrier",
+   "nome": "Spectrier",
+   "num": 897,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "ghost",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ghost",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fantasma na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "latios",
+   "nome": "Latios",
+   "num": 381,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "palkia",
+   "nome": "Palkia",
+   "num": 484,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "chi_yu",
+   "nome": "Chi-Yu",
+   "num": 1004,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "dark",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dark",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Sombrio na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "cosmog",
+   "nome": "Cosmog",
+   "num": 789,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Filhote de nebulosa (sem tipo Fada): mundo da Fada pelo tema das estrelas."
+  },
+  {
+   "especie": "tapu_lele",
+   "nome": "Tapu Lele",
+   "num": 786,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "keldeo",
+   "nome": "Keldeo",
+   "num": 647,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fighting",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fighting",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Lutador na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "kubfu",
+   "nome": "Kubfu",
+   "num": 891,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "fighting",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fighting",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Lutador na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "eternatus",
+   "nome": "Eternatus",
+   "num": 890,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "poison",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "poison",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Venenoso na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "melmetal",
+   "nome": "Melmetal",
+   "num": 809,
+   "classe": "mitico",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "solgaleo",
+   "nome": "Solgaleo",
+   "num": 791,
+   "classe": "lendario",
+   "dificuldade": "media",
+   "grupo": "intermediario",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "media"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Média abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "meloetta",
+   "nome": "Meloetta",
+   "num": 648,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "terapagos",
+   "nome": "Terapagos",
+   "num": 1024,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "normal",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "normal",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Normal na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "mesprit",
+   "nome": "Mesprit",
+   "num": 481,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": false,
+   "afinidade": "Trio dos Lagos: guardião de um lago, por isso no mundo da Água."
+  },
+  {
+   "especie": "phione",
+   "nome": "Phione",
+   "num": 489,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "water",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "water",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Água na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "raikou",
+   "nome": "Raikou",
+   "num": 243,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "zeraora",
+   "nome": "Zeraora",
+   "num": 807,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "electric",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "electric",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Elétrico na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "heatran",
+   "nome": "Heatran",
+   "num": 485,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "moltres",
+   "nome": "Moltres",
+   "num": 146,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fire",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fire",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fogo na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "calyrex",
+   "nome": "Calyrex",
+   "num": 898,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "grass",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "grass",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Planta na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "shaymin",
+   "nome": "Shaymin",
+   "num": 492,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "grass",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "grass",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Planta na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "lugia",
+   "nome": "Lugia",
+   "num": 249,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "tornadus",
+   "nome": "Tornadus",
+   "num": 641,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "flying",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "flying",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Voador na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "terrakion",
+   "nome": "Terrakion",
+   "num": 639,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "rock",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "rock",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Pedra na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "kyurem",
+   "nome": "Kyurem",
+   "num": 646,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "ice",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ice",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Gelo na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "genesect",
+   "nome": "Genesect",
+   "num": 649,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "bug",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "bug",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Inseto na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "groudon",
+   "nome": "Groudon",
+   "num": 383,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "ground",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ground",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Terrestre na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "landorus",
+   "nome": "Landorus",
+   "num": 645,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "ground",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ground",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Terrestre na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "mewtwo",
+   "nome": "Mewtwo",
+   "num": 150,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "necrozma",
+   "nome": "Necrozma",
+   "num": 800,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "psychic",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "psychic",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Psíquico na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "hoopa",
+   "nome": "Hoopa",
+   "num": 720,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "ghost",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "ghost",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fantasma na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "latias",
+   "nome": "Latias",
+   "num": 380,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "regidrago",
+   "nome": "Regidrago",
+   "num": 895,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "dragon",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dragon",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Dragão na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "urshifu",
+   "nome": "Urshifu",
+   "num": 892,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "dark",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dark",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Sombrio na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "zarude",
+   "nome": "Zarude",
+   "num": 893,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "dark",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "dark",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Sombrio na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "tapu_fini",
+   "nome": "Tapu Fini",
+   "num": 788,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "xerneas",
+   "nome": "Xerneas",
+   "num": 716,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fairy",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fairy",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Fada na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "cobalion",
+   "nome": "Cobalion",
+   "num": 638,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fighting",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fighting",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Lutador na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "zamazenta",
+   "nome": "Zamazenta",
+   "num": 889,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "fighting",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "fighting",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Lutador na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "fezandipiti",
+   "nome": "Fezandipiti",
+   "num": 1016,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "poison",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "poison",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Venenoso na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "munkidori",
+   "nome": "Munkidori",
+   "num": 1015,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "poison",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "poison",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Venenoso na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "jirachi",
+   "nome": "Jirachi",
+   "num": 385,
+   "classe": "mitico",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  },
+  {
+   "especie": "registeel",
+   "nome": "Registeel",
+   "num": 379,
+   "classe": "lendario",
+   "dificuldade": "dificil",
+   "grupo": "avancado",
+   "mundo": "steel",
+   "metodo": "desafio_lendario",
+   "requisito": {
+    "lider_vencido": "steel",
+    "dificuldade": "dificil"
+   },
+   "desbloqueio": "Vencer o líder do Ginásio Metal na dificuldade Difícil abre o Desafio Lendário.",
+   "limite_usos": 3,
+   "registro_pokedex": "capturado",
+   "ocorrencia": 1,
+   "tipo_compativel": true,
+   "afinidade": ""
+  }
+ ]
+}

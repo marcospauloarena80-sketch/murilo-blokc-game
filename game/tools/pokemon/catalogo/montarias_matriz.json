@@ -1,0 +1,167 @@
+{
+ "_leia": "D-009: só o consenso dos dois revisores (docs/qa/consolidacao2/matriz_montarias*.csv). 'remover': modos retirados do catálogo; 'congelados': perguntas do dono, valor de antes. Gerado por tools/pokemon/extrair_matriz_montarias.py.",
+ "congelados": {
+  "alakazam": "7",
+  "altaria": "8",
+  "avalugg": "9",
+  "bombirdier": "8/9",
+  "bronzong": "5",
+  "claydol": "5",
+  "cresselia": "10",
+  "crobat": "divergencia",
+  "dewgong": "divergencia",
+  "dhelmise": "9",
+  "duraludon": "7",
+  "dusknoir": "divergencia",
+  "eelektross": "9",
+  "exeggutor": "7",
+  "fearow": "8",
+  "feraligatr": "9",
+  "flamigo": "8/9",
+  "garchomp": "6",
+  "giratina_origin": "10",
+  "golurk": "7",
+  "goodra": "7",
+  "gyarados": "1",
+  "honchkrow": "8",
+  "iron_jugulis": "10",
+  "iron_moth": "8",
+  "kangaskhan": "7",
+  "kilowattrel": "8",
+  "kyurem": "9",
+  "latias": "2",
+  "latios": "2",
+  "lickilicky": "7",
+  "lugia": "3",
+  "lunala": "10",
+  "machoke": "7",
+  "mandibuzz": "8/9",
+  "moltres_galar": "10",
+  "mr_mime": "7",
+  "necrozma_dawn_wings": "10",
+  "nidoqueen": "divergencia",
+  "noctowl": "8/9",
+  "pidgeotto": "8",
+  "reshiram": "10",
+  "roaring_moon": "10",
+  "slaking": "7",
+  "staraptor": "8",
+  "swanna": "9",
+  "talonflame": "8/9",
+  "tauros_paldea_aqua": "6",
+  "tornadus_therian": "10",
+  "unfezant": "8/9",
+  "volcarona": "8",
+  "yveltal": "10",
+  "zapdos_galar": "4",
+  "zekrom": "10"
+ },
+ "remover": {
+  "alakazam_mega": [
+   "terra"
+  ],
+  "articuno": [
+   "terra"
+  ],
+  "beedrill": [
+   "ar"
+  ],
+  "blastoise": [
+   "ar"
+  ],
+  "blastoise_mega": [
+   "terra"
+  ],
+  "butterfree": [
+   "ar"
+  ],
+  "ditto": [
+   "terra"
+  ],
+  "dondozo": [
+   "terra"
+  ],
+  "dragapult": [
+   "agua"
+  ],
+  "dragonair": [
+   "ar"
+  ],
+  "drampa": [
+   "agua"
+  ],
+  "dratini": [
+   "terra"
+  ],
+  "electrode": [
+   "terra"
+  ],
+  "forretress": [
+   "ar"
+  ],
+  "ho_oh": [
+   "terra"
+  ],
+  "jigglypuff": [
+   "ar"
+  ],
+  "kangaskhan_mega": [
+   "terra"
+  ],
+  "klinklang": [
+   "ar"
+  ],
+  "lapras": [
+   "terra"
+  ],
+  "mantine": [
+   "terra",
+   "ar"
+  ],
+  "mew": [
+   "terra"
+  ],
+  "mewtwo": [
+   "ar"
+  ],
+  "milotic": [
+   "terra"
+  ],
+  "moltres": [
+   "terra"
+  ],
+  "omastar": [
+   "agua"
+  ],
+  "pidgeot_mega": [
+   "terra"
+  ],
+  "starmie": [
+   "agua"
+  ],
+  "staryu": [
+   "agua"
+  ],
+  "venomoth": [
+   "ar"
+  ],
+  "venusaur_mega": [
+   "terra"
+  ],
+  "wailmer": [
+   "terra"
+  ],
+  "wailord": [
+   "terra"
+  ],
+  "weezing": [
+   "ar"
+  ],
+  "wigglytuff": [
+   "ar"
+  ],
+  "zapdos": [
+   "terra"
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "nome": "greedent",
+ "especie": "greedent",
+ "numero": 820,
+ "data": "2026-11-08T03:50:36.056Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0820_greedent/greedent.geo.json",
+  "textura": "textures/pokemon/0820_greedent/greedent.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0820_greedent/greedent.animation.json"
+  ],
+  "grupo_animacao": "greedent",
+  "cobblemon_id": "cobblemon:greedent"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.25,
+  "height": 1.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.96,
+ "tamanho_glb": 272944,
+ "ossos": 96,
+ "vertices": 2664,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 30,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 27,
+   "canais_molang": 17,
+   "canais_molang_animados": 17,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 17,
+   "trilhas_que_variam": 17,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 5,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=111 grupos=96 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.125,
+  "max_y": 1.846,
+  "largura": 1.947,
+  "profundidade": 2.734
+ }
+}

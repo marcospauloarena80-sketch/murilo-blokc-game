@@ -1,0 +1,101 @@
+{
+ "nome": "moltres",
+ "especie": "moltres",
+ "numero": 146,
+ "data": "2026-11-08T03:44:36.879Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0146_moltres/moltres.geo.json",
+  "textura": "textures/pokemon/0146_moltres/moltres.png",
+  "emissiva": "textures/pokemon/0146_moltres/moltres_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0146_moltres/moltres.animation.json"
+  ],
+  "grupo_animacao": "moltres",
+  "cobblemon_id": "cobblemon:moltres"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.5,
+  "height": 4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 304104,
+ "ossos": 131,
+ "vertices": 2760,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 53,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada air_idle=1 (pose)",
+   "duracao estimada air_fly=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=115 grupos=131 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.116,
+  "max_y": 6.002,
+  "largura": 2.002,
+  "profundidade": 7.419
+ }
+}

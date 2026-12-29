@@ -1,0 +1,122 @@
+{
+ "nome": "cofagrigus",
+ "especie": "cofagrigus",
+ "numero": 563,
+ "data": "2026-11-08T03:48:36.486Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0563_cofagrigus/cofagrigus.geo.json",
+  "textura": "textures/pokemon/0563_cofagrigus/cofagrigus.png",
+  "emissiva": "textures/pokemon/0563_cofagrigus/cofagrigus_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0563_cofagrigus/cofagrigus.animation.json"
+  ],
+  "grupo_animacao": "cofagrigus",
+  "cobblemon_id": "cobblemon:cofagrigus"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.5,
+  "height": 3.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 5.14,
+ "tamanho_glb": 397236,
+ "ossos": 109,
+ "vertices": 2544,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 58,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 2.667,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 86,
+   "trilhas_que_variam": 59,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 52,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 75,
+   "trilhas_que_variam": 22,
+   "canais_molang": 22,
+   "canais_molang_animados": 22,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 74,
+   "trilhas_que_variam": 67,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada ground_run=1 (pose)",
+   "cubos=106 grupos=109 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.152,
+  "max_y": 3.869,
+  "largura": 6.385,
+  "profundidade": 1.676
+ }
+}

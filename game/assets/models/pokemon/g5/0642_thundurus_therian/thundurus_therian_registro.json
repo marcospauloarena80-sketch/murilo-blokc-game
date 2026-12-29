@@ -1,0 +1,66 @@
+{
+ "nome": "thundurus_therian",
+ "especie": "thundurus_therian",
+ "numero": 642,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T12:27:32.257Z",
+ "glb": "res://assets/models/pokemon/g5/0642_thundurus_therian/thundurus_therian.glb",
+ "altura_oficial_m": 3,
+ "base_scale": 1.4292,
+ "altura_m": 3.207,
+ "chao_y": 0,
+ "largura_m": 2.456,
+ "caixa_unidades": {
+  "min": [
+   -13.9,
+   0,
+   -7.448
+  ],
+  "max": [
+   13.6,
+   35.902,
+   15.969
+  ]
+ },
+ "cubos": 399,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 632344,
+ "tempo_s": 11.4,
+ "blockbench": {
+  "log": [
+   "cubos=399 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 632344,
+  "erros": []
+ }
+}

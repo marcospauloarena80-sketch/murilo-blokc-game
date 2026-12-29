@@ -1,0 +1,66 @@
+{
+ "nome": "zacian",
+ "especie": "zacian",
+ "numero": 888,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T18:12:03.766Z",
+ "glb": "res://assets/models/pokemon/g8/0888_zacian/zacian.glb",
+ "altura_oficial_m": 2.8,
+ "base_scale": 1.7494,
+ "altura_m": 3.054,
+ "chao_y": 0,
+ "largura_m": 1.188,
+ "caixa_unidades": {
+  "min": [
+   -5.431,
+   0,
+   -18.228
+  ],
+  "max": [
+   5.431,
+   27.932,
+   18.826
+  ]
+ },
+ "cubos": 234,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 445904,
+ "tempo_s": 39.1,
+ "blockbench": {
+  "log": [
+   "cubos=234 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 445904,
+  "erros": []
+ }
+}

@@ -1,0 +1,3891 @@
+{
+ "abomasnow": {
+  "categoria": "Árvore Gelada",
+  "descricao": "Forte, racha pedras enormes. Prefere viver quieto no alto das montanhas, brincando com a neve."
+ },
+ "abra": {
+  "categoria": "Psi"
+ },
+ "absol": {
+  "categoria": "Desastre"
+ },
+ "accelgor": {
+  "categoria": "Sem Casca",
+  "descricao": "Largou a casca e ficou super ágil, e se enrola em faixas para não ressecar."
+ },
+ "aegislash": {
+  "categoria": "Espada Real"
+ },
+ "aerodactyl": {
+  "categoria": "Fóssil",
+  "descricao": "Voador pré-histórico de dentes serrilhados, tão fortes que arranham até Pokémon de aço."
+ },
+ "aggron": {
+  "categoria": "Armadura de Ferro"
+ },
+ "aipom": {
+  "categoria": "Cauda Longa",
+  "descricao": "Mora nas copas das árvores e usa a cauda como se fosse uma mão super hábil."
+ },
+ "alakazam": {
+  "categoria": "Psi"
+ },
+ "alcremie": {
+  "categoria": "Creme",
+  "descricao": "Quando está contente, o creme das mãos dela fica mais doce e cremoso."
+ },
+ "alomomola": {
+  "categoria": "Cuidador",
+  "descricao": "Ajuda os Pokémon cansados e machucados, mesmo que isso o deixe em perigo."
+ },
+ "altaria": {
+  "categoria": "Cantante",
+  "descricao": "É gentil, mas se for provocado, solta gritos agudos para assustar antes de atacar."
+ },
+ "amaura": {
+  "categoria": "Tundra",
+  "descricao": "Pokémon antigo que não existe mais, às vezes encontrado congelado no gelo."
+ },
+ "ambipom": {
+  "categoria": "Cauda Longa",
+  "descricao": "Para mostrar amizade, eles ligam suas caudas duplas e formam uma roda. Às vezes até humanos entram!"
+ },
+ "amoonguss": {
+  "categoria": "Cogumelo",
+  "descricao": "Quase não se mexe e costuma ficar parado perto de Poké Bolas largadas no chão."
+ },
+ "ampharos": {
+  "categoria": "Luz",
+  "descricao": "A ponta da cauda brilha forte. Há muito tempo ajuda marinheiros a achar o caminho."
+ },
+ "annihilape": {
+  "categoria": "Macaco Furioso"
+ },
+ "anorith": {
+  "categoria": "Camarão Antigo",
+  "descricao": "Nada rápido remando com as oito asinhas, como se fossem remos de barco."
+ },
+ "appletun": {
+  "categoria": "Néctar de Maçã",
+  "descricao": "Tem o corpo coberto de néctar doce, e a casca das costas já foi lanche de criança."
+ },
+ "applin": {
+  "categoria": "Miolo de Maçã",
+  "descricao": "Ao nascer, entra numa maçã, que é sua comida, e o sabor dela decide como ele evolui."
+ },
+ "araquanid": {
+  "categoria": "Bolha d'Água",
+  "descricao": "Cuida dos Dewpider dentro da sua bolha e deixa eles comerem as sobras de comida."
+ },
+ "arbok": {
+  "categoria": "Naja",
+  "descricao": "Os desenhos assustadores da barriga são de seis tipos diferentes, e dá para estudar todos."
+ },
+ "arboliva": {
+  "categoria": "Azeitona",
+  "descricao": "Lança azeite perfumado com tanta força que consegue quebrar uma pedra enorme."
+ },
+ "arcanine": {
+  "categoria": "Lendário"
+ },
+ "arceus": {
+  "categoria": "Alfa",
+  "descricao": "É a fonte da luz que brilha sobre a terra. Dizem os mitos que criou todas as coisas."
+ },
+ "archaludon": {
+  "categoria": "Liga de Metal",
+  "descricao": "Cava buracos nas montanhas atrás de comida e é tão duro que desabamento não o incomoda."
+ },
+ "archen": {
+  "categoria": "Primeira Ave",
+  "descricao": "Dizem que é o ancestral das aves. Vivia no alto das árvores, comendo frutinhas e insetos."
+ },
+ "archeops": {
+  "categoria": "Primeira Ave",
+  "descricao": "Mesmo sabendo voar, parece que se saía melhor correndo pelo chão."
+ },
+ "arctibax": {
+  "categoria": "Barbatana de Gelo"
+ },
+ "arctovish": {
+  "categoria": "Fóssil",
+  "descricao": "A pele do rosto é super resistente, mas ele tinha dificuldade para respirar."
+ },
+ "arctozolt": {
+  "categoria": "Fóssil",
+  "descricao": "Vivia nas praias antigas e guardava comida com o gelo do corpo, mas era bem lento."
+ },
+ "ariados": {
+  "categoria": "Pernas Longas",
+  "descricao": "Joga fios pela boca para prender a comida. À noite sai da teia para passear e caçar."
+ },
+ "armaldo": {
+  "categoria": "Armadura",
+  "descricao": "Vive na terra, mas também nada bem e mergulha no mar com suas garras afiadas."
+ },
+ "armarouge": {
+  "categoria": "Guerreiro de Fogo",
+  "descricao": "Veste uma armadura reforçada com energia de fogo e mente, e dispara bolas de fogo."
+ },
+ "aromatisse": {
+  "categoria": "Fragrância",
+  "descricao": "Cria aromas doces que animam os amigos e cheiros fortes que tiram a vontade de brigar."
+ },
+ "aron": {
+  "categoria": "Armadura de Ferro"
+ },
+ "arrokuda": {
+  "categoria": "Disparada",
+  "descricao": "Depois de comer muito, fica bem lento, e é aí que o Cramorant aparece."
+ },
+ "articuno": {
+  "categoria": "Congelante",
+  "descricao": "Pássaro lendário que controla o gelo. Dizem que mora em montanhas geladas cheias de neve."
+ },
+ "audino": {
+  "categoria": "Audição"
+ },
+ "aurorus": {
+  "categoria": "Tundra",
+  "descricao": "Quando fica bravo, solta um ar gelado que cobre tudo ao redor com gelo."
+ },
+ "avalugg": {
+  "categoria": "Iceberg",
+  "descricao": "A armadura de gelo do queixo quebra pedras, e ele desce a montanha abrindo caminho na neve."
+ },
+ "axew": {
+  "categoria": "Presa"
+ },
+ "azelf": {
+  "categoria": "Determinação",
+  "descricao": "O Ser da Determinação. Lendas contam que ele controla a vontade de quem o enfrenta."
+ },
+ "azumarill": {
+  "categoria": "Coelho Aquático",
+  "descricao": "Faz bolhas de ar e cobre os Azurill com elas quando eles brincam no rio, para proteger."
+ },
+ "azurill": {
+  "categoria": "Bolinhas",
+  "descricao": "É calminho, mas quando fica bravo gira a bola da cauda e bate com ela nos outros."
+ },
+ "bagon": {
+  "categoria": "Cabeça-Dura"
+ },
+ "baltoy": {
+  "categoria": "Boneco de Barro",
+  "descricao": "Foi achado em ruínas antigas, vive girando e dorme equilibrado em um pé só."
+ },
+ "banette": {
+  "categoria": "Fantoche",
+  "descricao": "Nasceu de um brinquedo abandonado e, se for tratado com carinho, pode voltar a ser bichinho de pelúcia."
+ },
+ "barbaracle": {
+  "categoria": "Coletivo",
+  "descricao": "Tem um olho em cada palma e vigia todos os lados. Nos apertos, os braços agem sozinhos."
+ },
+ "barboach": {
+  "categoria": "Bigodudo",
+  "descricao": "Mora em pântanos de água turva e o corpo escorregadio é difícil de agarrar."
+ },
+ "barraskewda": {
+  "categoria": "Espeto",
+  "descricao": "Gira as nadadeiras da cauda e dispara como uma flecha na direção da presa."
+ },
+ "basculegion": {
+  "categoria": "Peixe Grande",
+  "descricao": "Nada rio acima com a força de todo o grupo, e nenhum outro bicho dos rios de Hisui o supera."
+ },
+ "basculin": {
+  "categoria": "Hostil",
+  "descricao": "Peixe brigão de listra vermelha: morde o que entrar no seu território, até outros Basculin."
+ },
+ "bastiodon": {
+  "categoria": "Escudo"
+ },
+ "baxcalibur": {
+  "categoria": "Dragão de Gelo"
+ },
+ "bayleef": {
+  "categoria": "Folha",
+  "descricao": "Usa um colar de folhas enroladas. O cheirinho do broto lá dentro deixa quem sente bem animado."
+ },
+ "beartic": {
+  "categoria": "Congelante",
+  "descricao": "Nada animado em mares gelados e, quando cansa, congela a água com o sopro para descansar."
+ },
+ "beautifly": {
+  "categoria": "Borboleta",
+  "descricao": "Colorida e linda, mas ciumenta: espanta os Combee para ficar sozinha com o néctar."
+ },
+ "beedrill": {
+  "categoria": "Abelha Venenosa",
+  "descricao": "Tem três ferrões, nas patas e na cauda, e ataca com muitas picadas rápidas."
+ },
+ "beheeyem": {
+  "categoria": "Cerebral",
+  "descricao": "Às vezes flutua sobre campos de trigo e consegue mexer com as lembranças dos outros."
+ },
+ "beldum": {
+  "categoria": "Bola de Ferro"
+ },
+ "bellibolt": {
+  "categoria": "Sapo Elétrico",
+  "descricao": "Os olhos que parecem bolinhas soltam eletricidade feita pela barriga dele."
+ },
+ "bellossom": {
+  "categoria": "Flor",
+  "descricao": "Eles se juntam para dançar. Dizem que essa dança serve para chamar o Sol."
+ },
+ "bellsprout": {
+  "categoria": "Flor",
+  "descricao": "Adora lugares quentes e úmidos e prende insetinhos com suas lianas."
+ },
+ "bergmite": {
+  "categoria": "Bloco de Gelo",
+  "descricao": "Vive em montanhas nevadas e congela o ar para fazer o capacete de gelo que usa."
+ },
+ "bewear": {
+  "categoria": "Braço Forte",
+  "descricao": "Seus golpes deixariam um mestre de artes marciais com inveja e ele carrega a presa nos braços."
+ },
+ "bibarel": {
+  "categoria": "Castor",
+  "descricao": "Seu pelo repele a água e mantém o corpo quentinho. Constrói represas nos rios para morar."
+ },
+ "bidoof": {
+  "categoria": "Rato Gordinho",
+  "descricao": "Tem cara de sossegado e nada o assusta. Já entrou em vilas e mordiscou casas sem nem se preocupar."
+ },
+ "binacle": {
+  "categoria": "Duas Mãos",
+  "descricao": "As duas metades precisam trabalhar juntas, senão perdem a força. Trabalho em equipe é tudo!"
+ },
+ "bisharp": {
+  "categoria": "Lâmina de Espada"
+ },
+ "blacephalon": {
+  "categoria": "Fogos de Artifício",
+  "descricao": "Faz explosões de surpresa e aproveita o susto do rival para ganhar vantagem."
+ },
+ "blastoise": {
+  "categoria": "Marisco",
+  "descricao": "Os canhões do casco soltam jatos de água tão fortes que fazem buracos no metal."
+ },
+ "blaziken": {
+  "categoria": "Chamejante"
+ },
+ "blipbug": {
+  "categoria": "Larva",
+  "descricao": "Vive em jardins e usa os pelinhos do corpo para sentir o que há em volta."
+ },
+ "blissey": {
+  "categoria": "Felicidade",
+  "descricao": "Cuida com carinho de quem está doente. Seus ovos são gostosos e dizem que trazem sorte."
+ },
+ "blitzle": {
+  "categoria": "Eletrizado",
+  "descricao": "A crina brilha quando solta eletricidade, e o ritmo das piscadas serve para conversar com os amigos."
+ },
+ "boldore": {
+  "categoria": "Minério",
+  "descricao": "Usa o som para saber o que há por perto e, quando fica bravo, avança sempre em linha reta."
+ },
+ "boltund": {
+  "categoria": "Cachorro",
+  "descricao": "Manda eletricidade para as pernas e corre a mais de 80 km/h."
+ },
+ "bombirdier": {
+  "categoria": "Joga Coisas",
+  "descricao": "Leva comida para o ninho no avental do peito e adora soltar coisas que fazem barulhão."
+ },
+ "bonsly": {
+  "categoria": "Bonsai",
+  "descricao": "As lágrimas parecem tristeza, mas não se engane! É só jeito de manter o corpo saudável."
+ },
+ "bouffalant": {
+  "categoria": "Búfalo Cabeçada",
+  "descricao": "Vive em manadas de uns 20. Quem trai o bando perde, por algum motivo, o cabelo da cabeça."
+ },
+ "bounsweet": {
+  "categoria": "Fruta",
+  "descricao": "Quando está em perigo, solta um suor doce e gostoso, mas o cheiro só atrai mais rivais."
+ },
+ "braixen": {
+  "categoria": "Raposa",
+  "descricao": "Seu graveto pega fogo e vira uma tocha para mandar sinais aos amigos."
+ },
+ "brambleghast": {
+  "categoria": "Mato Rolante",
+  "descricao": "Passeia por lugares secos e, às vezes, aparece aos montes e cobre uma cidade inteira."
+ },
+ "bramblin": {
+  "categoria": "Mato Rolante",
+  "descricao": "Rola pelo deserto levado pelo vento sem saber aonde vai. Odeia se molhar."
+ },
+ "braviary": {
+  "categoria": "Valente",
+  "descricao": "Ave enorme e corajosa, dá um grito de guerra e pega comida que flutua depois de agitar o lago."
+ },
+ "breloom": {
+  "categoria": "Cogumelo",
+  "descricao": "As sementes da cauda são feitas de esporos duros e têm gosto horrível, melhor não provar!"
+ },
+ "brionne": {
+  "categoria": "Estrela Pop"
+ },
+ "bronzong": {
+  "categoria": "Sino de Bronze",
+  "descricao": "Dizem que o som de seu sino abre portas para outro mundo. Desde a antiguidade é tratado como um deus."
+ },
+ "bronzor": {
+  "categoria": "Bronze",
+  "descricao": "Flutua com uma energia misteriosa. O desenho nas suas costas é sagrado e aparece em imagens muito antigas."
+ },
+ "brute_bonnet": {
+  "categoria": "Paradoxo",
+  "descricao": "Lembra um bicho que uma revista duvidosa chamou de mistura de dinossauro com cogumelo."
+ },
+ "bruxish": {
+  "categoria": "Range-Dentes",
+  "descricao": "Tem a pele tão grossa que mastiga os espinhos do Mareanie como se fossem petisco."
+ },
+ "budew": {
+  "categoria": "Botão"
+ },
+ "buizel": {
+  "categoria": "Doninha do Mar"
+ },
+ "bulbasaur": {
+  "categoria": "Semente"
+ },
+ "buneary": {
+  "categoria": "Coelho",
+  "descricao": "Enrola as orelhas porque ouve bem demais. Assim, ele deixa entrar menos barulho."
+ },
+ "bunnelby": {
+  "categoria": "Escavador",
+  "descricao": "Quando ouve o barulho de asas de um pássaro grande, cava um buraco e se esconde."
+ },
+ "burmy": {
+  "categoria": "Bicho-da-Seda",
+  "descricao": "Se o casaquinho estraga um pouquinho, conserta na hora com o que achar por perto, pois o corpo sente muito frio."
+ },
+ "butterfree": {
+  "categoria": "Borboleta",
+  "descricao": "Todo dia coleta mel e passa nos pelinhos das patas para levar até o ninho."
+ },
+ "buzzwole": {
+  "categoria": "Musculoso",
+  "descricao": "Adora desfilar mostrando os músculos enormes. É um tipo de Ultraente."
+ },
+ "cacnea": {
+  "categoria": "Cacto",
+  "descricao": "Quanto mais seco e difícil o lugar, mais bonita e cheirosa é a flor que ele faz crescer."
+ },
+ "cacturne": {
+  "categoria": "Espantalho",
+  "descricao": "À noite, segue viajantes do deserto em grupinho e espera até eles ficarem cansados."
+ },
+ "calyrex": {
+  "categoria": "Rei",
+  "descricao": "Diz a lenda que foi rei de Galar e faz corações se curarem e plantas brotarem."
+ },
+ "camerupt": {
+  "categoria": "Erupção",
+  "descricao": "As corcovas das costas às vezes soltam lava, principalmente quando ele está bravo."
+ },
+ "capsakid": {
+  "categoria": "Pimentinha",
+  "descricao": "Pratos típicos de Paldea ficam ardidos porque levam os dentes da frente que ele perde."
+ },
+ "carbink": {
+  "categoria": "Joia",
+  "descricao": "Dizem que existe uma mina com um grupo enorme deles dormindo, com uma rainha."
+ },
+ "carkol": {
+  "categoria": "Carvão",
+  "descricao": "Gira as pernas bem rápido para correr e sopra chamas super quentes."
+ },
+ "carnivine": {
+  "categoria": "Pega-Insetos",
+  "descricao": "Mesmo sendo planta, é comilão e bagunceiro. Ataca com a bocona escancarada."
+ },
+ "carracosta": {
+  "categoria": "Protótartaruga",
+  "descricao": "Sai da água para procurar comida, mesmo andando mais devagar em terra firme."
+ },
+ "carvanha": {
+  "categoria": "Selvagem",
+  "descricao": "Tem dentes afiados e mandíbulas fortes, e os marinheiros evitam os lugares onde ele mora."
+ },
+ "cascoon": {
+  "categoria": "Casulo",
+  "descricao": "Sua seda fininha e brilhante é tão boa que roupas feitas com ela são famosas."
+ },
+ "castform": {
+  "categoria": "Clima",
+  "descricao": "Muda de forma conforme o tempo, e quanto pior o clima, mais zangado ele fica."
+ },
+ "caterpie": {
+  "categoria": "Minhoca",
+  "descricao": "Seus pezinhos têm ventosas e ele sobe paredes e ladeiras sem se cansar."
+ },
+ "celebi": {
+  "categoria": "Viagem no Tempo",
+  "descricao": "Veio do futuro viajando no tempo. Cuida das árvores e das plantas e ajuda a curar machucados."
+ },
+ "celesteela": {
+  "categoria": "Foguete",
+  "descricao": "Parece um foguete gigante de outro mundo: perigoso para nós, mas comum onde vive."
+ },
+ "centiskorch": {
+  "categoria": "Radiador",
+  "descricao": "Tem o corpo em chamas e presas grandes e afiadas. Vive de mau humor."
+ },
+ "ceruledge": {
+  "categoria": "Lâminas de Fogo"
+ },
+ "cetitan": {
+  "categoria": "Baleia Terrestre",
+  "descricao": "A energia de gelo se acumula no chifre, que fica tão frio que congela tudo em volta."
+ },
+ "cetoddle": {
+  "categoria": "Baleia Terrestre",
+  "descricao": "Vive em lugares gelados em grupos de uns cinco e adora os minerais da neve e do gelo."
+ },
+ "chandelure": {
+  "categoria": "Atraente"
+ },
+ "chansey": {
+  "categoria": "Ovo",
+  "descricao": "De coração puro, divide seus ovos com quem está machucado."
+ },
+ "charcadet": {
+  "categoria": "Criança de Fogo"
+ },
+ "charizard": {
+  "categoria": "Chama"
+ },
+ "charjabug": {
+  "categoria": "Bateria",
+  "descricao": "Transforma folhas em eletricidade e guarda a energia na barriga para usar depois."
+ },
+ "charmander": {
+  "categoria": "Lagarto"
+ },
+ "charmeleon": {
+  "categoria": "Chama"
+ },
+ "chatot": {
+  "categoria": "Nota Musical",
+  "descricao": "Imita a fala das pessoas como um artista. Dizem que os mais velhos até entendem o que repetem."
+ },
+ "cherrim": {
+  "categoria": "Flor",
+  "descricao": "Fica quietinho com as pétalas fechadas. O cheirinho delas atrai muitos Pokémon para perto."
+ },
+ "cherubi": {
+  "categoria": "Cereja",
+  "descricao": "Quando a cereja ao lado do corpo fica grande e fofa, ele usa a energia dela para evoluir."
+ },
+ "chesnaught": {
+  "categoria": "Armadura Espinhosa",
+  "descricao": "Quando protege o rosto com os punhos, fica firme como uma muralha."
+ },
+ "chespin": {
+  "categoria": "Noz Espinhosa",
+  "descricao": "Tem uma casca de madeira tão grossa na cabeça e nas costas que nem um caminhão o incomoda."
+ },
+ "chewtle": {
+  "categoria": "Mordedor",
+  "descricao": "Começa a luta com uma cabeçada de chifre duro e, quando o rival se assusta, morde e não solta."
+ },
+ "chi_yu": {
+  "categoria": "Ruína",
+  "descricao": "A inveja guardada em contas curvadas se cobriu de fogo e virou este Pokémon."
+ },
+ "chien_pao": {
+  "categoria": "Ruína",
+  "descricao": "A mágoa de antigos guerreiros se vestiu de neve e virou este Pokémon."
+ },
+ "chikorita": {
+  "categoria": "Folha",
+  "descricao": "Balança a folha para afastar os outros, mas o cheirinho doce dela deixa todo mundo calmo e amigo."
+ },
+ "chimchar": {
+  "categoria": "Chimpanzé"
+ },
+ "chimecho": {
+  "categoria": "Sininho de Vento",
+  "descricao": "Faz ondas de ar tão fortes que deixam tontos até bichos maiores que ele."
+ },
+ "chinchou": {
+  "categoria": "Peixe-Pescador",
+  "descricao": "No fundo escuro do mar, conversa com os amigos piscando suas luzinhas sem parar."
+ },
+ "chingling": {
+  "categoria": "Sininho",
+  "descricao": "Grita sem fazer barulho nenhum, e isso dá dor de cabeça! Talvez haja sons que a gente não ouve."
+ },
+ "cinccino": {
+  "categoria": "Cachecol",
+  "descricao": "Um óleo especial no pelo ajuda a escapar dos golpes e é vendido por um bom preço."
+ },
+ "cinderace": {
+  "categoria": "Artilheiro",
+  "descricao": "Joga bem no ataque e na defesa e se anima com a torcida, mas se exibir demais dá problema."
+ },
+ "clamperl": {
+  "categoria": "Molusco",
+  "descricao": "Suas pérolas são tão preciosas que valem mais de 10 vezes as pérolas de Shellder."
+ },
+ "clauncher": {
+  "categoria": "Revólver de Água",
+  "descricao": "Junta gás na garra direita e a estoura para lançar água como um tiro."
+ },
+ "clawitzer": {
+  "categoria": "Obus",
+  "descricao": "Seu braço direito é um canhão que dispara jatos de água do mar bem fortes."
+ },
+ "claydol": {
+  "categoria": "Boneco de Barro",
+  "descricao": "Parece ter nascido de bonecos de barro antigos e flutua usando o poder da mente."
+ },
+ "clefable": {
+  "categoria": "Fada",
+  "descricao": "Dizem que, em noites quietas, escuta as vozes de amigos que moram na Lua."
+ },
+ "clefairy": {
+  "categoria": "Fada",
+  "descricao": "Nas noites de lua cheia, dança nas montanhas com suas asinhas que brilham de leve."
+ },
+ "cleffa": {
+  "categoria": "Forma de Estrela",
+  "descricao": "Parece uma estrelinha. Quando chovem estrelas cadentes, eles se reúnem e dançam juntos."
+ },
+ "clobbopus": {
+  "categoria": "Birrento",
+  "descricao": "Os tentáculos soltam fácil, mas ele nem liga, porque crescem de novo."
+ },
+ "clodsire": {
+  "categoria": "Peixe Espinhoso"
+ },
+ "cloyster": {
+  "categoria": "Bivalve",
+  "descricao": "Quando fecha a concha, nem os bichos mais fortes conseguem abrir."
+ },
+ "coalossal": {
+  "categoria": "Carvão",
+  "descricao": "Na luta, a montanha de carvão fica vermelha e solta faíscas por todo lado."
+ },
+ "cobalion": {
+  "categoria": "Vontade de Ferro",
+  "descricao": "Já nasce com jeito de líder, e sua presença acalma até os adversários mais bravos."
+ },
+ "cofagrigus": {
+  "categoria": "Caixão",
+  "descricao": "Aparece desenhado em túmulos antigos, como símbolo da riqueza dos reis de muito tempo atrás."
+ },
+ "combee": {
+  "categoria": "Abelhinha",
+  "descricao": "Obedece à sua rainha e trabalha duro juntando néctar. Cada enxame faz um mel com sabor diferente."
+ },
+ "combusken": {
+  "categoria": "Frango Jovem"
+ },
+ "comfey": {
+  "categoria": "Colhe-Flores",
+  "descricao": "Cada Comfey usa flores diferentes e por isso tem seu próprio cheirinho."
+ },
+ "conkeldurr": {
+  "categoria": "Musculoso",
+  "descricao": "Quando se empolga de verdade, joga os pilares de concreto para o lado e parte para cima usando os punhos."
+ },
+ "copperajah": {
+  "categoria": "Pele de Cobre",
+  "descricao": "Vive em manadas, e a tromba é tão forte que transforma pedras gigantes em pó."
+ },
+ "corphish": {
+  "categoria": "Arruaceiro",
+  "descricao": "Veio de longe e fugiu para a natureza, onde se adapta até aos rios mais sujos."
+ },
+ "corsola": {
+  "categoria": "Coral",
+  "descricao": "Vive em mares quentinhos. Há muito tempo, havia muitos nos oceanos de Galar."
+ },
+ "corviknight": {
+  "categoria": "Corvo"
+ },
+ "corvisquire": {
+  "categoria": "Corvo"
+ },
+ "cosmoem": {
+  "categoria": "Protoestrela",
+  "descricao": "Puxa poeira do ar bem depressa para juntar energia e se preparar para evoluir."
+ },
+ "cosmog": {
+  "categoria": "Nebulosa",
+  "descricao": "Muito curioso e pouco cuidadoso, mas some num teletransporte quando fica com medo."
+ },
+ "cottonee": {
+  "categoria": "Bola de Algodão",
+  "descricao": "O algodão dele é tão macio que vira tecidos finíssimos, muito procurados por grandes marcas."
+ },
+ "crabominable": {
+  "categoria": "Caranguejo Peludo",
+  "descricao": "Começa a socar antes de pensar e já parou avalanches com uma chuva de socos."
+ },
+ "crabrawler": {
+  "categoria": "Boxeador",
+  "descricao": "Já confundiu um Exeggutor com um coqueiro e subiu nele. Que susto para os dois!"
+ },
+ "cradily": {
+  "categoria": "Craca",
+  "descricao": "Pega a comida com os tentáculos e aproveita todos os nutrientes dela."
+ },
+ "cramorant": {
+  "categoria": "Engolidor",
+  "descricao": "Esfomeado, engole Arrokuda inteiro e às vezes tenta engolir outro Pokémon por engano."
+ },
+ "cranidos": {
+  "categoria": "Cabeçada",
+  "descricao": "É muito raro de ver. Quando duelam, batem as cabeças e o barulho ecoa longe como um sino."
+ },
+ "crawdaunt": {
+  "categoria": "Brigão",
+  "descricao": "Adora uma briga e se joga contra qualquer um que chegue perto do seu ninho."
+ },
+ "cresselia": {
+  "categoria": "Lunar",
+  "descricao": "Lembra a lua crescente. Deixa um rastro de luz no céu da noite ao voar."
+ },
+ "croagunk": {
+  "categoria": "Boca Tóxica",
+  "descricao": "Tem um jeito marrento e usa veneno, mas faz sucesso pelo grito esquisito e pela carinha engraçada."
+ },
+ "crobat": {
+  "categoria": "Morcego",
+  "descricao": "Tem quatro asas e voa veloz até em cavernas apertadas, sem perder nenhuma velocidade."
+ },
+ "crocalor": {
+  "categoria": "Crocodilo de Fogo",
+  "descricao": "Solta um grunhido grave enquanto lança chamas para todo lado, como uma trombeta de fogo."
+ },
+ "croconaw": {
+  "categoria": "Queixo Grande",
+  "descricao": "Quando morde, não solta mais! As pontas dos dentes são curvadas como anzóis."
+ },
+ "crustle": {
+  "categoria": "Lar de Pedra",
+  "descricao": "As pinças enormes são tão fortes que conseguem rachar até o casco duro de um Rhyperior."
+ },
+ "cryogonal": {
+  "categoria": "Cristalizante",
+  "descricao": "Quando esquenta, vira vapor de água e quase nunca é visto no verão."
+ },
+ "cubchoo": {
+  "categoria": "Calafrio",
+  "descricao": "Funga antes de usar um golpe e o catarro gelado dá um toque de gelo em qualquer ataque."
+ },
+ "cubone": {
+  "categoria": "Solitário",
+  "descricao": "Usa o crânio da mãe como capacete e, a cada lágrima de saudade, fica mais forte."
+ },
+ "cufant": {
+  "categoria": "Pele de Cobre",
+  "descricao": "Ótimo em trabalho pesado. O corpo de cobre fica verde quando chove."
+ },
+ "cursola": {
+  "categoria": "Coral",
+  "descricao": "Cuidado com a névoa em volta da alma dele: quem toca fica duro como pedra."
+ },
+ "cutiefly": {
+  "categoria": "Abelha Voadora",
+  "descricao": "Sente a aura do adversário para adivinhar o próximo movimento e se esquiva com leveza."
+ },
+ "cyclizar": {
+  "categoria": "Montaria",
+  "descricao": "Corre rápido carregando uma pessoa, e o calor de quem monta o deixa animado."
+ },
+ "cyndaquil": {
+  "categoria": "Rato de Fogo",
+  "descricao": "Tímido, vive enroladinho feito bola. Mas quando fica bravo, solta chamas poderosas."
+ },
+ "dachsbun": {
+  "categoria": "Cachorro",
+  "descricao": "Seu corpo tem um cheirinho de pão fresquinho e a pele fica durinha quando esquenta."
+ },
+ "darkrai": {
+  "categoria": "Escuridão",
+  "descricao": "Numa noite sem lua, todo mundo numa vila teve pesadelos. Todos contaram que ele apareceu nos sonhos."
+ },
+ "darmanitan": {
+  "categoria": "Flamejante",
+  "descricao": "Quanto mais quente fica o fogo do corpo, mais forte ele se torna."
+ },
+ "dartrix": {
+  "categoria": "Pena Lâmina",
+  "descricao": "Toma sol para juntar energia por causa do frio, e as penas das asas continuam bem afiadas."
+ },
+ "darumaka": {
+  "categoria": "Amuleto Zen",
+  "descricao": "Símbolo famoso de boa sorte: mesmo dormindo, não cai por mais que o empurrem."
+ },
+ "decidueye": {
+  "categoria": "Pena Flecha",
+  "descricao": "O ar guardado dentro das penas o protege do frio extremo. É a natureza ajudando!"
+ },
+ "dedenne": {
+  "categoria": "Antena",
+  "descricao": "Como faz pouca eletricidade sozinho, pega um pouco das tomadas e de outros Pokémon elétricos."
+ },
+ "deerling": {
+  "categoria": "Estação",
+  "descricao": "A cor e o cheiro do pelo mudam com as estações, e as pessoas usam isso para saber a época do ano."
+ },
+ "deino": {
+  "categoria": "Irritado"
+ },
+ "delcatty": {
+  "categoria": "Elegante",
+  "descricao": "Dorme onde quiser, sem ninho fixo, e se alguém chega perto, sai de fininho sem brigar."
+ },
+ "delibird": {
+  "categoria": "Entregador",
+  "descricao": "Adora dividir comida com todo mundo, e por isso vive procurando mais para levar."
+ },
+ "delphox": {
+  "categoria": "Raposa",
+  "descricao": "Com a força da mente, cria um redemoinho de fogo girando bem quente."
+ },
+ "deoxys": {
+  "categoria": "DNA",
+  "descricao": "Veio do espaço, é muito esperto e dispara raios de luz do cristal que tem no peito."
+ },
+ "dewgong": {
+  "categoria": "Leão-Marinho",
+  "descricao": "Tem o corpo branco como a neve e nada forte em águas cheias de gelo."
+ },
+ "dewott": {
+  "categoria": "Disciplina",
+  "descricao": "Treina todo dia e domina a técnica de duas conchas. Até mestres de espada saem correndo."
+ },
+ "dewpider": {
+  "categoria": "Bolha d'Água",
+  "descricao": "Vive na água, mas quando vai à terra firme leva uma bolha de água na cabeça."
+ },
+ "dhelmise": {
+  "categoria": "Trepadeira do Mar",
+  "descricao": "Joga a âncora no mar e fica esperando a presa passar, como um navio fantasma."
+ },
+ "dialga": {
+  "categoria": "Tempo",
+  "descricao": "Venerado como um deus nas lendas. Dizem que seu nascimento fez o rio do tempo começar a correr."
+ },
+ "diancie": {
+  "categoria": "Joia",
+  "descricao": "Aperta o ar entre as mãos e faz aparecer vários diamantes num instante."
+ },
+ "diggersby": {
+  "categoria": "Escavador",
+  "descricao": "O pelo da barriga é tão quentinho que já serviu para fazer casacos de inverno."
+ },
+ "diglett": {
+  "categoria": "Toupeira",
+  "descricao": "Cava túneis rasinhos e deixa a terra levantada por onde passa, fácil de seguir."
+ },
+ "dipplin": {
+  "categoria": "Maçã do Amor",
+  "descricao": "A cabeça é de uma serpente e a cauda é de outra. As duas dividem uma maçã e se ajudam."
+ },
+ "ditto": {
+  "categoria": "Transformação",
+  "descricao": "Copia qualquer um que encontra. Quando vê outro igual, fica ainda mais rápido para imitar tudo direitinho."
+ },
+ "dodrio": {
+  "categoria": "Ave Tripla",
+  "descricao": "Surgiu quando uma das cabeças do Doduo se dividiu, e corre bem rápido nos campos."
+ },
+ "doduo": {
+  "categoria": "Ave Gêmea",
+  "descricao": "Tem asas curtas e não voa bem, mas corre muito rápido com as pernonas."
+ },
+ "dolliv": {
+  "categoria": "Azeitona",
+  "descricao": "Toma sol até as azeitonas da cabeça amadurecerem. Aí sai viajando pelo mundo."
+ },
+ "dondozo": {
+  "categoria": "Bagre Grande",
+  "descricao": "Trata o Tatsugiri como chefe e o segue com lealdade. É forte, mas não muito esperto."
+ },
+ "donphan": {
+  "categoria": "Armadura",
+  "descricao": "Forte e rolando feito bola, ajuda a limpar pedras e lama que bloqueiam trilhas nas montanhas."
+ },
+ "dottler": {
+  "categoria": "Antena",
+  "descricao": "Dentro da casca, usa poderes mentais para vigiar o mundo lá fora enquanto cresce."
+ },
+ "doublade": {
+  "categoria": "Espada"
+ },
+ "dracovish": {
+  "categoria": "Fóssil",
+  "descricao": "Corre rapidão com as pernas fortes, mas só consegue respirar debaixo d'água."
+ },
+ "dracozolt": {
+  "categoria": "Fóssil",
+  "descricao": "Os músculos da cauda fazem a eletricidade, e a parte de cima do corpo é bem pequena."
+ },
+ "dragalge": {
+  "categoria": "Falsa Alga",
+  "descricao": "Põe o penacho da cabeça para fora d'água para tomar sol e juntar energia de dragão."
+ },
+ "dragapult": {
+  "categoria": "Furtivo"
+ },
+ "dragonair": {
+  "categoria": "Dragão"
+ },
+ "dragonite": {
+  "categoria": "Dragão"
+ },
+ "drakloak": {
+  "categoria": "Cuidador"
+ },
+ "drampa": {
+  "categoria": "Tranquilo",
+  "descricao": "Gentil e amigo de todos, mas, quando fica bravo, levanta um vendaval que derruba tudo."
+ },
+ "drapion": {
+  "categoria": "Escorpião Ogro",
+  "descricao": "Valente e bravo, tem força enorme e um casco tão duro que espadas batem e voltam."
+ },
+ "dratini": {
+  "categoria": "Dragão"
+ },
+ "drednaw": {
+  "categoria": "Mordida",
+  "descricao": "Estica o pescoço bem depressa para morder rivais que estão longe."
+ },
+ "dreepy": {
+  "categoria": "Persistente"
+ },
+ "drifblim": {
+  "categoria": "Dirigível",
+  "descricao": "Flutua em silêncio no fim da tarde. Seu jeito calmo e triste já inspirou músicas e poemas."
+ },
+ "drifloon": {
+  "categoria": "Balão",
+  "descricao": "Dizem que leva crianças para passear pelo céu. Diz a lenda que nasce de almas, mas ninguém confirmou."
+ },
+ "drilbur": {
+  "categoria": "Toupeira"
+ },
+ "drizzile": {
+  "categoria": "Lagarto Aquático",
+  "descricao": "Muito esperto e preguiçoso, espalha armadilhas para manter os intrusos longe."
+ },
+ "drowzee": {
+  "categoria": "Hipnose",
+  "descricao": "Se você dorme perto dele, às vezes ele mostra sonhos que já comeu."
+ },
+ "druddigon": {
+  "categoria": "Caverna",
+  "descricao": "Esperto e arisco, ele se muda para ninhos cavados por outros e os trata como se fossem seus."
+ },
+ "dubwool": {
+  "categoria": "Ovelha",
+  "descricao": "Os chifres imponentes servem só para impressionar, nunca para brigar."
+ },
+ "ducklett": {
+  "categoria": "Pássaro d'Água",
+  "descricao": "Nada melhor do que voa e adora mergulhar para comer seu musgo favorito."
+ },
+ "dudunsparce": {
+  "categoria": "Cobra Terrestre",
+  "descricao": "Enche seus pulmões compridos de ar e solta tudo num sopro forte para expulsar intrusos."
+ },
+ "dugtrio": {
+  "categoria": "Toupeira",
+  "descricao": "São três Diglett irmãos que cavam bem fundo, e ninguém sabe como é lá embaixo."
+ },
+ "dunsparce": {
+  "categoria": "Cobra Terrestre",
+  "descricao": "Seu ninho é um labirinto de túneis, mas ele nunca se perde: reconhece o cheiro da terra."
+ },
+ "duosion": {
+  "categoria": "Mitose"
+ },
+ "duraludon": {
+  "categoria": "Liga Metálica",
+  "descricao": "O corpo de metal é leve e ágil, e ele mora em cavernas porque não gosta de chuva."
+ },
+ "durant": {
+  "categoria": "Formiga de Ferro",
+  "descricao": "Com as mandíbulas grandes, mastiga até rocha e todos trabalham juntos para proteger os ovos."
+ },
+ "dusclops": {
+  "categoria": "Chamador",
+  "descricao": "Dizem que quem espia dentro das ataduras dele se assusta tanto que nunca mais quer olhar."
+ },
+ "dusknoir": {
+  "categoria": "Agarrador",
+  "descricao": "Aparece para guiar almas até o outro mundo. Raramente, se engana e leva quem ainda tem muito a viver."
+ },
+ "duskull": {
+  "categoria": "Réquiem",
+  "descricao": "Diz a lenda que ele passeia à noite para dar um susto em crianças que não se comportam."
+ },
+ "dustox": {
+  "categoria": "Mariposa Venenosa",
+  "descricao": "Gosta de se aproximar de fogueiras à noite e espalha pó mágico que faz todo mundo se afastar."
+ },
+ "dwebble": {
+  "categoria": "Pousada de Pedra",
+  "descricao": "Procura uma pedra para morar e, se não achar, pode se mudar para as costas de um Hippowdon."
+ },
+ "eelektrik": {
+  "categoria": "Eletropeixe",
+  "descricao": "Tem muito apetite e, ao ver a comida, dá um choque para deixá-la paradinha."
+ },
+ "eelektross": {
+  "categoria": "Eletropeixe",
+  "descricao": "Sai do mar usando os braços para andar e leva a comida de volta para a água num instante."
+ },
+ "eevee": {
+  "categoria": "Evolução"
+ },
+ "eiscue": {
+  "categoria": "Pinguim",
+  "descricao": "Mantém a cabeça fresca com gelo e pesca balançando seu único fio de cabelo no mar."
+ },
+ "ekans": {
+  "categoria": "Cobra",
+  "descricao": "Quanto mais velho, mais comprido fica, e à noite se enrola nos galhos para descansar."
+ },
+ "eldegoss": {
+  "categoria": "Flor de Algodão",
+  "descricao": "O algodão da cabeça vira um fio brilhante e lindo, famoso na região de Galar."
+ },
+ "electabuzz": {
+  "categoria": "Elétrico"
+ },
+ "electivire": {
+  "categoria": "Trovão"
+ },
+ "electrike": {
+  "categoria": "Relâmpago"
+ },
+ "electrode": {
+  "categoria": "Bola",
+  "descricao": "Quando fica irritado, solta energia de uns 20 raios de uma vez."
+ },
+ "elekid": {
+  "categoria": "Elétrico"
+ },
+ "elgyem": {
+  "categoria": "Cerebral",
+  "descricao": "Foi descoberto há uns 50 anos, e seu cérebro bem desenvolvido o ajuda a usar poderes psíquicos."
+ },
+ "emboar": {
+  "categoria": "Mega Porco de Fogo",
+  "descricao": "Domina golpes rápidos e fortes. Tem até uma barba de fogo!"
+ },
+ "emolga": {
+  "categoria": "Esquilo do Céu",
+  "descricao": "Adora frutinhas doces e às vezes enche tanto as bochechas que mal consegue voar."
+ },
+ "empoleon": {
+  "categoria": "Imperador",
+  "descricao": "Muito respeitado, é chamado de Mestre das Ondas. Suas asas são tão afiadas quanto uma lâmina."
+ },
+ "enamorus": {
+  "categoria": "Amor e Ódio",
+  "descricao": "Quando ela atravessa o mar voando, o inverno acaba e a vida volta a brotar por toda a terra."
+ },
+ "entei": {
+  "categoria": "Vulcão",
+  "descricao": "Nasceu da erupção de um vulcão e lança rajadas enormes de fogo cheias de paixão."
+ },
+ "escavalier": {
+  "categoria": "Cavalaria",
+  "descricao": "Avança com a lança em riste, e um famoso quadro mostra seu duelo com um Sirfetch'd."
+ },
+ "espathra": {
+  "categoria": "Avestruz",
+  "descricao": "Solta poder mental pelas dobras coloridas e corre a mais de 120 quilômetros por hora."
+ },
+ "espeon": {
+  "categoria": "Sol"
+ },
+ "espurr": {
+  "categoria": "Contenção",
+  "descricao": "Tem tanto poder da mente que nem consegue controlar, e isso o deixa preocupado."
+ },
+ "eternatus": {
+  "categoria": "Gigante",
+  "descricao": "Veio num meteoro há 20 mil anos e parece ter ligação com o fenômeno Dynamax."
+ },
+ "excadrill": {
+  "categoria": "Subterrâneo"
+ },
+ "exeggcute": {
+  "categoria": "Ovo",
+  "descricao": "Só fica tranquilo em grupos de seis, e se um some, todos ficam medrosos."
+ },
+ "exeggutor": {
+  "categoria": "Coco",
+  "descricao": "Suas três cabeças juntas criam um poder psíquico, mas em dias nublados fica molenga."
+ },
+ "exploud": {
+  "categoria": "Barulhão",
+  "descricao": "Conversa com os amigos soltando vários tipos de sons pelos buraquinhos do corpo."
+ },
+ "falinks": {
+  "categoria": "Formação",
+  "descricao": "São seis que agem como um só e trocam de formação durante a luta."
+ },
+ "farfetchd": {
+  "categoria": "Pato Selvagem",
+  "descricao": "Usa um talo de planta como arma, e cada um luta do seu jeito."
+ },
+ "farigiraf": {
+  "categoria": "Pescoço Longo",
+  "descricao": "Balança o pescoço comprido para dar cabeçadas, e a cabeça da cauda protege a principal."
+ },
+ "fearow": {
+  "categoria": "Bico",
+  "descricao": "Se sente perigo, sobe bem alto no céu e foge num instante."
+ },
+ "feebas": {
+  "categoria": "Peixe"
+ },
+ "fennekin": {
+  "categoria": "Raposa",
+  "descricao": "Mordisca um graveto como se fosse lanchinho e solta ar quentinho pelas orelhas."
+ },
+ "feraligatr": {
+  "categoria": "Queixo Grande",
+  "descricao": "Abre a bocona para assustar os outros e dispara correndo com as patas traseiras bem fortes."
+ },
+ "ferroseed": {
+  "categoria": "Semente Espinhosa",
+  "descricao": "Gosta de cavernas cobertas de musgo, que ajudam seus espinhos a crescerem grandes e fortes."
+ },
+ "ferrothorn": {
+  "categoria": "Vagem Espinhosa",
+  "descricao": "Seus espinhos são mais duros que aço, e ele escala paredes de pedra fincando as antenas nelas."
+ },
+ "fezandipiti": {
+  "categoria": "Servo",
+  "descricao": "Bate as asas brilhantes e espalha um cheiro que encanta gente e Pokémon."
+ },
+ "fidough": {
+  "categoria": "Cachorrinho",
+  "descricao": "O fermento do seu bafo ajuda na cozinha, por isso as pessoas sempre cuidaram dele."
+ },
+ "finizen": {
+  "categoria": "Golfinho",
+  "descricao": "Seu anel de água é feito de mar misturado com um líquido grudento que sai do seu respiradouro."
+ },
+ "finneon": {
+  "categoria": "Peixe-Asa",
+  "descricao": "Nada com as longas nadadeiras rosas balançando atrás. É tão lindo que ganhou o apelido de peixe elegante."
+ },
+ "flaaffy": {
+  "categoria": "Lã",
+  "descricao": "Guarda eletricidade na lã fofinha. Se juntar demais, aparecem falhas carequinhas."
+ },
+ "flabebe": {
+  "categoria": "Flor Única"
+ },
+ "flamigo": {
+  "categoria": "Sincronia",
+  "descricao": "O bando inteiro se sincroniza e ataca ao mesmo tempo, em perfeita harmonia."
+ },
+ "flapple": {
+  "categoria": "Asa de Maçã",
+  "descricao": "Voa com asas de casca de maçã e também consegue virar uma maçã."
+ },
+ "flareon": {
+  "categoria": "Chama",
+  "descricao": "Guarda um fogo dentro do corpo. Quando respira fundo, as chamas crescem e ficam muito quentes."
+ },
+ "fletchinder": {
+  "categoria": "Brasa"
+ },
+ "fletchling": {
+  "categoria": "Pintarroxo Minúsculo"
+ },
+ "flittle": {
+  "categoria": "Babado",
+  "descricao": "Corre pelos descampados e, se alguém levar suas frutinhas preferidas, ele vai atrás."
+ },
+ "floatzel": {
+  "categoria": "Doninha do Mar"
+ },
+ "floette": {
+  "categoria": "Flor Única"
+ },
+ "floragato": {
+  "categoria": "Gato Planta",
+  "descricao": "O pelo muda conforme o humor: macio quando está calmo e pontudo como agulhas na hora de lutar."
+ },
+ "florges": {
+  "categoria": "Jardim"
+ },
+ "flutter_mane": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece um pterossauro fantasma de uma revista de mistérios, mas é bem diferente."
+ },
+ "flygon": {
+  "categoria": "Místico"
+ },
+ "fomantis": {
+  "categoria": "Foice de Grama"
+ },
+ "foongus": {
+  "categoria": "Cogumelo",
+  "descricao": "Os esporos das mãos são venenosos, mas depois de bem secos viram remédio para a barriga."
+ },
+ "forretress": {
+  "categoria": "Bicho-de-Saco",
+  "descricao": "Vive fechado na casca de aço. Ninguém nunca viu o que há dentro dela."
+ },
+ "fraxure": {
+  "categoria": "Mandíbula de Machado"
+ },
+ "frigibax": {
+  "categoria": "Barbatana de Gelo"
+ },
+ "frillish": {
+  "categoria": "Flutuante",
+  "descricao": "Reza a lenda que os moradores de uma cidade submersa se transformaram nesses Pokémon."
+ },
+ "froakie": {
+  "categoria": "Rã Bolha",
+  "descricao": "Cobre a pele com bolhas macias e, mesmo parecendo tranquilo, fica de olho em tudo."
+ },
+ "frogadier": {
+  "categoria": "Rã Bolha",
+  "descricao": "É tão veloz que sobe uma torre altíssima em apenas um minuto."
+ },
+ "froslass": {
+  "categoria": "Terra de Neve"
+ },
+ "frosmoth": {
+  "categoria": "Mariposa Gelada",
+  "descricao": "Voa com asas de gelo e cria uma nevasca para afastar quem bagunça a natureza."
+ },
+ "fuecoco": {
+  "categoria": "Crocodilo de Fogo",
+  "descricao": "Sua chama é pequenininha e escapa sempre, dançando de um lado para o outro no topo da cabeça."
+ },
+ "furfrou": {
+  "categoria": "Poodle",
+  "descricao": "Seu pelo cresce sem parar, mas só deixa cortar quem ele ama e confia."
+ },
+ "furret": {
+  "categoria": "Corpo Longo"
+ },
+ "gabite": {
+  "categoria": "Caverna"
+ },
+ "gallade": {
+  "categoria": "Lâmina"
+ },
+ "galvantula": {
+  "categoria": "Eletroaranha"
+ },
+ "garbodor": {
+  "categoria": "Monte de Lixo",
+  "descricao": "Lança um líquido bem tóxico pelo braço direito que deixa os adversários tontos."
+ },
+ "garchomp": {
+  "categoria": "Mach"
+ },
+ "gardevoir": {
+  "categoria": "Abraço"
+ },
+ "garganacl": {
+  "categoria": "Sal de Rocha",
+  "descricao": "Muitos Pokémon se reúnem ao seu redor para lamber o seu sal cheio de minerais."
+ },
+ "gastly": {
+  "categoria": "Gás"
+ },
+ "gastrodon": {
+  "categoria": "Lesma do Mar",
+  "descricao": "Come areia da praia para se alimentar. Se encontra outro de cor diferente, a disputa começa."
+ },
+ "genesect": {
+  "categoria": "Paleozoico",
+  "descricao": "Viveu há 300 milhões de anos e hoje carrega um canhão nas costas."
+ },
+ "gengar": {
+  "categoria": "Sombra"
+ },
+ "geodude": {
+  "categoria": "Pedra"
+ },
+ "gholdengo": {
+  "categoria": "Moedas Vivas",
+  "descricao": "Seu corpo resistente é feito de moedas empilhadas, e ele dispara moeda atrás de moeda."
+ },
+ "gible": {
+  "categoria": "Tubarão Terrestre"
+ },
+ "gigalith": {
+  "categoria": "Comprimido",
+  "descricao": "Dispara rajadas de energia superfortes, mas só consegue quando o sol está brilhando."
+ },
+ "gimmighoul": {
+  "categoria": "Baú de Moedas",
+  "descricao": "Mora num velho baú de tesouro. Às vezes fica esquecido num canto de loja, sem ninguém notar."
+ },
+ "girafarig": {
+  "categoria": "Pescoço Longo",
+  "descricao": "Tem uma cabeça na frente e outra atrás, e a de trás nunca dorme: vigia tudo o dia todo."
+ },
+ "giratina": {
+  "categoria": "Rebelde",
+  "descricao": "Um verso antigo diz que uma luz forte cria uma sombra profunda. Talvez essa sombra seja ele."
+ },
+ "glaceon": {
+  "categoria": "Neve Fresca"
+ },
+ "glalie": {
+  "categoria": "Carranca"
+ },
+ "glameow": {
+  "categoria": "Gatinho",
+  "descricao": "Encanta todo mundo com a cauda em espiral e o olhar fixo. As garras escondidas são bem afiadas."
+ },
+ "glastrier": {
+  "categoria": "Cavalo Selvagem",
+  "descricao": "Muito forte, usa uma máscara de gelo 100 vezes mais dura que diamante."
+ },
+ "gligar": {
+  "categoria": "Escorpião Voador",
+  "descricao": "Plana pelo ar sem fazer barulho e se agarra no rosto de quem encontra, usando a cauda com ferrão."
+ },
+ "glimmet": {
+  "categoria": "Minério",
+  "descricao": "Os cristais parecem pétalas de flor e ele espalha um pó venenoso para se proteger."
+ },
+ "glimmora": {
+  "categoria": "Minério",
+  "descricao": "Suas pétalas são de energia venenosa cristalizada e lembram as joias Tera."
+ },
+ "gliscor": {
+  "categoria": "Escorpião Presa",
+  "descricao": "Plana sem fazer barulho nas asas escuras. Quando acerta a presa, fica com cara de satisfeito."
+ },
+ "gloom": {
+  "categoria": "Erva Daninha",
+  "descricao": "O que parece baba é mel doce e muito grudento, difícil de tirar."
+ },
+ "gogoat": {
+  "categoria": "Montanha",
+  "descricao": "Vive nas montanhas, e o líder do rebanho é escolhido num duelo de chifres."
+ },
+ "golbat": {
+  "categoria": "Morcego",
+  "descricao": "Seus dentes pontudos são ocos, parecidos com canudinhos."
+ },
+ "goldeen": {
+  "categoria": "Peixe-Dourado",
+  "descricao": "Suas nadadeiras são fortes como músculos e o fazem nadar bem rápido."
+ },
+ "golduck": {
+  "categoria": "Pato",
+  "descricao": "Tem membranas nas mãos e nos pés e nada com facilidade até em mar agitado."
+ },
+ "golem": {
+  "categoria": "Megatonelada"
+ },
+ "golett": {
+  "categoria": "Autômato",
+  "descricao": "Feito de argila há muitos milhares de anos, ainda cumpre as ordens do seu antigo mestre."
+ },
+ "golisopod": {
+  "categoria": "Escama Dura",
+  "descricao": "Mora em navios afundados ou buracos no fundo do mar e é muito bom de luta."
+ },
+ "golurk": {
+  "categoria": "Autômato",
+  "descricao": "Há quem diga que dentro dele há uma máquina de energia sem fim, mas ninguém provou."
+ },
+ "goodra": {
+  "categoria": "Dragão"
+ },
+ "goomy": {
+  "categoria": "Tecido Mole"
+ },
+ "gorebyss": {
+  "categoria": "Mar do Sul",
+  "descricao": "Vive nos mares do sul e deixa as sobras do seu lanche para outros Pokémon aproveitarem."
+ },
+ "gossifleur": {
+  "categoria": "Florido",
+  "descricao": "Gira ao vento cantando uma música alegre que já encantou muita gente."
+ },
+ "gothita": {
+  "categoria": "Fixação",
+  "descricao": "Mesmo sem ninguém por perto, faz um barulhinho baixo, como se falasse com algo que só ele vê."
+ },
+ "gothitelle": {
+  "categoria": "Corpo Astral",
+  "descricao": "Lê o destino nas estrelas e dizem que ninguém sabe o que ela vê quando olha o futuro."
+ },
+ "gothorita": {
+  "categoria": "Manipulador",
+  "descricao": "Nas noites de céu estrelado seu poder psíquico fica no máximo, e ninguém sabe a razão."
+ },
+ "gouging_fire": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece o Entei revivido de um fóssil, que apareceu numa revista de mistérios."
+ },
+ "gourgeist": {
+  "categoria": "Abóbora",
+  "descricao": "Em noites escuras de lua nova, bate à porta para assustar quem atender."
+ },
+ "grafaiai": {
+  "categoria": "Macaco Tóxico",
+  "descricao": "Cada um tem seu próprio desenho e repete o mesmo padrão a vida inteira."
+ },
+ "granbull": {
+  "categoria": "Fada",
+  "descricao": "Os jovens adoram, mas ele é tímido e sensível demais para ser um bom cão de guarda."
+ },
+ "grapploct": {
+  "categoria": "Jiu-Jitsu",
+  "descricao": "Sai do mar procurando alguém para testar sua luta e depois volta para a água."
+ },
+ "graveler": {
+  "categoria": "Pedra"
+ },
+ "great_tusk": {
+  "categoria": "Paradoxo",
+  "descricao": "Lembra um Pokémon misterioso que uma revista de mistérios diz viver desde os tempos antigos."
+ },
+ "greavard": {
+  "categoria": "Cão Fantasma",
+  "descricao": "Amigável, não gosta de ficar sozinho. Dê um pouquinho de atenção e ele te segue para sempre."
+ },
+ "greedent": {
+  "categoria": "Ganancioso",
+  "descricao": "Tem dentes fortes que quebram até as cascas mais duras de frutinhas."
+ },
+ "greninja": {
+  "categoria": "Ninja",
+  "descricao": "Aparece e some como um ninja, dando saltos rápidos e lançando estrelas de água."
+ },
+ "grimer": {
+  "categoria": "Lodo",
+  "descricao": "É feito de lodo grudento, e nem o matinho cresce por onde ele passa."
+ },
+ "grimmsnarl": {
+  "categoria": "Fortão"
+ },
+ "grookey": {
+  "categoria": "Chimpanzé",
+  "descricao": "Bate o galho em ritmo veloz e vai ficando mais animado a cada batida."
+ },
+ "grotle": {
+  "categoria": "Bosque",
+  "descricao": "Aparece perto de água limpinha. As frutinhas que crescem nos arbustos do casco são doces e deliciosas."
+ },
+ "groudon": {
+  "categoria": "Continente",
+  "descricao": "Reúne a força da natureza para fazer lava jorrar e aumentar a terra do mundo."
+ },
+ "grovyle": {
+  "categoria": "Lagarto da Mata",
+  "descricao": "Pula de galho em galho tão rápido que nenhum outro Pokémon consegue alcançá-lo na floresta."
+ },
+ "growlithe": {
+  "categoria": "Cachorrinho"
+ },
+ "grubbin": {
+  "categoria": "Larva",
+  "descricao": "Cava ninhos no chão da floresta com as mandíbulas grandes e adora seiva doce."
+ },
+ "grumpig": {
+  "categoria": "Controlador",
+  "descricao": "Usa as pérolas pretas do corpo para fazer mágicas e dança de um jeito bem esquisito."
+ },
+ "gulpin": {
+  "categoria": "Estômago",
+  "descricao": "Quase todo o corpo é um estômago gigante, com sucos especiais que derretem qualquer coisa."
+ },
+ "gumshoos": {
+  "categoria": "Vigia",
+  "descricao": "É paciente, mas pula de animação quando vê seu petisco favorito, o Rattata!"
+ },
+ "gurdurr": {
+  "categoria": "Musculoso",
+  "descricao": "Maneja sua viga de metal com muita habilidade, ótimo para derrubar paredes velhas."
+ },
+ "guzzlord": {
+  "categoria": "Glutão",
+  "descricao": "Parece estar sempre com fome e engole tudo o que encontra pela frente."
+ },
+ "gyarados": {
+  "categoria": "Atroz"
+ },
+ "hakamo_o": {
+  "categoria": "Escamoso",
+  "descricao": "Antes de lutar, bate as escamas e dá um rugido bem forte para impressionar."
+ },
+ "happiny": {
+  "categoria": "Casinha",
+  "descricao": "Guarda uma pedra redonda na bolsinha da barriga, como a Chansey. Adora brincar de casinha com crianças."
+ },
+ "hariyama": {
+  "categoria": "Empurrão",
+  "descricao": "Nem sempre o grandão é o mais forte: os pequenos são ágeis e usam golpes com muita habilidade."
+ },
+ "hatenna": {
+  "categoria": "Calmo"
+ },
+ "hatterene": {
+  "categoria": "Silencioso"
+ },
+ "hattrem": {
+  "categoria": "Sereno"
+ },
+ "haunter": {
+  "categoria": "Gás"
+ },
+ "hawlucha": {
+  "categoria": "Lutador"
+ },
+ "haxorus": {
+  "categoria": "Mandíbula de Machado"
+ },
+ "heatmor": {
+  "categoria": "Tamanduá",
+  "descricao": "Tem uma chama no lugar da língua, que derrete a casca dura dos Durant para comer o que há dentro."
+ },
+ "heatran": {
+  "categoria": "Cúpula de Lava",
+  "descricao": "Dizem que nasceu do magma fervente de uma montanha. Seu corpo de aço derretido guarda muitos segredos."
+ },
+ "heliolisk": {
+  "categoria": "Gerador",
+  "descricao": "Abrindo a gola ao sol, ele sozinho faz eletricidade suficiente para iluminar uma cidade."
+ },
+ "helioptile": {
+  "categoria": "Gerador",
+  "descricao": "Faz eletricidade com a luz do sol e fica fraquinho se ficar sem ela."
+ },
+ "heracross": {
+  "categoria": "Chifre Único"
+ },
+ "herdier": {
+  "categoria": "Cão Leal",
+  "descricao": "Tem pelo preto, grosso e elástico. Até dentes afiados rebatem nele."
+ },
+ "hippopotas": {
+  "categoria": "Hipopótamo",
+  "descricao": "Grande e molenga, mas difícil de achar porque se esconde debaixo da terra. Quando se agita, solta areia pelo nariz."
+ },
+ "hippowdon": {
+  "categoria": "Peso-Pesado",
+  "descricao": "Tem pavio curto. Levanta redemoinhos de areia para assustar os rivais antes de atacar."
+ },
+ "hitmonchan": {
+  "categoria": "Socador",
+  "descricao": "Seus socos cortam o ar, mas depois de lutar três minutos ele precisa descansar."
+ },
+ "hitmonlee": {
+  "categoria": "Chutador",
+  "descricao": "As pernas esticam e encolhem à vontade, e dão chutes de longe."
+ },
+ "hitmontop": {
+  "categoria": "Parada de Mão",
+  "descricao": "Faz parada de mão para confundir o outro e depois mostra seus chutes cheios de estilo."
+ },
+ "ho_oh": {
+  "categoria": "Arco-Íris",
+  "descricao": "Suas penas brilham em sete cores e dizem que trazem felicidade. Mora no pé do arco-íris."
+ },
+ "honchkrow": {
+  "categoria": "Chefão",
+  "descricao": "Com um só grito, chama um bando de Murkrow. O céu fica tão escuro que parece noite fechada."
+ },
+ "honedge": {
+  "categoria": "Espada"
+ },
+ "hoopa": {
+  "categoria": "Travessura",
+  "descricao": "Com seus anéis e braços gigantes, pega o que quiser. Com o poder selado, fica bem pequenininho."
+ },
+ "hoothoot": {
+  "categoria": "Coruja"
+ },
+ "hoppip": {
+  "categoria": "Algodão",
+  "descricao": "Flutua com o vento. Quando vem ventania, ele se agarra nos amigos para não voar longe."
+ },
+ "horsea": {
+  "categoria": "Dragão"
+ },
+ "houndoom": {
+  "categoria": "Escuro",
+  "descricao": "Seu uivo é assustador, e antigamente muita gente o temia por pensar que era um fantasma."
+ },
+ "houndour": {
+  "categoria": "Escuro",
+  "descricao": "Uiva cedinho, antes do amanhecer, para chamar atenção do seu bando."
+ },
+ "houndstone": {
+  "categoria": "Cão Fantasma",
+  "descricao": "Um Pokémon muito querido que voltou como Houndstone. Ele não gosta que mexam na cabeça dele."
+ },
+ "huntail": {
+  "categoria": "Mar Profundo",
+  "descricao": "Vive no fundo do oceano e, segundo a tradição, aparecer na praia dá azar."
+ },
+ "hydrapple": {
+  "categoria": "Hidra de Maçã",
+  "descricao": "As serpentes birrentas se uniram. Só quando todas combinam o humor, mostram sua força total."
+ },
+ "hydreigon": {
+  "categoria": "Brutal"
+ },
+ "hypno": {
+  "categoria": "Hipnose",
+  "descricao": "Evite olhar nos olhos dele, pois seu pêndulo faz qualquer um dormir."
+ },
+ "igglybuff": {
+  "categoria": "Balão",
+  "descricao": "Seu corpo é tão molinho que ele anda quicando. Fica bem rosinha quando está com calor."
+ },
+ "illumise": {
+  "categoria": "Vaga-Lume",
+  "descricao": "Guia um bando de Volbeat para desenhar no céu, e quanto mais difícil o desenho, mais respeito ganha."
+ },
+ "impidimp": {
+  "categoria": "Travesso"
+ },
+ "incineroar": {
+  "categoria": "Vilão",
+  "descricao": "Parece durão e brigão, mas também ajuda os Pokémon pequenos, mostrando seu lado gentil."
+ },
+ "indeedee": {
+  "categoria": "Emoção",
+  "descricao": "Sente as emoções de quem está perto pelos chifres e fica forte com sentimentos bons."
+ },
+ "infernape": {
+  "categoria": "Chama"
+ },
+ "inkay": {
+  "categoria": "Giratório",
+  "descricao": "Pisca as luzinhas do corpo para desanimar os rivais e aproveita para escapar."
+ },
+ "inteleon": {
+  "categoria": "Agente Secreto",
+  "descricao": "Enxerga o ponto fraco do rival e acerta jatos de água certeiros pelos dedos."
+ },
+ "iron_boulder": {
+  "categoria": "Paradoxo",
+  "descricao": "Leva o nome de um objeto misterioso de um livro antigo, e seu corpo parece de metal."
+ },
+ "iron_bundle": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece um objeto misterioso de um livro antigo. Só foi avistado duas vezes."
+ },
+ "iron_crown": {
+  "categoria": "Paradoxo",
+  "descricao": "Dizem que um dia disparou lâminas brilhantes que cortaram tudo ao redor. Pouco se sabe dele."
+ },
+ "iron_hands": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece muito com um objeto de nome igual, citado em um diário de expedição."
+ },
+ "iron_jugulis": {
+  "categoria": "Paradoxo",
+  "descricao": "Talvez seja o objeto de um livro antigo que, na verdade, era este Pokémon."
+ },
+ "iron_leaves": {
+  "categoria": "Paradoxo",
+  "descricao": "Dizem que usava lâminas brilhantes para cortar árvores grandes e pedras em fatias."
+ },
+ "iron_moth": {
+  "categoria": "Paradoxo",
+  "descricao": "Ninguém nunca o capturou. Pelo pouco que se sabe, combina com um objeto de um livro antigo."
+ },
+ "iron_thorns": {
+  "categoria": "Paradoxo",
+  "descricao": "Várias de suas características combinam com um objeto citado em um diário de expedição."
+ },
+ "iron_treads": {
+  "categoria": "Paradoxo",
+  "descricao": "Foi visto há pouco tempo e lembra um objeto misterioso de um velho diário de expedição."
+ },
+ "iron_valiant": {
+  "categoria": "Paradoxo",
+  "descricao": "Talvez seja o objeto de mesmo nome que aparece em um certo diário de expedição."
+ },
+ "ivysaur": {
+  "categoria": "Semente"
+ },
+ "jangmo_o": {
+  "categoria": "Escamoso",
+  "descricao": "Bate as escamas para conversar com os amigos. Elas são pelos duros como metal."
+ },
+ "jellicent": {
+  "categoria": "Flutuante",
+  "descricao": "Em noites de lua cheia, bandos sobem à superfície do mar para esperar a comida aparecer."
+ },
+ "jigglypuff": {
+  "categoria": "Balão",
+  "descricao": "Muda o tom da voz para cantar uma melodia que deixa todo mundo com soninho."
+ },
+ "jirachi": {
+  "categoria": "Desejo",
+  "descricao": "Acorda uma vez a cada mil anos e realiza os desejos escritos nos papeizinhos da sua cabeça."
+ },
+ "jolteon": {
+  "categoria": "Relâmpago",
+  "descricao": "Quando fica bravo, o pelo vira espetos finos. Dá até para ouvir faíscas estalando quando ele sopra."
+ },
+ "joltik": {
+  "categoria": "Grudento"
+ },
+ "jumpluff": {
+  "categoria": "Algodão",
+  "descricao": "Pega o vento quentinho para atravessar o mar. Quando sente ar frio, desce para o chão."
+ },
+ "jynx": {
+  "categoria": "Forma Humana",
+  "descricao": "Os Jynx de Galar têm vozes lindas, e alguns até ganharam fãs."
+ },
+ "kabuto": {
+  "categoria": "Marisco",
+  "descricao": "Muita gente diz que sumiu há muito tempo, mas ele ainda é visto em alguns lugares."
+ },
+ "kabutops": {
+  "categoria": "Marisco",
+  "descricao": "Nadava em mares quentes há muito tempo. Ninguém sabe ao certo por que ele desapareceu."
+ },
+ "kadabra": {
+  "categoria": "Psi"
+ },
+ "kakuna": {
+  "categoria": "Casulo",
+  "descricao": "Quase não se mexe, mas se sentir perigo mostra o ferrãozinho para se defender."
+ },
+ "kangaskhan": {
+  "categoria": "Mamãe"
+ },
+ "karrablast": {
+  "categoria": "Pinça",
+  "descricao": "Derrete a casca do Shelmet com uma baba especial e só come o que há dentro."
+ },
+ "kartana": {
+  "categoria": "Espada",
+  "descricao": "Parece uma folha de papel, mas é afiado como uma espada. Veio de outro mundo."
+ },
+ "kecleon": {
+  "categoria": "Troca-Cor",
+  "descricao": "Muda de cor para se esconder e também quando o humor muda; cores escuras mostram saúde."
+ },
+ "keldeo": {
+  "categoria": "Potro",
+  "descricao": "Diz a lenda que seu poder verdadeiro desperta quando o chifre da testa cresce por completo."
+ },
+ "kilowattrel": {
+  "categoria": "Fragata",
+  "descricao": "Guarda a eletricidade das asas na garganta. Suas penas quase não têm óleo, então nada mal."
+ },
+ "kingambit": {
+  "categoria": "Lâmina Grande"
+ },
+ "kingdra": {
+  "categoria": "Dragão"
+ },
+ "kingler": {
+  "categoria": "Pinça",
+  "descricao": "Sua garra gigante é forte, mas fora das lutas só atrapalha."
+ },
+ "kirlia": {
+  "categoria": "Emoção"
+ },
+ "klang": {
+  "categoria": "Engrenagem",
+  "descricao": "Muitas empresas de Galar usam esse Pokémon como logotipo, símbolo da tecnologia."
+ },
+ "klawf": {
+  "categoria": "Emboscada",
+  "descricao": "Vive em penhascos íngremes, desvia dos golpes e depois agarra o ponto fraco com as garras."
+ },
+ "kleavor": {
+  "categoria": "Machado",
+  "descricao": "Derruba árvores enormes com seus machados de pedra. Se encontrar um, o melhor é correr."
+ },
+ "klefki": {
+  "categoria": "Chaveiro",
+  "descricao": "Adora tanto chaves que até a cabeça dele tem formato de chave."
+ },
+ "klink": {
+  "categoria": "Engrenagem",
+  "descricao": "Acredita-se que ele inspirou o povo antigo a inventar as primeiras engrenagens."
+ },
+ "klinklang": {
+  "categoria": "Engrenagem",
+  "descricao": "As três engrenagens giram bem rápido, e a engrenagem de espinhos nova nem é um ser vivo."
+ },
+ "koffing": {
+  "categoria": "Gás Venenoso",
+  "descricao": "Adora ar poluído e dizem que antes havia muitos mais deles na região de Galar."
+ },
+ "komala": {
+  "categoria": "Sonolento",
+  "descricao": "Dorme a vida inteira por causa das folhas que come, que deixam qualquer um com soninho."
+ },
+ "kommo_o": {
+  "categoria": "Escamoso",
+  "descricao": "Em ruínas antigas há pinturas de guerreiros usando armaduras feitas das escamas dele."
+ },
+ "koraidon": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece o Cyclizar, só que bem mais forte e bravo. Quase nada se sabe sobre seu modo de vida."
+ },
+ "krabby": {
+  "categoria": "Caranguejo do Rio",
+  "descricao": "Se sente perigo, solta bolhas pela boca para parecer maior."
+ },
+ "kricketot": {
+  "categoria": "Grilo",
+  "descricao": "Aparece quando as folhas das árvores mudam de cor. Bate as antenas e faz um som parecido com uma marimba."
+ },
+ "kricketune": {
+  "categoria": "Grilo",
+  "descricao": "Toca música com os braços afiados, e cada um tem uma melodia diferente. Dá gosto procurar a sua favorita!"
+ },
+ "krokorok": {
+  "categoria": "Croco do Deserto"
+ },
+ "krookodile": {
+  "categoria": "Intimidação"
+ },
+ "kubfu": {
+  "categoria": "Kung Fu",
+  "descricao": "Quando puxa o cabelo branco da cabeça, fica mais animado e sente a força crescer."
+ },
+ "kyogre": {
+  "categoria": "Bacia Marinha",
+  "descricao": "Dizem que é o próprio mar em pessoa e que tem uma antiga rivalidade com Groudon."
+ },
+ "kyurem": {
+  "categoria": "Fronteira",
+  "descricao": "Usa seu poder de gelo para congelar o próprio corpo e se manter firme e estável."
+ },
+ "lairon": {
+  "categoria": "Armadura de Ferro"
+ },
+ "lampent": {
+  "categoria": "Lamparina"
+ },
+ "landorus": {
+  "categoria": "Abundância",
+  "descricao": "Quando vento e raio brigam, ele aparece para acalmar tudo, e a terra ganha colheitas fartas."
+ },
+ "lanturn": {
+  "categoria": "Luz",
+  "descricao": "Acende uma luz forte que deixa os outros sem enxergar e depois lança sua eletricidade."
+ },
+ "lapras": {
+  "categoria": "Transporte"
+ },
+ "larvesta": {
+  "categoria": "Tocha"
+ },
+ "larvitar": {
+  "categoria": "Pele de Rocha"
+ },
+ "latias": {
+  "categoria": "Eon",
+  "descricao": "Muito inteligente, entende o que as pessoas falam e usa penugem de vidro para mudar de aparência."
+ },
+ "latios": {
+  "categoria": "Eon",
+  "descricao": "Só confia em treinadores de bom coração e voa mais rápido que um avião com as patinhas dobradas."
+ },
+ "leafeon": {
+  "categoria": "Verdejante",
+  "descricao": "Tem células de planta no pelo. Sua cauda dura é afiada como uma espada e corta uma árvore de uma vez."
+ },
+ "leavanny": {
+  "categoria": "Cuidador",
+  "descricao": "Aquece os ovinhos com folhas e faz cobertores de folhas bem quentinhos para os Sewaddle."
+ },
+ "lechonk": {
+  "categoria": "Porquinho",
+  "descricao": "Só aceita comida da melhor qualidade. Seu corpo tem um cheiro de ervas que os insetos detestam."
+ },
+ "ledian": {
+  "categoria": "Cinco Estrelas",
+  "descricao": "Voa de noite espalhando pó brilhante. Dizem que quem ganha esse pó tem sorte."
+ },
+ "ledyba": {
+  "categoria": "Cinco Estrelas",
+  "descricao": "Bem medroso, junta-se aos amigos para proteger o ninho com um escudo mágico."
+ },
+ "lickilicky": {
+  "categoria": "Lambedor",
+  "descricao": "A língua estica e encolhe à vontade, chegando a mais de dez vezes sua altura. A baba é bem ácida!"
+ },
+ "lickitung": {
+  "categoria": "Lambedor"
+ },
+ "liepard": {
+  "categoria": "Cruel",
+  "descricao": "Chega de mansinho sem fazer barulho. Disputa território com o Thievul."
+ },
+ "lileep": {
+  "categoria": "Lírio-do-Mar",
+  "descricao": "Fica agarrado nas pedras do fundo do mar e prende a comida com os tentáculos em forma de pétalas."
+ },
+ "lilligant": {
+  "categoria": "Florido",
+  "descricao": "Tem pernas fortes de andar em montanhas nevadas e o perfume da coroa de flores acalma quem está por perto."
+ },
+ "lillipup": {
+  "categoria": "Cachorrinho",
+  "descricao": "É muito esperto e nunca esquece o carinho que recebe. Dá para confiar nele."
+ },
+ "linoone": {
+  "categoria": "Correria",
+  "descricao": "Dispara em alta velocidade, mas não se dá muito bem em caminhos cheios de curvas."
+ },
+ "litleo": {
+  "categoria": "Leãozinho",
+  "descricao": "Curioso e animado, esquenta a juba curtinha quando fica bravo."
+ },
+ "litten": {
+  "categoria": "Gato de Fogo",
+  "descricao": "Só deixa fazer carinho depois que confia em você, senão arranha. Cuidado!"
+ },
+ "litwick": {
+  "categoria": "Vela"
+ },
+ "lokix": {
+  "categoria": "Gafanhoto"
+ },
+ "lombre": {
+  "categoria": "Alegrinho",
+  "descricao": "Dorme de dia numa cama de capim na beira d'água e acorda animado quando a noite chega."
+ },
+ "lopunny": {
+  "categoria": "Coelho",
+  "descricao": "Seu pelo é quentinho e levíssimo. Dá chutes de mestre de caratê para afastar quem o incomoda."
+ },
+ "lotad": {
+  "categoria": "Erva-d'Água",
+  "descricao": "Sua folha cresceu tanto que ficou pesada demais para a terra, então passou a flutuar na água."
+ },
+ "loudred": {
+  "categoria": "Vozeirão",
+  "descricao": "Seu grito é tão forte que a onda de ar empurra quem está na frente."
+ },
+ "lucario": {
+  "categoria": "Aura"
+ },
+ "ludicolo": {
+  "categoria": "Despreocupado",
+  "descricao": "Quando ouve música de festa, começa a dançar no ritmo e fica ainda mais forte."
+ },
+ "lugia": {
+  "categoria": "Mergulhador",
+  "descricao": "Suas asas são tão fortes que um leve bater derruba casas. Por isso vive escondido no fundo do mar."
+ },
+ "lumineon": {
+  "categoria": "Neon",
+  "descricao": "Usa as nadadeiras brilhantes para caçar. À noite, seu cardume na superfície parece um céu de estrelas."
+ },
+ "lunala": {
+  "categoria": "Lua",
+  "descricao": "Pega a luz do ambiente e vira uma lua cheia, espalhando brilho pelo céu da noite."
+ },
+ "lunatone": {
+  "categoria": "Meteorito",
+  "descricao": "Foi achado onde caiu um meteoro e seu olhar fixo consegue dar sono em quem o encara."
+ },
+ "lurantis": {
+  "categoria": "Foice Florida"
+ },
+ "luvdisc": {
+  "categoria": "Encontro",
+  "descricao": "Mora em recifes de corais de mares quentes e adora dormir entre os galhos de Corsola."
+ },
+ "luxio": {
+  "categoria": "Faísca"
+ },
+ "luxray": {
+  "categoria": "Olhos Brilhantes"
+ },
+ "lycanroc": {
+  "categoria": "Lobo"
+ },
+ "mabosstiff": {
+  "categoria": "Chefão",
+  "descricao": "Adora brincar com crianças e é calmo, mas fica com cara de bravo para proteger a família."
+ },
+ "machamp": {
+  "categoria": "Superpoder"
+ },
+ "machoke": {
+  "categoria": "Superpoder"
+ },
+ "machop": {
+  "categoria": "Superpoder"
+ },
+ "magby": {
+  "categoria": "Brasa Viva",
+  "descricao": "Vive em vulcões e solta faíscas quando respira. As chamas ficam amareladas quando ele está bem."
+ },
+ "magcargo": {
+  "categoria": "Lava",
+  "descricao": "É tão quente que a chuva vira vapor ao tocar nele, cobrindo tudo de névoa."
+ },
+ "magearna": {
+  "categoria": "Artificial",
+  "descricao": "Foi construída por um cientista há uns 500 anos. O Coração-Alma é a parte viva dela."
+ },
+ "magikarp": {
+  "categoria": "Peixe"
+ },
+ "magmar": {
+  "categoria": "Cospe-Fogo",
+  "descricao": "Dizem que nasceu na cratera de um vulcão e toma banho de lava para se curar."
+ },
+ "magmortar": {
+  "categoria": "Explosão",
+  "descricao": "Evoluiu com um item estranho. Lança bolas de fogo pelos braços-tubo, quentes o bastante para derreter uma panela."
+ },
+ "magnemite": {
+  "categoria": "Ímã",
+  "descricao": "Tem um olho só numa bola de ferro e flutua graças ao magnetismo dos braços."
+ },
+ "magneton": {
+  "categoria": "Ímã",
+  "descricao": "São três Magnemite juntos, e seu magnetismo forte bagunça aparelhos."
+ },
+ "magnezone": {
+  "categoria": "Área Magnética",
+  "descricao": "Um campo magnético especial o fez evoluir. Pela antena, manda ondas de rádio estranhas para o espaço."
+ },
+ "makuhita": {
+  "categoria": "Garra",
+  "descricao": "Diz a lenda que existe uma receita de ensopado que ajuda a criar Makuhita bem fortes."
+ },
+ "malamar": {
+  "categoria": "Virador",
+  "descricao": "Dizem que seu poder de hipnose já mudou acontecimentos importantes da história."
+ },
+ "mamoswine": {
+  "categoria": "Presas Gêmeas"
+ },
+ "manaphy": {
+  "categoria": "Marinheiro",
+  "descricao": "Dizem que atravessa oceanos e visita as costas só de vez em quando. Parece o Phione, mas é diferente."
+ },
+ "mandibuzz": {
+  "categoria": "Abutre de Ossos",
+  "descricao": "Gosta de se enfeitar com ossos, e parece haver moda entre eles, com ossos que vão e voltam."
+ },
+ "manectric": {
+  "categoria": "Descarga"
+ },
+ "mankey": {
+  "categoria": "Macaco Porco"
+ },
+ "mantine": {
+  "categoria": "Pipa",
+  "descricao": "Nada calminho e, depois de pegar impulso, pula para fora da água. Parece até uma ave!"
+ },
+ "mantyke": {
+  "categoria": "Pipa",
+  "descricao": "Redondinho como uma bola, mas ótimo nadador. Dizem que, passando tempo com Remoraid, ele evolui."
+ },
+ "maractus": {
+  "categoria": "Cacto",
+  "descricao": "Uma vez por ano espalha suas sementes, cheias de nutrientes e um tesouro de comida no deserto."
+ },
+ "mareanie": {
+  "categoria": "Estrela Brutal",
+  "descricao": "Na região de Galar, ainda não descobriu que os galhos de Corsola são uma delícia."
+ },
+ "mareep": {
+  "categoria": "Lã",
+  "descricao": "A lã dele faz eletricidade quando esfregada. É fofinho, mas pegar sem luva dá choque!"
+ },
+ "marill": {
+  "categoria": "Rato Aquático",
+  "descricao": "Seu pelo não deixa a água entrar e seca rapidinho, então ele nunca sente frio depois de nadar."
+ },
+ "marowak": {
+  "categoria": "Guarda-Ossos",
+  "descricao": "Brande um osso como arma e carrega o capacete da mãe, o que o deixa mais bravo."
+ },
+ "marshadow": {
+  "categoria": "Morador das Sombras",
+  "descricao": "Se esconde em qualquer sombra, por isso ficou muito tempo sem ser descoberto."
+ },
+ "marshtomp": {
+  "categoria": "Peixe-Lama",
+  "descricao": "Anda muito mais rápido na lama do que nadando e até aprendeu a caminhar só com as patas de trás."
+ },
+ "maschiff": {
+  "categoria": "Travesso",
+  "descricao": "Tem mandíbula forte e uma camada grossa de gordura que protege bem o corpo."
+ },
+ "masquerain": {
+  "categoria": "Olhão",
+  "descricao": "Suas antenas parecem asinhas e absorvem água; nos dias de chuva ele se esconde no oco das árvores."
+ },
+ "maushold": {
+  "categoria": "Família",
+  "descricao": "Os pais cuidam dos filhotes, e se o inimigo for forte a família inteira entra na luta."
+ },
+ "mawile": {
+  "categoria": "Enganador"
+ },
+ "medicham": {
+  "categoria": "Meditação",
+  "descricao": "Com a meditação, desenvolveu poderes da mente e consegue ficar um mês inteiro sem comer."
+ },
+ "meditite": {
+  "categoria": "Meditação",
+  "descricao": "Medita para ganhar energia e come só uma frutinha por dia como parte do treino."
+ },
+ "meganium": {
+  "categoria": "Erva",
+  "descricao": "O perfume da flor acalma todo mundo por perto, até quem estava com vontade de brigar."
+ },
+ "melmetal": {
+  "categoria": "Porca",
+  "descricao": "Os braços de porca giram e dão os socos mais fortes de todos os Pokémon."
+ },
+ "meloetta": {
+  "categoria": "Melodia",
+  "descricao": "Canta canções tão especiais que mudam o humor de quem as escuta."
+ },
+ "meltan": {
+  "categoria": "Porca",
+  "descricao": "Vive em grupo, mas, na hora certa, um Meltan forte junta todos os outros para evoluir."
+ },
+ "meowscarada": {
+  "categoria": "Mágico",
+  "descricao": "Mestre dos truques, esconde flores cheias de pólen e as faz estourar antes que alguém perceba."
+ },
+ "meowstic": {
+  "categoria": "Restrição",
+  "descricao": "Protege com muito cuidado quem ama e só mostra toda a sua força para defender os amigos."
+ },
+ "meowth": {
+  "categoria": "Gato Arranhador"
+ },
+ "mesprit": {
+  "categoria": "Emoção",
+  "descricao": "Conhecido como o Ser da Emoção. Na lenda, quem o desrespeitava ficava com os sentimentos todos embaralhados."
+ },
+ "metagross": {
+  "categoria": "Perna de Ferro"
+ },
+ "metang": {
+  "categoria": "Garra de Ferro"
+ },
+ "metapod": {
+  "categoria": "Casulo",
+  "descricao": "Fica quietinho dentro de um casco duro, mas o corpo lá dentro é molinho e delicado."
+ },
+ "mew": {
+  "categoria": "Nova Espécie",
+  "descricao": "Tem um pelinho tão fininho e delicado que só se enxerga olhando por um microscópio."
+ },
+ "mewtwo": {
+  "categoria": "Genético",
+  "descricao": "Muito parecido com o Mew por dentro, mas bem maior e com um jeito completamente diferente."
+ },
+ "mienfoo": {
+  "categoria": "Artes Marciais",
+  "descricao": "É pequeno, mas bem bravo: quem chega perto sem cuidado recebe uma série de golpes elegantes."
+ },
+ "mienshao": {
+  "categoria": "Artes Marciais",
+  "descricao": "Seus chutes são tão rápidos que conseguem quebrar rochas gigantes em pedacinhos."
+ },
+ "mightyena": {
+  "categoria": "Mordida",
+  "descricao": "Anda em matilha e só obedece a quem mostra ser um treinador muito habilidoso."
+ },
+ "milcery": {
+  "categoria": "Creme",
+  "descricao": "Dizem que a confeitaria que ele visita ganha sucesso e boa sorte."
+ },
+ "milotic": {
+  "categoria": "Ternura"
+ },
+ "miltank": {
+  "categoria": "Vaca Leiteira",
+  "descricao": "Precisa ser ordenhada todo dia para ficar saudável, e o gosto do leite muda com as estações."
+ },
+ "mime_jr": {
+  "categoria": "Mímico",
+  "descricao": "Aparece em feiras e imita as pessoas como uma criança, com olhos brilhando para ver a reação."
+ },
+ "mimikyu": {
+  "categoria": "Disfarce"
+ },
+ "minccino": {
+  "categoria": "Chinchila",
+  "descricao": "Cumprimenta os amigos fazendo carinho com a cauda. Quem tem a cauda mais fofa fica mais orgulhoso."
+ },
+ "minior": {
+  "categoria": "Meteoro",
+  "descricao": "Sua casca é bem resistente, mas o tranco da queda no chão a deixa em pedacinhos."
+ },
+ "minun": {
+  "categoria": "Torcida",
+  "descricao": "Adora torcer pelo parceiro e solta mais e mais faíscas quando ele precisa de ajuda."
+ },
+ "miraidon": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece a Serpente de Ferro de um livro antigo, que com seus raios transformava a terra em cinzas."
+ },
+ "misdreavus": {
+  "categoria": "Grito",
+  "descricao": "Esconde-se no escuro e imita choro de criança para dar arrepio em quem passa."
+ },
+ "mismagius": {
+  "categoria": "Mágico",
+  "descricao": "Seus encantamentos afastam o azar, por isso é convidado para casas. Mas se ficar bravo, só dá confusão."
+ },
+ "moltres": {
+  "categoria": "Chama",
+  "descricao": "Conta a lenda que suas asas em chamas iluminam o caminho de quem se perdeu nas montanhas."
+ },
+ "monferno": {
+  "categoria": "Brincalhão"
+ },
+ "morelull": {
+  "categoria": "Iluminador",
+  "descricao": "Vive em florestas escuras e solta esporos que piscam e dão soninho nos rivais."
+ },
+ "morgrem": {
+  "categoria": "Malandro"
+ },
+ "morpeko": {
+  "categoria": "Dois Lados",
+  "descricao": "Carrega sementes torradas como se fossem tesouros e sempre fica com fome de novo."
+ },
+ "mothim": {
+  "categoria": "Mariposa",
+  "descricao": "Solta pozinho cor de aço ao bater as asas. Adora néctar, mas quase nunca aparece em jardins."
+ },
+ "mr_mime": {
+  "categoria": "Barreira",
+  "descricao": "Age como um mímico e cria paredes invisíveis com a ponta dos dedos."
+ },
+ "mr_rime": {
+  "categoria": "Comediante",
+  "descricao": "Seus passinhos engraçados fazem sucesso, e o desenho da barriga solta poderes mentais."
+ },
+ "mudbray": {
+  "categoria": "Burro",
+  "descricao": "Come terra para fazer lama e passa nos pés para andar sem escorregar em terreno difícil."
+ },
+ "mudkip": {
+  "categoria": "Peixe de Lama",
+  "descricao": "Respira debaixo da água pelas guelras das bochechas e é forte o bastante para quebrar pedras grandes."
+ },
+ "mudsdale": {
+  "categoria": "Cavalo de Carga",
+  "descricao": "Tem tanta energia que carregaria mais de 10 toneladas sem parar nem dormir."
+ },
+ "muk": {
+  "categoria": "Lodo",
+  "descricao": "Cheira tão mal que pode dar tontura, mas ele nem sente porque perdeu o olfato."
+ },
+ "munchlax": {
+  "categoria": "Comilão",
+  "descricao": "Tem um estômago de ferro e come de tudo. Visita vilas atrás de restinhos de comida."
+ },
+ "munkidori": {
+  "categoria": "Servo",
+  "descricao": "Fica num lugar seguro e brinca com os inimigos, usando a mente para deixá-los tontos."
+ },
+ "munna": {
+  "categoria": "Come-Sonhos",
+  "descricao": "Solta uma névoa rosa quando come um sonho bom e uma névoa escura quando come um pesadelo."
+ },
+ "murkrow": {
+  "categoria": "Escuridão",
+  "descricao": "Muita gente o evita por achar que dá azar. Aí repetem uma rimazinha para afastar o mau agouro."
+ },
+ "musharna": {
+  "categoria": "Sonolento",
+  "descricao": "Vive cochilando e sonhando. Melhor deixar quieto: acordando, fica bem rabugento!"
+ },
+ "nacli": {
+  "categoria": "Sal de Rocha",
+  "descricao": "Ao andar, o chão raspa seu corpo e vai deixando sal pelo caminho, que nunca acaba."
+ },
+ "naclstack": {
+  "categoria": "Sal de Rocha",
+  "descricao": "Aperta sal dentro do corpo e atira bolinhas duras com muita força."
+ },
+ "naganadel": {
+  "categoria": "Agulha Venenosa",
+  "descricao": "Dispara um líquido brilhante e venenoso pelas agulhas. Ele é muito grudento."
+ },
+ "natu": {
+  "categoria": "Passarinho",
+  "descricao": "As asinhas ainda não cresceram, então ele anda pulando. E vive olhando fixo para alguma coisa."
+ },
+ "necrozma": {
+  "categoria": "Prisma",
+  "descricao": "Precisa de luz para viver e fica agitado procurando por ela, soltando raios."
+ },
+ "nickit": {
+  "categoria": "Raposa",
+  "descricao": "Esperta e cuidadosa, pega comida dos outros e apaga as pegadas com a cauda."
+ },
+ "nidoking": {
+  "categoria": "Broca"
+ },
+ "nidoqueen": {
+  "categoria": "Broca"
+ },
+ "nidoran_f": {
+  "categoria": "Espinho Venenoso"
+ },
+ "nidoran_m": {
+  "categoria": "Espinho Venenoso"
+ },
+ "nidorina": {
+  "categoria": "Espinho Venenoso"
+ },
+ "nidorino": {
+  "categoria": "Espinho Venenoso"
+ },
+ "nihilego": {
+  "categoria": "Parasita",
+  "descricao": "Veio de um buraco misterioso entre mundos e gosta de grudar em outros seres."
+ },
+ "nincada": {
+  "categoria": "Aprendiz",
+  "descricao": "Pode passar mais de 10 anos debaixo da terra, tomando os nutrientes das raízes das árvores."
+ },
+ "ninetales": {
+  "categoria": "Raposa",
+  "descricao": "Tem pelo dourado e brilhante e nove caudas que guardam um poder sagrado."
+ },
+ "ninjask": {
+  "categoria": "Ninja",
+  "descricao": "É tão veloz que dizem que desvia de qualquer ataque, e adora seiva de árvore."
+ },
+ "noctowl": {
+  "categoria": "Coruja"
+ },
+ "noibat": {
+  "categoria": "Onda Sonora"
+ },
+ "noivern": {
+  "categoria": "Onda Sonora"
+ },
+ "nosepass": {
+  "categoria": "Bússola",
+  "descricao": "O narizinho vermelho sempre aponta para o norte e ajuda viajantes a não se perderem."
+ },
+ "numel": {
+  "categoria": "Dormente",
+  "descricao": "Guarda lava quentíssima no corpo; se ficar molhado, a lava esfria e ele fica pesado e lento."
+ },
+ "nuzleaf": {
+  "categoria": "Espertinho",
+  "descricao": "Mora em buracos de árvores grandes e toca uma flauta de folha de arrepiar."
+ },
+ "nymble": {
+  "categoria": "Gafanhoto"
+ },
+ "obstagoon": {
+  "categoria": "Bloqueador",
+  "descricao": "Evoluiu depois de muitas lutas e cruza os braços dando um grito que assusta qualquer rival."
+ },
+ "octillery": {
+  "categoria": "Jato",
+  "descricao": "Também esguicha água, mas é tão diferente do Remoraid que demoraram a acreditar que são parentes."
+ },
+ "oddish": {
+  "categoria": "Erva Daninha",
+  "descricao": "De dia se esconde na terra fresquinha e cresce tomando banho de luar."
+ },
+ "ogerpon": {
+  "categoria": "Máscara",
+  "descricao": "Travesso e cheio de curiosidade, luta usando a energia escondida nas suas máscaras."
+ },
+ "oinkologne": {
+  "categoria": "Porquinho",
+  "descricao": "Seu corpo solta um perfume doce e gostoso que deixa todo mundo encantado."
+ },
+ "okidogi": {
+  "categoria": "Servo",
+  "descricao": "Brigão e esquentado, balança a corrente do pescoço e acaba com tudo que está na frente."
+ },
+ "omanyte": {
+  "categoria": "Espiral",
+  "descricao": "Vem de uma espécie muito antiga. Move seus dez tentáculos na água e parece só flutuar passeando."
+ },
+ "omastar": {
+  "categoria": "Espiral",
+  "descricao": "Tem presas bem fortes, mas só consegue pegar o que chega perto dos seus tentáculos."
+ },
+ "onix": {
+  "categoria": "Serpente de Pedra"
+ },
+ "oranguru": {
+  "categoria": "Sábio",
+  "descricao": "Conhece a floresta de cabo a rabo e, se encontra um Pokémon machucado, junta ervas para cuidar dele."
+ },
+ "orbeetle": {
+  "categoria": "Sete Pintas",
+  "descricao": "Usa energia psíquica para observar coisas que estão a mais de dez quilômetros."
+ },
+ "oricorio": {
+  "categoria": "Dançarino",
+  "descricao": "Depois de tomar néctar vermelho, fica apaixonado e muito bravo se o treinador errar uma ordem."
+ },
+ "orthworm": {
+  "categoria": "Minhoca",
+  "descricao": "Vive em desertos secos e mantém o corpo de metal comendo ferro que tira da terra."
+ },
+ "oshawott": {
+  "categoria": "Lontra do Mar",
+  "descricao": "Usa a concha da barriga como ferramenta para cortar. Ela se chama vieira-lâmina."
+ },
+ "overqwil": {
+  "categoria": "Cacho de Espinhos"
+ },
+ "pachirisu": {
+  "categoria": "Esquilo Elétrico",
+  "descricao": "É calmo, parente do Pikachu. Mas cuidado: a cauda e as bochechas dão choquinho se alguém encostar!"
+ },
+ "palafin": {
+  "categoria": "Golfinho",
+  "descricao": "Quando os amigos estão em perigo, ele se transforma e fica muito mais forte."
+ },
+ "palkia": {
+  "categoria": "Espaço",
+  "descricao": "Temido como um deus nas lendas. Seu nascimento abriu o espaço e criou um céu sem fim."
+ },
+ "palossand": {
+  "categoria": "Castelo de Areia",
+  "descricao": "Mora na praia, mas odeia água, e a chuva forte desmancha seu formato de castelo."
+ },
+ "palpitoad": {
+  "categoria": "Vibração",
+  "descricao": "Às vezes canta de um jeito lindo. Quanto maiores as bolotas no corpo, mais sons ele faz."
+ },
+ "pancham": {
+  "categoria": "Brincalhão"
+ },
+ "pangoro": {
+  "categoria": "Imponente"
+ },
+ "panpour": {
+  "categoria": "Esguicho",
+  "descricao": "A água do topete é cheia de nutrientes. As plantas que a recebem crescem grandes."
+ },
+ "pansage": {
+  "categoria": "Macaco da Grama",
+  "descricao": "É ótimo em achar frutinhas por toda parte. E é bonzinho de dividir com os amigos."
+ },
+ "pansear": {
+  "categoria": "Alta Temperatura",
+  "descricao": "Mora em cavernas de vulcões. O fogo no topete esquenta bastante."
+ },
+ "paras": {
+  "categoria": "Cogumelo",
+  "descricao": "Vive perto das árvores em florestas úmidas e os cogumelos das costas crescem com ele."
+ },
+ "parasect": {
+  "categoria": "Cogumelo",
+  "descricao": "O enorme cogumelo nas costas parece comandar o que ele faz."
+ },
+ "passimian": {
+  "categoria": "Trabalho em Equipe",
+  "descricao": "Vive em grupos de cerca de 20, cada um com sua tarefa. Juntos, todos se saem bem."
+ },
+ "patrat": {
+  "categoria": "Vigia",
+  "descricao": "Muito cuidadoso, sempre tem um de guarda. Mas nem sempre vê o perigo chegando por trás."
+ },
+ "pawmi": {
+  "categoria": "Rato",
+  "descricao": "As almofadinhas das patas soltam faísca. Ele equilibra nas patas de trás e dá choquinhos."
+ },
+ "pawmo": {
+  "categoria": "Rato",
+  "descricao": "Dá golpes com as patinhas e, ao mesmo tempo, solta choques pelas almofadinhas."
+ },
+ "pawmot": {
+  "categoria": "Mão na Massa",
+  "descricao": "Seu pelo fofinho funciona como bateria e guarda energia como um carro elétrico."
+ },
+ "pawniard": {
+  "categoria": "Lâmina Afiada"
+ },
+ "pecharunt": {
+  "categoria": "Dominador",
+  "descricao": "Guarda um veneno forte na casca de pêssego e faz mochis envenenados para oferecer a todos."
+ },
+ "pelipper": {
+  "categoria": "Ave-d'Água",
+  "descricao": "Voa baixinho rente ao mar e usa o bico enorme como uma cesta para carregar comida."
+ },
+ "perrserker": {
+  "categoria": "Viking",
+  "descricao": "Depois de muitas lutas, ganhou garras que se juntam e viram punhais afiados."
+ },
+ "persian": {
+  "categoria": "Gato Elegante"
+ },
+ "petilil": {
+  "categoria": "Bulbo",
+  "descricao": "As folhas da cabeça viram um chá amargo que ajuda a tirar o cansaço, depois de secarem ao sol."
+ },
+ "phanpy": {
+  "categoria": "Nariz Longo",
+  "descricao": "Usa o narigão como chuveiro e adora esguichar água nos amigos. Depois seca ao sol na beira da água."
+ },
+ "phantump": {
+  "categoria": "Toco",
+  "descricao": "Imita a voz de uma criança para atrair os adultos para a floresta e fazê-los se perder."
+ },
+ "pheromosa": {
+  "categoria": "Esbelta",
+  "descricao": "Vem de outro mundo e é perigosa aqui, mas lá parece ser um bichinho comum."
+ },
+ "phione": {
+  "categoria": "Navegante",
+  "descricao": "Flutua perto da costa quando o mar está quentinho. Seu corpo azul se mistura com a água do oceano."
+ },
+ "pichu": {
+  "categoria": "Ratinho"
+ },
+ "pidgeot": {
+  "categoria": "Pássaro",
+  "descricao": "Voa mais rápido que o som, e suas garras enormes impressionam todo mundo."
+ },
+ "pidgeotto": {
+  "categoria": "Pássaro",
+  "descricao": "Cheio de energia, sobrevoa seu grande território o dia todo procurando comida."
+ },
+ "pidgey": {
+  "categoria": "Passarinho",
+  "descricao": "É calminho: em vez de brigar, levanta poeira com as asas para se proteger."
+ },
+ "pidove": {
+  "categoria": "Pombinho",
+  "descricao": "É meio distraído, mas faz muitos amigos por ser tão simpático e sincero."
+ },
+ "pignite": {
+  "categoria": "Porquinho de Fogo",
+  "descricao": "Quando o fogo por dentro aumenta, ele fica mais rápido. Se está em apuros, solta fumaça."
+ },
+ "pikachu": {
+  "categoria": "Rato"
+ },
+ "pikipek": {
+  "categoria": "Pica-Pau",
+  "descricao": "Parece magrinho, mas o pescoço é forte e bica uma árvore 16 vezes por segundo!"
+ },
+ "piloswine": {
+  "categoria": "Suíno"
+ },
+ "pincurchin": {
+  "categoria": "Ouriço-do-Mar",
+  "descricao": "Guarda eletricidade em cada espinho, que continua a soltar faíscas mesmo depois de cair."
+ },
+ "pineco": {
+  "categoria": "Bicho-de-Saco",
+  "descricao": "Gruda casca de árvore no corpo com saliva e vai ficando maior. Os mais velhos ficam enormes!"
+ },
+ "pinsir": {
+  "categoria": "Besouro-Veado",
+  "descricao": "Segura a presa com as pinças e depois a arremessa para longe."
+ },
+ "piplup": {
+  "categoria": "Pinguim",
+  "descricao": "Gosta de lugares frios perto do mar. É fofinho, mas muito orgulhoso e não aceita ajuda de qualquer um."
+ },
+ "plusle": {
+  "categoria": "Torcida",
+  "descricao": "Solta faíscas pelo corpo para torcer pelo parceiro e fica tristinho quando ele perde."
+ },
+ "poipole": {
+  "categoria": "Agulha Venenosa",
+  "descricao": "Vive em outro mundo e dá risadinhas enquanto joga veneno pelas agulhas da cabeça."
+ },
+ "politoed": {
+  "categoria": "Sapo",
+  "descricao": "O coaxar dos machos é bem alto, e quanto mais grave a voz, mais admirado ele fica."
+ },
+ "poliwag": {
+  "categoria": "Girino",
+  "descricao": "Nos rios de correnteza forte, gruda nas pedras com os lábios que são como ventosas."
+ },
+ "poliwhirl": {
+  "categoria": "Girino",
+  "descricao": "Seu suor é um muco escorregadio que o faz escapar de qualquer aperto."
+ },
+ "poliwrath": {
+  "categoria": "Girino",
+  "descricao": "Nada muito bem e usa braços bem treinados para dar socos poderosos."
+ },
+ "poltchageist": {
+  "categoria": "Matcha",
+  "descricao": "Parece uma forma de Sinistea, mas descobriram que os dois não têm nada a ver."
+ },
+ "polteageist": {
+  "categoria": "Chá Preto",
+  "descricao": "Se você esquecer chá preto sobrando, ele pode entrar nele e virar um novo Polteageist."
+ },
+ "ponyta": {
+  "categoria": "Cavalo de Fogo",
+  "descricao": "Vive em bandos nos campos, e os potrinhos ganham a crina de fogo uma hora depois de nascer."
+ },
+ "poochyena": {
+  "categoria": "Mordida",
+  "descricao": "Come de tudo e eriça os pelos da cauda para parecer maior e assustar os outros."
+ },
+ "popplio": {
+  "categoria": "Leão-Marinho"
+ },
+ "porygon": {
+  "categoria": "Virtual"
+ },
+ "porygon2": {
+  "categoria": "Virtual"
+ },
+ "porygon_z": {
+  "categoria": "Virtual",
+  "descricao": "Um item curioso o fez evoluir. Ficou mais forte, mas o jeito dele ficou ainda mais esquisito."
+ },
+ "primarina": {
+  "categoria": "Solista"
+ },
+ "primeape": {
+  "categoria": "Macaco Porco"
+ },
+ "prinplup": {
+  "categoria": "Pinguim",
+  "descricao": "Nada com elegância no mar gelado e canta com voz forte como as ondas. Tem asas firmes e muita dignidade."
+ },
+ "probopass": {
+  "categoria": "Bússola",
+  "descricao": "Usa magnetismo para controlar a areia de ferro do seu bigode e formar pedras duras para lançar."
+ },
+ "psyduck": {
+  "categoria": "Pato",
+  "descricao": "Vive com dor de cabeça e, quando a dor aperta, seu poder escondido aparece."
+ },
+ "pumpkaboo": {
+  "categoria": "Abóbora",
+  "descricao": "A luz que sai dos buraquinhos da abóbora deixa quem a vê meio hipnotizado."
+ },
+ "pupitar": {
+  "categoria": "Casca Dura"
+ },
+ "purrloin": {
+  "categoria": "Travesso",
+  "descricao": "Atrai todo mundo com sua fofura e depois dá uma arranhadinha e uma risada."
+ },
+ "purugly": {
+  "categoria": "Gato Tigre",
+  "descricao": "É atrevido e difícil de domar, mas muito querido. Seu pelo é mais macio que veludo."
+ },
+ "pyroar": {
+  "categoria": "Real",
+  "descricao": "Seu sopro é quentíssimo, mas ele prefere não usar para comer."
+ },
+ "pyukumuku": {
+  "categoria": "Pepino-do-Mar",
+  "descricao": "Uma gosma cobre sua pele e a mantém úmida, assim ele fica dias em terra firme sem secar."
+ },
+ "quagsire": {
+  "categoria": "Peixe d'Água",
+  "descricao": "Seu corpo é todo escorregadio. Bate a cabeça no fundo do rio e nem liga."
+ },
+ "quaquaval": {
+  "categoria": "Dançarino",
+  "descricao": "Dança como se viesse de terras distantes e hipnotiza a plateia com suas penas de água."
+ },
+ "quaxly": {
+  "categoria": "Patinho",
+  "descricao": "Tem pernas fortes para nadar até em rios correntes. Adora arrumação e pensa demais nas coisas."
+ },
+ "quaxwell": {
+  "categoria": "Treinando",
+  "descricao": "Esforçado, observa os passos de gente e Pokémon de vários lugares para criar suas danças."
+ },
+ "quilava": {
+  "categoria": "Vulcão",
+  "descricao": "O pelo dele não queima com fogo! Se ele virar de costas para você, cuidado: vem fogo por aí."
+ },
+ "quilladin": {
+  "categoria": "Armadura Espinhosa",
+  "descricao": "Corre e esbarra nos amigos para ficar forte, mas é gentil e não gosta de brigas."
+ },
+ "qwilfish": {
+  "categoria": "Balão",
+  "descricao": "Esguicha veneno pelos espinhos, e por isso os pescadores não gostam de encontrá-lo."
+ },
+ "raboot": {
+  "categoria": "Coelho",
+  "descricao": "Chuta frutinhas das árvores e faz malabarismo com os pés para treinar."
+ },
+ "rabsca": {
+  "categoria": "Rolante",
+  "descricao": "Dentro da bola dorme um bebê, e ele a balança com as patinhas para o neném dormir bem."
+ },
+ "raging_bolt": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece o ancestral do Raikou, tema de uma revista de mistérios que virou assunto por um tempo."
+ },
+ "raichu": {
+  "categoria": "Rato"
+ },
+ "raikou": {
+  "categoria": "Trovão",
+  "descricao": "Veloz como um raio! Seu rugido faz o ar tremer como se um trovão tivesse caído."
+ },
+ "ralts": {
+  "categoria": "Sentimento"
+ },
+ "rampardos": {
+  "categoria": "Cabeçada",
+  "descricao": "Pouco se sabe sobre ele. Com a bela coroa de cabeça que parece uma pérola, derruba árvores enormes."
+ },
+ "rapidash": {
+  "categoria": "Cavalo de Fogo",
+  "descricao": "Com a crina em chamas, corre como uma flecha e cruza uma região inteira em poucos dias."
+ },
+ "raticate": {
+  "categoria": "Rato",
+  "descricao": "As patas de trás têm membranas que funcionam como nadadeiras para nadar nos rios."
+ },
+ "rattata": {
+  "categoria": "Rato",
+  "descricao": "Rói tudo com seus dentinhos, e onde tem um, sempre tem muitos outros por perto."
+ },
+ "rayquaza": {
+  "categoria": "Céu Alto",
+  "descricao": "Voa para sempre lá no alto, alimentando-se de meteoros que lhe dão energia."
+ },
+ "regice": {
+  "categoria": "Iceberg",
+  "descricao": "Seu corpo é de gelo sólido e dizem que nasceu sob camadas grossas de gelo na era glacial."
+ },
+ "regidrago": {
+  "categoria": "Orbe Dragão",
+  "descricao": "Feito de energia de dragão cristalizada, dizem que tem os poderes de todos os dragões."
+ },
+ "regieleki": {
+  "categoria": "Elétron",
+  "descricao": "O corpo todo é um único órgão que faz eletricidade para toda a região de Galar."
+ },
+ "regigigas": {
+  "categoria": "Colossal",
+  "descricao": "Diz a lenda que puxou terras com cordas e criou um continente inteiro. Talvez tenha um pouco de verdade!"
+ },
+ "regirock": {
+  "categoria": "Pico de Rocha",
+  "descricao": "Tem o corpo todo de pedra e, mesmo com máquinas modernas, ninguém descobriu o que há dentro dele."
+ },
+ "registeel": {
+  "categoria": "Ferro",
+  "descricao": "Dizem que nasceu bem fundo na terra e só apareceu na superfície há 10 mil anos."
+ },
+ "relicanth": {
+  "categoria": "Longevidade",
+  "descricao": "Foi achado no fundo do mar e não mudou nada em 100 milhões de anos: um fóssil vivo!"
+ },
+ "rellor": {
+  "categoria": "Rolante",
+  "descricao": "Rola sua bola de lama enquanto junta energia para evoluir, até chegar a hora certa."
+ },
+ "remoraid": {
+  "categoria": "Jato",
+  "descricao": "Esguicha água com pontaria incrível, derrubando Burmy que estão pendurados nos galhos."
+ },
+ "reshiram": {
+  "categoria": "Vasto Branco",
+  "descricao": "Diz o mito que, se as pessoas se esquecem da verdade e ficam ambiciosas, ele chega com seu fogo para dar uma lição."
+ },
+ "reuniclus": {
+  "categoria": "Multiplicação"
+ },
+ "revavroom": {
+  "categoria": "Motor Duplo",
+  "descricao": "Assusta todo mundo com o barulho do escapamento e solta líquido tóxico pela língua."
+ },
+ "rhydon": {
+  "categoria": "Broca"
+ },
+ "rhyhorn": {
+  "categoria": "Espinhos"
+ },
+ "rhyperior": {
+  "categoria": "Broca"
+ },
+ "ribombee": {
+  "categoria": "Abelha Voadora",
+  "descricao": "Detesta se molhar na chuva, por isso quase nunca aparece onde o tempo vive nublado."
+ },
+ "rillaboom": {
+  "categoria": "Baterista",
+  "descricao": "Quem toca melhor vira chefe do bando, mas ele é gentil e quer todos em harmonia."
+ },
+ "riolu": {
+  "categoria": "Emanação"
+ },
+ "roaring_moon": {
+  "categoria": "Paradoxo",
+  "descricao": "Uma revista duvidosa diz que ele tem ligação com um fenômeno de uma certa região."
+ },
+ "rockruff": {
+  "categoria": "Cachorrinho"
+ },
+ "roggenrola": {
+  "categoria": "Manto",
+  "descricao": "Começa a se mexer quando ouve um barulho. O núcleo dentro dele deixa o corpinho quentinho."
+ },
+ "rolycoly": {
+  "categoria": "Carvão",
+  "descricao": "Anda como um monociclo, até em terreno cheio de pedras, e vive de carvão em brasa."
+ },
+ "rookidee": {
+  "categoria": "Passarinho"
+ },
+ "roselia": {
+  "categoria": "Espinho"
+ },
+ "roserade": {
+  "categoria": "Buquê"
+ },
+ "rotom": {
+  "categoria": "Plasma",
+  "descricao": "Parece uma chama fantasma movida a eletricidade. Cuidado: é esperto e adora fazer travessuras!"
+ },
+ "rowlet": {
+  "categoria": "Pena Verde",
+  "descricao": "Voa sem fazer barulho e lança penas pontudas com muita pontaria."
+ },
+ "rufflet": {
+  "categoria": "Aguiazinha",
+  "descricao": "Parece um pintinho fofo, mas é cabeça-quente e desafia os pais para provar que é forte."
+ },
+ "runerigus": {
+  "categoria": "Rancor",
+  "descricao": "Nunca toque no corpo de sombra dele, ou verá lembranças tristes do desenho que carrega."
+ },
+ "sableye": {
+  "categoria": "Escuridão",
+  "descricao": "Come cristais de pedras preciosas e, no escuro, seus olhos brilham como joias."
+ },
+ "salamence": {
+  "categoria": "Dragão"
+ },
+ "salandit": {
+  "categoria": "Lagarto Tóxico",
+  "descricao": "Esperto, chega de mansinho por trás e solta um gás que deixa a presa parada."
+ },
+ "salazzle": {
+  "categoria": "Lagarto Tóxico",
+  "descricao": "Nas disputas entre Salazzle, vence quem tiver mais Salandit machos ao seu lado."
+ },
+ "samurott": {
+  "categoria": "Formidável",
+  "descricao": "Esta forma rara surgiu em Hisui. Seus golpes chegam como ondas do mar sem parar."
+ },
+ "sandaconda": {
+  "categoria": "Cobra da Areia",
+  "descricao": "Enrola o corpo de um jeito especial para soltar areia com muito mais força."
+ },
+ "sandile": {
+  "categoria": "Croco do Deserto"
+ },
+ "sandshrew": {
+  "categoria": "Rato",
+  "descricao": "Cava seu ninho na terra e, se achar pedra dura no caminho, quebra com as garras e continua."
+ },
+ "sandslash": {
+  "categoria": "Rato",
+  "descricao": "Sobe em árvores com as garras e joga frutinhas lá de cima para os Sandshrew."
+ },
+ "sandy_shocks": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece um Magneton de dez mil anos, que apareceu numa revista de mistérios."
+ },
+ "sandygast": {
+  "categoria": "Monte de Areia",
+  "descricao": "Vive nas praias e faz quem coloca a mão em sua boca ajudar a deixar seu corpo maior."
+ },
+ "sawk": {
+  "categoria": "Caratê",
+  "descricao": "Treinando até o limite, seus golpes de caratê ficam tão fortes que parecem partir o mar ao meio."
+ },
+ "sawsbuck": {
+  "categoria": "Estação",
+  "descricao": "Muda de lugar conforme as estações do ano e por isso é chamado de mensageiro da primavera."
+ },
+ "scatterbug": {
+  "categoria": "Poeira Espalhada",
+  "descricao": "O pó que cobre seu corpo mantém a temperatura certa, então vive em qualquer clima."
+ },
+ "sceptile": {
+  "categoria": "Floresta",
+  "descricao": "Tem sementes cheias de nutrientes nas costas e cuida das árvores da floresta com carinho."
+ },
+ "scizor": {
+  "categoria": "Pinça"
+ },
+ "scolipede": {
+  "categoria": "Megacentopeia"
+ },
+ "scorbunny": {
+  "categoria": "Coelho",
+  "descricao": "Tem almofadinhas nos pés e no nariz que esquentam muito quando está pronto para a luta."
+ },
+ "scovillain": {
+  "categoria": "Pimentão Ardido",
+  "descricao": "A cabeça verde fica agitada com tanta pimenta e, quando se irrita, ninguém segura."
+ },
+ "scrafty": {
+  "categoria": "Valentão",
+  "descricao": "Parece um brigão, mas cuida muito bem da família, dos amigos e do seu cantinho."
+ },
+ "scraggy": {
+  "categoria": "Muda de Pele",
+  "descricao": "A pele resistente protege o corpo. Dizem que ele evolui quando ela estica por completo."
+ },
+ "scream_tail": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece o Jigglypuff de um bilhão de anos atrás, como diz uma revista de mistérios."
+ },
+ "scyther": {
+  "categoria": "Louva-a-Deus"
+ },
+ "seadra": {
+  "categoria": "Dragão"
+ },
+ "seaking": {
+  "categoria": "Peixe-Dourado",
+  "descricao": "Usa o chifre para furar pedras do rio e fazer ninhos onde os ovos ficam seguros."
+ },
+ "sealeo": {
+  "categoria": "Rola-Bola",
+  "descricao": "Equilibra um Spheal na ponta do nariz e usa os bigodes para ver se ele está bem."
+ },
+ "seedot": {
+  "categoria": "Bolota",
+  "descricao": "Fica pendurado no galho pela cabeça e, se o vento soprar forte, cai lá de cima."
+ },
+ "seel": {
+  "categoria": "Leão-Marinho",
+  "descricao": "Adora o friozão e se diverte nadando em águas geladíssimas."
+ },
+ "seismitoad": {
+  "categoria": "Vibração",
+  "descricao": "Os mais velhinhos adoram as vibrações das suas bolotas, que dão uma ótima massagem."
+ },
+ "sentret": {
+  "categoria": "Vigia"
+ },
+ "serperior": {
+  "categoria": "Real",
+  "descricao": "Faz os rivais pararem só com um olhar. Absorve a energia do sol e a deixa ainda mais forte."
+ },
+ "servine": {
+  "categoria": "Cobra da Grama",
+  "descricao": "Se as folhas ficam sujas, não conseguem pegar sol. Por isso ele vive sempre limpinho."
+ },
+ "seviper": {
+  "categoria": "Cobra Presuda",
+  "descricao": "A cauda parece uma espada e solta veneno; ele não desiste da briga antiga com Zangoose."
+ },
+ "sewaddle": {
+  "categoria": "Costura",
+  "descricao": "Faz as próprias roupinhas com folhas e por isso é mascote de muitos estilistas."
+ },
+ "sharpedo": {
+  "categoria": "Brutamontes",
+  "descricao": "Conhecido como o valentão do mar, não gosta de barcos entrando nas águas dele."
+ },
+ "shaymin": {
+  "categoria": "Gratidão",
+  "descricao": "Quando o inverno acaba e todos agradecem, ele aparece e cobre a terra seca de flores."
+ },
+ "shedinja": {
+  "categoria": "Casca",
+  "descricao": "Misterioso: voa sem mexer as asas, tem o corpo oco como uma casquinha e nem respira."
+ },
+ "shelgon": {
+  "categoria": "Resistência"
+ },
+ "shellder": {
+  "categoria": "Bivalve",
+  "descricao": "A concha dura o protege de tudo, e só fica frágil quando a abre."
+ },
+ "shellos": {
+  "categoria": "Lesma do Mar",
+  "descricao": "Vive em praias de águas quentes. É amigão e vem rastejando até as pessoas, mas cuidado com a gosma!"
+ },
+ "shelmet": {
+  "categoria": "Caracol",
+  "descricao": "Seu corpo reage à eletricidade e, por algum motivo, evolui quando está junto de um Karrablast."
+ },
+ "shieldon": {
+  "categoria": "Escudo"
+ },
+ "shiftry": {
+  "categoria": "Travesso",
+  "descricao": "Vive quietinho no fundo da floresta e dizem que seus leques fazem o vento frio do inverno."
+ },
+ "shiinotic": {
+  "categoria": "Iluminador",
+  "descricao": "Se você vir uma luzinha na floresta à noite, não se aproxime: ele dá muito sono."
+ },
+ "shinx": {
+  "categoria": "Clarão"
+ },
+ "shroodle": {
+  "categoria": "Rato Tóxico",
+  "descricao": "Pinta desenhos em volta do ninho com um líquido fedido para afastar visitantes."
+ },
+ "shroomish": {
+  "categoria": "Cogumelo",
+  "descricao": "Quando sente perigo, sacode a cabeça e solta esporos que fazem as plantas murcharem."
+ },
+ "shuckle": {
+  "categoria": "Mofo",
+  "descricao": "Guarda frutinhas dentro da casca, que viram um suco grosso com o tempo."
+ },
+ "shuppet": {
+  "categoria": "Marionete",
+  "descricao": "Existe um ditado antigo que manda ficar longe das casas onde os Shuppet se juntam ao anoitecer."
+ },
+ "sigilyph": {
+  "categoria": "Aviano",
+  "descricao": "Voa sobre o deserto, onde foram achadas ruínas de uma cidade antiga embaixo da areia."
+ },
+ "silcoon": {
+  "categoria": "Casulo",
+  "descricao": "Envolto em fios de seda, fica quietinho juntando energia, mas seus olhos não param de vigiar."
+ },
+ "silicobra": {
+  "categoria": "Cobra da Areia",
+  "descricao": "Joga areia pelo nariz e, enquanto o rival fica sem enxergar, se esconde no chão."
+ },
+ "silvally": {
+  "categoria": "Sintético",
+  "descricao": "O que faltava para liberar seu poder era uma amizade forte com um treinador em quem confia."
+ },
+ "simipour": {
+  "categoria": "Gêiser",
+  "descricao": "Prefere lugares de água limpa. Quando o topete esvazia, ele puxa mais água com a cauda."
+ },
+ "simisage": {
+  "categoria": "Macaco Espinhoso",
+  "descricao": "É esquentado e balança a cauda cheia de espinhos. A folha na cabeça é bem amarga."
+ },
+ "simisear": {
+  "categoria": "Brasa",
+  "descricao": "Quando se empolga, sobem brasas da cabeça e da cauda. Por algum motivo, adora doces."
+ },
+ "sinistcha": {
+  "categoria": "Matcha",
+  "descricao": "Gosta de cantos frescos e escuros, como atrás da estante, e passeia depois que o sol se põe."
+ },
+ "sinistea": {
+  "categoria": "Chá Preto",
+  "descricao": "Mora numa xícara antiga e famosa, e por isso existem muitas imitações por aí."
+ },
+ "sirfetchd": {
+  "categoria": "Pato Selvagem",
+  "descricao": "Defende com o escudo de folha e responde com o talo de alho-poró, que também é seu lanche."
+ },
+ "sizzlipede": {
+  "categoria": "Radiador",
+  "descricao": "Esquenta o corpo como um radiador e usa as espirais para segurar a comida."
+ },
+ "skarmory": {
+  "categoria": "Ave Armadura",
+  "descricao": "As penas que ele solta viram espadas, e por isso aparece muito em brasões."
+ },
+ "skeledirge": {
+  "categoria": "Cantor",
+  "descricao": "Canta uma música tão suave que acalma quem escuta, mas suas chamas são quentíssimas."
+ },
+ "skiddo": {
+  "categoria": "Montanha",
+  "descricao": "Com sol e água, nem precisa comer, porque as folhas das costas fazem energia."
+ },
+ "skiploom": {
+  "categoria": "Algodão",
+  "descricao": "A flor dele abre quando o tempo esquenta. Por isso às vezes é usado como termômetro."
+ },
+ "skitty": {
+  "categoria": "Gatinho",
+  "descricao": "Adora correr atrás da própria cauda e é muito querido como bichinho de estimação."
+ },
+ "skorupi": {
+  "categoria": "Escorpião",
+  "descricao": "Suas garras são afiadas e têm veneno, então é perigoso. Mas sente muito frio quando esfria."
+ },
+ "skrelp": {
+  "categoria": "Falsa Alga",
+  "descricao": "Parece um pedaço de alga velha, então se mistura às algas do mar e passa despercebido."
+ },
+ "skuntank": {
+  "categoria": "Gambá",
+  "descricao": "Esguicha um líquido fedorento. Às vezes o cheiro é tão ruim que nem ele aguenta, e vai embora."
+ },
+ "skwovet": {
+  "categoria": "Atrevido",
+  "descricao": "Come frutinhas sem parar e aparece nas fazendas procurando mais."
+ },
+ "slaking": {
+  "categoria": "Preguiçoso",
+  "descricao": "Deitado, come toda a grama ao alcance e deixa grandes círculos carecas no campo."
+ },
+ "slakoth": {
+  "categoria": "Preguiça",
+  "descricao": "Seu coração bate só uma vez por minuto e ele adora ficar parado sem fazer nada."
+ },
+ "sliggoo": {
+  "categoria": "Tecido Mole"
+ },
+ "slither_wing": {
+  "categoria": "Paradoxo",
+  "descricao": "Lembra uma forma antiga de Volcarona que apareceu numa revista de mistérios."
+ },
+ "slowbro": {
+  "categoria": "Caranguejo-Eremita",
+  "descricao": "Um Shellder mordeu sua cauda e o fez andar em duas patas; se soltar, ele volta ao normal."
+ },
+ "slowking": {
+  "categoria": "Realeza",
+  "descricao": "Resolve qualquer problema, mas ninguém entende uma palavra do que ele fala."
+ },
+ "slowpoke": {
+  "categoria": "Molengão",
+  "descricao": "Quando a cauda fica na água, ela solta um doce que atrai peixinhos para pescar."
+ },
+ "slugma": {
+  "categoria": "Lava",
+  "descricao": "Não tem sangue: por dentro corre magma quentíssimo que leva energia para o corpo todo."
+ },
+ "slurpuff": {
+  "categoria": "Merengue",
+  "descricao": "Seu pelo tem muito ar dentro, por isso é macio e mais leve do que parece."
+ },
+ "smeargle": {
+  "categoria": "Pintor",
+  "descricao": "Desenha símbolos com o líquido da ponta da cauda, e tem gente que adora colecionar esses desenhos."
+ },
+ "smoliv": {
+  "categoria": "Azeitona",
+  "descricao": "Transforma o que come em azeite e guarda na azeitona da cabeça. Passa uma semana sem comer."
+ },
+ "smoochum": {
+  "categoria": "Beijo",
+  "descricao": "Muito curiosa, descobre se gosta de algo encostando os lábios nele."
+ },
+ "sneasel": {
+  "categoria": "Garra Afiada"
+ },
+ "sneasler": {
+  "categoria": "Escalador",
+  "descricao": "Tem garras fortes e veneno poderoso, por isso sobe sozinho as montanhas geladas."
+ },
+ "snivy": {
+  "categoria": "Cobra da Grama",
+  "descricao": "Banha a cauda no sol para fazer fotossíntese. Quando não está bem, a cauda fica caída."
+ },
+ "snom": {
+  "categoria": "Larva",
+  "descricao": "Come a neve do chão e, quanto mais come, maiores ficam os espinhos das costas."
+ },
+ "snorlax": {
+  "categoria": "Dorminhoco"
+ },
+ "snorunt": {
+  "categoria": "Gorro de Neve"
+ },
+ "snover": {
+  "categoria": "Árvore Gelada",
+  "descricao": "É encontrado na neve. Há histórias dele visitando vilas sem fazer mal e ficando amigo das crianças."
+ },
+ "snubbull": {
+  "categoria": "Fada",
+  "descricao": "Parece bravo, mas é bem tímido. Às vezes até os outros cachorrinhos o provocam."
+ },
+ "sobble": {
+  "categoria": "Lagarto Aquático",
+  "descricao": "Quando fica molhado, muda de cor e some de vista, como um camaleão."
+ },
+ "solgaleo": {
+  "categoria": "Sol",
+  "descricao": "Já foi chamado de devorador do sol. Seu corpo espalha luz por todos os lados."
+ },
+ "solosis": {
+  "categoria": "Célula"
+ },
+ "solrock": {
+  "categoria": "Meteorito",
+  "descricao": "Ganha força com a luz do sol e brilha mais forte quando gira durante o dia."
+ },
+ "spearow": {
+  "categoria": "Passarinho",
+  "descricao": "Não voa muito alto, mas é bem veloz e cuida de seu cantinho com coragem."
+ },
+ "spectrier": {
+  "categoria": "Cavalo Veloz",
+  "descricao": "Galopa pela noite toda e adora silêncio e solidão."
+ },
+ "spewpa": {
+  "categoria": "Poeira Espalhada",
+  "descricao": "Seu corpo é tão durinho que bico de pássaro nem arranha, e ainda solta pó para se proteger."
+ },
+ "spheal": {
+  "categoria": "Aplauso",
+  "descricao": "Quando o gelo chega à praia, prefere viver nele, e o pelo bem quentinho aguenta o frio forte."
+ },
+ "spidops": {
+  "categoria": "Armadilha",
+  "descricao": "Cobre o seu cantinho com fios pegajosos para montar armadilhas contra visitantes."
+ },
+ "spinarak": {
+  "categoria": "Cuspe de Fio",
+  "descricao": "Espera quietinho na teia. Quem fica preso nela perde as forças com seu veneno fraquinho."
+ },
+ "spinda": {
+  "categoria": "Panda Manchado",
+  "descricao": "Cada Spinda tem manchas diferentes e seus passos tontos ajudam a escapar dos golpes."
+ },
+ "spiritomb": {
+  "categoria": "Proibido",
+  "descricao": "Diz a lenda que nasceu da união de 108 espíritos travessos. Pensamentos ruins fazem ele pregar sustos."
+ },
+ "spoink": {
+  "categoria": "Pulinho",
+  "descricao": "Tem uma pérola na cabeça que aumenta seus poderes, e vive procurando uma pérola maior."
+ },
+ "sprigatito": {
+  "categoria": "Gato Planta",
+  "descricao": "Seu corpo solta um cheirinho doce que encanta quem está por perto, ainda mais forte quando ele toma sol."
+ },
+ "spritzee": {
+  "categoria": "Perfume",
+  "descricao": "Seu cheirinho encanta quem sente, e as damas da corte eram apaixonadas por ele."
+ },
+ "squawkabilly": {
+  "categoria": "Papagaio",
+  "descricao": "Vive em bandos barulhentos que fazem a maior algazarra de manhã e no fim da tarde."
+ },
+ "squirtle": {
+  "categoria": "Tartaruguinha",
+  "descricao": "Quando se assusta, esconde as perninhas no casco e esguicha água pela boca."
+ },
+ "stakataka": {
+  "categoria": "Muralha",
+  "descricao": "Parecia uma parede de pedra, mas de repente começou a se mexer."
+ },
+ "stantler": {
+  "categoria": "Chifrudo",
+  "descricao": "Os chifres esquisitos hipnotizam quem olha. Dizem que as bolinhas escuras deles ajudam a dormir."
+ },
+ "staraptor": {
+  "categoria": "Predador"
+ },
+ "staravia": {
+  "categoria": "Estorninho"
+ },
+ "starly": {
+  "categoria": "Estorninho"
+ },
+ "starmie": {
+  "categoria": "Misterioso",
+  "descricao": "Gira o corpo bem rápido para nadar e vai absorvendo plânctons pelo oceano."
+ },
+ "staryu": {
+  "categoria": "Estrela",
+  "descricao": "Os peixes mordiscam e ele nem liga, pois o corpo logo se recupera."
+ },
+ "steelix": {
+  "categoria": "Cobra de Ferro"
+ },
+ "steenee": {
+  "categoria": "Fruta",
+  "descricao": "Se um Corvisquire bicar, leva uma tapa com as folhinhas e um chute certeiro."
+ },
+ "stonjourner": {
+  "categoria": "Pedra Grande",
+  "descricao": "Uma vez por ano, na mesma data e hora, aparecem do nada e formam um círculo."
+ },
+ "stoutland": {
+  "categoria": "Coração Grande",
+  "descricao": "Tem muito orgulho do bigodão. Entre eles, quanto mais comprido o bigode, mais respeito."
+ },
+ "stufful": {
+  "categoria": "Esperneador",
+  "descricao": "Balança os braços para se defender. É fofo, mas fique longe: o balanço é forte!"
+ },
+ "stunfisk": {
+  "categoria": "Armadilha",
+  "descricao": "Dá um leve sorriso quando solta uma corrente elétrica forte pelas manchas amarelas."
+ },
+ "stunky": {
+  "categoria": "Gambá",
+  "descricao": "Solta um cheiro tão forte e fedido que quem sente fica até zonzo e esquece das coisas."
+ },
+ "sudowoodo": {
+  "categoria": "Imitação",
+  "descricao": "Finge ser uma árvore, mas nem as crianças se enganam. É duro como pedra e morre de medo de água!"
+ },
+ "suicune": {
+  "categoria": "Aurora",
+  "descricao": "Corre com graça pelo mundo e tem o poder de deixar a água suja limpinha de novo."
+ },
+ "sunflora": {
+  "categoria": "Sol",
+  "descricao": "Transforma a luz do sol em energia. Passeia animada de dia e para quando o sol se põe."
+ },
+ "sunkern": {
+  "categoria": "Semente",
+  "descricao": "Mexe-se o mínimo possível para guardar energia e só toma gotinhas de orvalho de manhã."
+ },
+ "surskit": {
+  "categoria": "Patinador",
+  "descricao": "Vive em lagoas cheias de plantas e briga com os Dewpider, que gostam do mesmo lugar."
+ },
+ "swablu": {
+  "categoria": "Ave-Algodão",
+  "descricao": "Parece uma nuvem fofinha no céu, por isso é difícil de encontrar."
+ },
+ "swadloon": {
+  "categoria": "Envolto em Folhas",
+  "descricao": "Se enrola em folhas para se proteger do frio e passeia pela floresta comendo folhinhas."
+ },
+ "swalot": {
+  "categoria": "Bolsa Venenosa",
+  "descricao": "Não tem dentes e engole tudo inteiro; a boca é tão grande que cabe até um pneu."
+ },
+ "swampert": {
+  "categoria": "Peixe-Lama",
+  "descricao": "Sente a tempestade chegando pelo som das ondas e empilha pedras enormes para se proteger."
+ },
+ "swanna": {
+  "categoria": "Pássaro Branco",
+  "descricao": "Ao entardecer o bando começa a dançar, e quem dança no meio é o líder."
+ },
+ "swellow": {
+  "categoria": "Andorinha",
+  "descricao": "Cuida muito bem das asas brilhantes e, com um amigo, os dois se ajudam a limpar as penas."
+ },
+ "swinub": {
+  "categoria": "Porquinho"
+ },
+ "swirlix": {
+  "categoria": "Algodão-Doce",
+  "descricao": "O pelo fofinho tem cheiro de algodão-doce e solta fios grudentos para enrolar os rivais."
+ },
+ "swoobat": {
+  "categoria": "Cortejador",
+  "descricao": "O formato do nariz é tão especial que em algumas regiões ele é símbolo de boa sorte."
+ },
+ "sylveon": {
+  "categoria": "Entrelaçado"
+ },
+ "tadbulb": {
+  "categoria": "Girino Elétrico",
+  "descricao": "Flutua usando a eletricidade do corpo e sobe mais alto quando há nuvens de trovão."
+ },
+ "taillow": {
+  "categoria": "Andorinha Mini",
+  "descricao": "Acabou de sair do ninho e, às vezes, sente saudade de casa e chora de noite."
+ },
+ "talonflame": {
+  "categoria": "Ardente"
+ },
+ "tandemaus": {
+  "categoria": "Casal",
+  "descricao": "Os dois vivem grudados e dividem toda comida ao meio para comer juntinhos."
+ },
+ "tangela": {
+  "categoria": "Trepadeira",
+  "descricao": "Coberto de trepadeiras azuis, que são refrescantes e servem de tempero."
+ },
+ "tangrowth": {
+  "categoria": "Cipó",
+  "descricao": "Coberto de cipós, parece um arbusto. Balança os cipós como braços para prender o que quiser."
+ },
+ "tapu_bulu": {
+  "categoria": "Espírito da Terra",
+  "descricao": "Toca sinos com a cauda para avisar onde está e evitar confusão. Cuida das plantas."
+ },
+ "tapu_fini": {
+  "categoria": "Espírito da Terra",
+  "descricao": "Guardião das águas: quem chega perto sem cuidado pode ter muito azar."
+ },
+ "tapu_koko": {
+  "categoria": "Espírito da Terra",
+  "descricao": "Guardião curioso de Melemele, aparece para as pessoas de vez em quando."
+ },
+ "tapu_lele": {
+  "categoria": "Espírito da Terra",
+  "descricao": "Chamado de guardião, é livre como a natureza e faz o que quer, sem pensar muito."
+ },
+ "tarountula": {
+  "categoria": "Bola de Fio",
+  "descricao": "O fio que sai do seu bumbum é forte como arame, e os cientistas ainda estudam o segredo."
+ },
+ "tatsugiri": {
+  "categoria": "Imitação",
+  "descricao": "Muito esperto, finge ser fraquinho para atrair a presa e manda seu parceiro atacar."
+ },
+ "tauros": {
+  "categoria": "Touro Selvagem"
+ },
+ "teddiursa": {
+  "categoria": "Ursinho"
+ },
+ "tentacool": {
+  "categoria": "Água-Viva",
+  "descricao": "Flutua nos mares rasos e lança raios pelas bolinhas brilhantes da cabeça."
+ },
+ "tentacruel": {
+  "categoria": "Água-Viva",
+  "descricao": "Tem 80 tentáculos que esticam para pegar comida, então é bom ter cuidado."
+ },
+ "tepig": {
+  "categoria": "Porquinho de Fogo",
+  "descricao": "Adora comer frutinhas assadas, mas às vezes se empolga e deixa tudo bem tostadinho."
+ },
+ "terapagos": {
+  "categoria": "Tera",
+  "descricao": "Acredita-se que viveu na antiga Paldea, até a terra tremer e ele desaparecer."
+ },
+ "terrakion": {
+  "categoria": "Caverna",
+  "descricao": "Na lenda de Unova, ele enfrentou humanos para proteger os outros Pokémon."
+ },
+ "thievul": {
+  "categoria": "Raposa",
+  "descricao": "Ágil e de garras afiadas, rouba comida e ovos. Boltund é seu rival natural."
+ },
+ "throh": {
+  "categoria": "Judô",
+  "descricao": "Treina em grupos de cinco. Quem não consegue acompanhar tira o cinto e deixa o grupo."
+ },
+ "thundurus": {
+  "categoria": "Raio",
+  "descricao": "Dizem que briga com Tornadus há eras, e seus raios caem no chão e deixam a terra mais fértil."
+ },
+ "thwackey": {
+  "categoria": "Batida",
+  "descricao": "Toca tambor tão empolgado que nem percebe que já ganhou a luta."
+ },
+ "timburr": {
+  "categoria": "Musculoso",
+  "descricao": "Quando já carrega troncos três vezes maiores que ele, está quase pronto para evoluir."
+ },
+ "ting_lu": {
+  "categoria": "Ruína",
+  "descricao": "Abaixa devagar a cabeça pesadíssima e abre no chão rachaduras de mais de 50 metros."
+ },
+ "tinkatink": {
+  "categoria": "Ferreiro"
+ },
+ "tinkaton": {
+  "categoria": "Martelo"
+ },
+ "tinkatuff": {
+  "categoria": "Martelo"
+ },
+ "tirtouga": {
+  "categoria": "Protótartaruga",
+  "descricao": "Ancestral de muitas tartarugas, foi trazido de volta à vida a partir de um fóssil."
+ },
+ "toedscool": {
+  "categoria": "Orelha-de-Pau",
+  "descricao": "Parece uma água-viva, mas é outra espécie. Mesmo com pernas finas, corre bem rápido."
+ },
+ "toedscruel": {
+  "categoria": "Orelha-de-Pau",
+  "descricao": "Enrola seus dez tentáculos para pegar comida. As dobras da cabeça são um petisco famoso."
+ },
+ "togedemaru": {
+  "categoria": "Tatu-Bola",
+  "descricao": "Quando está em apuros, vira uma bolinha de espinhos e solta faíscas para todo lado."
+ },
+ "togekiss": {
+  "categoria": "Júbilo",
+  "descricao": "Pouquíssimas pessoas o viram. Dizem que ele aparece quando há paz por toda a terra."
+ },
+ "togepi": {
+  "categoria": "Bola Espinhosa",
+  "descricao": "Parece um ovo que anda! Seu sorriso inocente acalma o coração de todo mundo."
+ },
+ "togetic": {
+  "categoria": "Felicidade",
+  "descricao": "Quase ninguém o viu na natureza. Dizem que ele cresce com carinho e traz muita alegria."
+ },
+ "torchic": {
+  "categoria": "Pintinho"
+ },
+ "torkoal": {
+  "categoria": "Carvão",
+  "descricao": "Vive em minas de carvão abandonadas, onde cava sem parar procurando mais carvão."
+ },
+ "tornadus": {
+  "categoria": "Ciclone",
+  "descricao": "Agita o vento e dizem que faz as estações mudarem. Sua forma de gente talvez seja só disfarce."
+ },
+ "torracat": {
+  "categoria": "Gato de Fogo",
+  "descricao": "Diante de um rival forte, o espírito de luta cresce e o sino de fogo queima ainda mais forte."
+ },
+ "torterra": {
+  "categoria": "Continente",
+  "descricao": "Gigante e fortíssimo, parece um jardim ambulante. Anda pela natureza procurando água limpa."
+ },
+ "totodile": {
+  "categoria": "Queixo Grande",
+  "descricao": "Pequeno, mas com uma mordida bem forte. Ele acha que está só brincando, mas o apertão dói!"
+ },
+ "toucannon": {
+  "categoria": "Canhão",
+  "descricao": "Forma casais bem unidos e é levado a casamentos como amuleto da sorte."
+ },
+ "toxapex": {
+  "categoria": "Estrela Brutal",
+  "descricao": "Seu veneno é tão forte que até um Pokémon gigante como o Wailord fica mal por três dias."
+ },
+ "toxel": {
+  "categoria": "Bebê"
+ },
+ "toxicroak": {
+  "categoria": "Boca Tóxica",
+  "descricao": "Suas garras vermelhas têm um veneno forte. Diluído e misturado com ervas, vira até um tônico."
+ },
+ "toxtricity": {
+  "categoria": "Punk"
+ },
+ "tranquill": {
+  "categoria": "Pombo Selvagem",
+  "descricao": "Tem ótima memória, por isso muita gente que entrega encomendas escolhe esse parceiro."
+ },
+ "trapinch": {
+  "categoria": "Formiga-Leão"
+ },
+ "treecko": {
+  "categoria": "Lagarto da Mata",
+  "descricao": "Calmo e corajoso, nunca entra em pânico. Encara até os maiores sem dar um passo para trás."
+ },
+ "trevenant": {
+  "categoria": "Árvore Anciã",
+  "descricao": "As raízes dos pés se ligam às árvores da floresta e ele consegue controlá-las."
+ },
+ "tropius": {
+  "categoria": "Fruta",
+  "descricao": "Tem cachos de frutas deliciosas no pescoço e é criado em muitas fazendas de lugares quentes."
+ },
+ "trubbish": {
+  "categoria": "Saco de Lixo",
+  "descricao": "Nasceu de um saquinho cheio de lixo, e o Weezing de Galar adora o cheirinho que ele solta."
+ },
+ "trumbeak": {
+  "categoria": "Bico Corneta",
+  "descricao": "Dispara sementes das frutinhas que comeu, e elas viram plantinhas novas."
+ },
+ "tsareena": {
+  "categoria": "Fruta",
+  "descricao": "Seus chutes com as pontas duras das pernas são tão fortes que dão um susto nos rivais."
+ },
+ "turtonator": {
+  "categoria": "Tartaruga Bomba",
+  "descricao": "Come enxofre perto dos vulcões, e por isso o casco dele faz estouros bem barulhentos."
+ },
+ "turtwig": {
+  "categoria": "Folhinha",
+  "descricao": "Fica cheio de energia quando tem muito sol, e o casco nas costas é quentinho e úmido."
+ },
+ "tympole": {
+  "categoria": "Girino",
+  "descricao": "Conversa com os amigos usando ondas de som que pessoas e outros Pokémon não conseguem ouvir."
+ },
+ "tynamo": {
+  "categoria": "Eletropeixe",
+  "descricao": "Sozinho solta só um fiozinho de eletricidade, mas em grupo faz um choque poderoso."
+ },
+ "type_null": {
+  "categoria": "Sintético",
+  "descricao": "Foi criado inspirado num Pokémon lendário, e a máscara limita seu poder para ele ficar sob controle."
+ },
+ "typhlosion": {
+  "categoria": "Vulcão",
+  "descricao": "Dizem que suas chamas guiam almas perdidas para um lugar tranquilo, com a energia da montanha sagrada."
+ },
+ "tyranitar": {
+  "categoria": "Armadura"
+ },
+ "tyrantrum": {
+  "categoria": "Déspota",
+  "descricao": "Com uma mordida de suas mandíbulas enormes amassa um carro. Foi o rei do mundo antigo."
+ },
+ "tyrogue": {
+  "categoria": "Briga",
+  "descricao": "Pequeno, mas cheio de energia. Dá soquinhos em qualquer coisa por perto sem avisar."
+ },
+ "tyrunt": {
+  "categoria": "Príncipe Herdeiro",
+  "descricao": "É mimado e adora carinho, e até brincando pode machucar sem querer."
+ },
+ "umbreon": {
+  "categoria": "Luar"
+ },
+ "unfezant": {
+  "categoria": "Orgulhoso",
+  "descricao": "Esperto e muito orgulhoso, chama a atenção de todo mundo por onde passa."
+ },
+ "unown": {
+  "categoria": "Símbolo",
+  "descricao": "Suas formas lembram letras de uma escrita misteriosa. Parece mais um desenho do que um bicho."
+ },
+ "ursaluna": {
+  "categoria": "Turfa",
+  "descricao": "Os pântanos de Hisui deram a ele um corpo forte e o poder de mexer na turfa."
+ },
+ "ursaring": {
+  "categoria": "Hibernação"
+ },
+ "urshifu": {
+  "categoria": "Kung Fu",
+  "descricao": "Mora em montanhas distantes e corre por penhascos para treinar as pernas e os golpes."
+ },
+ "uxie": {
+  "categoria": "Conhecimento",
+  "descricao": "Respeitado por cuidar do saber. Dizem que apaga as lembranças de quem faz maldades."
+ },
+ "vanillish": {
+  "categoria": "Neve Gelada",
+  "descricao": "Sopra um vento congelante nos adversários, mas depois os poupa, pois é bem gentil."
+ },
+ "vanillite": {
+  "categoria": "Neve Fresca",
+  "descricao": "Dizem que nasceu de um pingente de gelo e sopra ar gelado para ficar mais confortável."
+ },
+ "vanilluxe": {
+  "categoria": "Nevasca",
+  "descricao": "Acredita-se que nasceu de dois Vanillish grudados e ele é frio como uma geladeira."
+ },
+ "vaporeon": {
+  "categoria": "Jato de Bolhas",
+  "descricao": "Seu corpo é parecido com água, então ele some de vista quando mergulha. Talvez tenha inspirado as histórias de sereias."
+ },
+ "varoom": {
+  "categoria": "Motor Simples",
+  "descricao": "A parte de metal é o corpo de verdade. Ele gruda nas pedras e transforma minerais em energia."
+ },
+ "veluza": {
+  "categoria": "Descarta",
+  "descricao": "Larga pedaços do corpo para ficar mais leve e veloz, depois parte para cima da presa."
+ },
+ "venipede": {
+  "categoria": "Centopeia"
+ },
+ "venomoth": {
+  "categoria": "Mariposa Venenosa",
+  "descricao": "O pó das asas gruda na pele e solta veneno quando encosta."
+ },
+ "venonat": {
+  "categoria": "Inseto",
+  "descricao": "Seus olhões funcionam como radar e, de perto, são feitos de vários olhinhos."
+ },
+ "venusaur": {
+  "categoria": "Semente"
+ },
+ "vespiquen": {
+  "categoria": "Colmeia",
+  "descricao": "Dá ordens para suas abelhas construírem a colmeia e protege o ninho de qualquer intruso."
+ },
+ "vibrava": {
+  "categoria": "Vibração"
+ },
+ "victini": {
+  "categoria": "Vitória",
+  "descricao": "Cria energia sem fim. Quando a divide com alguém, essa pessoa fica cheia de força."
+ },
+ "victreebel": {
+  "categoria": "Papa-Moscas",
+  "descricao": "Atrai os bichinhos com um cheirinho doce de mel."
+ },
+ "vigoroth": {
+  "categoria": "Macaco Agitado",
+  "descricao": "Não consegue ficar parado nem para dormir e corre pela selva até se acalmar."
+ },
+ "vikavolt": {
+  "categoria": "Besouro Cervo",
+  "descricao": "Com um Charjabug de bateria reserva, voa disparando raios de eletricidade bem fortes."
+ },
+ "vileplume": {
+  "categoria": "Flor",
+  "descricao": "Quanto maiores as pétalas, mais pólen ele solta, e a cabeça é tão pesada que cansa."
+ },
+ "virizion": {
+  "categoria": "Pradaria",
+  "descricao": "Salta ao redor dos adversários com movimentos rápidos, usando os chifres como lâminas."
+ },
+ "vivillon": {
+  "categoria": "Escamas",
+  "descricao": "O desenho das asas muda conforme o lugar onde vive e espalha escamas coloridas."
+ },
+ "volbeat": {
+  "categoria": "Vaga-Lume",
+  "descricao": "A cauda brilha como uma lâmpada e, com os amigos, desenha formas no céu da noite."
+ },
+ "volcanion": {
+  "categoria": "Vapor",
+  "descricao": "Solta vapor pelos braços das costas, com força para derrubar uma montanha."
+ },
+ "volcarona": {
+  "categoria": "Sol"
+ },
+ "voltorb": {
+  "categoria": "Bola",
+  "descricao": "Parece uma Poké Bola e, quando fica animado, solta eletricidade e dá uma gargalhada."
+ },
+ "vullaby": {
+  "categoria": "De Fralda",
+  "descricao": "Cresce depressa, e os ossinhos que ficam pequenos para os mais velhos passam para os menores do ninho."
+ },
+ "vulpix": {
+  "categoria": "Raposa",
+  "descricao": "Tem uma chama na barriga e, quando cresce, sua cauda branca se divide em seis."
+ },
+ "wailmer": {
+  "categoria": "Baleia-Bola",
+  "descricao": "Enche o corpo de água do mar e vira uma bola saltitante; come muitíssimo todo dia."
+ },
+ "wailord": {
+  "categoria": "Baleia Flutuante",
+  "descricao": "É tão gigante que ver Wailord passeando é um dos passeios favoritos no mundo todo."
+ },
+ "walking_wake": {
+  "categoria": "Paradoxo",
+  "descricao": "Parece o desenho de um Suicune super antigo numa revista de mistérios."
+ },
+ "walrein": {
+  "categoria": "Quebra-Gelo",
+  "descricao": "Suas presas fortes quebram blocos de gelo e, se partem, crescem de novo no ano seguinte."
+ },
+ "wartortle": {
+  "categoria": "Tartaruga",
+  "descricao": "Usa as orelhas e a cauda peludas para manter o equilíbrio enquanto nada."
+ },
+ "watchog": {
+  "categoria": "Sentinela",
+  "descricao": "Ao ver um inimigo, ergue a cauda e cospe sementes de frutas guardadas nas bochechas."
+ },
+ "wattrel": {
+  "categoria": "Petrel",
+  "descricao": "Faz ninhos em penhascos à beira-mar. Eles estalam de um jeito estranho e viram petisco."
+ },
+ "weavile": {
+  "categoria": "Garra Afiada"
+ },
+ "weedle": {
+  "categoria": "Lagarta Peluda",
+  "descricao": "Se esconde no mato comendo folhas, e é melhor tomar cuidado com o ferrão na cabeça."
+ },
+ "weepinbell": {
+  "categoria": "Papa-Moscas",
+  "descricao": "Quando está com fome, engole tudo o que se mexe por perto."
+ },
+ "weezing": {
+  "categoria": "Gás Venenoso",
+  "descricao": "Os gases que ele cria são mais fortes que os do Weezing de Galar."
+ },
+ "whimsicott": {
+  "categoria": "Véu de Vento",
+  "descricao": "Toma banho de sol e o algodão não para de crescer. Quando sobra demais, ele espalha pelo ar."
+ },
+ "whirlipede": {
+  "categoria": "Centopeia Enrolada"
+ },
+ "whiscash": {
+  "categoria": "Bigodudo",
+  "descricao": "Bate a cauda no fundo do pântano para fazer o chão tremer e assustar quem passa."
+ },
+ "whismur": {
+  "categoria": "Sussurro",
+  "descricao": "Se assusta com a própria voz e chora ainda mais alto, até cansar e dormir."
+ },
+ "wigglytuff": {
+  "categoria": "Balão",
+  "descricao": "Tem muito orgulho do pelo macio, principalmente do cachinho na testa."
+ },
+ "wiglett": {
+  "categoria": "Enguia do Jardim",
+  "descricao": "Parece um Diglett, mas é outra espécie. A semelhança veio de viver em lugares parecidos."
+ },
+ "wimpod": {
+  "categoria": "Fuga",
+  "descricao": "Anda em bandos sempre atentos e sai correndo para todo lado assim que sente um inimigo."
+ },
+ "wingull": {
+  "categoria": "Gaivota",
+  "descricao": "Plana nas correntes de ar sem bater as asas e faz o ninho em penhascos à beira-mar."
+ },
+ "wishiwashi": {
+  "categoria": "Peixinho",
+  "descricao": "Quando sente perigo, seus olhos brilham com lágrimas e chamam outros peixinhos para ajudar."
+ },
+ "wo_chien": {
+  "categoria": "Ruína",
+  "descricao": "Puxa a energia das plantas, e as florestas por perto murcham e os campos ficam secos."
+ },
+ "wobbuffet": {
+  "categoria": "Paciente",
+  "descricao": "Vive quietinho no escuro para esconder sua cauda preta. Nunca começa a briga."
+ },
+ "woobat": {
+  "categoria": "Morcego",
+  "descricao": "Voa soltando ondas de som que o ajudam a achar seus Pokémon-inseto favoritos."
+ },
+ "wooloo": {
+  "categoria": "Ovelha",
+  "descricao": "Se a lã crescer demais, ele não consegue andar. Os tecidos feitos com ela são bem fortes."
+ },
+ "wooper": {
+  "categoria": "Peixe d'Água",
+  "descricao": "Quando anda em terra, cobre o corpo com uma película para a pele não secar."
+ },
+ "wormadam": {
+  "categoria": "Bicho-da-Seda",
+  "descricao": "Quando evoluiu, o casaco virou parte do seu corpo. Ele nunca tira essa roupinha."
+ },
+ "wugtrio": {
+  "categoria": "Enguia do Jardim",
+  "descricao": "É um tipo de peixe Pokémon. Antes, achavam que era uma forma regional do Dugtrio."
+ },
+ "wurmple": {
+  "categoria": "Lagarta",
+  "descricao": "Adora seiva de árvore e ninguém sabe dizer em qual forma vai se transformar."
+ },
+ "wynaut": {
+  "categoria": "Alegrinho",
+  "descricao": "Anda em bando e dorme bem coladinho com os amigos dentro de cavernas."
+ },
+ "wyrdeer": {
+  "categoria": "Chifrudo",
+  "descricao": "As esferas pretas brilham quando cria barreiras invisíveis. O pelo da barba esquenta e vira roupa de inverno."
+ },
+ "xatu": {
+  "categoria": "Místico",
+  "descricao": "Diz-se que enxerga o passado e o futuro. Passa o dia olhando o Sol se mover."
+ },
+ "xerneas": {
+  "categoria": "Vida",
+  "descricao": "Quando os chifres brilham em sete cores, dizem que ele divide vida longa com o mundo."
+ },
+ "xurkitree": {
+  "categoria": "Brilhante",
+  "descricao": "Fica parado como uma árvore, de braços e pernas fincados no chão, brilhando."
+ },
+ "yamask": {
+  "categoria": "Espírito",
+  "descricao": "Vaga por ruínas antigas procurando alguém que reconheça o rosto que ele carrega."
+ },
+ "yamper": {
+  "categoria": "Cachorrinho",
+  "descricao": "Ajuda as pessoas só para ganhar petiscos e solta faíscas enquanto corre."
+ },
+ "yanma": {
+  "categoria": "Asa Clara",
+  "descricao": "Suas asas são tão fininhas que dá para ver através. Mas bate-as com força de levantar uma casa!"
+ },
+ "yanmega": {
+  "categoria": "Libélula Ogro",
+  "descricao": "Muito bravo, não gasta energia à toa e mira só nos pontos fracos. Só os bem corajosos conseguem domá-lo."
+ },
+ "yungoos": {
+  "categoria": "Vagabundo",
+  "descricao": "Come de tudo, mas prefere comida fresquinha e sai marchando pelas ruas atrás dela."
+ },
+ "yveltal": {
+  "categoria": "Destruição",
+  "descricao": "Quando seu ciclo termina, recolhe a energia da vida ao redor e vira um casulo de novo."
+ },
+ "zacian": {
+  "categoria": "Guerreiro",
+  "descricao": "Dormiu por muitos anos. Dizem que é irmã mais velha de Zamazenta, ou talvez rival."
+ },
+ "zamazenta": {
+  "categoria": "Guerreiro",
+  "descricao": "Dormiu por séculos em forma de estátua, e o povo até esqueceu que ele existia."
+ },
+ "zangoose": {
+  "categoria": "Gato-Furão",
+  "descricao": "Anda de quatro, mas, bravo, se ergue nas patas de trás, e tem uma rivalidade antiga com Seviper."
+ },
+ "zapdos": {
+  "categoria": "Elétrico"
+ },
+ "zarude": {
+  "categoria": "Macaco Rebelde",
+  "descricao": "As vinhas que caem do corpo dele viram adubo e ajudam a floresta a crescer."
+ },
+ "zebstrika": {
+  "categoria": "Trovão",
+  "descricao": "Corre tão rápido, como um raio, que o barulho de trovão ecoa pelo caminho."
+ },
+ "zekrom": {
+  "categoria": "Negro Profundo",
+  "descricao": "Conta o mito que, quando o povo perde a bondade, os raios dele derrubam os reinos."
+ },
+ "zeraora": {
+  "categoria": "Trovoada"
+ },
+ "zigzagoon": {
+  "categoria": "Guaxinim Mini",
+  "descricao": "Se você perdeu alguma coisa, esse farejador esperto provavelmente vai achar para você."
+ },
+ "zoroark": {
+  "categoria": "Raposa Ilusão"
+ },
+ "zorua": {
+  "categoria": "Raposa Astuta"
+ },
+ "zubat": {
+  "categoria": "Morcego",
+  "descricao": "Mora em cavernas escuras e voa usando ondas de som para enxergar o caminho."
+ },
+ "zweilous": {
+  "categoria": "Hostil"
+ },
+ "zygarde": {
+  "categoria": "Ordem",
+  "descricao": "Dizem que ele muda para uma forma ainda mais forte quando o equilíbrio da natureza está em perigo."
+ }
+}

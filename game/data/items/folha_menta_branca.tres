@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "folha_menta_branca"
+nome = "Folha de Menta Branca"
+stack_maximo = 64
+cor = Color(0.933, 0.933, 0.933, 1)
+bloco_id = 0
+descricao = "Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza. Efeito ainda não implementado nesta versão."
+raridade = "comum"
+categoria_fixa = "Materiais Cobblemon"
+nivel_liberacao = 6
+valor_venda = 10
+origem_cobblemon = "cobblemon:white_mint_leaf"
+efeito_implementado = false

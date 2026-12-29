@@ -1,0 +1,66 @@
+{
+ "nome": "hoopa_unbound",
+ "especie": "hoopa_unbound",
+ "numero": 720,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-08T12:21:19.199Z",
+ "glb": "res://assets/models/pokemon/g6/0720_hoopa_unbound/hoopa_unbound.glb",
+ "altura_oficial_m": 6.5,
+ "base_scale": 2.8197,
+ "altura_m": 7.8,
+ "chao_y": 0,
+ "largura_m": 7.636,
+ "caixa_unidades": {
+  "min": [
+   -21.665,
+   0,
+   -6.35
+  ],
+  "max": [
+   21.665,
+   44.259,
+   16.063
+  ]
+ },
+ "cubos": 424,
+ "grupos": 12,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 707672,
+ "tempo_s": 10,
+ "blockbench": {
+  "log": [
+   "cubos=424 grupos=12 texturas=1 animacoes=5"
+  ],
+  "bytes": 707672,
+  "erros": []
+ }
+}

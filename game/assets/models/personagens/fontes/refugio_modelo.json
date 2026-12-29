@@ -1,0 +1,2678 @@
+{
+ "nome": "refugio",
+ "textura_largura": 256,
+ "textura_altura": 256,
+ "texturas": [
+  {
+   "nome": "refugio_atlas.png"
+  },
+  {
+   "nome": "refugio_rosto.png"
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "raiz",
+   "origem": [
+    0,
+    0,
+    0
+   ],
+   "pai": null
+  },
+  {
+   "nome": "corpo",
+   "origem": [
+    0,
+    12,
+    0
+   ],
+   "pai": "raiz"
+  },
+  {
+   "nome": "cabeca",
+   "origem": [
+    0,
+    24,
+    0
+   ],
+   "pai": "corpo"
+  },
+  {
+   "nome": "braco_dir",
+   "origem": [
+    6,
+    22,
+    0
+   ],
+   "pai": "corpo"
+  },
+  {
+   "nome": "braco_esq",
+   "origem": [
+    -6,
+    22,
+    0
+   ],
+   "pai": "corpo"
+  },
+  {
+   "nome": "perna_dir",
+   "origem": [
+    2,
+    12,
+    0
+   ],
+   "pai": "raiz"
+  },
+  {
+   "nome": "perna_esq",
+   "origem": [
+    -2,
+    12,
+    0
+   ],
+   "pai": "raiz"
+  }
+ ],
+ "cubos": [
+  {
+   "nome": "cabeca",
+   "grupo": "cabeca",
+   "from": [
+    -4,
+    24,
+    -4
+   ],
+   "to": [
+    4,
+    32,
+    4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": null,
+    "up": null,
+    "east": {
+     "uv": [
+      9,
+      27,
+      25,
+      43
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      27,
+      27,
+      43,
+      43
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      45,
+      27,
+      61,
+      43
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      63,
+      27,
+      79,
+      43
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "rosto",
+   "grupo": "cabeca",
+   "from": [
+    -4,
+    24,
+    -4
+   ],
+   "to": [
+    4,
+    32,
+    -3
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      32,
+      32
+     ],
+     "textura": 1
+    },
+    "east": null,
+    "south": null,
+    "west": null,
+    "up": null,
+    "down": null
+   }
+  },
+  {
+   "nome": "franja",
+   "grupo": "cabeca",
+   "from": [
+    -4.5,
+    29.2,
+    -4.7
+   ],
+   "to": [
+    4.5,
+    30.3,
+    -3.8
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      233,
+      71,
+      251,
+      73
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      1,
+      77,
+      19,
+      79
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      21,
+      77,
+      39,
+      79
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      201,
+      77,
+      203,
+      79
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      205,
+      77,
+      207,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lateral_dir",
+   "grupo": "cabeca",
+   "from": [
+    4,
+    27,
+    -2.4
+   ],
+   "to": [
+    4.5,
+    30,
+    1
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": {
+     "uv": [
+      97,
+      59,
+      98,
+      66
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      100,
+      59,
+      101,
+      66
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      109,
+      59,
+      116,
+      65
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      118,
+      59,
+      125,
+      65
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      175,
+      59,
+      176,
+      65
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      178,
+      59,
+      179,
+      65
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lateral_esq",
+   "grupo": "cabeca",
+   "from": [
+    -4.5,
+    27,
+    -2.4
+   ],
+   "to": [
+    -4,
+    30,
+    1
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": {
+     "uv": [
+      103,
+      59,
+      104,
+      66
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      106,
+      59,
+      107,
+      66
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      127,
+      59,
+      134,
+      65
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      136,
+      59,
+      143,
+      65
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      181,
+      59,
+      182,
+      65
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      184,
+      59,
+      185,
+      65
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_faixa",
+   "grupo": "cabeca",
+   "from": [
+    -4.75,
+    29.9,
+    -4.75
+   ],
+   "to": [
+    4.75,
+    31.2,
+    4.75
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "down": null,
+    "north": {
+     "uv": [
+      39,
+      71,
+      58,
+      74
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      60,
+      71,
+      79,
+      74
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      81,
+      71,
+      100,
+      74
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      102,
+      71,
+      121,
+      74
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_topo",
+   "grupo": "cabeca",
+   "from": [
+    -4.6,
+    31.1,
+    -4.6
+   ],
+   "to": [
+    4.6,
+    33.2,
+    4.6
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "up": {
+     "uv": [
+      197,
+      1,
+      215,
+      19
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      187,
+      59,
+      205,
+      63
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      207,
+      59,
+      225,
+      63
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      227,
+      59,
+      245,
+      63
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      1,
+      71,
+      19,
+      75
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_domo",
+   "grupo": "cabeca",
+   "from": [
+    -3.4,
+    33.1,
+    -3.4
+   ],
+   "to": [
+    3.4,
+    33.8,
+    3.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "up": {
+     "uv": [
+      205,
+      27,
+      219,
+      41
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      209,
+      77,
+      223,
+      78
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      225,
+      77,
+      239,
+      78
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      241,
+      77,
+      255,
+      78
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      1,
+      81,
+      15,
+      82
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_cauda",
+   "grupo": "cabeca",
+   "from": [
+    -4.6,
+    25.2,
+    4
+   ],
+   "to": [
+    4.6,
+    30.4,
+    5.2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      89,
+      46,
+      107,
+      56
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      109,
+      46,
+      127,
+      56
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      33,
+      59,
+      35,
+      69
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      37,
+      59,
+      39,
+      69
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      41,
+      77,
+      59,
+      79
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      61,
+      77,
+      79,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_no",
+   "grupo": "cabeca",
+   "from": [
+    -1.8,
+    25.2,
+    5
+   ],
+   "to": [
+    1.8,
+    28.2,
+    7
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      145,
+      59,
+      152,
+      65
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      154,
+      59,
+      161,
+      65
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      163,
+      59,
+      167,
+      65
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      169,
+      59,
+      173,
+      65
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      21,
+      71,
+      28,
+      75
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      30,
+      71,
+      37,
+      75
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_ponta_dir",
+   "grupo": "cabeca",
+   "from": [
+    0.5,
+    20,
+    5.1
+   ],
+   "to": [
+    2.6,
+    25.6,
+    6.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    -16
+   ],
+   "origem": [
+    1.5,
+    25.6,
+    5.7
+   ],
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      45,
+      46,
+      49,
+      57
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      51,
+      46,
+      55,
+      57
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      69,
+      46,
+      72,
+      57
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      74,
+      46,
+      77,
+      57
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      187,
+      71,
+      191,
+      74
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      193,
+      71,
+      197,
+      74
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "lenco_ponta_esq",
+   "grupo": "cabeca",
+   "from": [
+    -2.6,
+    20,
+    5.1
+   ],
+   "to": [
+    -0.5,
+    25.6,
+    6.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    16
+   ],
+   "origem": [
+    -1.5,
+    25.6,
+    5.7
+   ],
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      57,
+      46,
+      61,
+      57
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      63,
+      46,
+      67,
+      57
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      79,
+      46,
+      82,
+      57
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      84,
+      46,
+      87,
+      57
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      199,
+      71,
+      203,
+      74
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      205,
+      71,
+      209,
+      74
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "tronco",
+   "grupo": "corpo",
+   "from": [
+    -4,
+    12,
+    -2
+   ],
+   "to": [
+    4,
+    24,
+    2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      1,
+      1,
+      17,
+      25
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      19,
+      1,
+      35,
+      25
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      37,
+      1,
+      45,
+      25
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      47,
+      1,
+      55,
+      25
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      41,
+      59,
+      57,
+      67
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "gola",
+   "grupo": "corpo",
+   "from": [
+    -4.4,
+    23.3,
+    -2.5
+   ],
+   "to": [
+    4.4,
+    24.8,
+    2.5
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "up": {
+     "uv": [
+      129,
+      46,
+      147,
+      56
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      123,
+      71,
+      141,
+      74
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      143,
+      71,
+      161,
+      74
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      163,
+      71,
+      173,
+      74
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      175,
+      71,
+      185,
+      74
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "xale_tras",
+   "grupo": "corpo",
+   "from": [
+    -5,
+    17.6,
+    2
+   ],
+   "to": [
+    5,
+    24.4,
+    3.2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "north": {
+     "uv": [
+      161,
+      27,
+      181,
+      41
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      183,
+      27,
+      203,
+      41
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      221,
+      27,
+      223,
+      41
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      225,
+      27,
+      227,
+      41
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      211,
+      71,
+      231,
+      73
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "xale_frente_dir",
+   "grupo": "corpo",
+   "from": [
+    1.6,
+    15.8,
+    -3.2
+   ],
+   "to": [
+    4.6,
+    24.4,
+    -2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      217,
+      1,
+      223,
+      18
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      225,
+      1,
+      231,
+      18
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      249,
+      1,
+      251,
+      18
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      253,
+      1,
+      255,
+      18
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      169,
+      77,
+      175,
+      79
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      177,
+      77,
+      183,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "xale_frente_esq",
+   "grupo": "corpo",
+   "from": [
+    -4.6,
+    15.8,
+    -3.2
+   ],
+   "to": [
+    -1.6,
+    24.4,
+    -2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      233,
+      1,
+      239,
+      18
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      241,
+      1,
+      247,
+      18
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      1,
+      27,
+      3,
+      44
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      5,
+      27,
+      7,
+      44
+     ],
+     "textura": 0
+    },
+    "up": {
+     "uv": [
+      185,
+      77,
+      191,
+      79
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      193,
+      77,
+      199,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "saia",
+   "grupo": "corpo",
+   "from": [
+    -4.7,
+    1.6,
+    -2.7
+   ],
+   "to": [
+    4.7,
+    12.2,
+    2.7
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      57,
+      1,
+      76,
+      22
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      78,
+      1,
+      97,
+      22
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      99,
+      1,
+      110,
+      22
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      112,
+      1,
+      123,
+      22
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      229,
+      27,
+      248,
+      38
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "braco_dir",
+   "grupo": "braco_dir",
+   "from": [
+    4,
+    12,
+    -2
+   ],
+   "to": [
+    8,
+    19.6,
+    2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      81,
+      27,
+      89,
+      42
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      91,
+      27,
+      99,
+      42
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      101,
+      27,
+      109,
+      42
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      111,
+      27,
+      119,
+      42
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      59,
+      59,
+      67,
+      67
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "braco_esq",
+   "grupo": "braco_esq",
+   "from": [
+    -8,
+    12,
+    -2
+   ],
+   "to": [
+    -4,
+    19.6,
+    2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      121,
+      27,
+      129,
+      42
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      131,
+      27,
+      139,
+      42
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      141,
+      27,
+      149,
+      42
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      151,
+      27,
+      159,
+      42
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      69,
+      59,
+      77,
+      67
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "xale_ombro_dir",
+   "grupo": "braco_dir",
+   "from": [
+    3.6,
+    19.2,
+    -2.4
+   ],
+   "to": [
+    8.4,
+    24.2,
+    2.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      149,
+      46,
+      159,
+      56
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      161,
+      46,
+      171,
+      56
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      173,
+      46,
+      183,
+      56
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      185,
+      46,
+      195,
+      56
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      197,
+      46,
+      207,
+      56
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "xale_ombro_esq",
+   "grupo": "braco_esq",
+   "from": [
+    -8.4,
+    19.2,
+    -2.4
+   ],
+   "to": [
+    -3.6,
+    24.2,
+    2.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      209,
+      46,
+      219,
+      56
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      221,
+      46,
+      231,
+      56
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      233,
+      46,
+      243,
+      56
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      245,
+      46,
+      255,
+      56
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      1,
+      59,
+      11,
+      69
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "perna_dir",
+   "grupo": "perna_dir",
+   "from": [
+    0.3,
+    1.4,
+    -1.7
+   ],
+   "to": [
+    3.7,
+    12,
+    1.7
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      125,
+      1,
+      132,
+      22
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      134,
+      1,
+      141,
+      22
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      143,
+      1,
+      150,
+      22
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      152,
+      1,
+      159,
+      22
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      79,
+      59,
+      86,
+      66
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "perna_esq",
+   "grupo": "perna_esq",
+   "from": [
+    -3.7,
+    1.4,
+    -1.7
+   ],
+   "to": [
+    -0.3,
+    12,
+    1.7
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": null,
+    "north": {
+     "uv": [
+      161,
+      1,
+      168,
+      22
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      170,
+      1,
+      177,
+      22
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      179,
+      1,
+      186,
+      22
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      188,
+      1,
+      195,
+      22
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      88,
+      59,
+      95,
+      66
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "pe_dir",
+   "grupo": "perna_dir",
+   "from": [
+    -0.1,
+    0.6,
+    -2.7
+   ],
+   "to": [
+    4.1,
+    1.8,
+    2.2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "up": {
+     "uv": [
+      13,
+      59,
+      21,
+      69
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      81,
+      77,
+      91,
+      79
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      93,
+      77,
+      103,
+      79
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      129,
+      77,
+      137,
+      79
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      139,
+      77,
+      147,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "pe_esq",
+   "grupo": "perna_esq",
+   "from": [
+    -4.1,
+    0.6,
+    -2.7
+   ],
+   "to": [
+    0.1,
+    1.8,
+    2.2
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "down": null,
+    "up": {
+     "uv": [
+      23,
+      59,
+      31,
+      69
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      105,
+      77,
+      115,
+      79
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      117,
+      77,
+      127,
+      79
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      149,
+      77,
+      157,
+      79
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      159,
+      77,
+      167,
+      79
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "sola_dir",
+   "grupo": "perna_dir",
+   "from": [
+    -0.3,
+    0,
+    -2.9
+   ],
+   "to": [
+    4.3,
+    0.6,
+    2.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": {
+     "uv": [
+      1,
+      46,
+      10,
+      57
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      12,
+      46,
+      21,
+      57
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      17,
+      81,
+      28,
+      82
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      30,
+      81,
+      41,
+      82
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      69,
+      81,
+      78,
+      82
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      80,
+      81,
+      89,
+      82
+     ],
+     "textura": 0
+    }
+   }
+  },
+  {
+   "nome": "sola_esq",
+   "grupo": "perna_esq",
+   "from": [
+    -4.3,
+    0,
+    -2.9
+   ],
+   "to": [
+    0.3,
+    0.6,
+    2.4
+   ],
+   "rotacao": [
+    0,
+    0,
+    0
+   ],
+   "origem": null,
+   "inflar": 0,
+   "faces": {
+    "up": {
+     "uv": [
+      23,
+      46,
+      32,
+      57
+     ],
+     "textura": 0
+    },
+    "down": {
+     "uv": [
+      34,
+      46,
+      43,
+      57
+     ],
+     "textura": 0
+    },
+    "east": {
+     "uv": [
+      43,
+      81,
+      54,
+      82
+     ],
+     "textura": 0
+    },
+    "west": {
+     "uv": [
+      56,
+      81,
+      67,
+      82
+     ],
+     "textura": 0
+    },
+    "north": {
+     "uv": [
+      91,
+      81,
+      100,
+      82
+     ],
+     "textura": 0
+    },
+    "south": {
+     "uv": [
+      102,
+      81,
+      111,
+      82
+     ],
+     "textura": 0
+    }
+   }
+  }
+ ],
+ "animacoes": [
+  {
+   "nome": "idle",
+   "duracao": 2.4,
+   "loop": true,
+   "canais": [
+    {
+     "grupo": "corpo",
+     "canal": "position",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       0,
+       0.25,
+       0
+      ],
+      [
+       2.4,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "catmullrom"
+    },
+    {
+     "grupo": "cabeca",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.6,
+       1.5,
+       2,
+       0
+      ],
+      [
+       1.8,
+       -1,
+       -2,
+       0
+      ],
+      [
+       2.4,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       2,
+       0,
+       2.5
+      ],
+      [
+       2.4,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_esq",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1.2,
+       2,
+       0,
+       -2.5
+      ],
+      [
+       2.4,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    }
+   ]
+  },
+  {
+   "nome": "walk",
+   "duracao": 1,
+   "loop": true,
+   "canais": [
+    {
+     "grupo": "braco_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.25,
+       12,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0,
+       0
+      ],
+      [
+       0.75,
+       -12,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_esq",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.25,
+       -12,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0,
+       0
+      ],
+      [
+       0.75,
+       12,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "perna_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.25,
+       -12,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0,
+       0
+      ],
+      [
+       0.75,
+       12,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "perna_esq",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.25,
+       12,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0,
+       0
+      ],
+      [
+       0.75,
+       -12,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "corpo",
+     "canal": "position",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.25,
+       0,
+       0.3,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0,
+       0
+      ],
+      [
+       0.75,
+       0,
+       0.3,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "catmullrom"
+    }
+   ]
+  },
+  {
+   "nome": "greet",
+   "duracao": 1.6,
+   "loop": false,
+   "canais": [
+    {
+     "grupo": "braco_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.3,
+       160,
+       0,
+       10
+      ],
+      [
+       0.55,
+       160,
+       0,
+       30
+      ],
+      [
+       0.8,
+       160,
+       0,
+       -15
+      ],
+      [
+       1.05,
+       160,
+       0,
+       30
+      ],
+      [
+       1.3,
+       160,
+       0,
+       5
+      ],
+      [
+       1.6,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "cabeca",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.4,
+       0,
+       0,
+       8
+      ],
+      [
+       1.2,
+       0,
+       0,
+       8
+      ],
+      [
+       1.6,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    }
+   ]
+  },
+  {
+   "nome": "confident",
+   "duracao": 1.2,
+   "loop": false,
+   "canais": [
+    {
+     "grupo": "braco_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.35,
+       40,
+       0,
+       28
+      ],
+      [
+       1.2,
+       40,
+       0,
+       28
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_esq",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.35,
+       40,
+       0,
+       -28
+      ],
+      [
+       1.2,
+       40,
+       0,
+       -28
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "cabeca",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.35,
+       8,
+       0,
+       0
+      ],
+      [
+       1.2,
+       8,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "corpo",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.35,
+       -3,
+       0,
+       0
+      ],
+      [
+       1.2,
+       -3,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    }
+   ]
+  },
+  {
+   "nome": "surprised",
+   "duracao": 0.9,
+   "loop": false,
+   "canais": [
+    {
+     "grupo": "cabeca",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.12,
+       12,
+       0,
+       0
+      ],
+      [
+       0.7,
+       12,
+       0,
+       0
+      ],
+      [
+       0.9,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_dir",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.12,
+       70,
+       0,
+       18
+      ],
+      [
+       0.7,
+       70,
+       0,
+       18
+      ],
+      [
+       0.9,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "braco_esq",
+     "canal": "rotation",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.12,
+       70,
+       0,
+       -18
+      ],
+      [
+       0.7,
+       70,
+       0,
+       -18
+      ],
+      [
+       0.9,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "linear"
+    },
+    {
+     "grupo": "corpo",
+     "canal": "position",
+     "chaves": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.12,
+       0,
+       0.6,
+       0
+      ],
+      [
+       0.3,
+       0,
+       0,
+       0
+      ]
+     ],
+     "interpolacao": "catmullrom"
+    }
+   ]
+  }
+ ]
+}

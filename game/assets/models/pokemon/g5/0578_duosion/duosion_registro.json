@@ -1,0 +1,77 @@
+{
+ "nome": "duosion",
+ "especie": "duosion",
+ "numero": 578,
+ "data": "2026-11-08T03:48:43.609Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0578_duosion/duosion.geo.json",
+  "textura": "textures/pokemon/0578_duosion/duosion.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0578_duosion/duosion.animation.json"
+  ],
+  "grupo_animacao": "duosion",
+  "cobblemon_id": "cobblemon:duosion"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.21,
+ "tamanho_glb": 55168,
+ "ossos": 42,
+ "vertices": 624,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 2,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=26 grupos=42 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.229,
+  "max_y": 1.719,
+  "largura": 1.416,
+  "profundidade": 1.063
+ }
+}

@@ -27,6 +27,22 @@ const WORLD_CHUNKS_X: int = 8
 ## As coordenadas de 0 a 127 não mudam, então saves antigos seguem válidos.
 const WORLD_CHUNKS_Z: int = 17
 const RAIO_AREA_INICIAL: int = 1
+## Jornada dos 18 ginásios (ADR-061): ao norte de z 0 o mundo segue até o muro
+## do fim da jornada (Zonas.z_minimo), mas só os chunks a até RAIO_JORNADA do
+## jogador ficam na memória; os que passam de RAIO_JORNADA + FOLGA_JORNADA saem
+## (as edições do jogador ficam em _edicoes e voltam quando o chunk é gerado de
+## novo). O vale de sempre (0..WORLD_CHUNKS_Z) continua inteiro carregado.
+const RAIO_JORNADA: int = 4
+const FOLGA_JORNADA: int = 2
+## F-019: prédio de ginásio fora do vale (zonas 2..18, na faixa nova de cada
+## zona). Perto dele (FAIXA_ATIVACAO_GINASIO blocos da pegada com rampa) entram
+## TODOS os chunks do prédio mais MARGEM_GINASIO_CHUNKS de folga, e ficam
+## enquanto o jogador estiver ali; ao sair seguem a regra do raio e os que
+## saem vão para um cache (até CACHE_GINASIO_MAX) de onde voltam sem gerar de
+## novo. O vale não entra nessa regra: já fica inteiro na memória.
+const FAIXA_ATIVACAO_GINASIO: int = 48
+const MARGEM_GINASIO_CHUNKS: int = 3
+const CACHE_GINASIO_MAX: int = 240
 ## Orçamento de trabalho por frame. Antes da área inicial o jogador não se move,
 ## então dá pra gastar mais por frame; depois, o jogo precisa continuar fluido.
 const ORCAMENTO_CARREGANDO_USEC: int = 30000
@@ -62,8 +78,42 @@ var _fila_sujos: Array[Vector2i] = []
 var _edicoes: Dictionary = {}
 var _plantas: Dictionary = {}  ## Vector3i -> true: blocos com cresce_para (Ciclo 8)
 var _delta_pendente: Dictionary = {}
+var _centro_jornada: Vector2i = Vector2i(-999, -999)
 var _mundo_gerado_emitido: bool = false
 var _nivel_ginasio: int = -1
+var _ginasio_ativo: String = ""
+var _cache_ginasio: Dictionary = {}  ## Vector2i -> {"chunk": ChunkData, "luzes": Array[Vector3i]}
+var _ordem_cache: Array[Vector2i] = []  ## do mais antigo para o mais novo
+var _luzes_dos_predios: Dictionary = {}  ## Vector2i -> luzes locais do chunk de prédio carregado
+var _coords_dos_predios: Dictionary = {}  ## Vector2i -> true (todos os prédios, com margem)
+var _chave_dos_predios: String = ""
+var _geracoes: int = 0  ## chunks gerados pelo WorldGenerator (medição do cache)
+var _reusos_do_cache: int = 0
+
+
+## Camadas animadas do terreno.gdshader (F0a parte 3): cascata d'água; lava,
+## tóxica e energia descem; magma e lodo fluem; folhas floridas balançam.
+static func parametros_de_animacao() -> Dictionary:
+	return {
+		"animacao_ligada": 1.0,
+		"camada_cascata": float(AtlasBlocos.indice("cascata")),
+		"camadas_escorrem":
+		Vector4(
+			AtlasBlocos.indice("cascata_lava"),
+			AtlasBlocos.indice("cascata_toxica"),
+			AtlasBlocos.indice("cascata_energia"),
+			-1.0
+		),
+		"camadas_fluem":
+		Vector4(AtlasBlocos.indice("magma"), AtlasBlocos.indice("lodo_toxico"), -1.0, -1.0),
+		"camada_folhas_floridas": float(AtlasBlocos.indice("folhas_floridas")),
+	}
+
+
+## Liga/desliga a animação nova do terreno (cascatas, magma, folhas floridas):
+## interruptor para medir o custo (sonda muriloAnimacao). A cascata d'água fica.
+func definir_animacao(ligada: bool) -> void:
+	_material.set_shader_parameter("animacao_ligada", 1.0 if ligada else 0.0)
 
 
 func _ready() -> void:
@@ -76,7 +126,9 @@ func _ready() -> void:
 	_material.shader = TerrenoShader
 	_material.set_shader_parameter("texturas", AtlasBlocos.textura_array())
 	_material.set_shader_parameter("camada_folhas", float(AtlasBlocos.indice("folhas")))
-	_material.set_shader_parameter("camada_cascata", float(AtlasBlocos.indice("cascata")))
+	var animacao := parametros_de_animacao()
+	for nome: String in animacao:
+		_material.set_shader_parameter(nome, animacao[nome])
 	_material_decoracao = ShaderMaterial.new()
 	_material_decoracao.shader = DecoracaoShader
 	_material_decoracao.set_shader_parameter("texturas", AtlasBlocos.textura_array())
@@ -90,6 +142,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not _fila_ordenada:
 		_ordenar_fila_de_geracao()
+	else:
+		_atualizar_jornada(_chunk_central())
 	var inicio := Time.get_ticks_usec()
 	var orcamento := orcamento_jogando_usec if area_pronta else orcamento_carregando_usec
 	var houve_trabalho := false
@@ -135,6 +189,7 @@ func _ordenar_fila_de_geracao() -> void:
 	_fila_ordenada = true
 	_centro_area = _chunk_central()
 	var centro := _centro_area
+	_atualizar_jornada(centro)
 	if raio_chunks >= 0:
 		var dentro_do_raio: Array[Vector2i] = []
 		for coord: Vector2i in _fila_geracao:
@@ -158,8 +213,123 @@ func _chunk_central() -> Vector2i:
 		pos = GameState.posicao_salva
 	return Vector2i(
 		clampi(floori(pos.x) >> _DESLOCAMENTO_CHUNK, 0, WORLD_CHUNKS_X - 1),
-		clampi(floori(pos.z) >> _DESLOCAMENTO_CHUNK, 0, WORLD_CHUNKS_Z - 1)
+		clampi(floori(pos.z) >> _DESLOCAMENTO_CHUNK, chunk_z_minimo(), WORLD_CHUNKS_Z - 1)
 	)
+
+
+## Tipo do ginásio (fora do vale) cuja zona de carregamento contém `pos`; "" se
+## nenhum. O Normal fica de fora: o vale já está inteiro carregado.
+static func ginasio_ativo(pos: Vector3) -> String:
+	if pos.z >= 0.0:
+		return ""
+	var ponto := Vector2i(floori(pos.x), floori(pos.z))
+	for tipo: String in PlantaGinasio.FISICOS:
+		if tipo == "normal":
+			continue
+		var area := PlantaGinasio.area_com_margem(tipo).grow(FAIXA_ATIVACAO_GINASIO)
+		if area.has_point(ponto):
+			return tipo
+	return ""
+
+
+## Chunks que o prédio precisa inteiros: a pegada com rampa mais a margem, só
+## ao norte de z 0 e dentro da largura do mundo.
+static func chunks_do_ginasio(tipo: String) -> Array[Vector2i]:
+	var area := PlantaGinasio.area_com_margem(tipo)
+	var m := MARGEM_GINASIO_CHUNKS
+	var cx0 := maxi(0, floori(area.position.x / 16.0) - m)
+	var cx1 := mini(WORLD_CHUNKS_X - 1, floori((area.end.x - 1) / 16.0) + m)
+	var cz0 := maxi(chunk_z_minimo(), floori(area.position.y / 16.0) - m)
+	var cz1 := mini(-1, floori((area.end.y - 1) / 16.0) + m)
+	var lista: Array[Vector2i] = []
+	for cx in range(cx0, cx1 + 1):
+		for cz in range(cz0, cz1 + 1):
+			lista.append(Vector2i(cx, cz))
+	return lista
+
+
+## Primeira linha de chunks do mundo (a do muro do fim da jornada).
+static func chunk_z_minimo() -> int:
+	return floori(Zonas.z_minimo() / float(ChunkData.SIZE_H))
+
+
+## Jornada (ADR-061): põe na fila (na frente, do mais perto ao mais longe) os
+## chunks ao norte de z 0 a até RAIO_JORNADA do centro e tira da memória os
+## que ficaram longe. Só refaz a conta quando o chunk do jogador muda.
+func _atualizar_jornada(centro: Vector2i) -> void:
+	if centro == _centro_jornada:
+		return
+	_centro_jornada = centro
+	if raio_chunks >= 0:
+		return  ## cenário do menu: só o quadrado em volta do vale
+	## F-019: dentro da zona de um prédio fora do vale, os chunks dele são fixos.
+	_ginasio_ativo = ginasio_ativo(Vector3(centro.x * 16 + 8, 0.0, centro.y * 16 + 8))
+	var fixos: Dictionary = {}
+	if _ginasio_ativo != "":
+		for coord: Vector2i in chunks_do_ginasio(_ginasio_ativo):
+			fixos[coord] = true
+	var novos: Array[Vector2i] = []
+	for cz in range(centro.y - RAIO_JORNADA, mini(centro.y + RAIO_JORNADA + 1, 0)):
+		for cx in range(WORLD_CHUNKS_X):
+			var coord := Vector2i(cx, cz)
+			if absi(cx - centro.x) > RAIO_JORNADA or not _dentro_do_mundo(coord):
+				continue
+			if not _chunks.has(coord) and not _fila_geracao.has(coord):
+				novos.append(coord)
+	for coord: Vector2i in fixos:
+		if _dentro_do_mundo(coord) and not _chunks.has(coord) and not _fila_geracao.has(coord):
+			if not novos.has(coord):
+				novos.append(coord)
+	novos.sort_custom(
+		func(a: Vector2i, b: Vector2i) -> bool:
+			return (a - centro).length_squared() > (b - centro).length_squared()
+	)
+	for coord: Vector2i in novos:
+		_fila_geracao.push_front(coord)
+	var longe: Dictionary = {}
+	for coord: Vector2i in _chunks:
+		var d := coord - centro
+		if (
+			coord.y < 0
+			and maxi(absi(d.x), absi(d.y)) > RAIO_JORNADA + FOLGA_JORNADA
+			and not fixos.has(coord)
+		):
+			longe[coord] = true
+	if not longe.is_empty():
+		_descarregar(longe)
+	## Pedido que ficou longe antes de ser gerado sai da fila.
+	var fila: Array[Vector2i] = []
+	for coord: Vector2i in _fila_geracao:
+		var d := coord - centro
+		if (
+			coord.y >= 0
+			or maxi(absi(d.x), absi(d.y)) <= RAIO_JORNADA + FOLGA_JORNADA
+			or fixos.has(coord)
+		):
+			fila.append(coord)
+	_fila_geracao = fila
+
+
+func _descarregar(coords: Dictionary) -> void:
+	for coord: Vector2i in coords:
+		_guardar_no_cache(coord)
+		if _chunk_nodes.has(coord):
+			(_chunk_nodes[coord] as Node3D).queue_free()
+			_chunk_nodes.erase(coord)
+		_chunks.erase(coord)
+		_chunks_com_malha.erase(coord)
+		_fila_malha.erase(coord)
+		_fila_sujos.erase(coord)
+		_delta_pendente.erase(coord)
+	## As edições do jogador nesses chunks voltam quando forem gerados de novo.
+	for pos: Vector3i in _edicoes:
+		var coord := _coord_do_chunk(pos)
+		if coords.has(coord):
+			if not _delta_pendente.has(coord):
+				_delta_pendente[coord] = []
+			(_delta_pendente[coord] as Array).append(
+				Vector4i(pos.x & _MASCARA_LOCAL, pos.y, pos.z & _MASCARA_LOCAL, _edicoes[pos])
+			)
 
 
 func _verificar_area_inicial() -> void:
@@ -175,9 +345,24 @@ func _verificar_area_inicial() -> void:
 
 
 func _gerar_um_chunk(coord: Vector2i) -> void:
-	var chunk := _worldgen.gerar_chunk(coord.x, coord.y)
-	_chunks[coord] = chunk
-	var candidatos_luz: Array[Vector3i] = _worldgen.luzes_locais_da_ultima_chunk().duplicate()
+	var chunk: ChunkData
+	var candidatos_luz: Array[Vector3i] = []
+	if _cache_ginasio.has(coord):
+		## F-019: voltou à zona de um prédio; o chunk guardado já tem as edições.
+		var guardado: Dictionary = _cache_ginasio[coord]
+		_cache_ginasio.erase(coord)
+		_ordem_cache.erase(coord)
+		chunk = guardado["chunk"]
+		candidatos_luz = (guardado["luzes"] as Array).duplicate()
+		_chunks[coord] = chunk
+		_reusos_do_cache += 1
+	else:
+		chunk = _worldgen.gerar_chunk(coord.x, coord.y)
+		_chunks[coord] = chunk
+		candidatos_luz = _worldgen.luzes_locais_da_ultima_chunk().duplicate()
+		_geracoes += 1
+	if coord.y < 0 and _e_de_predio(coord):
+		_luzes_dos_predios[coord] = candidatos_luz.duplicate()
 	if _delta_pendente.has(coord):
 		for edicao: Vector4i in _delta_pendente[coord]:
 			chunk.set_block(edicao.x, edicao.y, edicao.z, edicao.w)
@@ -193,13 +378,39 @@ func _gerar_um_chunk(coord: Vector2i) -> void:
 			EventBus.light_block_loaded.emit(_local_para_mundo(coord, local), id)
 
 
+## O chunk pertence à zona de algum prédio de ginásio fora do vale? (Conjunto
+## refeito quando muda a semente da ordem das zonas ou a geometria.)
+func _e_de_predio(coord: Vector2i) -> bool:
+	var chave := "%d/%d" % [Zonas.semente(), Zonas.geometria()]
+	if chave != _chave_dos_predios:
+		_chave_dos_predios = chave
+		_coords_dos_predios.clear()
+		for tipo: String in PlantaGinasio.FISICOS:
+			if tipo == "normal":
+				continue
+			for c: Vector2i in chunks_do_ginasio(tipo):
+				_coords_dos_predios[c] = true
+	return _coords_dos_predios.has(coord)
+
+
+func _guardar_no_cache(coord: Vector2i) -> void:
+	if not _chunks.has(coord) or coord.y >= 0 or not _e_de_predio(coord):
+		return
+	_cache_ginasio[coord] = {"chunk": _chunks[coord], "luzes": _luzes_dos_predios.get(coord, [])}
+	_luzes_dos_predios.erase(coord)
+	_ordem_cache.erase(coord)
+	_ordem_cache.append(coord)
+	while _ordem_cache.size() > CACHE_GINASIO_MAX:
+		_cache_ginasio.erase(_ordem_cache.pop_front())
+
+
 ## Bloco de prédio de ginásio na Aventura: não se quebra nem se constrói ali.
 func bloco_protegido(world_pos: Vector3i) -> bool:
 	if _worldgen == null or ModoCriativo.ativo():
 		return false
 	if _nivel_ginasio < 0:
 		_nivel_ginasio = _worldgen.nivel_do_vilarejo()
-	return PlantaGinasio.protegido(world_pos, _nivel_ginasio)
+	return PlantaGinasio.protegido(world_pos, _nivel_ginasio) or Zonas.protegido(world_pos)
 
 
 func chunk_carregado(world_pos: Vector3i) -> bool:
@@ -360,6 +571,12 @@ func _celula_livre_pra_arvore(celula: Vector3i) -> bool:
 	return id == BlockRegistry.AR_ID or BlockRegistry.e_cruz(id)
 
 
+## O jogador mudou de lugar de uma vez (resgate do ginásio, ADR-055): no próximo
+## quadro, o que falta gerar volta a sair de perto dele.
+func reordenar_fila() -> void:
+	_fila_ordenada = false
+
+
 func tem_chunks_pendentes() -> bool:
 	return not _fila_geracao.is_empty() or not _fila_malha.is_empty() or not _fila_sujos.is_empty()
 
@@ -394,7 +611,12 @@ func chunk_pronto_em(pos: Vector3) -> bool:
 
 
 func _dentro_do_mundo(coord: Vector2i) -> bool:
-	return coord.x >= 0 and coord.y >= 0 and coord.x < WORLD_CHUNKS_X and coord.y < WORLD_CHUNKS_Z
+	return (
+		coord.x >= 0
+		and coord.y >= chunk_z_minimo()
+		and coord.x < WORLD_CHUNKS_X
+		and coord.y < WORLD_CHUNKS_Z
+	)
 
 
 func _coord_do_chunk(world_pos: Vector3i) -> Vector2i:

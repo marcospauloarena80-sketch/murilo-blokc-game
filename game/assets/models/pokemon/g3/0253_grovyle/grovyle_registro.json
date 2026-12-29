@@ -1,0 +1,65 @@
+{
+ "nome": "grovyle",
+ "especie": "grovyle",
+ "numero": 253,
+ "data": "2026-11-08T03:45:35.676Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0253_grovyle/grovyle.geo.json",
+  "textura": "textures/pokemon/0253_grovyle/grovyle.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0253_grovyle/grovyle.animation.json"
+  ],
+  "grupo_animacao": "grovyle",
+  "cobblemon_id": "cobblemon:grovyle"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1,
+  "height": 1.6,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 152564,
+ "ossos": 100,
+ "vertices": 1872,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 43,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=78 grupos=100 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.004,
+  "max_y": 2.254,
+  "largura": 1.501,
+  "profundidade": 2.176
+ }
+}

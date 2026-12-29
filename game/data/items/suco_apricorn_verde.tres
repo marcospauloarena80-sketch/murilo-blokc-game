@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "suco_apricorn_verde"
+nome = "Suco de Apricorn Verde"
+stack_maximo = 64
+cor = Color(0.298, 0.686, 0.314, 1)
+bloco_id = 0
+descricao = "Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida. Efeito ainda não implementado nesta versão."
+raridade = "incomum"
+categoria_fixa = "Materiais Cobblemon"
+nivel_liberacao = 4
+valor_venda = 40
+origem_cobblemon = "cobblemon:aprijuice_green"
+efeito_implementado = false

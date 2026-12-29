@@ -1,0 +1,100 @@
+{
+ "nome": "paras",
+ "especie": "paras",
+ "numero": 46,
+ "data": "2026-11-08T03:43:28.548Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0046_paras/paras.geo.json",
+  "textura": "textures/pokemon/0046_paras/paras.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0046_paras/paras.animation.json"
+  ],
+  "grupo_animacao": "paras",
+  "cobblemon_id": "cobblemon:paras"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 0.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.91,
+ "tamanho_glb": 101404,
+ "ossos": 42,
+ "vertices": 672,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.958,
+   "duracao_estimada": "1",
+   "loop": true,
+   "trilhas": 16,
+   "trilhas_que_variam": 15,
+   "canais_molang": 15,
+   "canais_molang_animados": 15,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 19,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1",
+   "duracao estimada ground_walk=1",
+   "duracao estimada sleep=1 (pose)",
+   "cubos=28 grupos=42 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.767,
+  "largura": 1.054,
+  "profundidade": 1.177
+ }
+}

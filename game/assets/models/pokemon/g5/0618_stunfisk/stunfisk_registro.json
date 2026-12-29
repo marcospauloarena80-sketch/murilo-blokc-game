@@ -1,0 +1,88 @@
+{
+ "nome": "stunfisk",
+ "especie": "stunfisk",
+ "numero": 618,
+ "data": "2026-11-08T03:49:05.121Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0618_stunfisk/stunfisk.geo.json",
+  "textura": "textures/pokemon/0618_stunfisk/stunfisk.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0618_stunfisk/stunfisk.animation.json"
+  ],
+  "grupo_animacao": "stunfisk",
+  "cobblemon_id": "cobblemon:stunfisk"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1,
+  "height": 0.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.84,
+ "tamanho_glb": 67680,
+ "ossos": 54,
+ "vertices": 792,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=33 grupos=54 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.007,
+  "max_y": 0.489,
+  "largura": 1.747,
+  "profundidade": 1.193
+ }
+}

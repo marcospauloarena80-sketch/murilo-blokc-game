@@ -1,0 +1,540 @@
+id,categoria,funcao,efeito_esperado,status,motivo
+adesivo_habilidade,Doces e Vitaminas,material/coleção,Troca a habilidade de um Pokémon pela habilidade oculta. Sem sistema no jogo: habilidades não agem em batalha.,incompatível,habilidades não agem em batalha neste jogo
+agua_mistica,Itens Segurados,segurado (tipo:water),Item para o Pokémon segurar: golpes do tipo Água saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+alho_poro_assado,Comida,comida,Alho-poró tostado na fogueira: recupera 4 de fome.,funcional,já tinha efeito
+alho_poro_medicinal,Itens Segurados,"segurado (critico_especie:farfetchd,sirfetchd)",Item para o Pokémon segurar: aumenta muito a chance de crítico de Farfetch'd e Sirfetch'd.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+alvo,Itens Segurados,segurado (alvo),Item para o Pokémon segurar: tira as imunidades de tipo do dono.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+ambar,Materiais,material/coleção,,funcional,item base do jogo
+ambar_antigo,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Aerodactyl.,sem sistema,não há máquina de restauração de fósseis
+amuleto_claro,Itens Segurados,segurado (amuleto_claro),Item para o Pokémon segurar: impede que o oponente reduza os atributos do dono.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+antidoto,Remédios,uso no Pokémon,Cura o envenenamento de um Pokémon.,funcional,já tinha efeito
+antigelo,Remédios,uso no Pokémon,Descongela um Pokémon congelado.,funcional,já tinha efeito
+antiparalisia,Remédios,uso no Pokémon,Cura a paralisia de um Pokémon.,funcional,já tinha efeito
+antiqueimadura,Remédios,uso no Pokémon,Cura a queimadura de um Pokémon.,funcional,já tinha efeito
+apolice_erro,Itens Segurados,segurado (apolice_erro),Item para o Pokémon segurar: sobe muito a Velocidade quando o dono erra um golpe.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+apolice_fraqueza,Itens Segurados,segurado (apolice_fraqueza),Item para o Pokémon segurar: sobe muito os ataques ao levar golpe super efetivo.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+apricorn_amarelo,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor amarelo (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_azul,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor azul (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_branco,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor branco (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_preto,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor preto (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_rosa,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor rosa (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_verde,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor verde (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+apricorn_vermelho,Materiais Cobblemon,material/coleção,Fruto de casca dura das árvores de apricorn; no Cobblemon é o material das Poké Bolas de cor vermelho (receita).,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+areia,Blocos,bloco,,funcional,item base do jogo
+areia_macia,Itens Segurados,segurado (tipo:ground),Item para o Pokémon segurar: golpes do tipo Terrestre saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+argila_luz,Itens Segurados,material/coleção,Item para o Pokémon segurar: faz Tela de Luz e Refletir durarem mais. Sem efeito no jogo: o motor não tem Tela de Luz nem Refletir.,sem sistema,o motor não tem Tela de Luz nem Refletir
+armadura_auspiciosa,Evolução,evolução,Armadura que evolui Charcadet em Armarouge. Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+armadura_maldita,Evolução,evolução,Faz evoluir Charcadet em Ceruledge.,funcional,item base do jogo
+augurita_negra,Evolução,evolução,Pedra negra que evolui Scyther em Kleavor. Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+ave_fossilizada,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Dracozolt e Arctozolt.,sem sistema,não há máquina de restauração de fósseis
+balao,Itens Segurados,segurado (balao),Item para o Pokémon segurar: deixa o dono imune a golpes Terrestres até levar outro golpe.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+bancada,Materiais,material/coleção,,funcional,item base do jogo
+barra_furia,Comida,comida,"Barra de doce forte e famosa: recupera 8 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+bastao_carvao,Itens Segurados,segurado (tipo:fire),Item para o Pokémon segurar: golpes do tipo Fogo saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+bau,Blocos,bloco,,funcional,item base do jogo
+bico_afiado,Itens Segurados,segurado (tipo:flying),Item para o Pokémon segurar: golpes do tipo Voador saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+biscoito_lava,Comida,comida,"Biscoito picante feito perto de vulcões: recupera 2 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+biscoito_shalour,Comida,comida,"Biscoito amanteigado de Shalour: recupera 4 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+bloco_turfa,Evolução,evolução,Bloco de turfa que evolui Ursaring em Ursaluna (lua cheia). Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+bola_amiga,Poké Bolas,Poké Bola,1x; o Pokémon capturado já começa com amizade 150.,funcional,item base do jogo
+bola_amor,Poké Bolas,Poké Bola,"No Cobblemon depende do gênero; o jogo não tem gênero, então vale 1x.",funcional,item base do jogo
+bola_antiga,Poké Bolas,Poké Bola,Versão antiga da Poké Bola (1x).,funcional,item base do jogo
+bola_antiga_ardosia,Poké Bolas,Poké Bola,Versão antiga da Bola Ardósia (1x).,funcional,item base do jogo
+bola_antiga_asa,Poké Bolas,Poké Bola,"Bola antiga com asas (1,5x).",funcional,item base do jogo
+bola_antiga_celeste,Poké Bolas,Poké Bola,Versão antiga da Bola Celeste (1x).,funcional,item base do jogo
+bola_antiga_chumbo,Poké Bolas,Poké Bola,"Bola antiga de chumbo (1,5x).",funcional,item base do jogo
+bola_antiga_citrina,Poké Bolas,Poké Bola,Versão antiga da Bola Citrina (1x).,funcional,item base do jogo
+bola_antiga_gigaton,Poké Bolas,Poké Bola,Bola antiga maciça (2x).,funcional,item base do jogo
+bola_antiga_grande,Poké Bolas,Poké Bola,"Versão antiga da Grande Bola (1,5x).",funcional,item base do jogo
+bola_antiga_jato,Poké Bolas,Poké Bola,Bola antiga a jato (2x).,funcional,item base do jogo
+bola_antiga_marfim,Poké Bolas,Poké Bola,Bola antiga cor de marfim (1x).,funcional,item base do jogo
+bola_antiga_origem,Poké Bolas,Poké Bola,Equivale à Bola Mestra. No Cobblemon só existe no modo criativo; aqui também.,funcional,item base do jogo
+bola_antiga_pena,Poké Bolas,Poké Bola,"Bola antiga leve, feita para alvos que voam (1x).",funcional,item base do jogo
+bola_antiga_pesada,Poké Bolas,Poké Bola,Bola antiga de ferro (1x).,funcional,item base do jogo
+bola_antiga_rosea,Poké Bolas,Poké Bola,Versão antiga da Bola Rósea (1x).,funcional,item base do jogo
+bola_antiga_ultra,Poké Bolas,Poké Bola,Versão antiga da Ultra Bola (2x).,funcional,item base do jogo
+bola_antiga_verdejante,Poké Bolas,Poké Bola,Versão antiga da Bola Verdejante (1x).,funcional,item base do jogo
+bola_ardosia,Poké Bolas,Poké Bola,Bola básica cinza-escura feita de bagas Apricorn pretas (1x).,funcional,item base do jogo
+bola_celeste,Poké Bolas,Poké Bola,Bola básica azul feita de bagas Apricorn azuis (1x).,funcional,item base do jogo
+bola_citrina,Poké Bolas,Poké Bola,Bola básica amarela feita de bagas Apricorn amarelas (1x).,funcional,item base do jogo
+bola_crepusculo,Poké Bolas,Poké Bola,"3x à noite ou em caverna; 3,5x à noite dentro de caverna.",funcional,item base do jogo
+bola_cronometro,Poké Bolas,Poké Bola,"Ganha cerca de 0,3x por turno da batalha, até 4x.",funcional,item base do jogo
+bola_cura,Poké Bolas,Poké Bola,"1x; o Pokémon capturado sai com vida, PP e status restaurados.",funcional,item base do jogo
+bola_esporte,Poké Bolas,Poké Bola,"1,5x fixo.",funcional,item base do jogo
+bola_fera,Poké Bolas,Poké Bola,"5x contra Ultracriaturas; 0,1x contra os demais.",funcional,item base do jogo
+bola_isca,Poké Bolas,Poké Bola,"4x em Pokémon fisgados com vara; o jogo ainda não tem pesca, então vale 1x.",funcional,item base do jogo
+bola_lunar,Poké Bolas,Poké Bola,"Só funciona à noite; o jogo não tem fases da lua, então à noite vale 2,5x (média de 1x a 4x).",funcional,item base do jogo
+bola_luxo,Poké Bolas,Poké Bola,1x; o Pokémon ganha amizade duas vezes mais rápido.,funcional,item base do jogo
+bola_mergulho,Poké Bolas,Poké Bola,"3,5x contra Pokémon dentro d'água.",funcional,item base do jogo
+bola_mestra,Poké Bolas,Poké Bola,"Nunca falha. Só existe uma, entregue como prêmio único.",funcional,item base do jogo
+bola_ninho,Poké Bolas,Poké Bola,Até 4x contra Pokémon de nível baixo: (41 - nível) / 10 abaixo do nível 30.,funcional,item base do jogo
+bola_nivel,Poké Bolas,Poké Bola,2x a 4x conforme o maior nível da sua equipe supera o do alvo.,funcional,item base do jogo
+bola_parque,Poké Bolas,Poké Bola,"2,5x em campos e florestas.",funcional,item base do jogo
+bola_pesada,Poké Bolas,Poké Bola,"1x a 4x conforme o peso do alvo (100 kg 1,5x; 200 kg 2,5x; 300 kg 4x).",funcional,item base do jogo
+bola_preciosa,Poké Bolas,Poké Bola,Bola de eventos (1x). No Cobblemon só existe no modo criativo; aqui também.,funcional,item base do jogo
+bola_premier,Poké Bolas,Poké Bola,Bola comemorativa branca com faixa vermelha (1x). Brinde da loja e de missões.,funcional,item base do jogo
+bola_rapida,Poké Bolas,Poké Bola,5x se lançada logo no primeiro turno.,funcional,item base do jogo
+bola_rede,Poké Bolas,Poké Bola,3x contra Pokémon dos tipos Inseto ou Água.,funcional,item base do jogo
+bola_repeticao,Poké Bolas,Poké Bola,"3,5x em espécies já capturadas na sua Pokédex.",funcional,item base do jogo
+bola_rosea,Poké Bolas,Poké Bola,Bola básica rosa feita de bagas Apricorn rosas (1x).,funcional,item base do jogo
+bola_safari,Poké Bolas,Poké Bola,"1,5x quando lançada fora do combate (na fase de captura, depois de vencer).",funcional,item base do jogo
+bola_sonho,Poké Bolas,Poké Bola,4x contra Pokémon dormindo.,funcional,item base do jogo
+bola_veloz,Poké Bolas,Poké Bola,4x contra Pokémon com Velocidade base 100 ou mais.,funcional,item base do jogo
+bola_verdejante,Poké Bolas,Poké Bola,Bola básica verde feita de bagas Apricorn verdes (1x).,funcional,item base do jogo
+bolinho_arroz,Comida,comida,Bolinho de arroz com alga: recupera 4 de fome.,funcional,já tinha efeito
+bolo_antigo,Comida,comida,"Bolo de receita secreta muito antiga: recupera 9 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+botao_ejetor,Itens Segurados,material/coleção,Item para o Pokémon segurar: tira o dono de campo ao levar um golpe. Sem efeito no jogo: o motor não tem troca forçada no meio do turno.,sem sistema,o motor não tem troca forçada no meio do turno
+botas_reforcadas,Itens Segurados,material/coleção,Item para o Pokémon segurar: protege das armadilhas espalhadas no campo. Sem efeito no jogo: o motor não tem armadilhas espalhadas no campo.,sem sistema,o motor não tem armadilhas espalhadas no campo
+bracadeira_poder,Itens Segurados,segurado (treino:atk),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Ataque.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+bracelete_galarica,Evolução,evolução,Bracelete de galhos que evolui o Slowpoke de Galar em Slowbro.,funcional,já tinha efeito
+bulbo_absorvente,Itens Segurados,segurado (absorve:water:spa),Item para o Pokémon segurar: sobe o Ataque Especial ao levar um golpe de Água.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+bule_lascado,Evolução,evolução,Bule autêntico que evolui o Sinistea antigo em Polteageist. Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+bule_rachado,Evolução,evolução,Bule falsificado que evolui o Sinistea falso em Polteageist.,funcional,já tinha efeito
+cabo_conexao,Evolução,evolução,"Cabo que faz evoluir quem evolui por troca, sem precisar trocar. Ainda não está ligado a nenhuma evolução do jogo.",sem sistema,nenhuma espécie do catálogo evolui com este item
+cachecol_escolha,Itens Segurados,segurado (escolha:spe),"Item para o Pokémon segurar: Velocidade x1,5, mas prende o dono ao primeiro golpe usado.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+caco_captura,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+caco_domo,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+caco_helice,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+caco_nostalgico,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+caco_passado,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+caco_suspeito,Coleção,material/coleção,"Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção.",sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+calcio,Doces e Vitaminas,treino spa 10,Vitamina que soma 10 ao treino de Ataque Especial (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+cama,Blocos,bloco,,funcional,item base do jogo
+capa_furtiva,Itens Segurados,segurado (capa_furtiva),Item para o Pokémon segurar: protege dos efeitos extras dos golpes inimigos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+capacete_rochoso,Itens Segurados,segurado (capacete_rochoso),Item para o Pokémon segurar: fere em 1/6 da vida quem acertar o dono com golpe físico.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+capsula_habilidade,Doces e Vitaminas,material/coleção,Troca a habilidade de um Pokémon pela outra habilidade comum da espécie. Sem sistema no jogo: habilidades não agem em batalha.,incompatível,habilidades não agem em batalha neste jogo
+carbos,Doces e Vitaminas,treino spe 10,Vitamina que soma 10 ao treino de Velocidade (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+carne_assada,Comida,comida,,funcional,item base do jogo
+carne_crua,Comida,comida,,funcional,item base do jogo
+carolina_creme,Comida,comida,Bomba recheada de creme: recupera 3 de fome.,funcional,já tinha efeito
+cartao_vermelho,Itens Segurados,material/coleção,Item para o Pokémon segurar: expulsa de campo quem acertar o dono. Sem efeito no jogo: o motor não tem troca forçada no meio do turno.,sem sistema,o motor não tem troca forçada no meio do turno
+carvao,Materiais,material/coleção,,funcional,item base do jogo
+casaco_metal,Evolução,segurado (tipo:steel) + evolução,Item de troca: Onix (Steelix) e Scyther (Scizor). Segurado em batalha: golpes do tipo Aço saem 20% mais fortes.,funcional,item base do jogo; efeito segurado implementado agora
+casca_muda,Itens Segurados,material/coleção,Item para o Pokémon segurar: deixa o dono sair de campo sempre. Sem efeito no jogo: trocar de Pokémon já é sempre livre neste jogo.,incompatível,trocar de Pokémon já é sempre livre neste jogo
+cauda_lenta,Itens Segurados,segurado (cauda_lenta),Item para o Pokémon segurar: faz o dono agir por último.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+cauda_saborosa,Materiais Cobblemon,material/coleção,Ponta de cauda saborosa usada como ingrediente de receitas.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+cerca,Blocos,bloco,,funcional,item base do jogo
+cha_sinistro,Comida,comida,Chá misterioso: recupera 2 de fome. No Cobblemon guarda efeitos de poção que passam a quem bebe.,sem sistema,funciona como comida; guardar efeitos de poção não existe no jogo
+cinto_especialista,Itens Segurados,segurado (super_efetivo),Item para o Pokémon segurar: golpes super efetivos saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+cinto_poder,Itens Segurados,segurado (treino:def),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Defesa.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+cogumelo,Comida,comida + bloco,,funcional,item base do jogo
+colete_assalto,Itens Segurados,segurado (colete_assalto),"Item para o Pokémon segurar: Defesa Especial x1,5, mas não deixa usar golpe de status.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+colher_torta,Itens Segurados,segurado (tipo:psychic),Item para o Pokémon segurar: golpes do tipo Psíquico saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+compartilhador_xp,Itens Segurados,segurado (compartilhador_xp),"Item para o Pokémon segurar: fora de campo, ganha metade da experiência que o Pokémon em campo ganhar.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+coracao_doce,Comida,comida,Chocolate em forma de coração: recupera 2 de fome.,funcional,já tinha efeito
+coroa_galarica,Evolução,evolução,Coroa de galhos que evolui o Slowpoke de Galar em Slowking.,funcional,já tinha efeito
+cristal_dourado,Materiais,material/coleção,,funcional,item base do jogo
+crocantes_pewter,Comida,comida,"Petisco crocante de Pewter: recupera 7 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+cura_total,Remédios,uso no Pokémon,Cura qualquer problema de status de um Pokémon.,funcional,já tinha efeito
+curry_cauda,Comida,comida,"Curry caprichado com cauda defumada: recupera 10 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+dado_viciado,Itens Segurados,segurado (dado_viciado),Item para o Pokémon segurar: golpes de vários acertos batem 4 ou 5 vezes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+dente_abissal,Evolução,evolução,Dente do fundo do mar que evolui Clamperl em Huntail (por troca).,funcional,já tinha efeito
+despertador,Remédios,uso no Pokémon,Acorda um Pokémon que está dormindo.,funcional,já tinha efeito
+dino_fossilizado,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Arctovish e Arctozolt.,sem sistema,não há máquina de restauração de fósseis
+disco_duvidoso,Evolução,evolução,Disco estranho que evolui Porygon2 em Porygon-Z (por troca). Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+disco_golpe_rapido,Doces e Vitaminas,disco de troca de golpe (rapido),Troca o ataque rápido do Pokémon por outro ataque rápido que ele já sabe pelo nível. Só é gasto se houver troca.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+disco_super_golpe,Doces e Vitaminas,disco de troca de golpe (super),Troca o super ataque do Pokémon por outro super ataque que ele já sabe pelo nível. Só é gasto se houver troca.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+doce_amor,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_coragem,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Defesa Especial de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_covarde,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Defesa Especial de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_dormente,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Ataque Especial de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_enjoado,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Vida de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_estrela,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_flor,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_forca,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Ataque de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_fraco,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Ataque de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_fruta,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_laco,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_lento,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Velocidade de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_mente,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Ataque Especial de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_morango,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_quebradico,Doces e Vitaminas,material/coleção,Diminui em 1 o potencial (IV) de Defesa de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_rapidez,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Velocidade de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_raro,Doces e Vitaminas,uso no Pokémon,Sobe um nível de um Pokémon na hora. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+doce_resistencia,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Defesa de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_trevo,Evolução,evolução,"Enfeite doce que, com Milcery, define a cobertura do Alcremie ao evoluir.",sem sistema,Alcremie e suas coberturas não estão no jogo
+doce_vida,Doces e Vitaminas,material/coleção,Aumenta em 1 o potencial (IV) de Vida de um Pokémon. Sem sistema no jogo: o potencial (IV) é fixo para todos (ADR-040).,incompatível,potencial (IV) é fixo para todos os Pokémon no jogo (ADR-040)
+doce_xp_l,Doces e Vitaminas,uso no Pokémon,Dá 10000 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+doce_xp_m,Doces e Vitaminas,uso no Pokémon,Dá 3000 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+doce_xp_s,Doces e Vitaminas,uso no Pokémon,Dá 800 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+doce_xp_xl,Doces e Vitaminas,uso no Pokémon,Dá 30000 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+doce_xp_xs,Doces e Vitaminas,uso no Pokémon,Dá 100 pontos de experiência a um Pokémon. A evolução continua exigindo as 10 batalhas selvagens.,funcional,já tinha efeito
+draco_fossilizado,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Dracovish e Dracozolt.,sem sistema,não há máquina de restauração de fósseis
+echarpe_foco,Itens Segurados,segurado (echarpe_foco),"Item para o Pokémon segurar: com a vida cheia, garante sobreviver a um golpe.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+eletrizador,Evolução,evolução,Item de troca: Electabuzz evolui em Electivire.,funcional,item base do jogo
+elixir,Remédios,uso no Pokémon,Devolve 10 PP a todos os golpes de um Pokémon.,funcional,já tinha efeito
+elixir_maximo,Remédios,uso no Pokémon,Devolve todos os PP de todos os golpes de um Pokémon.,funcional,já tinha efeito
+elmo_concha,Evolução,evolução,Concha que evolui Karrablast em Escavalier.,funcional,já tinha efeito
+ensopado_alho_poro,Comida,comida,Ensopado quentinho de alho-poró e batata: recupera 8 de fome.,funcional,já tinha efeito
+enxada_madeira,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+erva_branca,Itens Segurados,segurado (erva_branca),Item para o Pokémon segurar: desfaz as quedas de atributo do dono (uma vez).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+erva_espelho,Itens Segurados,material/coleção,Item para o Pokémon segurar: copia os aumentos de atributo do inimigo (uma vez). Sem efeito no jogo: copiar aumentos de atributo do oponente não existe no motor.,sem sistema,copiar aumentos de atributo do oponente não existe no motor
+erva_inseto,Materiais Cobblemon,material/coleção,Erva amarga dos pântanos usada como tempero.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+erva_mental,Itens Segurados,material/coleção,Item para o Pokémon segurar: livra o dono de efeitos que travam golpes (uma vez). Sem efeito no jogo: o motor não tem Provocação nem Encore.,sem sistema,o motor não tem Provocação nem Encore
+erva_poder,Itens Segurados,material/coleção,Item para o Pokémon segurar: faz um golpe de carregar sair na hora (uma vez). Sem efeito no jogo: o motor não tem golpes de carregar.,sem sistema,o motor não tem golpes de carregar
+erva_revitalizante,Remédios,uso no Pokémon,Erva amarguíssima que reanima um Pokémon desmaiado com a vida toda (amizade -15).,funcional,já tinha efeito
+escada,Blocos,bloco,,funcional,item base do jogo
+escama_abissal,Evolução,evolução,Escama do fundo do mar que evolui Clamperl em Gorebyss (por troca).,funcional,já tinha efeito
+escama_dragao,Evolução,evolução,Item de troca: Seadra evolui em Kingdra.,funcional,item base do jogo
+escama_prisma,Evolução,evolução,Item de troca: Feebas evolui em Milotic.,funcional,item base do jogo
+escudo_habilidade,Itens Segurados,material/coleção,Item para o Pokémon segurar: impede que a habilidade do dono seja trocada ou anulada. Sem efeito no jogo: habilidades não agem em batalha neste jogo.,incompatível,habilidades não agem em batalha neste jogo
+esfera_ferro,Itens Segurados,segurado (lento),Item para o Pokémon segurar: Velocidade pela metade e o dono fica preso ao chão (Terrestre o acerta).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+esfera_fumaca,Itens Segurados,segurado (esfera_fumaca),Item para o Pokémon segurar: garante a fuga de batalhas selvagens.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+esfera_luz,Itens Segurados,"segurado (especie_stat:pikachu:atk,spa:2)",Item para o Pokémon segurar: dobra o Ataque e o Ataque Especial de Pikachu.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+espada_cristal_dourado,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+espada_pedra,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+eter,Remédios,uso no Pokémon,Devolve 10 PP a um golpe.,funcional,já tinha efeito
+eter_maximo,Remédios,uso no Pokémon,Devolve todos os PP de um golpe.,funcional,já tinha efeito
+etiqueta_feitico,Itens Segurados,segurado (tipo:ghost),Item para o Pokémon segurar: golpes do tipo Fantasma saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+etiqueta_purificadora,Itens Segurados,material/coleção,Item para o Pokémon segurar: afasta Pokémon selvagens (sem efeito em batalha). Sem efeito no jogo: o jogo não tem sistema para afastar encontros selvagens.,sem sistema,o jogo não tem sistema para afastar encontros selvagens
+evolita,Itens Segurados,segurado (evolita),"Item para o Pokémon segurar: Defesa e Defesa Especial x1,5 de quem ainda pode evoluir.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+extensor_terreno,Itens Segurados,material/coleção,Item para o Pokémon segurar: faz os terrenos durarem mais. Sem efeito no jogo: o motor não tem terrenos.,sem sistema,o motor não tem terrenos
+faixa_constritora,Itens Segurados,material/coleção,Item para o Pokémon segurar: aumenta o dano dos golpes que prendem o alvo. Sem efeito no jogo: o motor não tem golpes que prendem o alvo.,sem sistema,o motor não tem golpes que prendem o alvo
+faixa_escolha,Itens Segurados,segurado (escolha:atk),"Item para o Pokémon segurar: Ataque x1,5, mas prende o dono ao primeiro golpe usado.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+faixa_foco,Itens Segurados,segurado (faixa_foco),Item para o Pokémon segurar: 10% de chance de deixar o dono de pé com 1 de vida.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+faixa_muscular,Itens Segurados,segurado (fisico),Item para o Pokémon segurar: golpes físicos saem 10% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+faixa_poder,Itens Segurados,segurado (treino:spd),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Defesa Especial.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+faixa_preta,Itens Segurados,segurado (tipo:fighting),Item para o Pokémon segurar: golpes do tipo Lutador saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+farpa_grudenta,Itens Segurados,segurado (farpa_grudenta),Item para o Pokémon segurar: fere o dono em 1/8 da vida a cada turno.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+farpa_venenosa,Itens Segurados,segurado (tipo:poison),Item para o Pokémon segurar: golpes do tipo Venenoso saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+ferrite,Materiais,material/coleção,,funcional,item base do jogo
+ferro,Doces e Vitaminas,treino def 10,Vitamina que soma 10 ao treino de Defesa (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+folha_menta_azul,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+folha_menta_branca,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+folha_menta_ciano,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+folha_menta_rosa,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+folha_menta_verde,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+folha_menta_vermelha,Materiais Cobblemon,material/coleção,Folha colhida da plantação de menta; no Cobblemon é ingrediente das mentas de natureza.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+fornalha,Materiais,material/coleção,,funcional,item base do jogo
+fossil_armadura,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Shieldon.,sem sistema,não há máquina de restauração de fósseis
+fossil_casco,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Tirtouga.,sem sistema,não há máquina de restauração de fósseis
+fossil_cranio,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Cranidos.,sem sistema,não há máquina de restauração de fósseis
+fossil_domo,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Kabuto.,sem sistema,não há máquina de restauração de fósseis
+fossil_garra,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Anorith.,sem sistema,não há máquina de restauração de fósseis
+fossil_helice,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Omanyte.,sem sistema,não há máquina de restauração de fósseis
+fossil_mandibula,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Tyrunt.,sem sistema,não há máquina de restauração de fósseis
+fossil_pluma,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Archen.,sem sistema,não há máquina de restauração de fósseis
+fossil_raiz,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Lileep.,sem sistema,não há máquina de restauração de fósseis
+fossil_vela,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Amaura.,sem sistema,não há máquina de restauração de fósseis
+fruta_aguav,Berries,uso no Pokémon + segurado (fruta_cura:0.333:0.25) + comida,"Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_apicot,Berries,segurado (fruta_aperto:spd) + comida,Segurada: sobe 1 nível de Defesa Especial quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_aspear,Berries,uso no Pokémon + segurado (fruta_status:congelado) + comida,"Descongela um Pokémon congelado. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_babiri,Berries,segurado (fruta_resiste:steel) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Aço que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_belue,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_bluk,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_charti,Berries,segurado (fruta_resiste:rock) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Pedra que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_cheri,Berries,uso no Pokémon + segurado (fruta_status:paralisado) + comida,"Cura a paralisia de um Pokémon. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_chesto,Berries,uso no Pokémon + segurado (fruta_status:dormindo) + comida,"Acorda um Pokémon que está dormindo. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_chilan,Berries,segurado (fruta_resiste:normal) + comida,Segurada: corta à metade o primeiro golpe de tipo Normal que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_chople,Berries,segurado (fruta_resiste:fighting) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Lutador que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_coba,Berries,segurado (fruta_resiste:flying) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Voador que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_colbur,Berries,segurado (fruta_resiste:dark) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Sombrio que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_cornn,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_custap,Berries,segurado (fruta_primeiro) + comida,Segurada: faz o Pokémon agir primeiro no turno seguinte quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_durin,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_eggant,Berries,comida,No Cobblemon cura a paixão em batalha.,sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_enigma,Berries,segurado (fruta_enigma) + comida,Segurada: recupera 1/4 da vida ao levar um golpe super efetivo. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_figy,Berries,uso no Pokémon + segurado (fruta_cura:0.333:0.25) + comida,"Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_frambo,Comida,comida,"Fruta adaptada da Razz Berry. Use na fase de captura antes de lançar a bola: o próximo lançamento fica 1,5x mais fácil. Também pode ser comida.",funcional,item base do jogo
+fruta_frambo_dourada,Comida,comida,"Fruta adaptada da Golden Razz Berry. Use na fase de captura antes de lançar a bola: o próximo lançamento fica 2,5x mais fácil. Também pode ser comida.",funcional,item base do jogo
+fruta_ganlon,Berries,segurado (fruta_aperto:def) + comida,Segurada: sobe 1 nível de Defesa quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_grepa,Berries,treino spd -10,Diminui em 10 o treino de Defesa Especial de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_haban,Berries,segurado (fruta_resiste:dragon) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Dragão que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_hondew,Berries,treino spa -10,Diminui em 10 o treino de Ataque Especial de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_hopo,Berries,uso no Pokémon + comida,Devolve 10 PP ao golpe que mais precisa.,funcional,já tinha efeito
+fruta_iapapa,Berries,uso no Pokémon + segurado (fruta_cura:0.333:0.25) + comida,"Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_jaboca,Berries,segurado (fruta_revida:fisico) + comida,Segurada: fere em 1/8 da vida quem acertar o dono com golpe físico. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_kasib,Berries,segurado (fruta_resiste:ghost) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Fantasma que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_kebia,Berries,segurado (fruta_resiste:poison) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Venenoso que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_kee,Berries,segurado (fruta_defesa:fisico:def) + comida,Segurada: sobe a Defesa ao levar um golpe físico. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_kelpsy,Berries,treino atk -10,Diminui em 10 o treino de Ataque de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_lansat,Berries,segurado (fruta_critico) + comida,Segurada: aumenta muito a chance de acerto crítico quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_leppa,Berries,uso no Pokémon + segurado (fruta_pp) + comida,"Devolve 10 PP ao golpe que mais precisa. Segurada, devolve 10 PP ao golpe que zerar (golpes com PP).",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_liechi,Berries,segurado (fruta_aperto:atk) + comida,Segurada: sobe 1 nível de Ataque quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_lum,Berries,uso no Pokémon + segurado (fruta_status:todos) + comida,"Cura qualquer problema de status de um Pokémon. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_mago,Berries,uso no Pokémon + segurado (fruta_cura:0.333:0.25) + comida,"Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_magost,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_maranga,Berries,segurado (fruta_defesa:especial:spd) + comida,Segurada: sobe a Defesa Especial ao levar um golpe especial. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_micle,Berries,segurado (fruta_precisao) + comida,Segurada: o próximo golpe fica 20% mais preciso quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_nanab,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_nomel,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_occa,Berries,segurado (fruta_resiste:fire) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Fogo que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_oran,Berries,uso no Pokémon + segurado (fruta_cura_pontos:10:0.5) + comida,"Recupera 10 de vida de um Pokémon. Segurada, é comida sozinha quando a vida cai à metade.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_pamtre,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_passho,Berries,segurado (fruta_resiste:water) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Água que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_payapa,Berries,segurado (fruta_resiste:psychic) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Psíquico que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_pecha,Berries,uso no Pokémon + segurado (fruta_status:envenenado) + comida,"Cura o envenenamento de um Pokémon. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_persim,Berries,segurado (fruta_confusao) + comida,"Segurada, cura sozinha a confusão em batalha. Pode ser comida (recupera 2 de fome).",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_petaya,Berries,segurado (fruta_aperto:spa) + comida,Segurada: sobe 1 nível de Ataque Especial quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_pinap,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_pomeg,Berries,treino hp -10,Diminui em 10 o treino de Vida de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_qualot,Berries,treino def -10,Diminui em 10 o treino de Defesa de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_rabuta,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_rawst,Berries,uso no Pokémon + segurado (fruta_status:queimado) + comida,"Cura a queimadura de um Pokémon. Segurada, cura sozinha esse problema em batalha.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_rindo,Berries,segurado (fruta_resiste:grass) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Planta que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_roseli,Berries,segurado (fruta_resiste:fairy) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Fada que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_rowap,Berries,segurado (fruta_revida:especial) + comida,Segurada: fere em 1/8 da vida quem acertar o dono com golpe especial. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_salac,Berries,segurado (fruta_aperto:spe) + comida,Segurada: sobe 1 nível de Velocidade quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_shuca,Berries,segurado (fruta_resiste:ground) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Terrestre que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_sitrus,Berries,uso no Pokémon + segurado (fruta_cura:0.25:0.5) + comida,"Recupera 1/4 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_spelon,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_starf,Berries,segurado (fruta_aperto:aleatorio) + comida,Segurada: sobe muito (2 níveis) um atributo ao acaso quando a vida fica abaixo de 1/4. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_tamato,Berries,treino spe -10,Diminui em 10 o treino de Velocidade de um Pokémon e aumenta a amizade. Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_tanga,Berries,segurado (fruta_resiste:bug) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Inseto que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_touga,Berries,segurado (fruta_confusao) + comida,"Segurada, cura sozinha a confusão em batalha. Pode ser comida (recupera 2 de fome).",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_wacan,Berries,segurado (fruta_resiste:electric) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Elétrico que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+fruta_watmel,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_wepear,Berries,comida,"Fruta de sabor forte, usada na culinária e nas mutações de frutas do Cobblemon. Pode ser comida (recupera 2 de fome).",sem sistema,"fruta de culinária/Pokébloco (ou paixão), sistemas que o jogo não tem; serve como comida"
+fruta_wiki,Berries,uso no Pokémon + segurado (fruta_cura:0.333:0.25) + comida,"Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa.",funcional,já tinha efeito; efeito segurado implementado agora
+fruta_yache,Berries,segurado (fruta_resiste:ice) + comida,Segurada: corta à metade o primeiro golpe super efetivo de tipo Gelo que o Pokémon levar (a fruta é gasta). Pode ser comida (recupera 2 de fome).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+frutas_cristalizadas,Comida,comida,Espetinho de frutas açucaradas: recupera 5 de fome.,funcional,já tinha efeito
+galette_lumiose,Comida,comida,"Panqueca crocante de Lumiose: recupera 4 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+garra_afiada,Evolução,segurado (critico) + evolução,Faz evoluir Sneasel em Weavile. Segurada em batalha: aumenta a chance de acerto crítico.,funcional,item base do jogo; efeito segurado implementado agora
+garra_aperto,Itens Segurados,material/coleção,Item para o Pokémon segurar: faz os golpes que prendem durarem mais. Sem efeito no jogo: o motor não tem golpes que prendem o alvo.,sem sistema,o motor não tem golpes que prendem o alvo
+garra_rapida,Itens Segurados,segurado (garra_rapida),Item para o Pokémon segurar: 20% de chance de deixar o dono agir primeiro.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gelo,Blocos,bloco,,funcional,item base do jogo
+gelo_eterno,Itens Segurados,segurado (tipo:ice),Item para o Pokémon segurar: golpes do tipo Gelo saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_aco,Coleção,segurado (gema:steel),"Gema do tipo Aço encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Aço sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_agua,Coleção,segurado (gema:water),"Gema do tipo Água encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Água sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_dragao,Coleção,segurado (gema:dragon),"Gema do tipo Dragão encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Dragão sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_eletrico,Coleção,segurado (gema:electric),"Gema do tipo Elétrico encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Elétrico sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_fada,Coleção,segurado (gema:fairy),"Gema do tipo Fada encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Fada sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_fantasma,Coleção,segurado (gema:ghost),"Gema do tipo Fantasma encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Fantasma sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_fogo,Coleção,segurado (gema:fire),"Gema do tipo Fogo encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Fogo sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_gelo,Coleção,segurado (gema:ice),"Gema do tipo Gelo encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Gelo sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_inseto,Coleção,segurado (gema:bug),"Gema do tipo Inseto encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Inseto sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_lutador,Coleção,segurado (gema:fighting),"Gema do tipo Lutador encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Lutador sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_normal,Coleção,segurado (gema:normal),"Gema do tipo Normal encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Normal sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_pedra,Coleção,segurado (gema:rock),"Gema do tipo Pedra encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Pedra sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_planta,Coleção,segurado (gema:grass),"Gema do tipo Planta encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Planta sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_psiquico,Coleção,segurado (gema:psychic),"Gema do tipo Psíquico encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Psíquico sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_sombrio,Coleção,segurado (gema:dark),"Gema do tipo Sombrio encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Sombrio sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_terrestre,Coleção,segurado (gema:ground),"Gema do tipo Terrestre encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Terrestre sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_venenoso,Coleção,segurado (gema:poison),"Gema do tipo Venenoso encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Venenoso sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+gema_voador,Coleção,segurado (gema:flying),"Gema do tipo Voador encontrada em cavernas e ruínas. Segurada, o primeiro golpe de Voador sai 30% mais forte e a gema se gasta.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+golpe_certeiro,Remédios,item de batalha (critico),"Em batalha, aumenta muito a chance de acerto crítico até o Pokémon sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+grande_bola,Poké Bolas,Poké Bola,"Captura melhor que a Poké Bola (1,5×).",funcional,item base do jogo
+graos_nutritivos,Materiais Cobblemon,material/coleção,Cereal de pântanos e rios usado em receitas e cozido na fogueira.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+graveto,Materiais,material/coleção,,funcional,item base do jogo
+guarda_chuva,Itens Segurados,segurado (guarda_chuva),Item para o Pokémon segurar: sol e chuva não mudam o dano dos golpes do dono nem o que ele leva.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+guarda_especial,Remédios,item de batalha (guarda),"Em batalha, impede que o oponente reduza os atributos da equipe por 5 turnos.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+hiper_pocao,Cura,uso no Pokémon,Recupera 120 de vida de um Pokémon.,funcional,já tinha efeito
+ima,Itens Segurados,segurado (tipo:electric),Item para o Pokémon segurar: golpes do tipo Elétrico saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+infusao_medicinal,Materiais Cobblemon,material/coleção,Base de ervas usada para preparar remédios e itens de batalha.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+la,Materiais,material/coleção,,funcional,item base do jogo
+laje,Blocos,bloco,,funcional,item base do jogo
+leite_moomoo,Remédios,uso no Pokémon,Leite fresco e nutritivo: recupera 100 de vida de um Pokémon.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+lenco_seda,Itens Segurados,segurado (tipo:normal),Item para o Pokémon segurar: golpes do tipo Normal saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+lente_ampla,Itens Segurados,segurado (precisao),Item para o Pokémon segurar: aumenta em 10% a precisão do dono.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+lente_mira,Itens Segurados,segurado (critico),Item para o Pokémon segurar: aumenta a chance de acerto crítico.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+lente_poder,Itens Segurados,segurado (treino:spa),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Ataque Especial.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+lente_zoom,Itens Segurados,segurado (lente_zoom),Item para o Pokémon segurar: precisão +20% quando o dono age depois do alvo.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+liga_metalica,Evolução,evolução,Metal composto que evolui Duraludon em Archaludon.,funcional,já tinha efeito
+lodo_negro,Itens Segurados,segurado (lodo_negro),Item para o Pokémon segurar: cura 1/16 da vida por turno de Pokémon Venenoso e fere os outros em 1/8.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+luva_soco,Itens Segurados,material/coleção,Item para o Pokémon segurar: fortalece socos e evita o contato com o alvo. Sem efeito no jogo: o motor não marca golpes de soco nem de contato.,sem sistema,o motor não marca golpes de soco nem de contato
+maca,Comida,comida,,funcional,item base do jogo
+maca_assada,Comida,comida,,funcional,item base do jogo
+maca_azeda,Evolução,evolução,Maçã que evolui Applin em Flapple.,funcional,já tinha efeito
+maca_caramelada,Comida,comida,Maçã coberta de calda: recupera 6 de fome.,funcional,já tinha efeito
+maca_doce,Evolução,evolução,Maçã que evolui Applin em Appletun.,funcional,já tinha efeito
+maca_xaroposa,Evolução,evolução,Maçã que evolui Applin em Dipplin.,funcional,já tinha efeito
+machado_ferrite,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+machado_madeira,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+madeira_rara,Blocos,bloco,,funcional,item base do jogo
+magmatizador,Evolução,evolução,Aparelho que evolui Magmar em Magmortar (por troca).,funcional,já tinha efeito
+mais_pp,Doces e Vitaminas,material/coleção,Aumenta o máximo de PP de um golpe. Sem sistema no jogo: o PP máximo é fixo e o ataque rápido e o super não gastam PP.,incompatível,PP máximo é fixo; no estilo GO o rápido e o super não gastam PP
+malassada_grande,Comida,comida,"Bolinho frito de Alola: recupera 7 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+mega_pocao_evolucao,Evolução,evolução + poção,"Completa de uma vez as 10 batalhas selvagens do contador de evolução. Prêmio dos líderes de ginásio. A espécie ainda precisa do seu requisito natural (nível, pedra ou troca).",funcional,item base do jogo
+melhoria,Evolução,evolução,Item de troca: Porygon evolui em Porygon2.,funcional,item base do jogo
+menta_alegre,Doces e Vitaminas,menta (natureza alegre),Muda o jeito (natureza) do Pokémon: Velocidade +10% e Ataque Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_apressada,Doces e Vitaminas,menta (natureza apressada),Muda o jeito (natureza) do Pokémon: Velocidade +10% e Defesa -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_atrevida,Doces e Vitaminas,menta (natureza atrevida),Muda o jeito (natureza) do Pokémon: Defesa Especial +10% e Velocidade -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_calma,Doces e Vitaminas,menta (natureza calma),Muda o jeito (natureza) do Pokémon: Defesa Especial +10% e Ataque -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_corajosa,Doces e Vitaminas,menta (natureza corajosa),Muda o jeito (natureza) do Pokémon: Ataque +10% e Velocidade -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_cuidadosa,Doces e Vitaminas,menta (natureza cuidadosa),Muda o jeito (natureza) do Pokémon: Defesa Especial +10% e Ataque Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_descuidada,Doces e Vitaminas,menta (natureza descuidada),Muda o jeito (natureza) do Pokémon: Defesa +10% e Defesa Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_firme,Doces e Vitaminas,menta (natureza firme),Muda o jeito (natureza) do Pokémon: Ataque +10% e Ataque Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_gentil,Doces e Vitaminas,menta (natureza gentil),Muda o jeito (natureza) do Pokémon: Defesa Especial +10% e Defesa -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_impulsiva,Doces e Vitaminas,menta (natureza impulsiva),Muda o jeito (natureza) do Pokémon: Ataque Especial +10% e Defesa Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_ingenua,Doces e Vitaminas,menta (natureza ingenua),Muda o jeito (natureza) do Pokémon: Velocidade +10% e Defesa Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_levada,Doces e Vitaminas,menta (natureza levada),Muda o jeito (natureza) do Pokémon: Ataque +10% e Defesa Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_modesta,Doces e Vitaminas,menta (natureza modesta),Muda o jeito (natureza) do Pokémon: Ataque Especial +10% e Ataque -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_ousada,Doces e Vitaminas,menta (natureza ousada),Muda o jeito (natureza) do Pokémon: Defesa +10% e Ataque -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_quieta,Doces e Vitaminas,menta (natureza quieta),Muda o jeito (natureza) do Pokémon: Ataque Especial +10% e Velocidade -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_seria,Doces e Vitaminas,menta (natureza seria),Muda o jeito (natureza) do Pokémon: deixa todos os atributos neutros.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_solitaria,Doces e Vitaminas,menta (natureza solitaria),Muda o jeito (natureza) do Pokémon: Ataque +10% e Defesa -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_suave,Doces e Vitaminas,menta (natureza suave),Muda o jeito (natureza) do Pokémon: Ataque Especial +10% e Defesa -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_timida,Doces e Vitaminas,menta (natureza timida),Muda o jeito (natureza) do Pokémon: Velocidade +10% e Ataque -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_tranquila,Doces e Vitaminas,menta (natureza tranquila),Muda o jeito (natureza) do Pokémon: Defesa +10% e Velocidade -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+menta_travessa,Doces e Vitaminas,menta (natureza travessa),Muda o jeito (natureza) do Pokémon: Defesa +10% e Ataque Especial -10%.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+metronomo,Itens Segurados,segurado (metronomo),Item para o Pokémon segurar: repetir o mesmo golpe o deixa 20% mais forte a cada vez (até o dobro).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_batata,Comida,comida,Bolinho de batata grudento: recupera 4 de fome.,funcional,já tinha efeito
+mochi_esperteza,Doces e Vitaminas,treino spd 10,Bolinho de arroz que soma 10 ao treino de Defesa Especial (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_genio,Doces e Vitaminas,treino spa 10,Bolinho de arroz que soma 10 ao treino de Ataque Especial (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_musculo,Doces e Vitaminas,treino atk 10,Bolinho de arroz que soma 10 ao treino de Ataque (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_recomeco,Doces e Vitaminas,treino zerar,Zera todo o treino de um Pokémon.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_resistencia,Doces e Vitaminas,treino def 10,Bolinho de arroz que soma 10 ao treino de Defesa (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_veloz,Doces e Vitaminas,treino spe 10,Bolinho de arroz que soma 10 ao treino de Velocidade (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochi_vida,Doces e Vitaminas,treino hp 10,Bolinho de arroz que soma 10 ao treino de Vida (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+mochila_ejetora,Itens Segurados,material/coleção,Item para o Pokémon segurar: tira o dono de campo quando um atributo cai. Sem efeito no jogo: o motor não tem troca forçada no meio do turno.,sem sistema,o motor não tem troca forçada no meio do turno
+moeda_reliquia,Coleção,material/coleção,Moeda antiga achada em ruínas; no Cobblemon é trocada com comerciantes. Peça de coleção.,sem sistema,peça de coleção: não há troca com comerciantes nem arqueologia
+muda,Blocos,bloco,,funcional,item base do jogo
+muffin_jubilife,Comida,comida,"Muffin tradicional de Jubilife: recupera 8 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+musgo_luminoso,Itens Segurados,segurado (absorve:water:spd),Item para o Pokémon segurar: sobe a Defesa Especial ao levar um golpe de Água.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+no_destino,Itens Segurados,material/coleção,Item para o Pokémon segurar: passa a paixão de volta para quem apaixonou o dono. Sem efeito no jogo: o motor não tem paixão (atração) em batalha.,sem sistema,o motor não tem paixão (atração) em batalha
+nozes_galarica,Materiais Cobblemon,material/coleção,Nozes de Galar; viram o Bracelete e a Coroa Galarica.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+oculos_escolha,Itens Segurados,segurado (escolha:spa),"Item para o Pokémon segurar: Ataque Especial x1,5, mas prende o dono ao primeiro golpe usado.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+oculos_escuros,Itens Segurados,segurado (tipo:dark),Item para o Pokémon segurar: golpes do tipo Sombrio saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+oculos_protecao,Itens Segurados,segurado (oculos_protecao),Item para o Pokémon segurar: protege o dono do dano da tempestade de areia.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+oculos_sabios,Itens Segurados,segurado (especial),Item para o Pokémon segurar: golpes especiais saem 10% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+orbe_chama,Itens Segurados,segurado (status_proprio:queimado),Item para o Pokémon segurar: queima o próprio dono.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+orbe_toxico,Itens Segurados,segurado (status_proprio:envenenado_grave),Item para o Pokémon segurar: envenena gravemente o próprio dono.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+orbe_vida,Itens Segurados,segurado (orbe_vida),"Item para o Pokémon segurar: golpes 30% mais fortes, mas o dono perde 1/10 da vida a cada golpe que fere.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+ovo_sorte,Itens Segurados,segurado (ovo_sorte),Item para o Pokémon segurar: o dono ganha 50% mais experiência.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pano_ceifador,Evolução,evolução,Pano sombrio que evolui Dusclops em Dusknoir (por troca).,funcional,já tinha efeito
+pao,Comida,comida,,funcional,item base do jogo
+pasta_vivichoque,Comida,comida,Pasta cremosa de vivichoque: recupera 10 de fome.,funcional,já tinha efeito
+pedra,Blocos,bloco,,funcional,item base do jogo
+pedra_agua,Evolução,evolução,"Pedra de evolução de alguns Pokémon de Água (como Poliwhirl, Shellder e Eevee).",funcional,já tinha efeito
+pedra_alvorecer,Evolução,evolução,Faz evoluir Kirlia (Gallade) e Snorunt (Froslass).,funcional,item base do jogo
+pedra_brilho,Evolução,evolução,"Faz evoluir Eevee (Sylveon), Roselia e Floette.",funcional,item base do jogo
+pedra_crepusculo,Evolução,evolução,Faz evoluir Lampent e Doublade.,funcional,item base do jogo
+pedra_dura,Itens Segurados,segurado (tipo:rock),Item para o Pokémon segurar: golpes do tipo Pedra saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pedra_eterna,Itens Segurados,segurado (pedra_eterna),Item para o Pokémon segurar: impede o dono de evoluir.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pedra_flutuante,Itens Segurados,material/coleção,Item para o Pokémon segurar: deixa o dono com metade do peso. Sem efeito no jogo: o motor não usa o peso dos Pokémon.,sem sistema,o motor não usa o peso dos Pokémon
+pedra_fogo,Evolução,evolução,Faz evoluir Growlithe em Arcanine.,funcional,item base do jogo
+pedra_folha,Evolução,evolução,"Pedra de evolução de alguns Pokémon de Planta (como Gloom, Weepinbell e Exeggcute).",funcional,já tinha efeito
+pedra_gelo,Evolução,evolução,Faz evoluir Eevee em Glaceon.,funcional,item base do jogo
+pedra_lunar,Evolução,evolução,Faz evoluir Nidorina e Nidorino.,funcional,item base do jogo
+pedra_oval,Evolução,evolução,"Pedra lisa que evolui Happiny em Chansey (segurada, de dia). Ainda não está ligado a nenhuma evolução do jogo.",sem sistema,nenhuma espécie do catálogo evolui com este item
+pedra_rei,Evolução,segurado (recuo10) + evolução,Coroa que evolui Poliwhirl e Slowpoke (por troca). Segurado em batalha: 10% de chance de fazer o alvo recuar.,funcional,já tinha efeito; efeito segurado implementado agora
+pedra_rolada,Materiais Cobblemon,material/coleção,Cristal laranja que cresce em cavernas; material das Poké Bolas antigas.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+pedra_rolada_celeste,Materiais Cobblemon,material/coleção,Cristal azul-céu; material das Poké Bolas antigas aladas.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+pedra_rolada_negra,Materiais Cobblemon,material/coleção,Cristal escuro de cavernas; material das Poké Bolas antigas pesadas.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+pedra_sol,Evolução,evolução,"Pedra de evolução de Pokémon ligados ao sol (como Gloom, Sunkern e Cottonee).",funcional,já tinha efeito
+pedra_trovao,Evolução,evolução,Faz evoluir Pikachu em Raichu.,funcional,item base do jogo
+peixe_fossilizado,Coleção,material/coleção,Fóssil antigo; no Cobblemon a máquina de restauração revive Arctovish e Dracovish.,sem sistema,não há máquina de restauração de fósseis
+pena_esperteza,Doces e Vitaminas,treino spd 1,Pena leve que soma 1 ao treino de Defesa Especial (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_fada,Itens Segurados,segurado (tipo:fairy),Item para o Pokémon segurar: golpes do tipo Fada saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_genio,Doces e Vitaminas,treino spa 1,Pena leve que soma 1 ao treino de Ataque Especial (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_musculo,Doces e Vitaminas,treino atk 1,Pena leve que soma 1 ao treino de Ataque (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_resistencia,Doces e Vitaminas,treino def 1,Pena leve que soma 1 ao treino de Defesa (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_veloz,Doces e Vitaminas,treino spe 1,Pena leve que soma 1 ao treino de Velocidade (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pena_vida,Doces e Vitaminas,treino hp 1,Pena leve que soma 1 ao treino de Vida (até 252).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pergaminho_aguas,Evolução,evolução,Pergaminho que evolui Kubfu em Urshifu (Golpes Rápidos).,funcional,já tinha efeito
+pergaminho_trevas,Evolução,evolução,Pergaminho que evolui Kubfu em Urshifu (Golpe Único).,funcional,já tinha efeito
+peso_poder,Itens Segurados,segurado (treino:hp),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Vida.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+picareta_cristal_dourado,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+picareta_ferrite,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+picareta_madeira,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+picareta_pedra,Ferramentas,ferramenta/arma,,funcional,item base do jogo
+pilha,Itens Segurados,segurado (absorve:electric:atk),Item para o Pokémon segurar: sobe o Ataque ao levar um golpe Elétrico.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+po_brilhante,Itens Segurados,segurado (po_brilhante),Item para o Pokémon segurar: reduz em 10% a precisão dos golpes inimigos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+po_curativo,Remédios,uso no Pokémon,"Pó amargo que cura qualquer status, mas o Pokémon não gosta (amizade -5).",funcional,já tinha efeito
+po_metalico,Itens Segurados,segurado (especie_stat:ditto:def:2),Item para o Pokémon segurar: dobra a Defesa de Ditto.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+po_prateado,Itens Segurados,segurado (tipo:bug),Item para o Pokémon segurar: golpes do tipo Inseto saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+po_rapido,Itens Segurados,segurado (especie_stat:ditto:spe:2),Item para o Pokémon segurar: dobra a Velocidade de Ditto.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+pocao_cura,Cura,poção,Recupera 15 de vida de um Pokémon.,funcional,item base do jogo
+pocao_evolucao,Evolução,evolução + poção,"Soma 2 batalhas selvagens ao contador de evolução de um Pokémon. Não pula nível, pedra nem troca: a evolução continua exigindo o requisito natural da espécie.",funcional,item base do jogo
+pocao_maior,Cura,poção,Recupera 40 de vida de um Pokémon.,funcional,item base do jogo
+pocao_maxima,Cura,uso no Pokémon,Recupera toda a vida de um Pokémon.,funcional,já tinha efeito
+poke_bola,Poké Bolas,Poké Bola,Bola básica para capturar Pokémon selvagens.,funcional,item base do jogo
+porta,Blocos,bloco,,funcional,item base do jogo
+pp_maximo,Doces e Vitaminas,material/coleção,Leva o PP de um golpe ao máximo possível. Sem sistema no jogo: o PP máximo é fixo.,incompatível,PP máximo é fixo; no estilo GO o rápido e o super não gastam PP
+presa_afiada,Evolução,segurado (recuo10) + evolução,"Presa que evolui Gligar em Gliscor (segurada, à noite). Ainda não está ligado a nenhuma evolução do jogo. Segurado em batalha: 10% de chance de fazer o alvo recuar.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+presa_dragao,Itens Segurados,segurado (tipo:dragon),Item para o Pokémon segurar: golpes do tipo Dragão saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+proteina,Doces e Vitaminas,treino atk 10,Vitamina que soma 10 ao treino de Ataque (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+protetor,Evolução,evolução,Item de troca: Rhydon evolui em Rhyperior.,funcional,item base do jogo
+protetores_acolchoados,Itens Segurados,material/coleção,Item para o Pokémon segurar: protege dos efeitos de contato do alvo. Sem efeito no jogo: o motor não marca golpes de contato.,sem sistema,o motor não marca golpes de contato
+raiz_energetica,Remédios,uso no Pokémon,Raiz amarga que recupera 120 de vida (amizade -10).,funcional,já tinha efeito
+remedio_caseiro,Cura,uso no Pokémon,Trouxinha de ervas amargas: recupera 20 de vida.,funcional,já tinha efeito
+remedio_refinado,Cura,uso no Pokémon,Trouxinha de ervas escolhidas: recupera 60 de vida.,funcional,já tinha efeito
+remedio_supremo,Cura,uso no Pokémon,Trouxinha das melhores ervas: recupera 120 de vida.,funcional,já tinha efeito
+restauracao_total,Cura,uso no Pokémon,Recupera toda a vida e cura qualquer status de um Pokémon.,funcional,já tinha efeito
+reviver,Remédios,uso no Pokémon,Reanima um Pokémon desmaiado com metade da vida.,funcional,já tinha efeito
+reviver_maximo,Remédios,uso no Pokémon,Reanima um Pokémon desmaiado com a vida toda.,funcional,já tinha efeito
+rocha_gelada,Itens Segurados,segurado (clima:neve),Item para o Pokémon segurar: faz a neve durar 8 turnos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+rocha_lisa,Itens Segurados,segurado (clima:areia),Item para o Pokémon segurar: faz a tempestade de areia durar 8 turnos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+rocha_quente,Itens Segurados,segurado (clima:sol),Item para o Pokémon segurar: faz o sol forte durar 8 turnos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+rocha_umida,Itens Segurados,segurado (clima:chuva),Item para o Pokémon segurar: faz a chuva durar 8 turnos.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+rosquinha_geleia,Comida,comida,Rosquinha recheada de geleia de fruta: recupera 4 de fome.,funcional,já tinha efeito
+sache,Evolução,evolução,Saquinho perfumado que evolui Spritzee em Aromatisse (por troca).,funcional,já tinha efeito
+sanduiche_aberto,Comida,comida,"Sanduíche enorme e recheado: recupera 13 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+semente,Blocos,bloco,,funcional,item base do jogo
+semente_eletrica,Itens Segurados,material/coleção,Item para o Pokémon segurar: sobe a Defesa no Terreno Elétrico. Sem efeito no jogo: o motor não tem terrenos.,sem sistema,o motor não tem terrenos
+semente_grama,Itens Segurados,material/coleção,Item para o Pokémon segurar: sobe a Defesa no Terreno de Grama. Sem efeito no jogo: o motor não tem terrenos.,sem sistema,o motor não tem terrenos
+semente_milagrosa,Itens Segurados,segurado (tipo:grass),Item para o Pokémon segurar: golpes do tipo Planta saem 20% mais fortes.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+semente_nevoa,Itens Segurados,material/coleção,Item para o Pokémon segurar: sobe a Defesa Especial no Terreno de Névoa. Sem efeito no jogo: o motor não tem terrenos.,sem sistema,o motor não tem terrenos
+semente_psiquica,Itens Segurados,material/coleção,Item para o Pokémon segurar: sobe a Defesa Especial no Terreno Psíquico. Sem efeito no jogo: o motor não tem terrenos.,sem sistema,o motor não tem terrenos
+servico_quarto,Itens Segurados,material/coleção,Item para o Pokémon segurar: baixa a Velocidade do dono no Espaço Distorcido. Sem efeito no jogo: o motor não tem Espaço Distorcido.,sem sistema,o motor não tem Espaço Distorcido
+sino_calmante,Itens Segurados,segurado (sino_calmante),Item para o Pokémon segurar: dobra a amizade ganha ao subir de nível.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+sino_concha,Itens Segurados,segurado (sino_concha),Item para o Pokémon segurar: recupera 1/8 do dano que o dono causa.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+sobras,Itens Segurados,segurado (sobras),Item para o Pokémon segurar: recupera 1/16 da vida do dono a cada turno.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+sonho_chantili,Evolução,evolução,Creme doce que evolui Swirlix em Slurpuff (por troca).,funcional,já tinha efeito
+sorvete_castelia,Comida,comida,"Sorvete de casquinha famoso de Castelia: recupera 5 de fome. Dado a um Pokémon, cura qualquer status.",funcional,já tinha efeito
+spray_garganta,Itens Segurados,material/coleção,Item para o Pokémon segurar: sobe o Ataque Especial depois de um golpe de som. Sem efeito no jogo: o motor não marca golpes de som.,sem sistema,o motor não marca golpes de som
+suco_apricorn_amarelo,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_azul,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_branco,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_preto,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_rosa,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_verde,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_apricorn_vermelho,Materiais Cobblemon,material/coleção,Suco dado a Pokémon de montaria no Cobblemon para treinar os atributos de corrida.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+suco_fruta,Cura,uso no Pokémon + segurado (fruta_cura_pontos:20:0.5),"Suco que recupera 20 de vida. Segurado, é bebido sozinho quando a vida cai à metade.",funcional,já tinha efeito; efeito segurado implementado agora
+super_pocao_evolucao,Evolução,evolução + poção,Soma 5 batalhas selvagens ao contador de evolução de um Pokémon. Prêmio dos treinadores mais fortes dos ginásios. Respeita os requisitos naturais da espécie.,funcional,item base do jogo
+tabua,Blocos,bloco,,funcional,item base do jogo
+terra,Blocos,bloco,,funcional,item base do jogo
+tocha,Blocos,bloco,,funcional,item base do jogo
+tornozeleira_poder,Itens Segurados,segurado (treino:spe),Item para o Pokémon segurar: Velocidade pela metade em batalha; cada vitória dá +8 de treino de Velocidade.,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+trigo,Materiais,material/coleção,,funcional,item base do jogo
+tronco,Blocos,bloco,,funcional,item base do jogo
+ultra_bola,Poké Bolas,Poké Bola,Captura muito melhor que a Poké Bola (2×).,funcional,item base do jogo
+vidro,Blocos,bloco,,funcional,item base do jogo
+vitamina_vida,Doces e Vitaminas,treino hp 10,Vitamina que soma 10 ao treino de Vida (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+vivichoque,Materiais Cobblemon,material/coleção,Planta rara usada como tempero nutritivo na culinária.,sem sistema,material de receita do Cobblemon sem receita equivalente no jogo
+x_ataque,Remédios,item de batalha (estagio:atk:1),"Em batalha, sobe um nível de Ataque do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+x_ataque_especial,Remédios,item de batalha (estagio:spa:1),"Em batalha, sobe um nível de Ataque Especial do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+x_defesa,Remédios,item de batalha (estagio:def:1),"Em batalha, sobe um nível de Defesa do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+x_defesa_especial,Remédios,item de batalha (estagio:spd:1),"Em batalha, sobe um nível de Defesa Especial do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+x_precisao,Remédios,item de batalha (estagio:precisao:1),"Em batalha, sobe um nível de Precisão do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+x_velocidade,Remédios,item de batalha (estagio:spe:1),"Em batalha, sobe um nível de Velocidade do Pokémon até ele sair de campo.",implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+xicara_comum,Evolução,evolução,Xícara simples que evolui o Poltchageist falso em Sinistcha.,funcional,já tinha efeito
+xicara_obra_prima,Evolução,evolução,Xícara rara que evolui o Poltchageist artesanal em Sinistcha. Ainda não está ligado a nenhuma evolução do jogo.,sem sistema,nenhuma espécie do catálogo evolui com este item
+zinco,Doces e Vitaminas,treino spd 10,Vitamina que soma 10 ao treino de Defesa Especial (até 100 por vitaminas; cada 4 pontos de treino valem +1 no atributo no nível 100).,implementado agora,efeito novo da frente MOTOR (testes em tests/unit/test_itens_*.gd)
+cobblemon:apricorn_boat,(fora do jogo),-,Apricorn Boat,sem sistema,veículo (barco) do Minecraft; o jogo não tem barcos
+cobblemon:apricorn_chest_boat,(fora do jogo),-,Apricorn Boat with Chest,sem sistema,veículo (barco) do Minecraft; o jogo não tem barcos
+cobblemon:automaton_armor_trim_smithing_template,(fora do jogo),-,Smithing Template,sem sistema,molde da mesa de ferraria do Minecraft; o jogo não tem ferraria
+cobblemon:black_apricorn_seed,(fora do jogo),-,Black Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:blank_tm,(fora do jogo),-,Blank TM,sem sistema,MT vazia: o jogo não tem sistema de máquinas técnicas
+cobblemon:blue_apricorn_seed,(fora do jogo),-,Blue Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:coarse_mulch,(fora do jogo),-,Coarse Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:green_apricorn_seed,(fora do jogo),-,Green Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:growth_mulch,(fora do jogo),-,Growth Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:humid_mulch,(fora do jogo),-,Humid Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:loamy_mulch,(fora do jogo),-,Loamy Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:mulch_base,(fora do jogo),-,Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:npc_editor,(fora do jogo),-,NPC's Trainer Card,sem sistema,ferramenta de administrador para editar NPCs; não é item de jogo
+cobblemon:peat_mulch,(fora do jogo),-,Peat Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:pink_apricorn_seed,(fora do jogo),-,Pink Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:poke_bait,(fora do jogo),-,Poké Bait,sem sistema,isca da vara de pesca; o jogo não tem pesca
+cobblemon:poke_puff,(fora do jogo),-,%s Poke Puff,sem sistema,nome dinâmico ('%s Poke Puff') feito por culinária; o jogo não tem culinária
+cobblemon:poke_rod,(fora do jogo),-,Poké Rod,sem sistema,vara de pesca; o jogo não tem pesca
+cobblemon:pokedex_black,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_blue,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_green,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_pink,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_red,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_white,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokedex_yellow,(fora do jogo),-,Pokédex,sem sistema,o jogo já tem Pokédex própria (Caderno); as 7 cores do Cobblemon são só cosméticas
+cobblemon:pokerod_smithing_template,(fora do jogo),-,Smithing Template,sem sistema,molde da mesa de ferraria do Minecraft; o jogo não tem ferraria
+cobblemon:red_apricorn_seed,(fora do jogo),-,Red Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:rich_mulch,(fora do jogo),-,Rich Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:saccharine_boat,(fora do jogo),-,Saccharine Boat,sem sistema,veículo (barco) do Minecraft; o jogo não tem barcos
+cobblemon:saccharine_chest_boat,(fora do jogo),-,Saccharine Boat with Chest,sem sistema,veículo (barco) do Minecraft; o jogo não tem barcos
+cobblemon:saccharine_sapling,(fora do jogo),-,Saccharine Sapling,sem sistema,muda de árvore sacarina: plantio exige blocos no mundo (worldgen)
+cobblemon:sandy_mulch,(fora do jogo),-,Sandy Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:surprise_mulch,(fora do jogo),-,Surprise Mulch,sem sistema,adubo de árvore de fruta (berry tree); o jogo não tem árvores de fruta plantáveis
+cobblemon:technical_machine,(fora do jogo),-,Technical Machine,sem sistema,MT: o jogo não tem sistema de máquinas técnicas (golpes vêm por nível)
+cobblemon:vivichoke_seeds,(fora do jogo),-,Vivichoke Seeds,sem sistema,semente de cultivo: plantio exige bloco de plantação novo (worldgen)
+cobblemon:white_apricorn_seed,(fora do jogo),-,White Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"
+cobblemon:yellow_apricorn_seed,(fora do jogo),-,Yellow Apricorn Sprout,sem sistema,"muda de árvore de apricorn: plantio exige blocos de árvore no mundo (worldgen), fora desta frente"

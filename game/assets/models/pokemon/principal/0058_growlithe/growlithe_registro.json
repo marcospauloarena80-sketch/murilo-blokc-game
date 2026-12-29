@@ -1,0 +1,82 @@
+{
+ "nome": "growlithe",
+ "especie": "growlithe",
+ "numero": 58,
+ "data": "2026-11-08T03:53:24.516Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0058_growlithe/growlithe.geo.json",
+  "textura": "textures/pokemon/0058_growlithe/growlithe.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0058_growlithe/growlithe.animation.json"
+  ],
+  "grupo_animacao": "growlithe",
+  "cobblemon_id": "cobblemon:growlithe"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.15,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.66,
+ "tamanho_glb": 93132,
+ "ossos": 66,
+ "vertices": 1224,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.708,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada idle=1 (pose)",
+   "cubos=51 grupos=66 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "idle": "idle",
+  "boiar": "idle",
+  "walk": "idle",
+  "nado": "idle"
+ },
+ "caixa_pose": {
+  "min_y": -0.032,
+  "max_y": 1.419,
+  "largura": 0.891,
+  "profundidade": 1.834
+ }
+}

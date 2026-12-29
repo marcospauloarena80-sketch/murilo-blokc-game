@@ -1,0 +1,110 @@
+{
+ "nome": "torterra",
+ "especie": "torterra",
+ "numero": 389,
+ "data": "2026-11-08T03:46:51.434Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0389_torterra/torterra.geo.json",
+  "textura": "textures/pokemon/0389_torterra/torterra.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0389_torterra/torterra.animation.json"
+  ],
+  "grupo_animacao": "torterra",
+  "cobblemon_id": "cobblemon:torterra"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 2.25,
+  "height": 2.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 246928,
+ "ossos": 49,
+ "vertices": 1752,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 15,
+   "canais_molang_animados": 9,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 23,
+   "canais_molang": 28,
+   "canais_molang_animados": 20,
+   "molang": "parcial"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 26,
+   "canais_molang": 14,
+   "canais_molang_animados": 8,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 5.708,
+   "duracao_estimada": "5.714",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 12,
+   "canais_molang": 18,
+   "canais_molang_animados": 12,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.833,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 10,
+   "canais_molang_animados": 4,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada sleep=5.714",
+   "cubos=73 grupos=49 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 3.355,
+  "largura": 2.654,
+  "profundidade": 4.284
+ }
+}

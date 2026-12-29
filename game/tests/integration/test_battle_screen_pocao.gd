@@ -83,3 +83,16 @@ func test_botao_pocao_vale_para_qualquer_pocao_e_desliga_sem_nenhuma() -> void:
 	GameState.inventario_mochila.adicionar("pocao_maior", 1)
 	tela._atualizar()
 	assert_false(tela._botao_pocao.disabled, "só com a Poção Maior")
+
+
+## W5/ADR-060: remédios do Cobblemon (UsoItem) entram no mesmo menu de itens.
+func test_antidoto_cura_veneno_na_batalha_e_sem_efeito_nao_gasta() -> void:
+	GameState.inventario_mochila.adicionar("antidoto", 2)
+	var tela := _tela()
+	assert_true(tela._pocoes_disponiveis().has("antidoto"))
+	tela._usar_pocao("antidoto")
+	assert_eq(GameState.inventario_mochila.contar("antidoto"), 2, "sem veneno: não gasta")
+	tela._batalha.jogador_ativo().status = "envenenado"
+	tela._usar_pocao("antidoto")
+	assert_eq(GameState.inventario_mochila.contar("antidoto"), 1)
+	assert_ne(tela._batalha.jogador_ativo().status, "envenenado")

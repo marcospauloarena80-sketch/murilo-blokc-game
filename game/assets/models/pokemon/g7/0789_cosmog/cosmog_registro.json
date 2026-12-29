@@ -1,0 +1,66 @@
+{
+ "nome": "cosmog",
+ "especie": "cosmog",
+ "numero": 789,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:04:08.132Z",
+ "glb": "res://assets/models/pokemon/g7/0789_cosmog/cosmog.glb",
+ "altura_oficial_m": 0.2,
+ "base_scale": 0.3293,
+ "altura_m": 0.469,
+ "chao_y": -0.032,
+ "largura_m": 0.451,
+ "caixa_unidades": {
+  "min": [
+   -10.957,
+   -0.505,
+   -4.594
+  ],
+  "max": [
+   10.957,
+   22.285,
+   6.29
+  ]
+ },
+ "cubos": 417,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 777600,
+ "tempo_s": 24.3,
+ "blockbench": {
+  "log": [
+   "cubos=417 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 777600,
+  "erros": []
+ }
+}

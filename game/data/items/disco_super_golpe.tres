@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "disco_super_golpe"
+nome = "Disco de Super Golpe"
+stack_maximo = 16
+cor = Color(0.878, 0.282, 0.235, 1)
+bloco_id = 0
+descricao = "Troca o super ataque do Pokémon por outro super ataque que ele já sabe pelo nível. Só é gasto se houver troca."
+raridade = "raro"
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 4
+valor_venda = 300
+troca_golpe = "super"

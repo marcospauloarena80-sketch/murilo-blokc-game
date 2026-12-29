@@ -1,0 +1,76 @@
+{
+ "nome": "shiinotic",
+ "especie": "shiinotic",
+ "numero": 756,
+ "data": "2026-11-08T03:50:15.966Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0756_shiinotic/shiinotic.geo.json",
+  "textura": "textures/pokemon/0756_shiinotic/shiinotic.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0756_shiinotic/shiinotic.animation.json"
+  ],
+  "grupo_animacao": "shiinotic",
+  "cobblemon_id": "cobblemon:shiinotic"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.75,
+  "height": 0.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.74,
+ "tamanho_glb": 69580,
+ "ossos": 28,
+ "vertices": 888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 14,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=37 grupos=28 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.469,
+  "largura": 1.221,
+  "profundidade": 1.221
+ }
+}

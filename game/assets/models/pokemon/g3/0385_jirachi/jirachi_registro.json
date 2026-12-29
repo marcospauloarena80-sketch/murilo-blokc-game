@@ -1,0 +1,66 @@
+{
+ "nome": "jirachi",
+ "especie": "jirachi",
+ "numero": 385,
+ "geracao": 3,
+ "pacote": "g3",
+ "origem": "proprio",
+ "data": "2026-11-14T11:47:08.796Z",
+ "glb": "res://assets/models/pokemon/g3/0385_jirachi/jirachi.glb",
+ "altura_oficial_m": 0.3,
+ "base_scale": 0.442,
+ "altura_m": 0.625,
+ "chao_y": 0.172,
+ "largura_m": 0.707,
+ "caixa_unidades": {
+  "min": [
+   -12.8,
+   2.754,
+   -3.235
+  ],
+  "max": [
+   12.8,
+   22.623,
+   3.673
+  ]
+ },
+ "cubos": 152,
+ "grupos": 7,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 281884,
+ "tempo_s": 15.8,
+ "blockbench": {
+  "log": [
+   "cubos=152 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 281884,
+  "erros": []
+ }
+}

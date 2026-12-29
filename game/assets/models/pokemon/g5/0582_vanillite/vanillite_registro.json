@@ -1,0 +1,88 @@
+{
+ "nome": "vanillite",
+ "especie": "vanillite",
+ "numero": 582,
+ "data": "2026-11-08T03:48:45.601Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0582_vanillite/vanillite.geo.json",
+  "textura": "textures/pokemon/0582_vanillite/vanillite.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0582_vanillite/vanillite.animation.json"
+  ],
+  "grupo_animacao": "vanillite",
+  "cobblemon_id": "cobblemon:vanillite"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 84892,
+ "ossos": 54,
+ "vertices": 936,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 10,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=39 grupos=54 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.081,
+  "max_y": 1.033,
+  "largura": 0.628,
+  "profundidade": 0.629
+ }
+}

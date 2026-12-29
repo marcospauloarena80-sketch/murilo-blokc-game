@@ -1,0 +1,113 @@
+{
+ "nome": "relicanth",
+ "especie": "relicanth",
+ "numero": 369,
+ "data": "2026-11-08T03:46:40.213Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0369_relicanth/relicanth_male.geo.json",
+  "textura": "textures/pokemon/0369_relicanth/relicanth.png",
+  "emissiva": "textures/pokemon/0369_relicanth/relicanth_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0369_relicanth/relicanth.animation.json"
+  ],
+  "grupo_animacao": "relicanth",
+  "cobblemon_id": "cobblemon:relicanth"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "height": 1.4,
+  "fixed": false,
+  "width": 1.5
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.83,
+ "tamanho_glb": 191188,
+ "ossos": 30,
+ "vertices": 840,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=4",
+   "duracao estimada ground_walk=4 (aprox)",
+   "duracao estimada water_idle=4 (aprox)",
+   "duracao estimada water_swim=4 (aprox)",
+   "cubos=35 grupos=30 texturas=1 animacoes=6"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.073,
+  "max_y": 0.623,
+  "largura": 2.177,
+  "profundidade": 2.467
+ }
+}

@@ -99,3 +99,72 @@ func test_clicar_slot_vazio_nao_faz_nada() -> void:
 
 	assert_true(GameState.obter_bau(chave).slot_vazio(0))
 	assert_true(GameState.inventario_mochila.slot_vazio(0))
+
+
+func _abrir_em(tamanho: Vector2i) -> ChestScreen:
+	var janela := SubViewport.new()
+	janela.size = tamanho
+	add_child_autofree(janela)
+	var tela := ChestScreenScene.instantiate() as ChestScreen
+	janela.add_child(tela)
+	GameState.mudar_estado(GameState.State.PLAYING)
+	tela._abrir("1,2,3")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	return tela
+
+
+## Auditoria do Ginásio Normal GN-02/GN-03 (05/nov/2026): o painel tinha 520×520
+## fixos. No celular deitado o Fechar ficava abaixo da tela (jogador preso) e em
+## pé o painel saía cortado dos lados.
+func test_no_celular_bau_mochila_e_fechar_cabem_na_tela() -> void:
+	for tamanho: Vector2i in [Vector2i(412, 915), Vector2i(915, 412), Vector2i(863, 360)]:
+		var tela: ChestScreen = await _abrir_em(tamanho)
+		var area := Rect2(Vector2.ZERO, tamanho)
+		var painel: Control = tela.get_node("Control/Painel")
+		assert_true(area.encloses(painel.get_global_rect()), "painel cabe em %s" % tamanho)
+		assert_true(
+			area.encloses(tela._botao_fechar.get_global_rect()), "Fechar visível em %s" % tamanho
+		)
+		for botao: Button in [tela._botoes_bau[23], tela._botoes_mochila[23]]:
+			assert_true(
+				area.encloses(botao.get_global_rect()), "último slot visível em %s" % tamanho
+			)
+		var fim_grades := maxf(
+			tela._grid_bau.get_global_rect().end.y, tela._grid_mochila.get_global_rect().end.y
+		)
+		assert_lt(
+			tela._botao_fechar.get_global_rect().position.y - fim_grades,
+			40.0,
+			"painel sem sobra embaixo em %s" % tamanho
+		)
+		tela._fechar()
+		tela.get_parent().free()
+
+
+func test_em_tela_bem_pequena_o_fechar_continua_a_vista() -> void:
+	for tamanho: Vector2i in [Vector2i(667, 375), Vector2i(360, 640)]:
+		var tela: ChestScreen = await _abrir_em(tamanho)
+		var area := Rect2(Vector2.ZERO, tamanho)
+		var painel: Control = tela.get_node("Control/Painel")
+		assert_true(area.encloses(painel.get_global_rect()), "painel cabe em %s" % tamanho)
+		assert_true(
+			area.encloses(tela._botao_fechar.get_global_rect()), "Fechar visível em %s" % tamanho
+		)
+		tela._fechar()
+		tela.get_parent().free()
+
+
+func test_no_desktop_o_bau_continua_igual() -> void:
+	var tela: ChestScreen = await _abrir_em(Vector2i(1920, 1080))
+	var painel: Control = tela.get_node("Control/Painel")
+	assert_eq(painel.size.x, 520.0, "largura do desktop")
+	assert_eq(tela._grid_bau.columns, 6)
+	assert_eq(tela._grid_mochila.columns, 6)
+	assert_lt(
+		tela._grid_bau.get_global_rect().end.y,
+		tela._grid_mochila.get_global_rect().position.y,
+		"baú em cima da mochila"
+	)
+	tela._fechar()
+	tela.get_parent().free()

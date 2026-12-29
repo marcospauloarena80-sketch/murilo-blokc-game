@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "elixir"
+nome = "Elixir"
+stack_maximo = 16
+cor = Color(0.541, 0.816, 0.941, 1)
+bloco_id = 0
+descricao = "Devolve 10 PP a todos os golpes de um Pokémon."
+raridade = "incomum"
+eh_remedio = true
+restaura_pp = 10
+restaura_pp_todos_golpes = true
+categoria_fixa = "Remédios"
+nivel_liberacao = 6
+valor_venda = 225
+origem_cobblemon = "cobblemon:elixir"
+efeito_implementado = true

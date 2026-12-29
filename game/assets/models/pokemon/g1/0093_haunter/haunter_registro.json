@@ -1,0 +1,65 @@
+{
+ "nome": "haunter",
+ "especie": "haunter",
+ "numero": 93,
+ "data": "2026-11-08T03:44:03.025Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0093_haunter/haunter.geo.json",
+  "textura": "textures/pokemon/0093_haunter/haunter.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0093_haunter/haunter.animation.json"
+  ],
+  "grupo_animacao": "haunter",
+  "cobblemon_id": "cobblemon:haunter"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.08,
+ "tamanho_glb": 122992,
+ "ossos": 85,
+ "vertices": 1464,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=61 grupos=85 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.114,
+  "max_y": 1.64,
+  "largura": 2.282,
+  "profundidade": 2.209
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "nome": "vanilluxe",
+ "especie": "vanilluxe",
+ "numero": 584,
+ "data": "2026-11-08T03:48:46.622Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0584_vanilluxe/vanilluxe.geo.json",
+  "textura": "textures/pokemon/0584_vanilluxe/vanilluxe.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0584_vanilluxe/vanilluxe.animation.json"
+  ],
+  "grupo_animacao": "vanilluxe",
+  "cobblemon_id": "cobblemon:vanilluxe"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.5,
+  "height": 2.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.04,
+ "tamanho_glb": 128240,
+ "ossos": 84,
+ "vertices": 1560,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 11,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=65 grupos=84 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.102,
+  "max_y": 2.293,
+  "largura": 2.009,
+  "profundidade": 1.128
+ }
+}

@@ -12,6 +12,7 @@ func after_each() -> void:
 
 func test_pedra_evolui_e_e_gasta_so_quando_serve() -> void:
 	var pikachu := CreatureInstance.new("pikachu", 10)
+	pikachu.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	GameState.equipe_cubelins = [pikachu]
 	assert_eq(Evolucao.itens_que_servem(pikachu), [] as Array[String])
 	GameState.adicionar_item("pedra_trovao", 1)
@@ -28,12 +29,14 @@ func test_pedra_evolui_e_e_gasta_so_quando_serve() -> void:
 
 func test_sem_pedra_nao_evolui() -> void:
 	var pikachu := CreatureInstance.new("pikachu", 10)
+	pikachu.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	assert_false(Evolucao.usar_item(pikachu, "pedra_trovao"))
 	assert_eq(pikachu.especie_id, "pikachu")
 
 
 func test_troca_sem_item_quando_a_especie_nao_pede() -> void:
 	var kadabra := CreatureInstance.new("kadabra", 20)
+	kadabra.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	GameState.equipe_cubelins = [kadabra]
 	assert_eq(Evolucao.troca_possivel(kadabra)["para"], "alakazam")
 	assert_true(Evolucao.trocar(kadabra))
@@ -43,6 +46,7 @@ func test_troca_sem_item_quando_a_especie_nao_pede() -> void:
 
 func test_troca_que_pede_item_segurado() -> void:
 	var porygon := CreatureInstance.new("porygon", 10)
+	porygon.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	assert_true(Evolucao.troca_possivel(porygon).is_empty())
 	assert_eq(Evolucao.item_faltando_para_troca(porygon), "melhoria")
 	assert_false(Evolucao.trocar(porygon))
@@ -54,12 +58,14 @@ func test_troca_que_pede_item_segurado() -> void:
 
 func test_especie_sem_troca_nao_troca() -> void:
 	var eevee := CreatureInstance.new("eevee", 10)
+	eevee.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	assert_true(Evolucao.troca_possivel(eevee).is_empty())
 	assert_false(Evolucao.trocar(eevee))
 
 
 func test_evolucao_muda_atributos_tipos_e_golpes() -> void:
 	var eevee := CreatureInstance.new("eevee", 20)
+	eevee.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	var ataque_antes := eevee.stat("spa")
 	GameState.adicionar_item("pedra_gelo", 1)
 	assert_true(Evolucao.usar_item(eevee, "pedra_gelo"))
@@ -70,13 +76,15 @@ func test_evolucao_muda_atributos_tipos_e_golpes() -> void:
 
 func test_bloquear_evolucao_por_nivel() -> void:
 	var charmander := CreatureInstance.new("charmander", 15)
+	charmander.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 	charmander.bloquear_evolucao = true
 	charmander.ganhar_xp(charmander.xp_para_proximo_nivel())
 	assert_eq(charmander.nivel, 16)
 	assert_eq(charmander.especie_id, "charmander")
+	assert_eq(charmander.evolucao_pendente(), "", "impedida: nem pergunta")
 	charmander.bloquear_evolucao = false
-	charmander.ganhar_xp(charmander.xp_para_proximo_nivel())
-	assert_eq(charmander.especie_id, "charmeleon")
+	assert_eq(charmander.evolucao_pendente(), "charmeleon")
+	assert_eq(charmander.especie_id, "charmander", "liberar não evolui sozinho")
 
 
 func test_consumir_e_tudo_ou_nada() -> void:

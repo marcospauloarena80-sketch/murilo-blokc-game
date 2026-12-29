@@ -1,0 +1,77 @@
+{
+ "nome": "palpitoad",
+ "especie": "palpitoad",
+ "numero": 536,
+ "data": "2026-11-08T03:48:16.429Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0536_palpitoad/palpitoad.geo.json",
+  "textura": "textures/pokemon/0536_palpitoad/palpitoad.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0536_palpitoad/palpitoad.animation.json"
+  ],
+  "grupo_animacao": "palpitoad",
+  "cobblemon_id": "cobblemon:palpitoad"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.09,
+ "tamanho_glb": 146092,
+ "ossos": 97,
+ "vertices": 1728,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=72 grupos=97 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.002,
+  "max_y": 1.499,
+  "largura": 1.092,
+  "profundidade": 1.494
+ }
+}

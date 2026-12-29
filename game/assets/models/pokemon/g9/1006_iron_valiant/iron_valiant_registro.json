@@ -1,0 +1,66 @@
+{
+ "nome": "iron_valiant",
+ "especie": "iron_valiant",
+ "numero": 1006,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:29:38.881Z",
+ "glb": "res://assets/models/pokemon/g9/1006_iron_valiant/iron_valiant.glb",
+ "altura_oficial_m": 1.4,
+ "base_scale": 0.7471,
+ "altura_m": 1.867,
+ "chao_y": 0,
+ "largura_m": 1.524,
+ "caixa_unidades": {
+  "min": [
+   -23.788,
+   0,
+   -5.101
+  ],
+  "max": [
+   8.858,
+   39.987,
+   6.203
+  ]
+ },
+ "cubos": 162,
+ "grupos": 8,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 299712,
+ "tempo_s": 13,
+ "blockbench": {
+  "log": [
+   "cubos=162 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 299712,
+  "erros": []
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "nome": "gumshoos",
+ "especie": "gumshoos",
+ "numero": 735,
+ "data": "2026-11-08T03:50:05.580Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0735_gumshoos/gumshoos.geo.json",
+  "textura": "textures/pokemon/0735_gumshoos/gumshoos.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0735_gumshoos/gumshoos.animation.json"
+  ],
+  "grupo_animacao": "gumshoos",
+  "cobblemon_id": "cobblemon:gumshoos"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 1.25,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.05,
+ "tamanho_glb": 366132,
+ "ossos": 106,
+ "vertices": 1848,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 69,
+   "trilhas_que_variam": 36,
+   "canais_molang": 36,
+   "canais_molang_animados": 36,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 74,
+   "trilhas_que_variam": 43,
+   "canais_molang": 31,
+   "canais_molang_animados": 31,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 76,
+   "trilhas_que_variam": 37,
+   "canais_molang": 37,
+   "canais_molang_animados": 37,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.917,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 5,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.667,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 25,
+   "trilhas_que_variam": 24,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "duracao estimada battle_idle=4",
+   "cubos=77 grupos=106 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 2.069,
+  "largura": 1.135,
+  "profundidade": 2.598
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "nome": "incineroar",
+ "especie": "incineroar",
+ "numero": 727,
+ "data": "2026-11-08T03:49:59.912Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0727_incineroar/incineroar.geo.json",
+  "textura": "textures/pokemon/0727_incineroar/incineroar.png",
+  "emissiva": "textures/pokemon/0727_incineroar/incineroar_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0727_incineroar/incineroar.animation.json"
+  ],
+  "grupo_animacao": "incineroar",
+  "cobblemon_id": "cobblemon:incineroar"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.85,
+ "hitbox": {
+  "width": 1,
+  "height": 2.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.17,
+ "tamanho_glb": 1069172,
+ "ossos": 143,
+ "vertices": 4128,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 106,
+   "trilhas_que_variam": 85,
+   "canais_molang": 85,
+   "canais_molang_animados": 85,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.333,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 107,
+   "trilhas_que_variam": 88,
+   "canais_molang": 78,
+   "canais_molang_animados": 78,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 105,
+   "trilhas_que_variam": 87,
+   "canais_molang": 87,
+   "canais_molang_animados": 87,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 121,
+   "trilhas_que_variam": 66,
+   "canais_molang": 66,
+   "canais_molang_animados": 66,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 3.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 96,
+   "trilhas_que_variam": 96,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 48,
+   "trilhas_que_variam": 48,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 93,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4 (aprox)",
+   "duracao estimada battle_idle=4 (aprox)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=172 grupos=143 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 3.148,
+  "largura": 2.026,
+  "profundidade": 2.043
+ }
+}

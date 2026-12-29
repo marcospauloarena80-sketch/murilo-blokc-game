@@ -1,0 +1,76 @@
+{
+ "nome": "pangoro",
+ "especie": "pangoro",
+ "numero": 675,
+ "data": "2026-11-08T03:49:33.633Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0675_pangoro/pangoro.geo.json",
+  "textura": "textures/pokemon/0675_pangoro/pangoro.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0675_pangoro/pangoro.animation.json"
+  ],
+  "grupo_animacao": "pangoro",
+  "cobblemon_id": "cobblemon:pangoro"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 1.25,
+ "hitbox": {
+  "width": 1.6,
+  "height": 2.35,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.08,
+ "tamanho_glb": 238684,
+ "ossos": 102,
+ "vertices": 3096,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.083,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 1,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=129 grupos=102 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.026,
+  "max_y": 2.377,
+  "largura": 2.603,
+  "profundidade": 2.362
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "nome": "toxel",
+ "especie": "toxel",
+ "numero": 848,
+ "data": "2026-11-08T03:54:25.380Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0848_toxel/toxel.geo.json",
+  "textura": "textures/pokemon/0848_toxel/toxel.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0848_toxel/toxel.animation.json"
+  ],
+  "grupo_animacao": "toxel",
+  "cobblemon_id": "cobblemon:toxel"
+ },
+ "geracao": 8,
+ "pacote": "principal",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.7,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.39,
+ "tamanho_glb": 161256,
+ "ossos": 74,
+ "vertices": 1896,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 32,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "stupid_baby_stand",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 4,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada stupid_baby_stand=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=79 grupos=74 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle",
+  "boiar": "ground_idle",
+  "walk": "stupid_baby_stand",
+  "nado": "stupid_baby_stand"
+ },
+ "caixa_pose": {
+  "min_y": -0.065,
+  "max_y": 0.996,
+  "largura": 0.813,
+  "profundidade": 1.173
+ }
+}

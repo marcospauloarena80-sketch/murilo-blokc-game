@@ -1,0 +1,162 @@
+{
+	"_leia": "Tema do Ginásio Fantasma (F-026). A chave 'tema' vai para monumentais/ginasio_ghost.json (python3 tools/campanha/gerar_ginasios_monumentais.py ghost); as outras são referência. Cenografia (catedral gótica, cemitério, torres de pináculos, percurso M1 sobre a névoa): core/campanha/temas/tema_ghost.gd ('cenografia': 'auto').",
+	"tipo": "ghost",
+	"nome": "Fantasma",
+	"referencia": "Ginásio Fantasma em Arquitetura Gótica.png",
+	"sem_referencia": false,
+	"conceito": "Catedral gótica roxa e preta com pináculos de cristal, lápides e velas no cemitério, lanternas laranja e fantasmas rosados; percurso de lajes flutuantes sobre a névoa, ligadas por correntes ao teto da cripta (M1: caiu na névoa, volta à largada)",
+	"mecanica": "M1",
+	"paleta_prancha": [
+		[
+			"#664ea9",
+			0.086
+		],
+		[
+			"#3e2d4d",
+			0.084
+		],
+		[
+			"#af50a9",
+			0.074
+		],
+		[
+			"#dcbabd",
+			0.068
+		],
+		[
+			"#3b1858",
+			0.065
+		],
+		[
+			"#48319a",
+			0.059
+		],
+		[
+			"#693385",
+			0.05
+		],
+		[
+			"#aa6f9a",
+			0.049
+		]
+	],
+	"blocos_sugeridos": [
+		75,
+		33,
+		81,
+		32,
+		3
+	],
+	"tema": {
+		"tipo": "ghost",
+		"materiais": {
+			"1": 74,
+			"16": 84,
+			"23": 38,
+			"31": 33,
+			"32": 82,
+			"34": 75,
+			"35": 82,
+			"42": 81,
+			"43": 84,
+			"44": 47,
+			"45": 89,
+			"46": 81,
+			"51": 75,
+			"61": 90,
+			"62": 91,
+			"63": 92,
+			"64": 93,
+			"65": 94,
+			"66": 90,
+			"67": 82,
+			"68": 82,
+			"54": 75
+		},
+		"emblema": {
+			"vermelho": 75,
+			"branco": 80,
+			"preto": 36,
+			"aro": 81,
+			"estandarte": [
+				"RRR",
+				"RBR",
+				"BBB",
+				"PBP",
+				"BBB",
+				"BRB",
+				"R.R"
+			],
+			"estandarte_grande": [
+				"RRRRRRR",
+				"RRBBBRR",
+				"RBBBBBR",
+				"RBPBPBR",
+				"RBPBPBR",
+				"RBBPBBR",
+				"RBBBBBR",
+				"RBRBRBR",
+				"RRRRRRR",
+				"RRRRRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "agulha",
+			"torre_monumental": "agulha"
+		},
+		"muro": 82,
+		"cenografia": "auto"
+	},
+	"ajustes_ambientes": {
+		"_leia": "M1 do Fantasma (F-026): o percurso perde móveis e piscinas e ganha o piso de retorno (névoa 84, névoa roxa 81 e cristal rosa 80 devolvem à largada), em duas etapas; 'novos' insere a 2ª etapa antes do percurso.",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null,
+			"piso_de_retorno": {
+				"perigo": [
+					84,
+					81,
+					80
+				],
+				"largada": [
+					8,
+					99
+				],
+				"altura": 0,
+				"aviso": "Você caiu na névoa! Voltou para a largada do percurso."
+			}
+		},
+		"novos": [
+			{
+				"antes_de": "percurso",
+				"ambiente": {
+					"tipo": "retorno_percurso",
+					"nome": "2ª etapa do percurso",
+					"x": [
+						35,
+						66
+					],
+					"z": [
+						97,
+						146
+					],
+					"piso_de_retorno": {
+						"perigo": [
+							84,
+							81,
+							80
+						],
+						"largada": [
+							37,
+							102
+						],
+						"altura": 0,
+						"aviso": "Você caiu na névoa! Voltou para a largada do percurso."
+					}
+				}
+			}
+		]
+	}
+}

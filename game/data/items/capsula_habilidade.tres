@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "capsula_habilidade"
+nome = "Cápsula de Habilidade"
+stack_maximo = 64
+cor = Color(0.949, 0.757, 0.180, 1)
+bloco_id = 0
+descricao = "Troca a habilidade de um Pokémon pela outra habilidade comum da espécie. Sem sistema no jogo: habilidades não agem em batalha. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 12
+valor_venda = 120
+origem_cobblemon = "cobblemon:ability_capsule"
+efeito_implementado = false

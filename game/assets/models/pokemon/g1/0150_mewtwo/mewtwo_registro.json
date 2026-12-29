@@ -1,0 +1,113 @@
+{
+ "nome": "mewtwo",
+ "especie": "mewtwo",
+ "numero": 150,
+ "data": "2026-11-08T03:44:38.852Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0150_mewtwo/mewtwo.geo.json",
+  "textura": "textures/pokemon/0150_mewtwo/mewtwo.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0150_mewtwo/mewtwo.animation.json"
+  ],
+  "grupo_animacao": "mewtwo",
+  "cobblemon_id": "cobblemon:mewtwo"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.25,
+  "height": 2.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.75,
+ "tamanho_glb": 301576,
+ "ossos": 110,
+ "vertices": 2256,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 46,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 50,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 53,
+   "trilhas_que_variam": 1,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 66,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=8",
+   "duracao estimada ground_walk=8",
+   "duracao estimada air_idle=8",
+   "duracao estimada air_fly=8",
+   "duracao estimada pose=1 (pose)",
+   "cubos=94 grupos=110 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.955,
+  "largura": 2.716,
+  "profundidade": 2.178
+ }
+}

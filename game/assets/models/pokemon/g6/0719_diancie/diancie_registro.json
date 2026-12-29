@@ -1,0 +1,66 @@
+{
+ "nome": "diancie",
+ "especie": "diancie",
+ "numero": 719,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-28T18:25:29.419Z",
+ "glb": "res://assets/models/pokemon/g6/0719_diancie/diancie.glb",
+ "altura_oficial_m": 0.7,
+ "base_scale": 0.5871,
+ "altura_m": 1.141,
+ "chao_y": 0,
+ "largura_m": 1.102,
+ "caixa_unidades": {
+  "min": [
+   -15.02,
+   0,
+   -5.375
+  ],
+  "max": [
+   15.02,
+   31.098,
+   5.475
+  ]
+ },
+ "cubos": 453,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 732544,
+ "tempo_s": 19,
+ "blockbench": {
+  "log": [
+   "cubos=453 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 732544,
+  "erros": []
+ }
+}

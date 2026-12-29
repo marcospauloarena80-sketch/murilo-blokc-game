@@ -1,0 +1,87 @@
+{
+ "nome": "gible",
+ "especie": "gible",
+ "numero": 443,
+ "data": "2026-11-08T03:47:24.590Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0443_gible/gible_male.geo.json",
+  "textura": "textures/pokemon/0443_gible/gible.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0443_gible/gible.animation.json"
+  ],
+  "grupo_animacao": "gible",
+  "cobblemon_id": "cobblemon:gible"
+ },
+ "geracao": 4,
+ "pacote": "principal",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.93,
+  "height": 0.93,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 111496,
+ "ossos": 52,
+ "vertices": 1080,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2",
+   "cubos=45 grupos=52 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.033,
+  "max_y": 1.44,
+  "largura": 1.386,
+  "profundidade": 1.499
+ }
+}

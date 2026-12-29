@@ -1,0 +1,65 @@
+{
+ "nome": "aromatisse",
+ "especie": "aromatisse",
+ "numero": 683,
+ "data": "2026-11-08T03:49:37.220Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0683_aromatisse/aromatisse.geo.json",
+  "textura": "textures/pokemon/0683_aromatisse/aromatisse.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0683_aromatisse/aromatisse.animation.json"
+  ],
+  "grupo_animacao": "aromatisse",
+  "cobblemon_id": "cobblemon:aromatisse"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.87,
+ "tamanho_glb": 119148,
+ "ossos": 40,
+ "vertices": 1608,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=67 grupos=40 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 1.601,
+  "largura": 1.287,
+  "profundidade": 1.205
+ }
+}

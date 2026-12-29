@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cha_sinistro"
+nome = "Chá Sinistro"
+stack_maximo = 16
+cor = Color(0.541, 0.416, 0.227, 1)
+bloco_id = 0
+descricao = "Chá misterioso: recupera 2 de fome. No Cobblemon guarda efeitos de poção que passam a quem bebe. Efeito ainda não implementado nesta versão."
+raridade = "incomum"
+eh_comida = true
+restaura_fome = 2
+categoria_fixa = "Comida"
+nivel_liberacao = 4
+valor_venda = 40
+origem_cobblemon = "cobblemon:sinister_tea"
+efeito_implementado = false

@@ -1,0 +1,65 @@
+{
+ "nome": "polteageist",
+ "especie": "polteageist",
+ "numero": 855,
+ "data": "2026-11-08T03:50:52.217Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0855_polteageist/polteageist_phony.geo.json",
+  "textura": "textures/pokemon/0855_polteageist/polteageist.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0855_polteageist/polteageist.animation.json"
+  ],
+  "grupo_animacao": "polteageist",
+  "cobblemon_id": "cobblemon:polteageist"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.55,
+ "hitbox": {
+  "width": 1.1,
+  "height": 1.5,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.88,
+ "tamanho_glb": 176096,
+ "ossos": 106,
+ "vertices": 2352,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 7,
+   "canais_molang": 7,
+   "canais_molang_animados": 7,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=98 grupos=106 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.117,
+  "max_y": 1.518,
+  "largura": 1.446,
+  "profundidade": 0.866
+ }
+}

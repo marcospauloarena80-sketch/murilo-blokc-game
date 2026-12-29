@@ -1,0 +1,99 @@
+{
+ "nome": "tandemaus",
+ "especie": "tandemaus",
+ "numero": 924,
+ "data": "2026-11-08T03:51:29.240Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0924_tandemaus/tandemaus.geo.json",
+  "textura": "textures/pokemon/0924_tandemaus/tandemaus.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0924_tandemaus/tandemaus.animation.json"
+  ],
+  "grupo_animacao": "tandemaus",
+  "cobblemon_id": "cobblemon:tandemaus"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 1.25,
+  "height": 0.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 4.84,
+ "tamanho_glb": 112096,
+ "ossos": 32,
+ "vertices": 720,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 4,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 12,
+   "trilhas_que_variam": 10,
+   "canais_molang": 10,
+   "canais_molang_animados": 10,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 21,
+   "canais_molang": 2,
+   "canais_molang_animados": 2,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=0.8",
+   "duracao estimada ground_walk=4 (aprox)",
+   "cubos=30 grupos=32 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 0.828,
+  "largura": 1.676,
+  "profundidade": 0.49
+ }
+}

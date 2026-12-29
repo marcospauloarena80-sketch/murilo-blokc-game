@@ -1,0 +1,66 @@
+{
+ "nome": "dottler",
+ "especie": "dottler",
+ "numero": 825,
+ "geracao": 8,
+ "pacote": "g8",
+ "origem": "proprio",
+ "data": "2026-11-08T05:03:56.126Z",
+ "glb": "res://assets/models/pokemon/g8/0825_dottler/dottler.glb",
+ "altura_oficial_m": 0.4,
+ "base_scale": 0.5726,
+ "altura_m": 0.767,
+ "chao_y": 0,
+ "largura_m": 1.047,
+ "caixa_unidades": {
+  "min": [
+   -14.623,
+   0,
+   -14.973
+  ],
+  "max": [
+   14.623,
+   21.43,
+   13.284
+  ]
+ },
+ "cubos": 356,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 653760,
+ "tempo_s": 8.5,
+ "blockbench": {
+  "log": [
+   "cubos=356 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 653760,
+  "erros": []
+ }
+}

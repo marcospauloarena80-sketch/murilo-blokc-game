@@ -1,0 +1,206 @@
+{
+ "nome": "pikachu",
+ "especie": "pikachu",
+ "numero": 25,
+ "data": "2026-11-08T03:53:22.859Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0025_pikachu/pikachu_male.geo.json",
+  "textura": "textures/pokemon/0025_pikachu/pikachu.png",
+  "emissiva": "textures/pokemon/0025_pikachu/pikachu_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0025_pikachu/pikachu.animation.json"
+  ],
+  "grupo_animacao": "pikachu",
+  "cobblemon_id": "cobblemon:pikachu"
+ },
+ "geracao": 1,
+ "pacote": "principal",
+ "base_scale": 0.5,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.86,
+ "tamanho_glb": 480032,
+ "ossos": 90,
+ "vertices": 1272,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 13,
+ "animacoes": [
+  {
+   "nome": "cry",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 22,
+   "trilhas_que_variam": 22,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 26,
+   "canais_molang": 26,
+   "canais_molang_animados": 26,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 25,
+   "canais_molang": 25,
+   "canais_molang_animados": 25,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 59,
+   "trilhas_que_variam": 51,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 22,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 0.375,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 34,
+   "trilhas_que_variam": 28,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "physical",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 58,
+   "trilhas_que_variam": 50,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "special",
+   "duracao": 2.833,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 66,
+   "trilhas_que_variam": 62,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 31,
+   "trilhas_que_variam": 6,
+   "canais_molang": 7,
+   "canais_molang_animados": 6,
+   "molang": "parcial"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 21,
+   "trilhas_que_variam": 21,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "surfacewater_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 15,
+   "canais_molang": 19,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  },
+  {
+   "nome": "surfacewater_swim",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 15,
+   "canais_molang": 19,
+   "canais_molang_animados": 15,
+   "molang": "parcial"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=8",
+   "duracao estimada happy=1 (pose)",
+   "cubos=53 grupos=90 texturas=1 animacoes=13"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "dormir": "sleep",
+  "boiar": "surfacewater_idle",
+  "nado": "surfacewater_swim"
+ },
+ "caixa_pose": {
+  "min_y": 0.001,
+  "max_y": 1.711,
+  "largura": 1.367,
+  "profundidade": 1.479
+ }
+}

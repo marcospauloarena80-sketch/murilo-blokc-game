@@ -62,12 +62,24 @@ const MAQUINA_CURA: int = 57
 const MAQUINA_VENDA: int = 58
 const CRUZ: int = 59
 const SETA: int = 60
+## Peças parciais da identidade visual (ADR-054; desenho em ArquiteturaNormal).
+const TELHA_LAJE: int = 61
+const TELHA_ESCADA_N: int = 62
+const TELHA_ESCADA_L: int = 63
+const TELHA_ESCADA_S: int = 64
+const TELHA_ESCADA_O: int = 65
+const CLARA_LAJE: int = 66
+const BALAUSTRE: int = 67
+const CLARA_LAJE_ALTA: int = 68
+## Telões da arena monumental (ADR-055).
+const TELAO: int = 69
+const TELAO_CLARO: int = 70
 
 ## Ambientes que ficam no chão (GinasioExterior); os outros são o prédio.
 const EXTERIORES: Array[String] = ["praca", "embasamento"]
 ## Teto da planta: com o vilarejo no nível mais alto possível (y 38) o topo das
-## bandeiras ainda cabe no chunk (64 de altura).
-const ALTURA_MAXIMA: int = 25
+## bandeiras ainda cabe no chunk (80 de altura desde o ADR-054; antes 64 e 25).
+const ALTURA_MAXIMA: int = 41
 
 ## Estandarte de 3 de largura, de cima para baixo: pano vermelho com o emblema
 ## (metade vermelha, faixa preta com o botão, metade branca) e a ponta em V.
@@ -91,9 +103,27 @@ const ESTANDARTE_GRANDE: Array[String] = [
 
 ## Retângulo do prédio (as torres sabem qual face dá para fora).
 static var _predio := Rect2i()
+## Ganchos de tema (F-002, TemaGinasio): vazios fora de gerar() e sem "tema".
+static var _tema: Dictionary = {}
+static var _cores: Dictionary = {}
+## Desenho do emblema do tipo (F0a parte 3): cor_do_emblema(u, v, raio) do
+## script do tema; vazio = Poké Bola nas cores do tema.
+static var _desenho: Callable = Callable()
+## Dentro de um ambiente preservado (Centro Pokémon): Poké Bola e cores do Normal.
+static var _preservando: bool = false
 
 
 static func gerar(c: Dictionary, mapa: Dictionary) -> void:
+	_tema = TemaGinasio.de(c)
+	_cores = TemaGinasio.cores_do_emblema(_tema)
+	_desenho = TemaGinasio.desenho_do_emblema(_tema)
+	_gerar(c, mapa)
+	_tema = {}
+	_cores = {}
+	_desenho = Callable()
+
+
+static func _gerar(c: Dictionary, mapa: Dictionary) -> void:
 	var elevacao := int(c.get("elevacao", 0))
 	_predio = Rect2i()
 	var volumes: Array = []
@@ -111,16 +141,24 @@ static func gerar(c: Dictionary, mapa: Dictionary) -> void:
 	)
 	for a: Dictionary in ordem:
 		SalasNormal.casca(a, predio, volumes)
+	var preservados: Array = TemaGinasio.ambientes_preservados(_tema)
 	for a: Dictionary in c.get("ambientes", []):
 		if EXTERIORES.has(String(a["tipo"])):
 			_gerar_exterior(a, mapa, elevacao)
 		else:
+			_preservando = preservados.has(String(a["tipo"]))
 			_gerar_predio(a, predio, elevacao)
+			_preservando = false
 	## Placas de sinalização no plano das paredes internas (ADR-052).
 	for sinal: Dictionary in c.get("sinalizacao", []):
 		PadraoNormal.placa(predio, sinal)
+	_acabamentos(c, predio)
 	for pos: Vector3i in predio:
 		mapa[pos + Vector3i(0, elevacao, 0)] = predio[pos]
+	## Tema (F-002): cenografia do tipo por cima e, por último, o remapeamento.
+	if not _tema.is_empty():
+		TemaGinasio.cenografia(_tema, c, mapa)
+		TemaGinasio.remapear(_tema, mapa, c)
 	## Copas e beirais que passariam da borda do terreno ficam de fora.
 	var limite := Rect2i(0, 0, int(c["largura"]), int(c["profundidade"]))
 	for pos: Vector3i in mapa.keys():
@@ -128,8 +166,29 @@ static func gerar(c: Dictionary, mapa: Dictionary) -> void:
 			mapa.erase(pos)
 
 
+## Acabamentos de fora que dependem da sala (ADR-054): emblema e estandartes
+## em relevo, um bloco fora das fachadas laterais da Loja e do Centro (o plano
+## da parede tem as placas de dentro), e a Pokébola deitada no telhado
+## da recepção, em volta da claraboia (vista superior).
+static func _acabamentos(c: Dictionary, m: Dictionary) -> void:
+	for a: Dictionary in c.get("ambientes", []):
+		var r := ret(a)
+		var meio := r.position.y + r.size.y / 2
+		var lados: Array = [r.position.y + 6, r.end.y - 9]
+		match String(a["tipo"]):
+			"loja":
+				ArquiteturaNormal.fachada_lateral(m, r.position.x - 1, meio, 8, lados)
+			"centro_pokemon":
+				ArquiteturaNormal.fachada_lateral(m, r.end.x, meio, 8, lados)
+			"recepcao":
+				var claraboia := ret(a["claraboias"][0])
+				ArquiteturaNormal.pokebola_no_telhado(m, claraboia, int(a["altura"]) + 2, 10)
+
+
 static func _gerar_exterior(a: Dictionary, mapa: Dictionary, elevacao: int) -> void:
 	var r := ret(a)
+	if _despachar(a, r, mapa, elevacao):
+		return
 	match String(a["tipo"]):
 		"praca":
 			GinasioExterior.praca(a, r, mapa)
@@ -139,6 +198,8 @@ static func _gerar_exterior(a: Dictionary, mapa: Dictionary, elevacao: int) -> v
 
 static func _gerar_predio(a: Dictionary, mapa: Dictionary, elevacao: int) -> void:
 	var r := ret(a)
+	if _despachar(a, r, mapa, elevacao):
+		return
 	match String(a["tipo"]):
 		"hall":
 			SalasNormal.hall(a, r, mapa, elevacao)
@@ -156,6 +217,8 @@ static func _gerar_predio(a: Dictionary, mapa: Dictionary, elevacao: int) -> voi
 			SalasNormal.vestiario(a, r, mapa)
 		"portal":
 			SalasNormal.portal(a, r, mapa)
+		"arena_monumental":
+			ArenaNormal.arena(a, r, mapa)
 		"passagem":
 			SalasNormal.passagem(a, r, mapa)
 		"patio":
@@ -164,6 +227,60 @@ static func _gerar_predio(a: Dictionary, mapa: Dictionary, elevacao: int) -> voi
 			GinasioExterior.reserva(a, r, mapa)
 		"torre":
 			_torre(r, int(a.get("base", 10)), int(a.get("topo", 17)), mapa)
+		"torre_monumental":
+			ArquiteturaNormal.torre_monumental(mapa, r, Vector2i(0, -1))
+
+
+## Retângulo do prédio da geração em curso (F-005: o kit de torres sabe qual
+## face da torre dá para fora).
+static func predio() -> Rect2i:
+	return _predio
+
+
+## Tema da geração em curso (vazio fora de gerar()); F-008 (portal temático).
+static func tema_atual() -> Dictionary:
+	return _tema
+
+
+## Roda f com as cores do emblema do tema (peças fora de gerar(), como o
+## portal temático, F-008) e devolve o estado de antes.
+static func com_tema(tema: Dictionary, f: Callable) -> void:
+	var tema_antes := _tema
+	var cores_antes := _cores
+	var desenho_antes := _desenho
+	_tema = tema
+	_cores = TemaGinasio.cores_do_emblema(tema)
+	_desenho = TemaGinasio.desenho_do_emblema(tema)
+	f.call()
+	_tema = tema_antes
+	_cores = cores_antes
+	_desenho = desenho_antes
+
+
+## Despacho por gerador/estilo do tema (F-002): true = o gerador do tema fez.
+static func _despachar(a: Dictionary, r: Rect2i, mapa: Dictionary, elevacao: int) -> bool:
+	var g := TemaGinasio.gerador(_tema, a)
+	if not g.is_valid():
+		return false
+	g.call(a, r, mapa, elevacao)
+	return true
+
+
+## Cor do emblema sob o tema (sem tema ou no Centro Pokémon, a própria).
+static func _cor(id: int) -> int:
+	if _preservando:
+		return id
+	return int(_cores.get(id, id))
+
+
+## Cor do emblema sob o tema, para peças de fora (ArquiteturaNormal).
+static func cor(id: int) -> int:
+	return _cor(id)
+
+
+## Desenho do emblema do tipo ativo (fora do Centro Pokémon); vazio = Poké Bola.
+static func desenho_do_tipo() -> Callable:
+	return Callable() if _preservando else _desenho
 
 
 ## Retângulo do ambiente: Rect2i com x/z inclusivos (position = x0, z0).
@@ -193,19 +310,23 @@ static func limpar(m: Dictionary, x0: int, x1: int, y0: int, y1: int, z0: int, z
 
 
 ## Cor do emblema no ponto (u, v) a partir do centro, raio raio (v > 0 é a
-## metade vermelha). -1 = fora do círculo.
+## metade vermelha). -1 = fora do círculo. Com desenho do tipo (F0a parte 3),
+## a cor vem dele, sem recolorir depois na cenografia.
 static func _cor_do_emblema(u: int, v: int, raio: int) -> int:
 	var d := Vector2(u, v).length()
 	if d > raio + 0.5:
 		return -1
+	var desenho := desenho_do_tipo()
+	if desenho.is_valid():
+		return int(desenho.call(u, v, raio))
 	var botao := maxi(1, raio / 3)
 	if d > raio - 0.5:
-		return PRETO
+		return _cor(PRETO)
 	if d <= botao - 0.5:
-		return BRANCO
+		return _cor(BRANCO)
 	if d <= botao + 0.5 or absi(v) == 0:
-		return PRETO
-	return VERMELHO if v > 0 else BRANCO
+		return _cor(PRETO)
+	return _cor(VERMELHO) if v > 0 else _cor(BRANCO)
 
 
 ## Emblema em pé no plano z (largura em x, altura em y) ou, ao_longo_de_z, no
@@ -245,17 +366,19 @@ static func estandarte(
 	corte: int = 0,
 	desenho: Array[String] = ESTANDARTE
 ) -> void:
+	if not _tema.is_empty():
+		desenho = TemaGinasio.desenho_estandarte(_tema, desenho)
 	for linha in range(corte, desenho.size()):
 		var texto := desenho[linha]
 		for k in range(texto.length()):
 			var ch := texto[k]
 			if ch == ".":
 				continue
-			var id := VERMELHO
+			var id := _cor(VERMELHO)
 			if ch == "P":
-				id = PRETO
+				id = _cor(PRETO)
 			elif ch == "B":
-				id = BRANCO
+				id = _cor(BRANCO)
 			var y := y_topo - linha + corte
 			if ao_longo_de_z:
 				m[Vector3i(plano, y, a + k)] = id
@@ -275,7 +398,7 @@ static func emblema_com_aro(
 				var d := Vector2(u, v).length()
 				if d > raio + 1.5:
 					continue
-				id = FAIXA
+				id = _cor(FAIXA)
 			if ao_longo_de_z:
 				m[Vector3i(plano, cy + v, cu + u)] = id
 			else:
@@ -286,10 +409,10 @@ static func emblema_com_aro(
 static func _bandeira(m: Dictionary, x: int, y: int, z: int) -> void:
 	m[Vector3i(x, y, z)] = CERCA
 	m[Vector3i(x, y + 1, z)] = CERCA
-	m[Vector3i(x + 1, y + 1, z)] = VERMELHO
-	m[Vector3i(x + 2, y + 1, z)] = VERMELHO
-	m[Vector3i(x + 1, y, z)] = BRANCO
-	m[Vector3i(x + 2, y, z)] = BRANCO
+	m[Vector3i(x + 1, y + 1, z)] = _cor(VERMELHO)
+	m[Vector3i(x + 2, y + 1, z)] = _cor(VERMELHO)
+	m[Vector3i(x + 1, y, z)] = _cor(BRANCO)
+	m[Vector3i(x + 2, y, z)] = _cor(BRANCO)
 
 
 static func arvore(m: Dictionary, x: int, z: int, altura: int) -> void:
@@ -365,10 +488,10 @@ static func _torre(r: Rect2i, base: int, topo: int, m: Dictionary) -> void:
 			m[Vector3i(x, topo + 1, z)] = CLARA if borda else TELHA
 			if borda:
 				m[Vector3i(x, topo, z)] = FAIXA
-	caixa(m, x0, x1, topo + 2, topo + 2, z0, z1, TELHA)
-	caixa(m, cx - 1, cx + 1, topo + 3, topo + 3, cz - 1, cz + 1, TELHA)
-	m[Vector3i(cx, topo + 4, cz)] = LANTERNA
-	_bandeira(m, cx, topo + 5, cz)
+	## ADR-054: telhado piramidal escalonado (pavilhão de canto da vista superior).
+	var y_lanterna := ArquiteturaNormal.telhado_piramide(m, r, topo + 2)
+	m[Vector3i(cx, y_lanterna, cz)] = LANTERNA
+	_bandeira(m, cx, y_lanterna + 1, cz)
 
 
 ## Sacada na base da torre: piso claro, guarda-corpo de vidro do lado de dentro

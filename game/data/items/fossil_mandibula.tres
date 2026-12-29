@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fossil_mandibula"
+nome = "Fóssil Mandíbula"
+stack_maximo = 64
+cor = Color(0.722, 0.533, 0.408, 1)
+bloco_id = 0
+descricao = "Fóssil antigo; no Cobblemon a máquina de restauração revive Tyrunt. Efeito ainda não implementado nesta versão."
+raridade = "raro"
+categoria_fixa = "Coleção"
+nivel_liberacao = 5
+valor_venda = 120
+origem_cobblemon = "cobblemon:jaw_fossil"
+efeito_implementado = false

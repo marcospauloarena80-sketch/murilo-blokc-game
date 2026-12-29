@@ -82,7 +82,9 @@ func test_fechar_despausa_e_esconde() -> void:
 	assert_null(tela._batalha)
 
 
-func test_atacar_causa_dano_no_selvagem_e_gasta_pp() -> void:
+## Estilo GO (MOTOR/BATALHA-UI, 08/nov): o botão 0 é o ataque rápido — causa
+## dano, não gasta PP e enche a energia do super ataque (botão 1).
+func test_ataque_rapido_causa_dano_e_enche_a_energia() -> void:
 	GameState.equipe_cubelins = [_pokemon("geodude", 10)]
 	var tela := _tela()
 	tela._abrir(_criatura_selvagem("budew"))
@@ -91,7 +93,8 @@ func test_atacar_causa_dano_no_selvagem_e_gasta_pp() -> void:
 	tela._ao_atacar(0)
 
 	assert_lt(tela._batalha.selvagem.vida_atual, vida_antes)
-	assert_eq(tela._batalha.jogador_ativo().pp_de("tackle"), 34)
+	assert_eq(tela._batalha.jogador_ativo().pp_de("tackle"), 35, "rápido não gasta PP")
+	assert_gt(tela._batalha.energia_do_lado(0), 0, "ganhou energia")
 
 
 func test_trocar_abre_a_escolha_e_troca_o_ativo() -> void:
@@ -211,11 +214,17 @@ func test_vitoria_remove_a_criatura_do_mundo() -> void:
 	var tela := _tela()
 	var criatura := _criatura_selvagem("budew")
 	tela._abrir(criatura)
+	var vitorias_antes := int(GameState.medalhas.get(Insignias.SELVAGENS, 0))
 
 	tela._ao_atacar(0)
 
 	assert_eq(tela._batalha.resultado, BattleService.Resultado.VITORIA)
 	assert_true(criatura.is_queued_for_deletion())
+	assert_eq(
+		int(GameState.medalhas.get(Insignias.SELVAGENS, 0)),
+		vitorias_antes + 1,
+		"vitória selvagem conta na medalha"
+	)
 
 
 func test_fechar_apos_derrota_teleporta_pro_refugio_e_cura() -> void:

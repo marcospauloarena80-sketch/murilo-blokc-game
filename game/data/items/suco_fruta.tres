@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "suco_fruta"
+nome = "Suco de Fruta"
+stack_maximo = 16
+cor = Color(0.949, 0.627, 0.227, 1)
+bloco_id = 0
+descricao = "Suco que recupera 20 de vida. Segurado, é bebido sozinho quando a vida cai à metade."
+raridade = "comum"
+eh_remedio = true
+cura_pontos = 20
+efeito_segurado = "fruta_cura_pontos:20:0.5"
+categoria_fixa = "Cura"
+nivel_liberacao = 1
+valor_venda = 20
+origem_cobblemon = "cobblemon:berry_juice"
+efeito_implementado = true

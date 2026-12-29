@@ -16,7 +16,26 @@ const FORMA_LAJE: int = 2
 const FORMA_ESCADA: int = 3
 const FORMA_PORTA: int = 4
 const FORMA_CERCA: int = 5
-const _NOMES_DE_FORMA: Array[String] = ["cubo", "vidro", "laje", "escada", "porta", "cerca"]
+## ADR-054: degrau alto a leste, ao sul e a oeste ("escada" é o do norte), poste
+## fino com corrimão e laje na metade de cima.
+const FORMA_ESCADA_L: int = 6
+const FORMA_ESCADA_S: int = 7
+const FORMA_ESCADA_O: int = 8
+const FORMA_BALAUSTRE: int = 9
+const FORMA_LAJE_ALTA: int = 10
+const _NOMES_DE_FORMA: Array[String] = [
+	"cubo",
+	"vidro",
+	"laje",
+	"escada",
+	"porta",
+	"cerca",
+	"escada_l",
+	"escada_s",
+	"escada_o",
+	"balaustre",
+	"laje_alta",
+]
 
 static var _blocos: Dictionary = {
 	1: preload("res://data/blocks/grama.tres"),
@@ -83,6 +102,66 @@ static var _blocos: Dictionary = {
 	58: preload("res://data/blocks/maquina_venda.tres"),
 	59: preload("res://data/blocks/cruz.tres"),
 	60: preload("res://data/blocks/seta.tres"),
+	## Identidade visual do Ginásio Normal (ADR-054): peças parciais, sem item.
+	61: preload("res://data/blocks/telha_laje.tres"),
+	62: preload("res://data/blocks/telha_escada_n.tres"),
+	63: preload("res://data/blocks/telha_escada_l.tres"),
+	64: preload("res://data/blocks/telha_escada_s.tres"),
+	65: preload("res://data/blocks/telha_escada_o.tres"),
+	66: preload("res://data/blocks/clara_laje.tres"),
+	67: preload("res://data/blocks/balaustre.tres"),
+	68: preload("res://data/blocks/clara_laje_alta.tres"),
+	## Arena monumental (ADR-055): telões acesos, sem item.
+	69: preload("res://data/blocks/telao.tres"),
+	70: preload("res://data/blocks/telao_claro.tres"),
+	## Jornada dos 18 ginásios (frente MUNDO, ADR-061): terreno e acabamento
+	## das zonas 3-18; os naturais soltam itens que já existem (pedra, terra, areia).
+	71: preload("res://data/blocks/basalto.tres"),
+	72: preload("res://data/blocks/magma.tres"),
+	73: preload("res://data/blocks/neve.tres"),
+	74: preload("res://data/blocks/grama_escura.tres"),
+	75: preload("res://data/blocks/lodo_toxico.tres"),
+	76: preload("res://data/blocks/arenito.tres"),
+	77: preload("res://data/blocks/marmore.tres"),
+	78: preload("res://data/blocks/placa_metal.tres"),
+	79: preload("res://data/blocks/painel_energia.tres"),
+	80: preload("res://data/blocks/cristal_rosa.tres"),
+	81: preload("res://data/blocks/cristal_ametista.tres"),
+	82: preload("res://data/blocks/ardosia.tres"),
+	83: preload("res://data/blocks/tatame.tres"),
+	84: preload("res://data/blocks/nuvem.tres"),
+	## Kit dos ginásios monumentais (Consolidação 2, F-004): acentos de cor,
+	## telhados preto e verde (cubo, laje, escadas N/L/S/O), faixas, cascatas,
+	## vidro de estufa e peças dos pilotos Fogo e Planta, sem item.
+	85: preload("res://data/blocks/la_laranja.tres"),
+	86: preload("res://data/blocks/la_amarela.tres"),
+	87: preload("res://data/blocks/la_verde.tres"),
+	88: preload("res://data/blocks/la_lima.tres"),
+	89: preload("res://data/blocks/telha_preta.tres"),
+	90: preload("res://data/blocks/telha_preta_laje.tres"),
+	91: preload("res://data/blocks/telha_preta_escada_n.tres"),
+	92: preload("res://data/blocks/telha_preta_escada_l.tres"),
+	93: preload("res://data/blocks/telha_preta_escada_s.tres"),
+	94: preload("res://data/blocks/telha_preta_escada_o.tres"),
+	95: preload("res://data/blocks/telha_verde.tres"),
+	96: preload("res://data/blocks/telha_verde_laje.tres"),
+	97: preload("res://data/blocks/telha_verde_escada_n.tres"),
+	98: preload("res://data/blocks/telha_verde_escada_l.tres"),
+	99: preload("res://data/blocks/telha_verde_escada_s.tres"),
+	100: preload("res://data/blocks/telha_verde_escada_o.tres"),
+	101: preload("res://data/blocks/faixa_brasa.tres"),
+	102: preload("res://data/blocks/faixa_verde.tres"),
+	103: preload("res://data/blocks/cascata_lava.tres"),
+	104: preload("res://data/blocks/cascata_toxica.tres"),
+	105: preload("res://data/blocks/cascata_energia.tres"),
+	106: preload("res://data/blocks/vidro_estufa.tres"),
+	107: preload("res://data/blocks/chama.tres"),
+	108: preload("res://data/blocks/tijolo_vulcanico.tres"),
+	109: preload("res://data/blocks/basalto_brasa.tres"),
+	110: preload("res://data/blocks/tijolo_musgo.tres"),
+	111: preload("res://data/blocks/folhas_floridas.tres"),
+	112: preload("res://data/blocks/tabuas_claras.tres"),
+	113: preload("res://data/blocks/flores_rosas.tres"),
 }
 
 static var _tabela_solidos: PackedByteArray = PackedByteArray()

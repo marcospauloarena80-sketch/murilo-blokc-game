@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "galette_lumiose"
+nome = "Galette de Lumiose"
+stack_maximo = 16
+cor = Color(0.878, 0.690, 0.376, 1)
+bloco_id = 0
+descricao = "Panqueca crocante de Lumiose: recupera 4 de fome. Dado a um Pokémon, cura qualquer status."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 4
+cura_status = "todos"
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 25
+origem_cobblemon = "cobblemon:lumiose_galette"
+efeito_implementado = true

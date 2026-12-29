@@ -1,0 +1,83 @@
+{
+ "nome": "toedscruel",
+ "especie": "toedscruel",
+ "numero": 949,
+ "data": "2026-11-08T03:54:32.594Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0949_toedscruel/toedscruel.geo.json",
+  "textura": "textures/pokemon/0949_toedscruel/toedscruel.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0949_toedscruel/toedscruel.animation.json"
+  ],
+  "grupo_animacao": "toedscruel",
+  "cobblemon_id": "cobblemon:toedscruel"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 1.6,
+  "height": 3.05,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.23,
+ "tamanho_glb": 317448,
+ "ossos": 96,
+ "vertices": 1848,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.667,
+   "duracao_estimada": "2.667",
+   "loop": true,
+   "trilhas": 57,
+   "trilhas_que_variam": 57,
+   "canais_molang": 57,
+   "canais_molang_animados": 57,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 59,
+   "trilhas_que_variam": 57,
+   "canais_molang": 57,
+   "canais_molang_animados": 57,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=2.667",
+   "duracao estimada ground_sleep=4",
+   "cubos=77 grupos=96 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle",
+  "idle": "ground_idle",
+  "walk": "ground_idle",
+  "dormir": "ground_sleep"
+ },
+ "caixa_pose": {
+  "min_y": -0.031,
+  "max_y": 3.021,
+  "largura": 2.18,
+  "profundidade": 2.559
+ }
+}

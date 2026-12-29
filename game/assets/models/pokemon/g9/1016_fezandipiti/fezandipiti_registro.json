@@ -1,0 +1,71 @@
+{
+ "nome": "fezandipiti",
+ "especie": "fezandipiti",
+ "numero": 1016,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T11:56:20.797Z",
+ "glb": "res://assets/models/pokemon/g9/1016_fezandipiti/fezandipiti.glb",
+ "altura_oficial_m": 1.4,
+ "base_scale": 0.801,
+ "altura_m": 1.867,
+ "chao_y": 0,
+ "largura_m": 1.201,
+ "caixa_unidades": {
+  "min": [
+   -9.62,
+   0,
+   -12.655
+  ],
+  "max": [
+   14.363,
+   37.293,
+   27.041
+  ]
+ },
+ "cubos": 353,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 610080,
+ "tempo_s": 11.5,
+ "blockbench": {
+  "log": [
+   "cubos=353 grupos=8 texturas=1 animacoes=6"
+  ],
+  "bytes": 610080,
+  "erros": []
+ }
+}

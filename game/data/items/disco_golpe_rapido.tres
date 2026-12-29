@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "disco_golpe_rapido"
+nome = "Disco de Golpe Rápido"
+stack_maximo = 16
+cor = Color(0.227, 0.525, 1, 1)
+bloco_id = 0
+descricao = "Troca o ataque rápido do Pokémon por outro ataque rápido que ele já sabe pelo nível. Só é gasto se houver troca."
+raridade = "incomum"
+categoria_fixa = "Doces e Vitaminas"
+nivel_liberacao = 2
+valor_venda = 150
+troca_golpe = "rapido"

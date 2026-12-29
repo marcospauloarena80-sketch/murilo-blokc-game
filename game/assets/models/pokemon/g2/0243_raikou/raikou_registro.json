@@ -1,0 +1,66 @@
+{
+ "nome": "raikou",
+ "especie": "raikou",
+ "numero": 243,
+ "geracao": 2,
+ "pacote": "g2",
+ "origem": "proprio",
+ "data": "2026-11-08T12:27:04.302Z",
+ "glb": "res://assets/models/pokemon/g2/0243_raikou/raikou.glb",
+ "altura_oficial_m": 1.9,
+ "base_scale": 1.1241,
+ "altura_m": 2.319,
+ "chao_y": 0,
+ "largura_m": 0.959,
+ "caixa_unidades": {
+  "min": [
+   -6.822,
+   0,
+   -17.4
+  ],
+  "max": [
+   6.822,
+   33.007,
+   20.392
+  ]
+ },
+ "cubos": 265,
+ "grupos": 9,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 491132,
+ "tempo_s": 17.5,
+ "blockbench": {
+  "log": [
+   "cubos=265 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 491132,
+  "erros": []
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "nome": "diancie_mega",
+ "especie": "diancie_mega",
+ "numero": 719,
+ "geracao": 6,
+ "pacote": "g6",
+ "origem": "proprio",
+ "data": "2026-11-28T18:25:53.361Z",
+ "glb": "res://assets/models/pokemon/g6/0719_diancie_mega/diancie_mega.glb",
+ "altura_oficial_m": 1.1,
+ "base_scale": 0.8532,
+ "altura_m": 1.573,
+ "chao_y": 0.037,
+ "largura_m": 1.172,
+ "caixa_unidades": {
+  "min": [
+   -11.372,
+   0.6,
+   -10.831
+  ],
+  "max": [
+   10.601,
+   29.5,
+   10.877
+  ]
+ },
+ "cubos": 843,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 1314076,
+ "tempo_s": 23.4,
+ "blockbench": {
+  "log": [
+   "cubos=843 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 1314076,
+  "erros": []
+ }
+}

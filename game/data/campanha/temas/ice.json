@@ -1,0 +1,90 @@
+{
+	"_leia": "Tema do Ginásio Gelo (F-033). A chave 'tema' vai para monumentais/ginasio_ice.json (rode tools/campanha/gerar_ginasios_monumentais.py ice); as outras são referência. Cidadela de gelo azul e branca com cristais, aurora, pinheiros nevados, pilares e pontes de gelo: cenografia, emblema de floco de neve e percurso M3 (floresta de pilares, escada de pilares até a torre do Rodrigo e ponte de gelo, só com blocos, sem plataformas móveis) em core/campanha/temas/tema_ice.gd (cenografia 'auto'). Sem prancha: conceito próprio.",
+	"tipo": "ice",
+	"nome": "Gelo",
+	"referencia": null,
+	"sem_referencia": true,
+	"conceito": "Cidadela de gelo azul e branca: cristais, aurora, pinheiros nevados, pilares e pontes de gelo",
+	"mecanica": "M3",
+	"paleta_prancha": [],
+	"blocos_sugeridos": [14, 84, 73, 77, 70, 41, 81, 24, 43],
+	"ajustes_ambientes": {
+		"_leia": "M3 do Gelo (pilares e pontes): sem plataformas móveis nem piscinas no percurso (null remove a chave), como no Planta.",
+		"percurso": {
+			"moveis": null,
+			"piscinas": null
+		}
+	},
+	"tema": {
+		"tipo": "ice",
+		"materiais": {
+			"34": 14,
+			"45": 14,
+			"61": 14,
+			"62": 14,
+			"63": 14,
+			"64": 14,
+			"65": 14,
+			"46": 70,
+			"31": 14,
+			"32": 77,
+			"33": 78,
+			"36": 78,
+			"38": 78,
+			"40": 14,
+			"51": 81,
+			"44": 81,
+			"1": 73,
+			"2": 14,
+			"5": 84,
+			"54": 35,
+			"60": 77
+		},
+		"emblema": {
+			"vermelho": 41,
+			"branco": 70,
+			"preto": 14,
+			"aro": 70,
+			"estandarte": [
+				"RBR",
+				"BBB",
+				"RBR",
+				"BPB",
+				"RBR",
+				"BBB",
+				"RBR"
+			],
+			"estandarte_grande": [
+				"RRRBRRR",
+				"RBRBRBR",
+				"RRBBBRR",
+				"BBBPBBB",
+				"RRBBBRR",
+				"RBRBRBR",
+				"RRRBRRR",
+				"RRRBRRR",
+				"RRBBBRR",
+				"RRRBRRR",
+				"RRR.RRR",
+				"RR...RR"
+			]
+		},
+		"geradores": {
+			"torre": "agulha",
+			"torre_monumental": "agulha"
+		},
+		"cenografia": "auto"
+	},
+	"blocos_do_tema": {
+		"gelo": 14,
+		"neve": 73,
+		"nuvem": 84,
+		"marmore": 77,
+		"telao_claro": 70,
+		"tela": 41,
+		"aurora": 81,
+		"vidro": 24,
+		"cascata": 43,
+		"placa": 78
+	}
+}

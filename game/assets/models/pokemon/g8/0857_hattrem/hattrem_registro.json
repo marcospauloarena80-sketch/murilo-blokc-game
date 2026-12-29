@@ -1,0 +1,65 @@
+{
+ "nome": "hattrem",
+ "especie": "hattrem",
+ "numero": 857,
+ "data": "2026-11-08T03:50:52.870Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0857_hattrem/hattrem.geo.json",
+  "textura": "textures/pokemon/0857_hattrem/hattrem.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0857_hattrem/hattrem.animation.json"
+  ],
+  "grupo_animacao": "hattrem",
+  "cobblemon_id": "cobblemon:hattrem"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1,
+  "height": 1.2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.65,
+ "tamanho_glb": 67976,
+ "ossos": 33,
+ "vertices": 864,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=36 grupos=33 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.004,
+  "max_y": 1.593,
+  "largura": 1.885,
+  "profundidade": 1.505
+ }
+}

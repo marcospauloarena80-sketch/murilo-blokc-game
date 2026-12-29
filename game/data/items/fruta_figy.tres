@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_figy"
+nome = "Fruta Figy"
+stack_maximo = 32
+cor = Color(0.878, 0.188, 0.165, 1)
+bloco_id = 0
+descricao = "Recupera 1/3 da vida máxima de um Pokémon. Segurada, é comida sozinha quando a vida fica baixa."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = true
+cura_fracao = 0.333
+efeito_segurado = "fruta_cura:0.333:0.25"
+categoria_fixa = "Berries"
+nivel_liberacao = 3
+valor_venda = 10
+origem_cobblemon = "cobblemon:figy_berry"
+efeito_implementado = true

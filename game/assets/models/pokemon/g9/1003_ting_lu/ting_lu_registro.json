@@ -1,0 +1,66 @@
+{
+ "nome": "ting_lu",
+ "especie": "ting_lu",
+ "numero": 1003,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T18:04:07.463Z",
+ "glb": "res://assets/models/pokemon/g9/1003_ting_lu/ting_lu.glb",
+ "altura_oficial_m": 2.7,
+ "base_scale": 1.4094,
+ "altura_m": 2.976,
+ "chao_y": 0,
+ "largura_m": 1.711,
+ "caixa_unidades": {
+  "min": [
+   -9.623,
+   0,
+   -18.8
+  ],
+  "max": [
+   9.8,
+   33.785,
+   15.586
+  ]
+ },
+ "cubos": 253,
+ "grupos": 7,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 507272,
+ "tempo_s": 10.4,
+ "blockbench": {
+  "log": [
+   "cubos=253 grupos=7 texturas=1 animacoes=5"
+  ],
+  "bytes": 507272,
+  "erros": []
+ }
+}

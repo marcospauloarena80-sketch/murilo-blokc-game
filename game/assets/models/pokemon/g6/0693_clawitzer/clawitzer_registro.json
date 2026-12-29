@@ -1,0 +1,65 @@
+{
+ "nome": "clawitzer",
+ "especie": "clawitzer",
+ "numero": 693,
+ "data": "2026-11-08T03:49:42.903Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0693_clawitzer/clawitzer_left.geo.json",
+  "textura": "textures/pokemon/0693_clawitzer/clawitzer_left.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0693_clawitzer/clawitzer_left.animation.json"
+  ],
+  "grupo_animacao": "clawitzer_left",
+  "cobblemon_id": "cobblemon:clawitzer"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1.4,
+  "height": 1.8,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 302632,
+ "ossos": 72,
+ "vertices": 4344,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 33,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=1 (pose)",
+   "cubos=181 grupos=72 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.123,
+  "max_y": 2.118,
+  "largura": 2.832,
+  "profundidade": 4.161
+ }
+}

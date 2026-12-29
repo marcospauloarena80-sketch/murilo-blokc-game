@@ -1,0 +1,66 @@
+{
+ "nome": "ogerpon_wellspring",
+ "especie": "ogerpon_wellspring",
+ "numero": 1017,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:30:34.636Z",
+ "glb": "res://assets/models/pokemon/g9/1017_ogerpon_wellspring/ogerpon_wellspring.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.8136,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 1.546,
+ "caixa_unidades": {
+  "min": [
+   -15.2,
+   0,
+   -5.586
+  ],
+  "max": [
+   15.2,
+   32.9,
+   5
+  ]
+ },
+ "cubos": 312,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 497784,
+ "tempo_s": 10,
+ "blockbench": {
+  "log": [
+   "cubos=312 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 497784,
+  "erros": []
+ }
+}

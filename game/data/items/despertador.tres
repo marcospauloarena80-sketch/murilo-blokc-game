@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "despertador"
+nome = "Despertador"
+stack_maximo = 16
+cor = Color(0.227, 0.431, 0.910, 1)
+bloco_id = 0
+descricao = "Acorda um Pokémon que está dormindo."
+raridade = "comum"
+eh_remedio = true
+cura_status = "dormindo"
+categoria_fixa = "Remédios"
+nivel_liberacao = 0
+valor_venda = 20
+origem_cobblemon = "cobblemon:awakening"
+efeito_implementado = true

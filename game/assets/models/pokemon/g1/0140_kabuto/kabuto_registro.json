@@ -1,0 +1,87 @@
+{
+ "nome": "kabuto",
+ "especie": "kabuto",
+ "numero": 140,
+ "data": "2026-11-08T03:44:34.010Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0140_kabuto/kabuto.geo.json",
+  "textura": "textures/pokemon/0140_kabuto/kabuto.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0140_kabuto/kabuto.animation.json"
+  ],
+  "grupo_animacao": "kabuto",
+  "cobblemon_id": "cobblemon:kabuto"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.4,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.99,
+ "tamanho_glb": 76452,
+ "ossos": 23,
+ "vertices": 312,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 17,
+   "canais_molang": 18,
+   "canais_molang_animados": 17,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 10,
+   "canais_molang": 11,
+   "canais_molang_animados": 10,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=1 (pose)",
+   "cubos=13 grupos=23 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.025,
+  "max_y": 0.325,
+  "largura": 0.72,
+  "profundidade": 0.576
+ }
+}

@@ -1,0 +1,33 @@
+{
+	"_leia": "Loja de roupas do ginásio (D16, W15). Peças em data/roupas/pecas.json (preço lá). insignias = mínimo de insígnias; requer_insignia_do_ginasio = precisa ter vencido este ginásio. jogavel = false: conjunto definido, geometria voxel ainda não produzida (a loja mostra 'em produção').",
+	"ginasio": "rock",
+	"nome": "Armazém do Mineiro",
+	"jogavel": true,
+	"produtos": [
+		{
+			"peca": "capacete_mineiro",
+			"insignias": 1,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "oculos_protecao",
+			"insignias": 1,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "colete_couro",
+			"insignias": 1,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "luvas_couro",
+			"insignias": 1,
+			"requer_insignia_do_ginasio": false
+		},
+		{
+			"peca": "mochila_escalada",
+			"insignias": 1,
+			"requer_insignia_do_ginasio": true
+		}
+	]
+}

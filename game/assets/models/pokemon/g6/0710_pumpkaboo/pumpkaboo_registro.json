@@ -1,0 +1,108 @@
+{
+ "nome": "pumpkaboo",
+ "especie": "pumpkaboo",
+ "numero": 710,
+ "data": "2026-11-08T03:49:52.378Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0710_pumpkaboo/pumpkaboo.geo.json",
+  "textura": "textures/pokemon/0710_pumpkaboo/pumpkaboo.png",
+  "emissiva": "textures/pokemon/0710_pumpkaboo/pumpkaboo_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0710_pumpkaboo/pumpkaboo.animation.json"
+  ],
+  "grupo_animacao": "pumpkaboo",
+  "cobblemon_id": "cobblemon:pumpkaboo"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.8,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.73,
+ "tamanho_glb": 197604,
+ "ossos": 39,
+ "vertices": 720,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 20,
+   "canais_molang_animados": 20,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 23,
+   "canais_molang": 23,
+   "canais_molang_animados": 23,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 21,
+   "canais_molang": 21,
+   "canais_molang_animados": 21,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 13,
+   "trilhas_que_variam": 5,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 20,
+   "trilhas_que_variam": 20,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "cubos=30 grupos=39 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.072,
+  "max_y": 1.162,
+  "largura": 1.084,
+  "profundidade": 0.701
+ }
+}

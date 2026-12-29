@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sorvete_castelia"
+nome = "Sorvete de Castelia"
+stack_maximo = 16
+cor = Color(0.973, 0.941, 0.878, 1)
+bloco_id = 0
+descricao = "Sorvete de casquinha famoso de Castelia: recupera 5 de fome. Dado a um Pokémon, cura qualquer status."
+raridade = "comum"
+eh_comida = true
+restaura_fome = 5
+cura_status = "todos"
+categoria_fixa = "Comida"
+nivel_liberacao = 1
+valor_venda = 25
+origem_cobblemon = "cobblemon:casteliacone"
+efeito_implementado = true

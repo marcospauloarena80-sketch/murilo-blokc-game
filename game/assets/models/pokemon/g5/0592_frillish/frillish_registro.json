@@ -1,0 +1,77 @@
+{
+ "nome": "frillish",
+ "especie": "frillish",
+ "numero": 592,
+ "data": "2026-11-08T03:48:50.846Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0592_frillish/frillish_male.geo.json",
+  "textura": "textures/pokemon/0592_frillish/frillish_male.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0592_frillish/frillish.animation.json"
+  ],
+  "grupo_animacao": "frillish",
+  "cobblemon_id": "cobblemon:frillish"
+ },
+ "geracao": 5,
+ "pacote": "g5",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 0.65,
+  "height": 1.45,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.15,
+ "tamanho_glb": 98064,
+ "ossos": 50,
+ "vertices": 1032,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "water_idle",
+   "duracao": 0,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 28,
+   "trilhas_que_variam": 0,
+   "canais_molang": 26,
+   "canais_molang_animados": 0,
+   "molang": "estatico"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 0,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 26,
+   "trilhas_que_variam": 0,
+   "canais_molang": 24,
+   "canais_molang_animados": 0,
+   "molang": "estatico"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_idle=4",
+   "duracao estimada water_swim=4",
+   "cubos=43 grupos=50 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.057,
+  "max_y": 1.729,
+  "largura": 1.538,
+  "profundidade": 1.085
+ }
+}

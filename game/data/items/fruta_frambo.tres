@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_frambo"
+nome = "Fruta Frambo"
+stack_maximo = 32
+cor = Color(0.85, 0.15, 0.35, 1)
+bloco_id = 0
+eh_comida = true
+restaura_fome = 2
+descricao = "Fruta adaptada da Razz Berry. Use na fase de captura antes de lançar a bola: o próximo lançamento fica 1,5x mais fácil. Também pode ser comida."
+raridade = "comum"

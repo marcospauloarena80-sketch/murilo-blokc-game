@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_cronometro"
+nome = "Bola Cronômetro"
+stack_maximo = 64
+cor = Color(0.957, 0.957, 0.957, 1)
+bloco_id = 0
+descricao = "Ganha cerca de 0,3x por turno da batalha, até 4x."
+raridade = "incomum"
+eh_bola = true

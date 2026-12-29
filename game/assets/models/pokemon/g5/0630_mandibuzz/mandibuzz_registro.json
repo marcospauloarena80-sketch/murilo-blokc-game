@@ -1,0 +1,71 @@
+{
+ "nome": "mandibuzz",
+ "especie": "mandibuzz",
+ "numero": 630,
+ "geracao": 5,
+ "pacote": "g5",
+ "origem": "proprio",
+ "data": "2026-11-08T05:19:13.740Z",
+ "glb": "res://assets/models/pokemon/g5/0630_mandibuzz/mandibuzz.glb",
+ "altura_oficial_m": 1.2,
+ "base_scale": 0.6892,
+ "altura_m": 1.673,
+ "chao_y": 0,
+ "largura_m": 0.913,
+ "caixa_unidades": {
+  "min": [
+   -10.6,
+   0,
+   -12.026
+  ],
+  "max": [
+   10.6,
+   38.841,
+   9.536
+  ]
+ },
+ "cubos": 402,
+ "grupos": 12,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 0.6,
+   "loop": true
+  }
+ ],
+ "tamanho_glb": 699352,
+ "tempo_s": 8.7,
+ "blockbench": {
+  "log": [
+   "cubos=402 grupos=12 texturas=1 animacoes=6"
+  ],
+  "bytes": 699352,
+  "erros": []
+ }
+}

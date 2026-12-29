@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "caco_nostalgico"
+nome = "Caco Nostálgico"
+stack_maximo = 64
+cor = Color(0.722, 0.376, 0.227, 1)
+bloco_id = 0
+descricao = "Pedaço de cerâmica antiga com um desenho gravado, achado em ruínas. Peça de coleção. Efeito ainda não implementado nesta versão."
+raridade = "incomum"
+categoria_fixa = "Coleção"
+nivel_liberacao = 3
+valor_venda = 40
+origem_cobblemon = "cobblemon:nostalgic_sherd"
+efeito_implementado = false

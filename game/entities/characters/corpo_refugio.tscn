@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://corporefugio01"]
+
+[ext_resource type="Script" path="res://entities/characters/corpo_gltf.gd" id="1"]
+
+[node name="Corpo" type="Node3D"]
+script = ExtResource("1")
+modelo = "res://assets/models/personagens/refugio.glb"
+expressoes = PackedStringArray("normal", "acolhedora", "serena", "preocupada", "surpresa", "carinhosa")

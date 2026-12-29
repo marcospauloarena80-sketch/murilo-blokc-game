@@ -1,0 +1,88 @@
+{
+ "nome": "manectric",
+ "especie": "manectric",
+ "numero": 310,
+ "data": "2026-11-08T03:46:06.919Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0310_manectric/manectric.geo.json",
+  "textura": "textures/pokemon/0310_manectric/manectric.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0310_manectric/manectric.animation.json"
+  ],
+  "grupo_animacao": "manectric",
+  "cobblemon_id": "cobblemon:manectric"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.25,
+  "height": 2.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.92,
+ "tamanho_glb": 190572,
+ "ossos": 96,
+ "vertices": 2400,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 23,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 3,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 25,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada pose=1 (pose)",
+   "cubos=100 grupos=96 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.005,
+  "max_y": 2.515,
+  "largura": 0.971,
+  "profundidade": 2.438
+ }
+}

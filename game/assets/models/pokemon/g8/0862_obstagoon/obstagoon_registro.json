@@ -1,0 +1,109 @@
+{
+ "nome": "obstagoon",
+ "especie": "obstagoon",
+ "numero": 862,
+ "data": "2026-11-08T03:50:55.376Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0862_obstagoon/obstagoon.geo.json",
+  "textura": "textures/pokemon/0862_obstagoon/obstagoon.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0862_obstagoon/obstagoon.animation.json"
+  ],
+  "grupo_animacao": "obstagoon",
+  "cobblemon_id": "cobblemon:obstagoon"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 1.2,
+  "height": 2.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.14,
+ "tamanho_glb": 620064,
+ "ossos": 73,
+ "vertices": 3888,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 51,
+   "trilhas_que_variam": 27,
+   "canais_molang": 27,
+   "canais_molang_animados": 27,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 7.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 30,
+   "canais_molang": 30,
+   "canais_molang_animados": 30,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 67,
+   "trilhas_que_variam": 49,
+   "canais_molang": 38,
+   "canais_molang_animados": 38,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 8,
+   "trilhas_que_variam": 8,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 48,
+   "trilhas_que_variam": 6,
+   "canais_molang": 6,
+   "canais_molang_animados": 6,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada sleep=8",
+   "cubos=162 grupos=73 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.014,
+  "max_y": 3.313,
+  "largura": 3.014,
+  "profundidade": 2.52
+ }
+}

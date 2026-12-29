@@ -22,6 +22,7 @@ func _tela(
 		inst.pp.clear()
 		for golpe_id: String in golpes:
 			inst.pp[golpe_id] = AttackRegistry.get_ataque(golpe_id).pp
+		inst.golpe_rapido = golpes[0]  ## botão 0 = ataque rápido (estilo GO)
 	GameState.equipe_cubelins = [inst]
 	var tela := BattleScreenScene.instantiate() as BattleScreen
 	add_child_autofree(tela)
@@ -218,17 +219,15 @@ func test_no_celular_em_pe_o_painel_cabe_na_largura() -> void:
 
 ## Auditoria QA-032: no celular deitado (812x375) o painel tinha 468 px de altura
 ## e passava da tela. Agora o painel inteiro cabe nos celulares deitados, em
-## todos os estados, com botões de 44 px (40 px na tela de 320 px de altura), e a
-## arena 3D fica na faixa acima dele, sem criatura cortada atrás do painel.
+## todos os estados, com botões de 44 px (40 px na tela de 320 px de altura).
+## Tela cheia (BATALHA-UI): a arena 3D ocupa a tela toda, atrás da HUD.
 func test_no_celular_deitado_o_painel_cabe_na_tela() -> void:
 	for tamanho: Vector2i in [
 		Vector2i(812, 375), Vector2i(844, 390), Vector2i(667, 375), Vector2i(568, 320)
 	]:
 		var tela := await _assert_estados_cabem(tamanho, 44.0 if tamanho.y >= 375 else 40.0)
 		var arena: Control = tela.get_node("Control/ArenaContainer")
-		var painel: Control = tela.get_node("Control/Painel")
-		assert_lte(arena.get_global_rect().end.y, painel.get_global_rect().position.y)
-		assert_gt(arena.size.y, 0.0, "%s: a arena aparece" % tamanho)
+		assert_eq(arena.get_global_rect(), Rect2(Vector2.ZERO, tamanho), "%s: tela cheia" % tamanho)
 
 	## Celular que gira de em pé para deitado no meio da batalha.
 	var tela := _tela_na_janela(Vector2i(375, 812))
@@ -237,10 +236,10 @@ func test_no_celular_deitado_o_painel_cabe_na_tela() -> void:
 	await _assert_cabe_na_tela(tela, Vector2i(812, 375), "girou para deitado")
 
 
-## QA-026 e QA-032: no desktop e no tablet nada muda — painel com as medidas da
-## cena, textos sem quebra de linha e as ações numa fileira só. Vale também para
-## a tela que começa estreita e depois alarga.
-func test_no_desktop_o_painel_fica_como_antes() -> void:
+## Tela larga (desktop e tablet): painel centrado embaixo, no máximo
+## 2 x MEIA_LARGURA_MAX_PAINEL, textos sem quebra de linha e as ações numa
+## fileira só. Vale também para a tela que começa estreita e depois alarga.
+func test_na_tela_larga_o_painel_fica_embaixo_numa_fileira() -> void:
 	for tamanho: Vector2i in [
 		Vector2i(1280, 720),
 		Vector2i(1920, 1080),
@@ -250,16 +249,16 @@ func test_no_desktop_o_painel_fica_como_antes() -> void:
 	]:
 		var tela := _tela_na_janela(tamanho)
 		await wait_frames(3)
+		var final := tamanho
 		if tamanho == Vector2i(375, 812):  ## celular em pé que alarga
-			(tela.get_viewport() as SubViewport).size = Vector2i(1280, 720)
+			final = Vector2i(1280, 720)
+			(tela.get_viewport() as SubViewport).size = final
 			await wait_frames(3)
 		var painel: Control = tela.get_node("Control/Painel")
-		assert_eq(
-			[painel.offset_left, painel.offset_top, painel.offset_right, painel.offset_bottom],
-			[-220.0, -440.0, 220.0, -8.0],
-			"%s: medidas da cena" % tamanho
-		)
-		assert_eq(tela._label_selvagem.autowrap_mode, TextServer.AUTOWRAP_OFF)
+		var ret := painel.get_global_rect()
+		assert_almost_eq(ret.get_center().x, final.x / 2.0, 1.0, "%s: centrado" % tamanho)
+		assert_lte(ret.size.x, BattleScreen.MEIA_LARGURA_MAX_PAINEL * 2.0 + 0.5)
+		assert_almost_eq(ret.end.y, final.y - BattleScreen.MARGEM_TELA_LARGA, 1.0, "embaixo")
 		assert_eq(tela._botoes_ataque[0].autowrap_mode, TextServer.AUTOWRAP_OFF)
 		assert_eq(tela._botao_trocar.position.y, tela._botao_fugir.position.y, "uma fileira")
 
@@ -319,13 +318,27 @@ func test_animacoes_ligadas_terminam_na_posicao_original() -> void:
 
 
 func test_evolucao_troca_a_forma_na_arena() -> void:
-	## Bulbasaur nv15 sobe pro 16 e evolui pra Ivysaur.
+	## Bulbasaur nv15 sobe pro 16; o jogador aceita e vira Ivysaur.
 	var tela := _tela("bulbasaur", 15, "rookidee")
 	var antes := tela._arena_3d.corpo_do_lado(Arena3D.Lado.JOGADOR)
 	var inst := tela._batalha.jogador_ativo()
+	inst.batalhas_selvagens = CreatureInstance.BATALHAS_NECESSARIAS  ## ADR-060
 
 	inst.ganhar_xp(inst.xp_para_proximo_nivel())
-	assert_eq(inst.especie_id, "ivysaur", "pré-condição: evoluiu")
+	assert_eq(inst.especie_id, "bulbasaur", "pré-condição: só fica pendente")
+	assert_true(ContadorEvolucao.aceitar(inst, "ivysaur"), "jogador aceitou")
 	tela._atualizar()
 
 	assert_ne(tela._arena_3d.corpo_do_lado(Arena3D.Lado.JOGADOR), antes)
+
+
+## Playtest 08/nov: a fileira "Lançar!/Curva/Fruta" ficava por cima dos botões
+## da batalha. Enquanto mira, o painel de comandos some; ao fechar, volta.
+func test_mira_de_captura_esconde_o_painel_de_comandos() -> void:
+	var tela := _tela("charmander", 10, "pidgey")
+	tela._arena_3d.animacoes_ligadas = true
+	GameState.inventario_hotbar.adicionar("poke_bola", 1)
+	tela._lancar_bola("poke_bola")
+	assert_false(tela._painel.visible, "painel escondido durante a mira")
+	tela._fechar_mira()
+	assert_true(tela._painel.visible, "painel volta")

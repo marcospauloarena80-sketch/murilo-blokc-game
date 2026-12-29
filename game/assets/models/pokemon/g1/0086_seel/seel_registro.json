@@ -1,0 +1,88 @@
+{
+ "nome": "seel",
+ "especie": "seel",
+ "numero": 86,
+ "data": "2026-11-08T03:43:58.471Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0086_seel/seel.geo.json",
+  "textura": "textures/pokemon/0086_seel/seel.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0086_seel/seel.animation.json"
+  ],
+  "grupo_animacao": "seel",
+  "cobblemon_id": "cobblemon:seel"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.2,
+  "height": 1.1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.95,
+ "tamanho_glb": 102104,
+ "ossos": 59,
+ "vertices": 1224,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.25,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 2,
+   "trilhas_que_variam": 2,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "happy",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 2,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "duracao estimada happy=1 (pose)",
+   "cubos=51 grupos=59 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.09,
+  "max_y": 1.139,
+  "largura": 1.955,
+  "profundidade": 2.166
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "nome": "vespiquen",
+ "especie": "vespiquen",
+ "numero": 416,
+ "data": "2026-11-08T03:47:07.890Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0416_vespiquen/vespiquen.geo.json",
+  "textura": "textures/pokemon/0416_vespiquen/vespiquen.png",
+  "emissiva": "textures/pokemon/0416_vespiquen/vespiquen_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0416_vespiquen/vespiquen.animation.json"
+  ],
+  "grupo_animacao": "vespiquen",
+  "cobblemon_id": "cobblemon:vespiquen"
+ },
+ "geracao": 4,
+ "pacote": "g4",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 1,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.94,
+ "tamanho_glb": 216988,
+ "ossos": 61,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 6,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 19,
+   "trilhas_que_variam": 4,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_idle",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 11,
+   "canais_molang": 11,
+   "canais_molang_animados": 11,
+   "molang": "animado"
+  },
+  {
+   "nome": "air_fly",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 22,
+   "trilhas_que_variam": 13,
+   "canais_molang": 13,
+   "canais_molang_animados": 13,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 21,
+   "trilhas_que_variam": 3,
+   "canais_molang": 3,
+   "canais_molang_animados": 3,
+   "molang": "animado"
+  },
+  {
+   "nome": "faint",
+   "duracao": 3,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 24,
+   "trilhas_que_variam": 13,
+   "canais_molang": 4,
+   "canais_molang_animados": 4,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=4",
+   "duracao estimada air_idle=4 (aprox)",
+   "duracao estimada air_fly=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=59 grupos=61 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 2.007,
+  "largura": 1.628,
+  "profundidade": 1.333
+ }
+}

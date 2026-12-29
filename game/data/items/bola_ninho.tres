@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_ninho"
+nome = "Bola Ninho"
+stack_maximo = 64
+cor = Color(0.416, 0.541, 0.165, 1)
+bloco_id = 0
+descricao = "Até 4x contra Pokémon de nível baixo: (41 - nível) / 10 abaixo do nível 30."
+raridade = "comum"
+eh_bola = true

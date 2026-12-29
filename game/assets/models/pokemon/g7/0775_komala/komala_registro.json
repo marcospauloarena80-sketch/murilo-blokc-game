@@ -1,0 +1,76 @@
+{
+ "nome": "komala",
+ "especie": "komala",
+ "numero": 775,
+ "data": "2026-11-08T03:50:25.022Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0775_komala/komala.geo.json",
+  "textura": "textures/pokemon/0775_komala/komala.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0775_komala/komala.animation.json"
+  ],
+  "grupo_animacao": "komala",
+  "cobblemon_id": "cobblemon:komala"
+ },
+ "geracao": 7,
+ "pacote": "g7",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.7,
+  "height": 1,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.16,
+ "tamanho_glb": 86652,
+ "ossos": 39,
+ "vertices": 912,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 9,
+   "canais_molang": 9,
+   "canais_molang_animados": 9,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 3,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=4",
+   "cubos=38 grupos=39 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.029,
+  "max_y": 1.09,
+  "largura": 1.437,
+  "profundidade": 1.528
+ }
+}

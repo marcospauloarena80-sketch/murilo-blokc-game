@@ -1,0 +1,65 @@
+{
+ "nome": "yanma",
+ "especie": "yanma",
+ "numero": 193,
+ "data": "2026-11-08T03:45:01.426Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0193_yanma/yanma.geo.json",
+  "textura": "textures/pokemon/0193_yanma/yanma.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0193_yanma/yanma.animation.json"
+  ],
+  "grupo_animacao": "yanma",
+  "cobblemon_id": "cobblemon:yanma"
+ },
+ "geracao": 2,
+ "pacote": "g2",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 0.99,
+  "height": 0.75,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1,
+ "tamanho_glb": 93876,
+ "ossos": 67,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 27,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=46 grupos=67 texturas=1 animacoes=2"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.015,
+  "max_y": 0.743,
+  "largura": 2.338,
+  "profundidade": 1.96
+ }
+}

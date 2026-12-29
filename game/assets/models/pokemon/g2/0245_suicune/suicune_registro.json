@@ -1,0 +1,66 @@
+{
+ "nome": "suicune",
+ "especie": "suicune",
+ "numero": 245,
+ "geracao": 2,
+ "pacote": "g2",
+ "origem": "proprio",
+ "data": "2026-11-08T12:27:25.078Z",
+ "glb": "res://assets/models/pokemon/g2/0245_suicune/suicune.glb",
+ "altura_oficial_m": 2,
+ "base_scale": 1.2215,
+ "altura_m": 2.405,
+ "chao_y": 0,
+ "largura_m": 1.054,
+ "caixa_unidades": {
+  "min": [
+   -6.906,
+   0,
+   -15.4
+  ],
+  "max": [
+   6.906,
+   31.502,
+   17.314
+  ]
+ },
+ "cubos": 140,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 280092,
+ "tempo_s": 104.4,
+ "blockbench": {
+  "log": [
+   "cubos=140 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 280092,
+  "erros": []
+ }
+}

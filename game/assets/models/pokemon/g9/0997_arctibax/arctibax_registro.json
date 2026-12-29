@@ -1,0 +1,66 @@
+{
+ "nome": "arctibax",
+ "especie": "arctibax",
+ "numero": 997,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-08T12:14:07.346Z",
+ "glb": "res://assets/models/pokemon/g9/0997_arctibax/arctibax.glb",
+ "altura_oficial_m": 0.8,
+ "base_scale": 0.6961,
+ "altura_m": 1.255,
+ "chao_y": 0,
+ "largura_m": 0.642,
+ "caixa_unidades": {
+  "min": [
+   -7.378,
+   0,
+   -13.574
+  ],
+  "max": [
+   7.378,
+   28.846,
+   25.305
+  ]
+ },
+ "cubos": 212,
+ "grupos": 9,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 381204,
+ "tempo_s": 11.5,
+ "blockbench": {
+  "log": [
+   "cubos=212 grupos=9 texturas=1 animacoes=5"
+  ],
+  "bytes": 381204,
+  "erros": []
+ }
+}

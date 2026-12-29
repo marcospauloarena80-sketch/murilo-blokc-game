@@ -1,0 +1,154 @@
+{
+ "nome": "grimer_alola",
+ "especie": "grimer_alola",
+ "numero": 88,
+ "data": "2026-11-08T03:53:28.304Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0088_grimer/grimer_alola.geo.json",
+  "textura": "textures/pokemon/0088_grimer/grimer_alola.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0088_grimer/grimer.animation.json"
+  ],
+  "grupo_animacao": "grimer",
+  "cobblemon_id": "cobblemon:grimer alolan"
+ },
+ "geracao": 1,
+ "pacote": "g1",
+ "base_scale": 0.7,
+ "hitbox": {
+  "width": 1.25,
+  "height": 1.25,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.84,
+ "tamanho_glb": 478680,
+ "ossos": 59,
+ "vertices": 1488,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 8,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 39,
+   "canais_molang": 41,
+   "canais_molang_animados": 39,
+   "molang": "parcial"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 59,
+   "trilhas_que_variam": 40,
+   "canais_molang": 42,
+   "canais_molang_animados": 40,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 47,
+   "canais_molang": 49,
+   "canais_molang_animados": 47,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_run",
+   "duracao": 1.958,
+   "duracao_estimada": "2",
+   "loop": true,
+   "trilhas": 54,
+   "trilhas_que_variam": 47,
+   "canais_molang": 49,
+   "canais_molang_animados": 47,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 4,
+   "duracao_estimada": "4",
+   "loop": true,
+   "trilhas": 55,
+   "trilhas_que_variam": 37,
+   "canais_molang": 38,
+   "canais_molang_animados": 37,
+   "molang": "parcial"
+  },
+  {
+   "nome": "water_surface_swim",
+   "duracao": 1.292,
+   "duracao_estimada": "1.333",
+   "loop": true,
+   "trilhas": 60,
+   "trilhas_que_variam": 49,
+   "canais_molang": 51,
+   "canais_molang_animados": 49,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 24,
+   "trilhas_que_variam": 24,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "recoil",
+   "duracao": 1.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 30,
+   "trilhas_que_variam": 30,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1.333",
+   "duracao estimada battle_idle=2",
+   "duracao estimada ground_walk=1.333",
+   "duracao estimada ground_run=2",
+   "duracao estimada sleep=4",
+   "duracao estimada water_surface_swim=1.333",
+   "cubos=62 grupos=59 texturas=1 animacoes=8"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "battle_idle",
+  "idle": "ground_idle",
+  "walk": "ground_walk",
+  "dormir": "sleep",
+  "nado": "water_surface_swim"
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 1.354,
+  "largura": 1.908,
+  "profundidade": 2.03
+ }
+}

@@ -59,7 +59,8 @@ func _simular(campanha: Campanha, arena_id: String, nivel_jogador: int) -> Dicti
 				b.trocar_ativo(_proximo_capaz(b))
 				continue
 			b.executar_turno(
-				{"tipo": "golpe", "golpe": _melhor_golpe(b)}, IaBatalha.escolher_acao(b, perfil)
+				{"tipo": "golpe", "golpe": _melhor_golpe(b)},
+				IaBatalha.escolher_acao_classica(b, perfil)
 			)
 			turnos += 1
 		if b.resultado == BattleService.Resultado.VITORIA:

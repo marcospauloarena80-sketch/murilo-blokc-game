@@ -1,0 +1,77 @@
+{
+ "nome": "iron_leaves",
+ "especie": "iron_leaves",
+ "numero": 1010,
+ "data": "2026-11-08T03:55:15.064Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/1010_ironleaves/ironleaves.geo.json",
+  "textura": "textures/pokemon/1010_ironleaves/ironleaves.png",
+  "emissiva": "textures/pokemon/1010_ironleaves/ironleaves_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/1010_ironleaves/ironleaves.animation.json"
+  ],
+  "grupo_animacao": "ironleaves",
+  "cobblemon_id": "cobblemon:ironleaves"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.9,
+ "hitbox": {
+  "width": 0.9,
+  "height": 2.3,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.77,
+ "tamanho_glb": 121472,
+ "ossos": 43,
+ "vertices": 1416,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "ground_walk",
+   "duracao": 1.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 17,
+   "trilhas_que_variam": 16,
+   "canais_molang": 20,
+   "canais_molang_animados": 16,
+   "molang": "parcial"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 3.458,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 1,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=59 grupos=43 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": -0.001,
+  "max_y": 3.51,
+  "largura": 1.914,
+  "profundidade": 1.985
+ }
+}

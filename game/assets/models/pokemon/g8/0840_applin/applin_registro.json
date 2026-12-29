@@ -1,0 +1,94 @@
+{
+ "nome": "applin",
+ "especie": "applin",
+ "numero": 840,
+ "data": "2026-11-08T03:54:23.983Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0840_applin/applin.geo.json",
+  "textura": "textures/pokemon/0840_applin/applin.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0840_applin/applin.animation.json"
+  ],
+  "grupo_animacao": "applin",
+  "cobblemon_id": "cobblemon:applin"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.6,
+ "hitbox": {
+  "width": 0.5,
+  "height": 0.9,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.65,
+ "tamanho_glb": 93312,
+ "ossos": 42,
+ "vertices": 1104,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 3,
+ "animacoes": [
+  {
+   "nome": "ground_idle_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 8,
+   "trilhas_que_variam": 7,
+   "canais_molang": 9,
+   "canais_molang_animados": 7,
+   "molang": "parcial"
+  },
+  {
+   "nome": "ground_walk_placeholder",
+   "duracao": 1,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 9,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "surfacewater_idle_placeholder",
+   "duracao": 0.958,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 6,
+   "trilhas_que_variam": 5,
+   "canais_molang": 5,
+   "canais_molang_animados": 5,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle_placeholder=1 (pose)",
+   "duracao estimada surfacewater_idle_placeholder=1 (pose)",
+   "cubos=46 grupos=42 texturas=1 animacoes=4"
+  ],
+  "erros": []
+ },
+ "poses_poser": {
+  "battle_idle": "ground_idle_placeholder",
+  "idle": "ground_idle_placeholder",
+  "walk": "ground_walk_placeholder",
+  "boiar": "surfacewater_idle_placeholder"
+ },
+ "caixa_pose": {
+  "min_y": -0.008,
+  "max_y": 0.847,
+  "largura": 0.504,
+  "profundidade": 0.691
+ }
+}

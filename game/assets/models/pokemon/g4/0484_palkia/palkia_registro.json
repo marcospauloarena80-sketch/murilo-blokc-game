@@ -1,0 +1,66 @@
+{
+ "nome": "palkia",
+ "especie": "palkia",
+ "numero": 484,
+ "geracao": 4,
+ "pacote": "g4",
+ "origem": "proprio",
+ "data": "2026-11-08T12:00:32.048Z",
+ "glb": "res://assets/models/pokemon/g4/0484_palkia/palkia.glb",
+ "altura_oficial_m": 4.2,
+ "base_scale": 1.9517,
+ "altura_m": 5.04,
+ "chao_y": -0.015,
+ "largura_m": 3.042,
+ "caixa_unidades": {
+  "min": [
+   -12.471,
+   -0.245,
+   -12
+  ],
+  "max": [
+   12.471,
+   41.072,
+   29.011
+  ]
+ },
+ "cubos": 219,
+ "grupos": 10,
+ "atlas": "256x256",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 395388,
+ "tempo_s": 251.5,
+ "blockbench": {
+  "log": [
+   "cubos=219 grupos=10 texturas=1 animacoes=5"
+  ],
+  "bytes": 395388,
+  "erros": []
+ }
+}

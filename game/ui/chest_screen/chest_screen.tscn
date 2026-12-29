@@ -40,19 +40,41 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TituloBau" type="Label" parent="Control/Painel/Margem/VBox"]
+[node name="Rolagem" type="ScrollContainer" parent="Control/Painel/Margem/VBox"]
 layout_mode = 2
-text = "Baú (clique pra levar pra mochila)"
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="GridBau" type="GridContainer" parent="Control/Painel/Margem/VBox"]
+[node name="Lados" type="BoxContainer" parent="Control/Painel/Margem/VBox/Rolagem"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+vertical = true
+
+[node name="ColunaBau" type="VBoxContainer" parent="Control/Painel/Margem/VBox/Rolagem/Lados"]
+layout_mode = 2
+
+[node name="TituloBau" type="Label" parent="Control/Painel/Margem/VBox/Rolagem/Lados/ColunaBau"]
+layout_mode = 2
+text = "Baú (clique para levar para a mochila)"
+autowrap_mode = 3
+
+[node name="GridBau" type="GridContainer" parent="Control/Painel/Margem/VBox/Rolagem/Lados/ColunaBau"]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 6
 
-[node name="TituloMochila" type="Label" parent="Control/Painel/Margem/VBox"]
+[node name="ColunaMochila" type="VBoxContainer" parent="Control/Painel/Margem/VBox/Rolagem/Lados"]
 layout_mode = 2
-text = "Mochila (clique pra guardar no baú)"
 
-[node name="GridMochila" type="GridContainer" parent="Control/Painel/Margem/VBox"]
+[node name="TituloMochila" type="Label" parent="Control/Painel/Margem/VBox/Rolagem/Lados/ColunaMochila"]
+layout_mode = 2
+text = "Mochila (clique para guardar no baú)"
+autowrap_mode = 3
+
+[node name="GridMochila" type="GridContainer" parent="Control/Painel/Margem/VBox/Rolagem/Lados/ColunaMochila"]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 6
 

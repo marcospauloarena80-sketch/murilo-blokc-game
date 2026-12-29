@@ -1,0 +1,66 @@
+{
+ "nome": "celesteela",
+ "especie": "celesteela",
+ "numero": 797,
+ "geracao": 7,
+ "pacote": "g7",
+ "origem": "proprio",
+ "data": "2026-11-08T18:07:56.695Z",
+ "glb": "res://assets/models/pokemon/g7/0797_celesteela/celesteela.glb",
+ "altura_oficial_m": 9.2,
+ "base_scale": 4.5927,
+ "altura_m": 11.04,
+ "chao_y": 0,
+ "largura_m": 12.686,
+ "caixa_unidades": {
+  "min": [
+   -22.097,
+   0,
+   -8.062
+  ],
+  "max": [
+   22.097,
+   38.461,
+   6.412
+  ]
+ },
+ "cubos": 439,
+ "grupos": 5,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 764244,
+ "tempo_s": 9.5,
+ "blockbench": {
+  "log": [
+   "cubos=439 grupos=5 texturas=1 animacoes=5"
+  ],
+  "bytes": 764244,
+  "erros": []
+ }
+}

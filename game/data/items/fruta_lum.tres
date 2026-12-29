@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fruta_lum"
+nome = "Fruta Lum"
+stack_maximo = 32
+cor = Color(0.353, 0.722, 0.227, 1)
+bloco_id = 0
+descricao = "Cura qualquer problema de status de um Pokémon. Segurada, cura sozinha esse problema em batalha."
+raridade = "incomum"
+eh_comida = true
+restaura_fome = 2
+eh_remedio = true
+cura_status = "todos"
+efeito_segurado = "fruta_status:todos"
+categoria_fixa = "Berries"
+nivel_liberacao = 4
+valor_venda = 60
+origem_cobblemon = "cobblemon:lum_berry"
+efeito_implementado = true

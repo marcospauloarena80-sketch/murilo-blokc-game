@@ -1,0 +1,65 @@
+{
+ "nome": "regirock",
+ "especie": "regirock",
+ "numero": 377,
+ "data": "2026-11-08T03:46:46.336Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0377_regirock/regirock.geo.json",
+  "textura": "textures/pokemon/0377_regirock/regirock.png",
+  "emissiva": "textures/pokemon/0377_regirock/regirock_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0377_regirock/regirock.animation.json"
+  ],
+  "grupo_animacao": "regirock",
+  "cobblemon_id": "cobblemon:regirock"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1,
+ "hitbox": {
+  "width": 1.85,
+  "height": 2.85,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.73,
+ "tamanho_glb": 103600,
+ "ossos": 54,
+ "vertices": 1128,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 15,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=47 grupos=54 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": 0.002,
+  "max_y": 3.02,
+  "largura": 3.537,
+  "profundidade": 1.761
+ }
+}

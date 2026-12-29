@@ -1,0 +1,66 @@
+{
+ "nome": "exploud",
+ "especie": "exploud",
+ "numero": 295,
+ "data": "2026-11-08T03:55:06.053Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0295_exploud/exploud.geo.json",
+  "textura": "textures/pokemon/0295_exploud/exploud.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0295_exploud/exploud.animation.json"
+  ],
+  "grupo_animacao": "exploud",
+  "cobblemon_id": "cobblemon:exploud"
+ },
+ "geracao": 3,
+ "pacote": "g3",
+ "base_scale": 1.1,
+ "hitbox": {
+  "width": 1.4,
+  "height": 1.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.01,
+ "tamanho_glb": 140276,
+ "ossos": 50,
+ "vertices": 1920,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 1,
+ "animacoes": [
+  {
+   "nome": "idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 18,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada idle=1 (pose)",
+   "cubos=80 grupos=50 texturas=1 animacoes=1"
+  ],
+  "erros": []
+ },
+ "poses_poser": {},
+ "caixa_pose": {
+  "min_y": 0,
+  "max_y": 1.986,
+  "largura": 3.375,
+  "profundidade": 2.271
+ }
+}

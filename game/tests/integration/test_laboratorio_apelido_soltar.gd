@@ -80,6 +80,6 @@ func test_nao_solta_da_equipe() -> void:
 func test_detalhe_mostra_vida_nivel_e_ataques() -> void:
 	var c := CreatureInstance.new("charmander", 6)
 	var texto := LaboratorioScreen.texto_detalhe(c)
-	assert_string_contains(texto, "Vida %d/%d" % [c.vida_atual, c.vida_maxima_efetiva()])
+	assert_string_contains(texto, "PS %d/%d" % [c.vida_atual, c.vida_maxima_efetiva()])
 	assert_string_contains(texto, "Nv.6")
-	assert_string_contains(texto, "Ataques:")
+	assert_string_contains(texto, "Golpes:")

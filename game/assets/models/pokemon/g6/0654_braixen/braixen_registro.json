@@ -1,0 +1,111 @@
+{
+ "nome": "braixen",
+ "especie": "braixen",
+ "numero": 654,
+ "data": "2026-11-08T03:49:20.122Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0654_braixen/braixen.geo.json",
+  "textura": "textures/pokemon/0654_braixen/braixen.png",
+  "emissiva": "textures/pokemon/0654_braixen/braixen_emissive.png",
+  "animacao": [
+   "bedrock/pokemon/animations/0654_braixen/braixen.animation.json"
+  ],
+  "grupo_animacao": "braixen",
+  "cobblemon_id": "cobblemon:braixen"
+ },
+ "geracao": 6,
+ "pacote": "g6",
+ "base_scale": 0.75,
+ "hitbox": {
+  "width": 0.65,
+  "height": 2,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.26,
+ "tamanho_glb": 335608,
+ "ossos": 151,
+ "vertices": 3192,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 5,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 3.167,
+   "duracao_estimada": "3.2",
+   "loop": true,
+   "trilhas": 39,
+   "trilhas_que_variam": 14,
+   "canais_molang": 14,
+   "canais_molang_animados": 14,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 0,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 47,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 0.792,
+   "duracao_estimada": "0.8",
+   "loop": true,
+   "trilhas": 41,
+   "trilhas_que_variam": 26,
+   "canais_molang": 31,
+   "canais_molang_animados": 26,
+   "molang": "parcial"
+  },
+  {
+   "nome": "cry",
+   "duracao": 0.833,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 4,
+   "trilhas_que_variam": 4,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 45,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada ground_idle=3.2",
+   "duracao estimada ground_walk=0.8",
+   "duracao estimada pose=1 (pose)",
+   "cubos=133 grupos=151 texturas=1 animacoes=5"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.003,
+  "max_y": 2.571,
+  "largura": 2.318,
+  "profundidade": 1.71
+ }
+}

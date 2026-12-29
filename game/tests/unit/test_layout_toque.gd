@@ -27,12 +27,13 @@ const PECAS: PackedStringArray = [
 	"acao",
 	"descer",
 	"mochila",
+	"montar",
 	"minimapa",
 	"pausa",
 	"menu",
 	"moedas",
 ]
-const BOTOES: PackedStringArray = ["pular", "acao", "descer", "mochila", "pausa", "menu"]
+const BOTOES: PackedStringArray = ["pular", "acao", "descer", "mochila", "pausa", "menu", "montar"]
 
 
 func test_pecas_cabem_e_nao_se_cobrem() -> void:

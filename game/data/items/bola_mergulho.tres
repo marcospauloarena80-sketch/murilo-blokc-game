@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/inventory/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bola_mergulho"
+nome = "Bola Mergulho"
+stack_maximo = 64
+cor = Color(0.227, 0.525, 1.000, 1)
+bloco_id = 0
+descricao = "3,5x contra Pokémon dentro d'água."
+raridade = "incomum"
+eh_bola = true

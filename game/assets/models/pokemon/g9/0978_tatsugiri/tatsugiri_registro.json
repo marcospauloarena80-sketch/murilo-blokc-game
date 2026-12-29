@@ -1,0 +1,77 @@
+{
+ "nome": "tatsugiri",
+ "especie": "tatsugiri",
+ "numero": 978,
+ "data": "2026-11-08T03:51:55.343Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0978_tatsugiri/tatsugiri.geo.json",
+  "textura": "textures/pokemon/0978_tatsugiri/tatsugiri_curly.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0978_tatsugiri/tatsugiri.animation.json"
+  ],
+  "grupo_animacao": "tatsugiri",
+  "cobblemon_id": "cobblemon:tatsugiri"
+ },
+ "geracao": 9,
+ "pacote": "g9",
+ "base_scale": 0.65,
+ "hitbox": {
+  "width": 0.8,
+  "height": 0.65,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 0.9,
+ "tamanho_glb": 55288,
+ "ossos": 27,
+ "vertices": 576,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 2,
+ "animacoes": [
+  {
+   "nome": "pose",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 9,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  },
+  {
+   "nome": "ground_idle",
+   "duracao": 0,
+   "duracao_estimada": "1 (pose)",
+   "loop": true,
+   "trilhas": 20,
+   "trilhas_que_variam": 0,
+   "canais_molang": 0,
+   "canais_molang_animados": 0,
+   "molang": "sem molang"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada pose=1 (pose)",
+   "duracao estimada ground_idle=1 (pose)",
+   "cubos=24 grupos=27 texturas=1 animacoes=3"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.006,
+  "max_y": 0.757,
+  "largura": 0.874,
+  "profundidade": 0.929
+ }
+}

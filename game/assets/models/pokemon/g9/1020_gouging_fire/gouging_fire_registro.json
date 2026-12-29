@@ -1,0 +1,66 @@
+{
+ "nome": "gouging_fire",
+ "especie": "gouging_fire",
+ "numero": 1020,
+ "geracao": 9,
+ "pacote": "g9",
+ "origem": "proprio",
+ "data": "2026-11-14T11:42:31.342Z",
+ "glb": "res://assets/models/pokemon/g9/1020_gouging_fire/gouging_fire.glb",
+ "altura_oficial_m": 3.5,
+ "base_scale": 2.1255,
+ "altura_m": 4.2,
+ "chao_y": 0,
+ "largura_m": 2.688,
+ "caixa_unidades": {
+  "min": [
+   -10.119,
+   0,
+   -21.471
+  ],
+  "max": [
+   10.119,
+   31.616,
+   26.4
+  ]
+ },
+ "cubos": 224,
+ "grupos": 8,
+ "atlas": "512x512",
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 2.4,
+   "loop": true
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 1,
+   "loop": true
+  },
+  {
+   "nome": "recoil",
+   "duracao": 0.5,
+   "loop": false
+  },
+  {
+   "nome": "faint",
+   "duracao": 1.2,
+   "loop": false
+  },
+  {
+   "nome": "cry",
+   "duracao": 1,
+   "loop": false
+  }
+ ],
+ "tamanho_glb": 436948,
+ "tempo_s": 64.6,
+ "blockbench": {
+  "log": [
+   "cubos=224 grupos=8 texturas=1 animacoes=5"
+  ],
+  "bytes": 436948,
+  "erros": []
+ }
+}

@@ -27,6 +27,7 @@ func _ready() -> void:
 	for i in range(24):
 		var botao := Button.new()
 		botao.custom_minimum_size = Vector2(56, 44)
+		botao.theme_type_variation = &"Slot"
 		botao.pressed.connect(_ao_clicar_slot_mochila.bind(i))
 		_grid_mochila.add_child(botao)
 		_botoes_mochila.append(botao)
@@ -39,6 +40,7 @@ func _ready() -> void:
 	_criar_organizacao()
 	_preparar_rolagem()
 	_criar_motivo()
+	_decorar()
 	if _toque():
 		_preparar_toque()
 
@@ -57,6 +59,7 @@ func _abrir() -> void:
 	GameState.abrir_tela("inventario")
 	_caber_na_tela()
 	_atualizar()
+	EstiloMurilo.entrar($Control/Painel)
 
 
 func _fechar() -> void:
@@ -174,7 +177,7 @@ func _preparar_toque() -> void:
 		rotulo.custom_minimum_size = Vector2.ZERO
 		rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var titulo: Label = conteudo.get_node("TituloMochila")
-	titulo.text = "Mochila (toque pra levar pra hotbar)"
+	titulo.text = "Mochila (toque para levar para a barra)"
 	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	(conteudo.get_node("BotaoOrganizar") as Button).text = "Organizar mochila"
 	_info.text = "Toque num item para levar para a barra."
@@ -226,6 +229,7 @@ func _criar_linha_receita(receita: RecipeDef) -> void:
 	## último filho (ver _atualizar).
 	var linha := HBoxContainer.new()
 	linha.add_theme_constant_override("separation", 6)
+	linha.draw.connect(_desenhar_cartao.bind(linha))
 	linha.add_child(SlotItem.icone_solto(receita.resultado_id, LADO_ICONE_RECEITA))
 	var rotulo := Label.new()
 	rotulo.custom_minimum_size = Vector2(150, 0)
@@ -239,12 +243,44 @@ func _criar_linha_receita(receita: RecipeDef) -> void:
 		linha.add_child(SlotItem.icone_solto(ingrediente_id, LADO_ICONE_RECEITA))
 	var botao := Button.new()
 	botao.text = "Craftar"
+	botao.theme_type_variation = &"BotaoPrimario"
+	botao.add_theme_font_size_override("font_size", 14)
 	botao.pressed.connect(_ao_craftar.bind(receita))
 	botao.mouse_entered.connect(_escolher_receita.bind(receita))
 	botao.gui_input.connect(_ao_tocar_receita.bind(receita))
 	linha.gui_input.connect(_ao_tocar_receita.bind(receita))
 	linha.add_child(botao)
 	_lista_receitas.add_child(linha)
+
+
+## Acabamento (UI-DETALHE, 08/nov): placa de madeira com ícone no topo, fundo
+## do mundo desfocado, títulos com hierarquia e fio dourado antes das receitas.
+## A estrutura que os testes leem (títulos, grade, linhas) não muda.
+func _decorar() -> void:
+	EstiloMurilo.desfocar_fundo($Control as ColorRect, 0.5)
+	var vbox := _botao_fechar.get_parent()
+	var placa := EstiloMurilo.cabecalho("Mochila", "mochila")
+	vbox.add_child(placa)
+	vbox.move_child(placa, 0)
+	## Rótulo com quebra de linha precisa de largura (senão vira uma letra por linha).
+	(placa.get_node("Linha/Texto") as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var conteudo: Node = find_child("RolagemReceitas", true, false).get_child(0)
+	var titulo: Label = conteudo.get_node("TituloMochila")
+	titulo.theme_type_variation = &"Legenda"
+	var titulo_receitas: Label = conteudo.get_node("TituloReceitas")
+	titulo_receitas.theme_type_variation = &"Subtitulo"
+	var separador := EstiloMurilo.separador()
+	conteudo.add_child(separador)
+	conteudo.move_child(separador, titulo_receitas.get_index())
+	_info.theme_type_variation = &"Legenda"
+	_lista_receitas.add_theme_constant_override("separation", 10)
+
+
+## Cartão atrás de cada linha de receita (a linha continua um HBoxContainer).
+func _desenhar_cartao(linha: Control) -> void:
+	var estilo := linha.get_theme_stylebox("panel", "Cartao")
+	if estilo != null:
+		linha.draw_style_box(estilo, Rect2(Vector2(-6, -4), linha.size + Vector2(12, 8)))
 
 
 func _ao_craftar(receita: RecipeDef) -> void:

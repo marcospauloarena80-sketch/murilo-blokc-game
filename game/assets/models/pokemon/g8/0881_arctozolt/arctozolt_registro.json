@@ -1,0 +1,132 @@
+{
+ "nome": "arctozolt",
+ "especie": "arctozolt",
+ "numero": 881,
+ "data": "2026-11-08T03:51:08.360Z",
+ "fonte": {
+  "geo": "bedrock/pokemon/models/0881_arctozolt/arctozolt.geo.json",
+  "textura": "textures/pokemon/0881_arctozolt/arctozolt.png",
+  "emissiva": null,
+  "animacao": [
+   "bedrock/pokemon/animations/0881_arctozolt/arctozolt.animation.json"
+  ],
+  "grupo_animacao": "arctozolt",
+  "cobblemon_id": "cobblemon:arctozolt"
+ },
+ "geracao": 8,
+ "pacote": "g8",
+ "base_scale": 0.8,
+ "hitbox": {
+  "width": 2,
+  "height": 3.7,
+  "fixed": false
+ },
+ "filtro_animacoes": true,
+ "tempo_s": 1.23,
+ "tamanho_glb": 832764,
+ "ossos": 92,
+ "vertices": 2304,
+ "imagens": 1,
+ "samplers": [
+  {
+   "magFilter": 9728,
+   "minFilter": 9728,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "n_animacoes": 7,
+ "animacoes": [
+  {
+   "nome": "ground_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 69,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "ground_walk",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 71,
+   "trilhas_que_variam": 42,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "battle_idle",
+   "duracao": 4,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 69,
+   "trilhas_que_variam": 32,
+   "canais_molang": 32,
+   "canais_molang_animados": 32,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_idle",
+   "duracao": 15.958,
+   "duracao_estimada": null,
+   "loop": true,
+   "trilhas": 64,
+   "trilhas_que_variam": 43,
+   "canais_molang": 43,
+   "canais_molang_animados": 43,
+   "molang": "animado"
+  },
+  {
+   "nome": "water_swim",
+   "duracao": 4,
+   "duracao_estimada": "4 (aprox)",
+   "loop": true,
+   "trilhas": 66,
+   "trilhas_que_variam": 44,
+   "canais_molang": 44,
+   "canais_molang_animados": 44,
+   "molang": "animado"
+  },
+  {
+   "nome": "sleep",
+   "duracao": 7.958,
+   "duracao_estimada": "8",
+   "loop": true,
+   "trilhas": 70,
+   "trilhas_que_variam": 16,
+   "canais_molang": 16,
+   "canais_molang_animados": 16,
+   "molang": "animado"
+  },
+  {
+   "nome": "cry",
+   "duracao": 2.5,
+   "duracao_estimada": null,
+   "loop": false,
+   "trilhas": 7,
+   "trilhas_que_variam": 7,
+   "canais_molang": 1,
+   "canais_molang_animados": 1,
+   "molang": "animado"
+  }
+ ],
+ "blockbench": {
+  "log": [
+   "duracao estimada water_swim=4 (aprox)",
+   "duracao estimada sleep=8",
+   "cubos=96 grupos=92 texturas=1 animacoes=7"
+  ],
+  "erros": []
+ },
+ "caixa_pose": {
+  "min_y": -0.018,
+  "max_y": 3.62,
+  "largura": 3.333,
+  "profundidade": 4.338
+ }
+}
