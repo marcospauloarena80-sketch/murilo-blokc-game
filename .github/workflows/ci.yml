@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: pip install "gdtoolkit==4.*"
+      - run: pip install "gdtoolkit==4.5.0"
       - name: gdformat --check
         run: gdformat --check $(find $GAME_DIR -name "*.gd" -not -path "*/addons/*")
       - name: gdlint
