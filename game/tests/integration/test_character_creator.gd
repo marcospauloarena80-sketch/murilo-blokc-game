@@ -272,13 +272,14 @@ func test_movimento_do_player_fica_mudo_fora_do_estado_playing() -> void:
 	while cm.tem_chunks_pendentes():
 		cm._process(0.0)
 
-	var pos_antes := player.global_position
 	Input.action_press("mover_frente")
 	player._physics_process(1.0 / 60.0)
 	Input.action_release("mover_frente")
 
+	## Velocidade, não posição: o move_and_slide pode empurrar o corpo para fora
+	## de uma colisão sem que o input tenha sido lido.
 	assert_eq(
-		player.global_position.x,
-		pos_antes.x,
+		Vector2(player.velocity.x, player.velocity.z),
+		Vector2.ZERO,
 		"sem estar em PLAYING, input de movimento não deve mover o player no plano XZ"
 	)
